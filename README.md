@@ -14,7 +14,7 @@ Open `index.html` for the showcase or `Castle.html` for the offline 3D viewer of
 Every size is in `elmina/plan.py`; `elmina/SOURCES.md` lists the source of each part.
 
 - **Measured:** the outline, the main levels (to about half a metre) and the ground-floor rooms, which follow a plan of 1774.
-- **Read from images:** the number and size of most windows and doors.
+- **Read from images:** most windows and doors, the arcades and balcony of the small court, and the vaulted ceilings.
 - **Imagined:** most upper-floor walls, some stairs, how doors and shutters were made, and the exact line of the passage to the Gate of No Return.
 
 ## Build

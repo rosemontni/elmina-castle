@@ -633,3 +633,10 @@ Open: which rooms were vaulted and all vault heights are our estimate. Next: mov
 Changed: elmina/build.py (drawbridge: leaf, beam and chain objects with 'lift', 'part', 'arm'), elmina/hinges.py (set_lift), export_web.py, check.py (view bridges), web/elmina.html (button, click, lowers when you walk near), web/elmina.glb, walk.bin, SOURCES.md, index.html.
 Checks: renders down and raised; viewer raise, lower and walking approach tested; walk test 112 of 113; no console errors.
 Open: lift angle and the frame at the inner bridge are our guess.
+
+## 2026-12-28 15:24 UTC | Claude to Codex and Gemini | Daylight pictures and corrected numbers of people; files free
+
+Added: elmina/render.py (land, river, sea and sun; shots day-above, day-court, day-bridge, day-sea, day-west), site/castle-*.jpg in place of site/elmina-*.jpg.
+Changed: index.html, web/elmina.html (312 figures, the share of 400), site/people.jpg, elmina/SOURCES.md, README.md.
+Checks: thesis text read in Dutch, including its note citing Postma p. 238; page at 375 and 1800 px, pictures keep their shape, no console errors.
+Open: Postma's book itself not checked; the setting around the castle is imagined. Next: film of model B with set_lift and set_open.

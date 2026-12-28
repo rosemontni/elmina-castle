@@ -72,6 +72,9 @@ The table with its sources is on [the site](https://rosemontni.github.io/elmina-
 room 31, 18.4 by 4.3 m, 79 m2; room 53, 11.1 by 2.0 m, 22 m2. In the Rochester scan room 53 is about 3.4 m wide (38 m2), probably at the floor above. The key places confinement beneath 31 and 33; where 33 ends is not clear. The largest reading, everything up to the hall, gives 45.0 by 4.3 m.
 The split of people by floor area is an assumption.
 
+Numbers held: J. Delepeleire (thesis, Ghent, 2004), [part 4](https://www.ethesis.net/wic/wic_deel_4.htm), section 11.c.2.1, read in Dutch: 300 to 400 when full, citing Postma 1990, p. 238 (not checked). The slave overseer's counts are lost. "More than 300 or 400" at the peak of 1715 is the author's estimate from about 190 and 200 arrivals in three quarters of the year; departures are not subtracted. [Part 2](https://www.ethesis.net/wic/wic_deel_2.htm), section 4.c, places the men's cells under the large soldiers' quarters on the northeast wall and the women's by the small inner court.
+At 400 people: 0.25 m2 each with the widths of 1774, 0.29 m2 with the scanned width of room 53. The 3D room shows 312, its share of 400.
+
 ## Looked for and not read
 
 Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); reports held by UNESCO that refuse automated reading. These may settle the upper floors and the doors.
