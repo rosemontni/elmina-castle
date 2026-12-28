@@ -16,6 +16,8 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | F | J. W. van Overmeer Fisscher, 1786, VEL0776, [1226](https://www.atlasofmutualheritage.nl/en/id/1226) | whole castle with a short key | same |
 | O | [OpenStreetMap](https://www.openstreetmap.org/copyright) footprint | present outline | ODbL |
 | Z | [Zamani Project](https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html) | present building: views, plan, section | all rights reserved |
+| P | Photographs on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Elmina_Castle): [compass](https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg), [windows of the small court](https://commons.wikimedia.org/wiki/File:Governor's_windows_-_Elmina_Castle.jpg), [Great Court](https://commons.wikimedia.org/wiki/File:Elmina_Castle_Central_Courtyard_(3587903722).jpg), [buttress](https://commons.wikimedia.org/wiki/File:Buttress_Elmina_Castle.jpg), [stair inside](https://commons.wikimedia.org/wiki/File:Castle,_Elmina_(P1100199).jpg), [shutters from inside](https://commons.wikimedia.org/wiki/File:Castle,_Elmina_(P1100197).jpg), [cell door](https://commons.wikimedia.org/wiki/File:Elmina_Castle_doorway.jpg) | present building | see each file |
+| LF | Leonardo de Ferrari, atlas, 1655, Krigsarkivet Stockholm: [second](https://commons.wikimedia.org/wiki/File:Planta_do_segundo_piso_da_fortaleza_de_S%C3%A3o_Jorge_da_Mina,_Leonardo_de_Ferrari,_1655.jpg) and [third floor](https://commons.wikimedia.org/wiki/File:Planta_do_terceiro_piso_da_fortaleza_de_S%C3%A3o_Jorge_da_Mina,_Leonardo_de_Ferrari,_1655.jpg) | a regular, symmetrical fortress | public domain |
 
 ## Details
 
@@ -26,7 +28,8 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Service Yard: stores on the river and west sides, passage and stair to the river | 1774 | M in plan, about 1 to 2 m; heights I | T-C |
 | Yard house: a living room, the cooper's shop, a kitchen | 1774 | M in plan; heights I, roof R | T-C, Z |
 | Stone pillar with a wooden dovecote, cistern stair, well | 1774 | M in plan; look I | T-C |
-| Compass rose of small stones in the yard | 1774 | R; the handwritten label is hard to read; pattern I | T-C |
+| Compass of stones in the yard | 1774 and today | M in plan, moved about 2 m; kerb R; the stone pattern is simplified | T-C, P |
+| Sloping buttress in the Great Court | present building | R, about 1 m | P |
 | Stair from the yard to the French Battery, raised wall walk along the river | 1774 | M in plan; heights I | T-C |
 | Upper floor of the "new building": corridor and rooms | 1774 | M in plan | T-D |
 | Drawbridges: outer half lifts, frame in the middle | 1774; today's bridge is fixed | M in plan; frame, beams and chains I | T-F |
@@ -35,19 +38,21 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Court stairs to the upper rooms, gallery on four pillars | 1774 | M in plan; heights I | T |
 | Room uses on the upper floors | 1774 | R | T |
 | Walls and doors of the upper floors of the ranges and hall | after the ground floor | I | none found |
-| Winding stairs in the towers | | I | none found |
+| Winding stairs in the towers | | I; a photograph shows a straight timber stair with a wooden rail inside the castle, place unknown | P |
 | Windows: number and size | present building | R | Z |
-| Doors and shutters: two leaves, plank or louvred, on side hinges | | I | none found |
+| Shutters: two dark louvred leaves on side hinges, opening outward | present building | R | P |
+| Doors: arched, two plank leaves opening inward | | shape R, hinges I; one cell door in a photograph has a single leaf with air holes, opening outward | P |
 | Gate of No Return: line of the passage through the outer wall | | I; the inner door is M | T |
 | Roof terrace beside the round tower: how it was reached | not reachable in the model | none found | |
 | Black ditches, painted paving, lettering, ornamental gate | from Paa Joe's sculpture | artistic choice, not a record | |
 
 ## Where the sources differ
 
+- Leonardo de Ferrari's plans of 1655 show upper floors, but as an even, symmetrical fortress with a free-standing house in its court. This fits neither Trenks's survey of 1774 nor today's outline, so nothing is built from them.
 - The building mixes periods: outside as it stands now, inside and yards as in 1774. The sea wall is the later, widened one (1782 to 1783).
 - The entrance range is deeper today than in 1774. The present depth is used.
 - Visitors describe a stair and trapdoor from the women's court to the governor's rooms. The 1774 plan does not mark a trapdoor, and it is not modelled.
 
 ## Looked for and not read
 
-Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); a paper on the east wall whose text could not be extracted; reports held by UNESCO that refuse automated reading. These may settle the upper floors, doors and shutters.
+Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); a paper on the east wall whose text could not be extracted; reports held by UNESCO that refuse automated reading. These may settle the upper floors and the doors.

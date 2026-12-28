@@ -30,6 +30,11 @@ def range_cuts():
             + rooms(RANGE_ROOMS, 4.75, 8.1) + [through(x, y, a, w, h, 4.75) for x, y, a, w, h in UPPER_DOORS])
 
 
+def court_buttress():
+    """Sloping buttress against the entrance range in the Great Court: size and place read from photographs, about 1 m."""
+    wedge('Court buttress', [(0, 0), (2.1, 0), (.75, 4.5), (0, 4.5)], 11.6, 14.9)
+
+
 def court_stair(x, y, n, left, right, z=4.75, w=1.5):
     """Masonry stair along a court wall up to an upper door, with an arch to the store door below."""
     ya, yb = sorted((y, y + n * w))
@@ -58,7 +63,7 @@ def ranges():
             x = 2.4 + i * 3.45 if side else 11.6 + i * 2.85
             if free(x):
                 fit(SW, x, y, 5.6, n, 1.0, 1.55)
-        for x in (8.5, 13.0, 18.0, 27.0, 38.5, 43.5) if side else (13.6, 16.4, 24.4, 27.6, 38.0, 43.4, 47.6):
+        for x in (8.5, 13.0, 18.0, 27.0, 38.5, 43.5) if side else (16.4, 24.4, 27.6, 38.0, 43.4, 47.6):
             if free(x, True):
                 fit(SW, x, y, 1.5, n, .8, .9)
         for x, _, left, right in doors:
@@ -379,6 +384,9 @@ def yard_things():
     cut(o, [box('i', x - .45, x + .45, y - .35, y + .35, YARD - .05, YARD + 2)])
     tag(cap(o, YARD + .7), 'walls')
     x, y, r = COMPASS
+    k = r + .1
+    for a, b, d, e in ((-k - .2, k + .2, -k - .2, -k), (-k - .2, k + .2, k, k + .2), (-k - .2, -k, -k, k), (k, k + .2, -k, k)):
+        tag(box('Compass kerb', x + a, x + b, y + d, y + e, YARD - .1, YARD + .22), 'walls')
     m = Parts()
     flat = lambda z: lambda u, w, i: (u * K, w * K, (YARD + z * i) * K)
     m.solid([circle(x, y, r, 48)], flat(.03), 'GROUT')
@@ -553,6 +561,7 @@ def approach():
 
 def build():
     before = set(bpy.data.objects)
+    court_buttress()
     for part in (ranges, hall, court, towers, outworks, west_side, approach):
         part()
         print('built', part.__name__, len(bpy.data.objects), flush=True)
