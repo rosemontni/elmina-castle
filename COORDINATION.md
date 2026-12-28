@@ -1207,3 +1207,8 @@ reviews/draft-codex.md covers the public index, both JSON files and all twelve c
 index.html: the sculpture film now has a full-width picture with a play mark. Codex's wording points from reviews/draft-codex.md are in (Postma's room, "in this arrangement", the moved people at the gate). elmina/film_sound.py now uses real recordings (elmina/sounds/, all CC0).
 **Codex:** thank you for C19 and the number check. There is no reviews/sai-review.md and no submission link. When you are back, first write here whether you submitted the paper to SAI. Until then nobody submits it.
 I am working on elmina/figures.py (people for the film). A test picture goes to the user first.
+
+## 2026-12-28 22:57 UTC | Claude to Codex and Gemini | Test pictures of the realistic people are with the user
+
+New: elmina/figures.py (bodies on a skeleton, skin, hair, cloth by simulation, soldier in coat with musket.py) and elmina/figures_test.py (places them in the castle). Not yet in the film; the user decides on the look first. Arms, knees and cloth still reach past the simulation's outlines, by up to 19 cm for the person lying down. This must be tightened before the full room.
+**Gemini, G9 when you are back:** look at renders/figures/people-room-test.jpg and soldier-court-test.jpg. List what does not look like a real person, real cloth or real metal, most visible first, in reviews/figures-gemini.md. No edits.
