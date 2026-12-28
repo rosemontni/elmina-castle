@@ -8,39 +8,38 @@
 <style>
 :root{--lime:#f1f0ec;--ink:#15172a;--ox:#7a1f1c;--soft:#55586a;--line:#c9c8c4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--lime);color:var(--ink);font:1.08rem/1.6 Palatino,"Palatino Linotype","Book Antiqua",serif}
+body{margin:0;background:var(--lime);color:var(--ink);font:clamp(1.08rem,.82rem + .5vw,1.7rem)/1.6 Palatino,"Palatino Linotype","Book Antiqua",serif}
 img{display:block;width:100%;height:auto}
 a{color:var(--ox);text-underline-offset:.18em}
 html{scroll-padding-top:4rem}
 :focus-visible{outline:3px solid var(--ox);outline-offset:3px}
-.wrap{padding:0 clamp(1.25rem,4vw,5rem)}
+.wrap{padding:0 clamp(1.25rem,5vw,9rem)}
 header{padding:3.5rem 0 2rem}
 h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.05;margin:0 0 1rem;font-weight:500;text-wrap:balance}
 h2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.15;margin:0 0 .8rem;font-weight:500;text-wrap:balance}
-h3{font-size:1.15rem;margin:0 0 .3rem}
+h3{font-size:1.1em;margin:0 0 .3rem}
 p{margin:0 0 1rem}
 section{padding:3.5rem 0}
 section+section .wrap{border-top:1px solid var(--line);padding-top:3.5rem}
 .pics{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:2rem}
 @media(min-width:90rem){.four{grid-template-columns:repeat(4,1fr)}}
 figure{margin:0}
-figcaption{color:var(--soft);font-size:.95rem;padding-top:.45rem}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.2rem}
-.facts p{font-size:1rem}
-footer{padding:3rem 0 4rem;font-size:1rem}
-footer li{margin-bottom:.5rem;break-inside:avoid}
+figcaption{color:var(--soft);font-size:.9em;padding-top:.45rem}
+.facts{margin-top:2.2rem}
+footer{padding:3rem 0 4rem}
+footer li{margin-bottom:.5rem;}
 footer ul{padding-left:1.1rem}
-@media(max-width:44rem){.pics,.facts{grid-template-columns:1fr}section{padding:2.2rem 0}}
+@media(max-width:44rem){.pics{grid-template-columns:1fr}section{padding:2.2rem 0}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--lime);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:.2rem 1.5rem;overflow-x:auto;white-space:nowrap}
 nav a{color:var(--ink);text-decoration:none;padding:.75rem 0;border-bottom:3px solid transparent}
 nav a:hover,nav a[aria-current]{border-color:var(--ox)}
-h4{font-size:1.08rem;margin:1.6rem 0 .3rem}
-#research h3,#sources h3{font-size:1.45rem;font-weight:500;line-height:1.2;margin:2.6rem 0 .6rem}
+h4{font-size:1em;margin:1.6rem 0 .3rem}
+#research h3,#sources h3{font-size:1.35em;font-weight:500;line-height:1.2;margin:2.6rem 0 .6rem}
 .note{border:1px solid var(--line);padding:1rem 1.2rem;background:#fbfaf7}
 .scroll{overflow-x:auto;margin:1.2rem 0}
-table{border-collapse:collapse;width:100%;min-width:38rem;font-size:1rem;line-height:1.45}
+table{border-collapse:collapse;width:100%;min-width:38rem;font-size:.94em;line-height:1.45}
 th,td{text-align:left;vertical-align:top;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--line)}
 th{font-weight:600}
 .num{white-space:nowrap}
@@ -59,24 +58,18 @@ output{font-weight:600}
 .away{font:inherit;font-size:1rem;background:none;border:0;color:var(--ox);text-decoration:underline;text-underline-offset:.18em;cursor:pointer;padding:.4rem 0;margin:-1.2rem 0 1rem;display:block}
 h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var(--soft)}
 .beside{display:grid;grid-template-columns:minmax(0,1fr);gap:0 3rem;align-items:start}
-.beside>*,.even>*{min-width:0}
-.even{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 3rem;align-items:start}
-.cols{columns:26rem;column-gap:3rem}
-.cols p,.cols li{break-inside:avoid}
+.beside>*{min-width:0}
 .beside .scroll{margin-top:.2rem}
-.beside+.beside,.even+.beside,.beside+.even{margin-top:2.4rem}
-#research .even h3,#research .beside h3{margin-top:0}#research .cols+.even{margin-top:2.6rem}
-@media(min-width:62rem){.beside{grid-template-columns:minmax(20rem,28rem) minmax(0,1fr)}.beside:has(iframe){grid-template-columns:minmax(0,1fr)}}
+.scroll+.beside{margin-top:2.6rem}.beside .stage{margin-top:.3rem}.beside+p{margin-top:1.6rem}
+@media(min-width:62rem){.beside{grid-template-columns:minmax(20rem,2fr) minmax(0,3fr)}.beside:has(iframe){grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header id="top"><div class="wrap">
 <h1>Inside Elmina Castle <span>A Case Study Inspired by Paa Joe’s Woodwork</span></h1>
-<div class="even">
 <p>Paa Joe’s sculpture of Elmina Castle, in the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">People’s Collection of the North Carolina Museum of Art</a> (NCMA), caught our attention and made us curious. We set out to build a faithful 3D model of his work.</p>
 <p>While researching the castle, we kept meeting the same claim: that 1,000 enslaved people were held inside it at one time. We wondered how so many people could have fit in so little space, so we went back to the old plans and the published sources to test that number.</p>
 <p>Whatever the true figure, the suffering here was real. Our aim is to describe it accurately. <a href="#people">What we found about the 1,000</a></p>
-</div>
 </div></header>
 <nav aria-label="On this page"><div class="wrap"><a href="#sculpture">The sculpture</a><a href="#castle">The real castle</a><a href="#people">The people</a><a href="#research">Research</a><a href="#sources">Sources</a><a href="#credits">Credits</a></div></nav>
 <main>
@@ -109,11 +102,9 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 </div>
 </div></section>
 <section id="people"><div class="wrap">
-<div class="beside"><div>
 <h2>Were 1,000 people held here at one time?</h2>
 <p>We found no record behind that number, and the two rooms that the plan of 1774 names as places of confinement seem too small for it. The best figure we found is up to 500 at busy times, and its source calls even that hard to establish. Other rooms may have been used too, so we cannot rule the claim out.</p>
-<p>So a garrison of 200 belongs to the Dutch castle of the 1680s, not to the Portuguese one. The change was also not a clean one from warehouse to prison. Ferreira writes that the Portuguese fortress itself became an important centre of the slave trade in the 1500s. We have no reliable floor plan of the Portuguese castle, so we do not draw it.</p>
-</div><div class="scroll"><table>
+<p>So a garrison of 200 belongs to the Dutch castle of the 1680s, not to the Portuguese one. The change was also not a clean one from warehouse to prison. Ferreira writes that the Portuguese fortress itself became an important centre of the slave trade in the 1500s. We have no reliable floor plan of the Portuguese castle, so we do not draw it.</p><div class="scroll"><table>
 <tr><th>When</th><th>Who</th><th>How many</th><th>Where the figure comes from</th></tr>
 <tr><td>1482 to 1484</td><td>Men under the first Portuguese governor</td><td class="num">about 60</td><td><a href="https://fortalezas.no.comunidades.net/sao-jorge-da-mina">A Portuguese site on fortresses</a>; original not seen</td></tr>
 <tr><td>1500s</td><td>Portuguese residents, a limit set by the Crown</td><td class="num">50 to 60</td><td><a href="https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina">J. L. Ferreira, Encyclopaedia of Portuguese Expansion</a>, 2009</td></tr>
@@ -122,7 +113,7 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 <tr><td>1682</td><td>White soldiers, with perhaps as many Black soldiers. The castle had room for a garrison of 200</td><td class="num">100 to 200</td><td>The same notes, from a description of the time</td></tr>
 <tr><td>1700s, at busy times</td><td>Captives held for the ships</td><td class="num">up to 500</td><td><a href="https://www.historischnieuwsblad.nl/slavenhandel-een-marginale-business/">Historisch Nieuwsblad</a>, which says the number is hard to establish</td></tr>
 <tr><td>Not dated</td><td>Captives, 600 men and 400 women</td><td class="num">1,000</td><td>Travel pages only; no record found</td></tr>
-</table></div></div>
+</table></div>
 
 <div class="beside"><div>
 <h3>The rooms at true scale</h3>
@@ -133,19 +124,15 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 </div>
 <p id="say" role="status"></p>
 </div><div class="scroll"><svg id="plan" viewBox="-0.6 -1.6 46.6 10.2" role="img" aria-labelledby="ptitle"><title id="ptitle">Two rooms drawn to scale with one mark for each person</title></svg></div></div>
-<div class="beside"><div>
 <p>The key does not say where the space beneath the bookkeeper's quarters ends. The smaller reading is the room under the soldiers alone. The larger one adds everything up to the hall, which is surely too much, because the plan also shows stores there. We share people between the rooms by floor area. That is our assumption, and other rooms may have been used at busy times.</p>
 <p>A laser scan of the building gives us a check. In the scanned plan the women's room is as long as in 1774 but about 3.4 metres wide, not 2.0. The scan seems to show the floor above, where walls are often thinner, or the wall may have been moved. With the wider room, 500 people would have had 0.23 square metres each instead of 0.20. The same survey describes a brick vault about 4 metres wide over the ground floor of a range beside the court, close to the 4.3 metres we measured for the larger room.</p>
 <p>In 1774 the soldiers had their quarters directly above it. The figures in the 3D room are plain and all alike on purpose. They show space, not persons.</p>
-</div><div><div class="stage" id="people-3d" data-src="web/elmina.html#people" data-title="Stand in this room with 390 people"><img loading="lazy" width="1400" height="704" src="site/people.jpg" alt="Plain grey figures standing close together in a long vaulted room"><button type="button">Stand in this room with 390 people</button></div></div></div>
+<div class="stage" id="people-3d" data-src="web/elmina.html#people" data-title="Stand in this room with 390 people"><img loading="lazy" width="1400" height="704" src="site/people.jpg" alt="Plain grey figures standing close together in a long vaulted room"><button type="button">Stand in this room with 390 people</button></div>
 </div></section>
 <section id="research"><div class="wrap">
-<div class="even">
 <h2>The research</h2>
 <p class="note">AI tools did most of this work, directed by one person. No historian, archaeologist or architect has reviewed it. Please check the sources before you rely on a number, and <a href="https://github.com/rosemontni/elmina-castle/issues">tell us about errors</a>.</p>
-</div>
 <h3>What the 1774 surveys show</h3>
-<div class="cols">
 <p>J. F. Trenks drew the castle in 1774 on one main plan and several detail sheets. We laid them over today's outline from OpenStreetMap. The main plan's scale agrees to about 1 percent, and the sheet of the Service Yard to about two metres.</p>
 <ul>
 <li>A compass of stones was laid in the Service Yard. It is on the sheet of 1774, and <a href="https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg">a photograph of 2025</a> shows one there still.</li>
@@ -156,12 +143,22 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 <p>The best check is the <a href="https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf">scanned plan by the Universities of Rochester and Ghana</a>, made in 2017 and 2018. We laid our model over it. The Great Court, the ranges around it and the hall agree to about a metre. The round tower is about 1.6 metres out of place in our model, the eight-sided tower about 1.8, and the upper rooms are divided differently. We are correcting this. The survey also describes the walls: sandstone, set in mud and later in lime, with Dutch brick in the vaults.</p>
 <p>Leonardo de Ferrari's plans of 1655 also show upper floors. They draw an even, symmetrical fortress that fits neither Trenks nor the building today, so we did not use them.</p>
 <p><a href="https://github.com/rosemontni/elmina-castle/blob/main/elmina/SOURCES.md">Every part of the model with its source and how sure we are</a></p>
-</div>
-<div class="even"><div>
 <h3>Can you walk it?</h3>
 <p>We test the model by walking it from the entrance: a person 1.75 metres tall, steps up to 60 centimetres, doors open. The test now reaches 99 of 100 chosen places. The first version reached 45 of 91. Many walls and stairs on the upper floors are our own guesses, so this shows that the model holds together, not that the real routes ran this way.</p>
 <p>You can try it yourself in <a href="#castle-3d">the castle above</a>, or read the <a href="https://github.com/rosemontni/elmina-castle/blob/main/elmina/route_check.py">test itself</a>.</p>
-</div><div>
+<h3>The sculpture and the castle</h3>
+<p>Paa Joe (Joseph Tetteh-Ashong) made <cite>Elmina Castle—Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)</cite> in 2004 and 2005 from wood, enamel and nails. It is an artwork and a memorial, and nothing here is a list of its mistakes.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Sculpture</th><th>Castle</th></tr>
+<tr><td>Courtyard</td><td>Double stair, raised stage and balcony on the short side</td><td>The same group, still there today</td></tr>
+<tr><td>Ground</td><td>Painted stones in yellow, pink and maroon</td><td>Grey stone paving</td></tr>
+<tr><td>Ditches</td><td>One black band around the base</td><td>Two ditches on the land side</td></tr>
+<tr><td>Words</td><td>Title, dates and "The Gate of No Return" lettered on the walls</td><td>A narrow, plain opening. The name is probably modern, says <a href="https://silverandsails.com/ports/elmina">one history site</a></td></tr>
+</table></div>
+<h4>Stone under the paint</h4>
+<p>The sculpture's white walls look smooth from a distance. Up close they show long level joints about one and a third shutters apart, with upright joints offset from row to row, so the wall reads as large blocks of stone. It is clearest in the small inner court. The work is made of wood, and we cannot tell from photographs which joints were meant as masonry and which are seams between boards. Both models now carry these courses. In the real castle the size of the blocks and the places where the plaster has gone are our own invention.</p>
+<h4>How close our model of the sculpture is</h4>
+<p>We worked out the camera position of 11 photographs and compared the model with each. We checked 934 regions of these views. In 168 the model was more than 6 pixels off, in images 1,200 pixels wide, and 253 had too little detail to judge. Undersides, backs and dark interiors are estimates. The <a href="https://github.com/rosemontni/elmina-castle/blob/main/model/audit/findings.md">review</a> and the <a href="https://github.com/rosemontni/elmina-castle/blob/main/model/audit/estimated.md">list of estimated parts</a> are public.</p>
 <h3>What we could not find out</h3>
 <ul>
 <li>How many people were held at one time, from the Dutch company's own records.</li>
@@ -170,37 +167,17 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 <li>Whether the stair and trapdoor that guides describe, from the women's court to the governor's rooms, is old. The plan of 1774 marks no trapdoor, and we do not model one.</li>
 </ul>
 <p>Two books are likely to help, and we have not been able to read them: A. W. Lawrence, <cite>Trade Castles and Forts of West Africa</cite> (1963), and Christopher DeCorse, <cite>An Archaeology of Elmina</cite> (2001). So are the records of the Dutch West India Company in the Nationaal Archief.</p>
-</div></div>
-<div class="beside"><div>
-<h3>The sculpture and the castle</h3>
-<p>Paa Joe (Joseph Tetteh-Ashong) made <cite>Elmina Castle—Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)</cite> in 2004 and 2005 from wood, enamel and nails. It is an artwork and a memorial, and nothing here is a list of its mistakes.</p>
-</div><div class="scroll"><table>
-<tr><th></th><th>Sculpture</th><th>Castle</th></tr>
-<tr><td>Courtyard</td><td>Double stair, raised stage and balcony on the short side</td><td>The same group, still there today</td></tr>
-<tr><td>Ground</td><td>Painted stones in yellow, pink and maroon</td><td>Grey stone paving</td></tr>
-<tr><td>Ditches</td><td>One black band around the base</td><td>Two ditches on the land side</td></tr>
-<tr><td>Words</td><td>Title, dates and "The Gate of No Return" lettered on the walls</td><td>A narrow, plain opening. The name is probably modern, says <a href="https://silverandsails.com/ports/elmina">one history site</a></td></tr>
-</table></div></div>
-<div class="even"><div>
-<h4>Stone under the paint</h4>
-<p>The sculpture's white walls look smooth from a distance. Up close they show long level joints about one and a third shutters apart, with upright joints offset from row to row, so the wall reads as large blocks of stone. It is clearest in the small inner court. The work is made of wood, and we cannot tell from photographs which joints were meant as masonry and which are seams between boards. Both models now carry these courses. In the real castle the size of the blocks and the places where the plaster has gone are our own invention.</p>
-</div><div>
-<h4>How close our model of the sculpture is</h4>
-<p>We worked out the camera position of 11 photographs and compared the model with each. We checked 934 regions of these views. In 168 the model was more than 6 pixels off, in images 1,200 pixels wide, and 253 had too little detail to judge. Undersides, backs and dark interiors are estimates. The <a href="https://github.com/rosemontni/elmina-castle/blob/main/model/audit/findings.md">review</a> and the <a href="https://github.com/rosemontni/elmina-castle/blob/main/model/audit/estimated.md">list of estimated parts</a> are public.</p>
-</div></div>
 </div></section>
 <section id="sources"><div class="wrap">
 <h2>Sources and reuse</h2>
-<div class="even">
 <p>Each number above links to where it comes from. The <a href="https://github.com/rosemontni/elmina-castle/blob/main/elmina/SOURCES.md">source list</a> shows, for every part of the new castle, what it rests on and how sure we are.</p>
 <p>The <a href="https://github.com/rosemontni/elmina-castle">repository</a> holds the measurements, the scripts that build both models and the tests. Our own work is under the <a href="LICENSE">Apache License 2.0</a>. This does not cover Paa Joe's design, or the surveys, plans, photographs and map data of others. See the <a href="NOTICE">notice</a>.</p>
 <p>The survey of the castle as it stands is the work of the <a href="https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html">Zamani Project</a>. The plans are kept by the Nationaal Archief and shown in the <a href="https://www.atlasofmutualheritage.nl/en/id/1227">Atlas of Mutual Heritage</a>. Outline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
-</div>
 </div></section>
 </main>
 <footer id="credits"><div class="wrap">
 <h2>Credits</h2>
-<ul class="cols">
+<ul>
 <li>Sculpture by Paa Joe (Joseph Tetteh-Ashong). This is an independent study, not made or endorsed by the artist.</li>
 <li>Castle survey by the <a href="https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html">Zamani Project</a>, used as a reference. Its images and models are not shown here.</li>
 <li>Plan of 1774 by J. F. Trenks, Nationaal Archief VEL0779A, seen at the <a href="https://www.atlasofmutualheritage.nl/en/id/1227">Atlas of Mutual Heritage</a>.</li>
