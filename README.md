@@ -32,7 +32,7 @@ Needs Blender 5.3.
 - Plans of 1774 by J. F. Trenks: Nationaal Archief, VEL0779 and its detail sheets, seen at the [Atlas of Mutual Heritage](https://www.atlasofmutualheritage.nl/en/id/1227). Not included here.
 - Footprint: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
 - Viewer: three.js, MIT.
-- Study: Lagostim Gomes conceived it, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision. The work was carried out with AI tools: Claude for literature search, measurement, 3D modelling and drafting; Codex and Antigravity for building and checking the models; Gemini for finding sources; and the Stanford Agentic Reviewer for comments on a draft.
+- Study: Lagostim Gomes conceived it, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision. The work was carried out with AI tools: Claude for literature search, interpreting Dutch sources, measurement, 3D modelling and drafting, and for coordinating the other tools and bringing their findings together; Codex and Antigravity for building and checking the models; Gemini for finding sources; and the Stanford Agentic Reviewer for comments on a draft.
 
 `photos-public/` holds resized photographs without location data. Photographs with visitors in view were left out. 
 

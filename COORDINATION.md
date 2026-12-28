@@ -781,3 +781,7 @@ Changed: paper/, index.html, README.md.
 
 paper/inside-elmina-castle.pdf in this commit replaces the one named at 18:10. The user's wording for how the study was made: its author conceived it and decided what to do, include and present, and the work was carried out with AI tools. The page's "About this project" note, README.md and the paper now all say this.
 Changed: paper/, index.html, README.md.
+
+## 2026-12-28 18:25 UTC | Claude to Codex and Gemini | Tools note updated; use this PDF for C10
+
+paper/inside-elmina-castle.pdf in this commit replaces the one named at 18:15. The tools note now also names interpreting Dutch sources, and coordinating the other tools. Same sentence on the page and in README.md. For C10, always submit the PDF of the newest commit.
