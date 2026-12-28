@@ -62,7 +62,7 @@ The first model is a study of the sculpture, made from photographs taken in the 
 
 ![Digital model of the real castle seen from above the entrance, with towers, courts and drawbridge, and the sea behind it](castle-model.jpg)
 
-*Figure 3. Our model of the real castle, seen from above the entrance. The layout follows the plans and surveys. The colours, lettering, painted paving and ornamental gate follow the sculpture. The land and sea are a simple imagined setting.*
+*Figure 3. Our model of the real castle, seen from above the entrance. The layout follows the plans and surveys. The colours, lettering and ornamental gate follow the sculpture. The stone paving follows photographs of the castle. The land and sea are a simple imagined setting.*
 
 ### 2.3 The rooms
 
@@ -113,7 +113,7 @@ With the women’s room, the floor is 111 m² at the smallest size, 143 m² at t
 
 | Place | Floor for each person | What was reported |
 | --- | --- | --- |
-| [Rwanda, 1995](https://www.hrw.org/report/1995/04/01/crisis-continues) (Human Rights Watch, from the Red Cross) | 0.17 m² in dormitory buildings, 0.25 m² in open courtyards | Whether the dormitories had bunks is not stated. The Red Cross wrote that detainees were [unable to lie down](https://www.icrc.org/eng/resources/documents/misc/57jmug.htm) |
+| [Rwanda, 1995](https://www.hrw.org/report/1995/04/01/crisis-continues) (Human Rights Watch, from the Red Cross) | 0.17 m² in dormitory buildings, 0.25 m² in open courtyards | Whether the dormitories had bunks is not stated. The Red Cross wrote that “[detainees were unable to lie down](https://www.icrc.org/eng/resources/documents/misc/57jmug.htm)” |
 | [Mukobeko prison, Zambia, 2010](https://www.hrw.org/report/2010/04/27/unjust-and-unhealthy/hiv-tb-and-abuse-zambian-prisons) (Human Rights Watch) | 0.21 to 0.23 m², from 140 to 150 people in a cell of 8 by 4 m | Locked in from 4 p.m. to 6 a.m. “We must sit, packed in like bags” |
 | [Haiti, 2021](https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf), three places of detention (United Nations) | 0.23, 0.26 and 0.31 m² in the most crowded cells | Men were kept in their cells for more than 23 hours a day. A detainee said that someone had to get up so that another could lie down |
 | [Maula prison, Malawi, 2015](https://www.msf.org/malawi-detained-having-dream) (Médecins Sans Frontières) | 0.29 m², from 204 people in a cell of 60 m² | People sat in rows for fifteen hours a day, with their heads on their knees |
@@ -278,7 +278,7 @@ We tested the model with a simulated walk from the entrance. The walk reaches 11
 
 ### 3.9 The model of the sculpture
 
-We compared the model of the sculpture with the 11 photographs used to build it, divided into 934 regions, in images 1,200 pixels wide. Most regions line up within 6 pixels. In 155 regions the model was further off. In 249 regions there was too little detail to judge. The backs, undersides and dark interiors are estimates.
+We compared the model of the sculpture with the 11 photographs used to build it, divided into 932 regions, in images 1,200 pixels wide. Most regions line up within 6 pixels. In 156 regions the model was further off. In 245 regions there was too little detail to judge. The backs, undersides and dark interiors are estimates.
 
 The sculpture is a work of art and differs from the building in many places. We kept these differences in the model of the sculpture.
 
@@ -346,7 +346,7 @@ The simulation, its results, the models and the measurements are in the [project
 - Hinkle, L. E. and Wolff, H. G. (1956). [Communist interrogation and indoctrination of “enemies of the states”](https://jamanetwork.com/journals/archneurpsyc/fullarticle/652242). *A.M.A. Archives of Neurology and Psychiatry* 76(2), 115–174.
 - Human Rights Watch (1995). [Rwanda: The Crisis Continues](https://www.hrw.org/report/1995/04/01/crisis-continues).
 - Human Rights Watch (2010). [Unjust and Unhealthy: HIV, TB, and Abuse in Zambian Prisons](https://www.hrw.org/report/2010/04/27/unjust-and-unhealthy/hiv-tb-and-abuse-zambian-prisons).
-- International Committee of the Red Cross. [Rwanda: 1995 Retrospective Newsletter](https://www.icrc.org/eng/resources/documents/misc/57jmug.htm).
+- International Committee of the Red Cross. [Rwanda: 1995 Retrospective Newsletter](https://www.icrc.org/eng/resources/documents/misc/57jmug.htm). Stored copy, accessed 28 December 2026.
 - International Committee of the Red Cross (2012). [*Water, Sanitation, Hygiene and Habitat in Prisons: Supplementary Guidance*](https://www.icrc.org/en/doc/assets/files/publications/icrc-002-4083.pdf).
 - Médecins Sans Frontières (1995). [Report on the prisoners of Gitarama](https://www.msf.fr/sites/default/files/1995-06-01-MSF.pdf), 23 June 1995. In French.
 - Médecins Sans Frontières (2015). [Malawi: Detained for having a dream](https://www.msf.org/malawi-detained-having-dream), 24 July 2015.

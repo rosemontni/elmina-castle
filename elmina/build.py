@@ -66,7 +66,10 @@ def blind_arch(x, y, z, n, w=1.1, h=1.5, t=.1):
 def range_cuts():
     """Rooms and doors of the ranges on both floors; the upper floor repeats the lower (I)."""
     return ([vault(k) if k in VAULTED else box('r', *ROOMS[k], .02, 3.7) for k in RANGE_ROOMS] + [through(x, y, a, w, h, .02) for x, y, a, w, h in DOORS]
-            + rooms(RANGE_ROOMS, 4.75, 8.1) + [through(x, y, a, w, h, 4.75) for x, y, a, w, h in UPPER_DOORS])
+            + rooms(RANGE_ROOMS, 4.75, 8.1) + [through(x, y, a, w, h, 4.75) for x, y, a, w, h in UPPER_DOORS]
+            + [box('o', 57.8, 59.0, y - w / 2, y + w / 2, BASTION + z, BASTION + z + h) for y, w, z, h in ((-.8, 1.1, 0, 2.1), (-3.75, 1.0, .9, 1.4), (24.0, 1.0, .9, 1.4), (26.8, 1.0, .9, 1.4))]
+            + [box('o', x - w / 2, x + w / 2, -5.9, -4.2, BASTION + z, BASTION + z + h) for x, w, z, h in ((53.45, 1.0, 0, 2.1), (55.2, 1.0, .9, 1.4), (57.2, 1.0, .9, 1.4))]
+            + [box('o', 50.8, 51.9, 26.5, 28.8, BASTION, BASTION + 2.1)])
 
 
 def court_buttress():
@@ -123,8 +126,11 @@ def ranges():
     fit(PD, x1, 12.6, BASTION, (1, 0), 1.1, 2.1)
     for x in (55.2, 57.2):                                        # below the front right tower R
         fit(SW, x, y0, BASTION + .9, (0, -1), 1.0, 1.4)
-    fit(PD, 53.4, y0, BASTION, (0, -1), 1.0, 2.1)
-    fit(AD, 51.9, y1, BASTION, (0, 1), 1.1, 2.1)                  # beside the rear right tower R
+    fit(PD, 53.45, y0, BASTION, (0, -1), 1.0, 2.1)
+    fit(AD, 51.35, y1, BASTION, (0, 1), 1.1, 2.1)                  # beside the rear right tower R
+
+    for a in ((57.4, 57.91, -1.4, -.2), (52.95, 54.0, -4.38, -3.9), (50.8, 51.9, 26.2, 26.67), (57.4, 57.91, 12.0, 13.2)):      # a step inside each outer door I
+        tag(cap(box('Door step', *a, 4.74, 5.03)), 'floors')
 
     pave('Walk paving', rect(20.9, 54.2, y0 + .5, -.5), WALK, 'SCREED')
     pave('Walk paving', rect(EAST[0] + .5, x1 - .5, -1.6, 22.4), WALK, 'SCREED')
@@ -230,6 +236,8 @@ def hall():
     for x in (-21.0, -13.2):                                      # terrace side: a door up a double stair and two windows, R
         fit(SW, x, 20.4, 7.2, (0, 1), 1.1, 1.45)
     fit(AD, -17.0, 20.4, 6.6, (0, 1), 1.2, 2.1)
+    tag(cap(box('Terrace door landing', -17.75, -16.25, 18.1, 19.25, FIRST - .02, 6.6)), 'floors')                             # the room floor lies 1.9 m lower I
+    steps('Terrace door steps', -13.2, 18.68, FIRST, 6.6, (-1, 0), 1.15, 3.05, 10)
     court_stair(-17.0, 20.42, 1, -20.6, -13.4, 6.6, 1.4, REAR, 11, 1.5, 'Terrace stair')
     tag(cap(solid('Well', circle(-14.0, 4.2, .9, 40), 0, .9, holes=[circle(-14.0, 4.2, .6, 40)])), 'floors')
 
@@ -291,7 +299,7 @@ def court():
         for y in (7.6, 12.4):
             fit(SW, x0, y, z, (-1, 0), .9, 1.4)
         for i in range(5):                                        # stair side I
-            if not (z > 4 and i == 2):
+            if not (z > 4 and i == 2 or z < 4 and i in (1, 2)):      # the stair and its landing cover two of the lower windows
                 fit(SA if z > 4 else SW, x0 + 2.8 + i * 3.6, y1, z, (0, 1), 1.05, 1.4)
     fit(SW, x0, 10.0, 5.2, (-1, 0), 1.3, 1.4)
     for x, w in ((34.1, 1), (36.3, 1), (38.2, 1), (39.5, .55), (40.8, 1), (42.8, 1), (45.0, 1), (47.3, 1), (49.6, 1)):      # entrance side R
@@ -663,7 +671,7 @@ def build():
     outer = [d for d in DOORS if d[1] == -.35 or d[1] == 22.4 or d[0] == 52.5]
     doors([d for d in DOORS if d not in outer], .02)
     doors(outer, .02, 80)
-    doors([d for d in UPPER_DOORS], 4.75)
+    doors([d for d in UPPER_DOORS if d[:2] not in ((24.0, -5.3), (42.0, -5.3), (58.35, 12.6))], 4.75)      # these three have their leaves in the outer face
     for z, ds in ((.02, HALL_DOORS), (FIRST, HALL_FIRST), (SECOND, HALL_SECOND)):
         doors(ds, z)
     doors([(*INNER_GATE, 'y', 2.0, 2.9)], .02, 80)
