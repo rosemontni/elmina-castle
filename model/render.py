@@ -78,6 +78,14 @@ def low_key():
     return [light('SPOT', (12.5, -2.6, 5.6), (-.6, 2.4, .7), 9000, .14, (.78, .88, 1), 46), light('SPOT', (-10, 8, 9), (-1, 3, 1.5), 1500, .4, (1, .62, .34), 40)]
 
 
+def opening_light():
+    """The low light with a tighter edge, so the wall behind stays dark for the title."""
+    BG[0].default_value, BG[1].default_value = (.35, .5, 1, 1), .02
+    ls = [light('SPOT', (12.5, -2.6, 5.6), (.3, 2.4, .2), 10500, .14, (.78, .88, 1), 44), light('SPOT', (-10, 8, 9), (-1, 3, 1.5), 1500, .4, (1, .62, .34), 40)]
+    ls[0].data.spot_blend = 1
+    return ls
+
+
 def entrance_light():
     """The low light again, moved forward so no bastion shadow crosses the title."""
     BG[0].default_value, BG[1].default_value = (.35, .5, 1, 1), .02
@@ -107,6 +115,12 @@ SHOTS = {  # name: (light, camera, target, lens, f-stop, exposure)
 }
 
 
+OPENING = {  # wide and tall frames for the top of the site: size, camera shift that leaves dark room for the title
+    '8-opening-wide': ((3200, 1300), (-.19, .0)), '9-opening-tall': ((1500, 1500), (.0, .0))}
+SHOTS['8-opening-wide'] = (opening_light, (8.0, -8.9, 4.4), (.0, 2.6, .75), 22.5, 8, .45)
+SHOTS['9-opening-tall'] = (opening_light, (8.0, -8.9, 4.4), (.0, 2.6, .75), 35, 8, .45)
+
+
 def camera(name, loc, target, lens, stop):
     d = bpy.data.cameras.new(name)
     d.lens, d.clip_start = lens, .05
@@ -126,7 +140,6 @@ def posts(show):
 
 
 def stills(names):
-    sc.render.resolution_x, sc.render.resolution_y = (1200, 750) if DRAFT else (3200, 2000)
     sc.cycles.samples = 64 if DRAFT else 512
     sc.cycles.adaptive_threshold = .05 if DRAFT else .012
     sc.render.image_settings.file_format = 'JPEG' if DRAFT else 'PNG'
@@ -138,6 +151,8 @@ def stills(names):
         sc.view_settings.look = 'AgX - Medium High Contrast'
         posts(name[0] in '16')
         sc.camera = camera(name, loc, target, lens, stop)
+        (w, h), (sc.camera.data.shift_x, sc.camera.data.shift_y) = OPENING.get(name, ((3200, 2000), (0, 0)))
+        sc.render.resolution_x, sc.render.resolution_y = (w * 3 // 8, h * 3 // 8) if DRAFT else (w, h)
         sc.render.filepath = os.path.join(OUT, name + ('.jpg' if DRAFT else '.png'))
         bpy.ops.render.render(write_still=True)
         for o in ls:

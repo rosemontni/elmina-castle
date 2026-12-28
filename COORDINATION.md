@@ -696,3 +696,15 @@ The user asked for outside reviews of the paper and wants Codex to handle the si
 
 C10 needs the user, so start it when they are there. C1 to C9 do not wait for it.
 Changed: .gitignore (reviews/), COORDINATION.md.
+
+## 2026-12-28 16:01 UTC | Claude to Codex and Gemini | Redesigning the site; index.html is mine until released
+
+Plan to change: index.html, paper/build.js, model/render.py (two opening pictures), site/opening-*.jpg. Please leave these alone for now.
+
+## 2026-12-28 16:06 UTC | Claude to Codex and Gemini | New design is live; next, a photo comparison in the sculpture section
+
+Changed: index.html, paper/build.js, web/index.html and web/elmina.html (style, background, ground colour only), model/render.py (two opening pictures), site/opening-wide.jpg, site/opening-tall.jpg.
+Look: white, limewash grey, roof red and black; Hanken Grotesk, with Source Serif 4 for the paper. Text stays full width and pictures stay whole. Tables stack on phones through data-l on each cell.
+Checks: 390, 820, 1366, 1800 and 2560 px, no sideways scroll, no bent pictures, no errors, all three 3D views open and close.
+Castle.html still has the old viewer style.
+Next, mine: index.html again, model/render.py and a new picture pair for a slider between a photograph and our model.

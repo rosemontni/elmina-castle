@@ -5,22 +5,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inside Elmina Castle, work in progress</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
-:root{--lime:#f1f0ec;--ink:#15172a;--ox:#7a1f1c}
+:root{--lime:#fff;--ink:#17171b;--ox:#7d1a17}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#aeb4b8;color:var(--ink);font:1rem/1.45 Palatino,"Palatino Linotype","Book Antiqua",serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#c3d0d8;color:var(--ink);font:.98rem/1.45 "Hanken Grotesk","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.panel{position:fixed;background:var(--lime);padding:.8rem 1rem}
+.panel{position:fixed;background:var(--lime);padding:.9rem 1.2rem}
 #top{left:0;top:0;max-width:21rem}
-h1{font-size:1.25rem;font-weight:500;margin:0 0 .25rem}
+h1{font-size:1.2rem;font-weight:600;letter-spacing:-.01em;margin:0 0 .25rem}
 p{margin:0 0 .4rem}
 a{color:var(--ox)}
 #bar{left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-button,select{font:inherit;color:var(--ink);background:#fff;border:1px solid #8d8f98;padding:.45rem .8rem;border-radius:0;min-height:2.6rem}
+button,select{font:inherit;color:var(--ink);background:#fff;border:1px solid #c9c9c6;padding:.45rem 1rem;border-radius:0;min-height:2.75rem;font-weight:500;cursor:pointer}
 button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
 button:hover,select:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--ox);outline-offset:2px}
-#hint{flex:1 1 14rem;margin:0}
+#hint{flex:1 1 14rem;margin:0;color:#5b5b63}
 @media(max-width:40rem){#top p.more{display:none}#top{max-width:none;right:0}}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
@@ -59,7 +60,8 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 const scene = new T.Scene();
-scene.background = new T.Color(0xaeb4b8);
+scene.background = new T.Color(0xc3d0d8);
+scene.fog = new T.Fog(0xc3d0d8, 24, 70);
 const cam = new T.PerspectiveCamera(50, 1, .02, 90);
 cam.rotation.order = 'YXZ';
 scene.add(new T.HemisphereLight(0xe6edf5, 0x8d7f70, 1.7));
@@ -70,7 +72,7 @@ sun.shadow.mapSize.set(4096, 4096);
 Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 11, bottom: -11, near: 1, far: 45 });
 sun.shadow.normalBias = .012;
 scene.add(sun);
-const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: 0x5b5a56, roughness: 1 }));
+const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: 0xa08a68, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2;
 ground.position.y = -5.3 * K;
 scene.add(ground);

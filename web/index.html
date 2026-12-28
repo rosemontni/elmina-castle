@@ -6,18 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Elmina Castle—Elmina | Paa Joe (2004–2005)</title>
   <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
   <style>
     :root {
-      --bg: #aeb4b8;
-      --panel: rgba(241, 240, 236, 0.95);
+      --bg: #17171a;
+      --panel: #fff;
       --border: rgba(21, 23, 42, 0.12);
       --border-strong: rgba(21, 23, 42, 0.45);
-      --text: #15172a;
+      --text: #17171b;
       --muted: #44475a;
       --subtle: #55586a;
-      --accent: #7a1f1c;
+      --accent: #7d1a17;
       --active-bg: rgba(122, 31, 28, 0.12);
-      --focus: #7a1f1c;
+      --focus: #7d1a17;
     }
 
     *, *::before, *::after {
@@ -32,7 +33,7 @@
       overflow: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif;
+      font-family: "Hanken Grotesk","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
       -webkit-font-smoothing: antialiased;
       touch-action: none;
       user-select: none;
@@ -348,16 +349,23 @@
       backdrop-filter:blur(12px);box-shadow:0 4px 20px #0003;z-index:9}
     .tools button {position:relative;display:grid;place-items:center;width:41px;height:41px;
       border:0;border-radius:8px;color:var(--text);background:transparent;cursor:pointer}
-    .tools button:hover {background:#15172a18}
-    .tools button[aria-pressed=true],.view-btn[aria-pressed=true] {background:#7a1f1c;color:#ffffff}
+    .tools button:hover {background:#17171b18}
+    .tools button[aria-pressed=true],.view-btn[aria-pressed=true] {background:#7d1a17;color:#ffffff}
     .tools svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
     .tools button[hidden] {display:none}
     .tools button:focus-visible {outline:2px solid var(--focus)}
     @media(hover:hover){
       .tools button:hover::before {content:attr(aria-label);position:absolute;right:calc(100% + 14px);
-        padding:7px 11px;background:#15172a;color:#fff;border-radius:5px;white-space:nowrap;font-size:13px}
+        padding:7px 11px;background:#17171b;color:#fff;border-radius:5px;white-space:nowrap;font-size:13px}
     }
-    .controls-hint {color:#15172a;text-shadow:none}
+    .controls-hint {color:#d5d5d9;text-shadow:none}
+    .status-overlay {color:#d5d5d9}
+    .progress-track {background:#ffffff33}
+    .progress-fill {background:#fff}
+    .placard,.info-toggle,.spaces-toggle,.view-bar,.view-btn,.tools,.tools button,.spaces-panel,.spaces-panel * {border-radius:0 !important}
+    .view-btn,.info-toggle,.spaces-toggle {font-size:.88rem;font-weight:500}
+    .tools {box-shadow:none}
+    .spaces-heading {font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--text)}
     .tools button+button {margin:0}
     #stage canvas {cursor:grab}
     #stage canvas:active {cursor:grabbing}
@@ -408,12 +416,12 @@
     }
     .spaces-toggle:hover {
       background: rgba(21, 23, 42, 0.1);
-      border-color: #7a1f1c;
+      border-color: #7d1a17;
     }
     .spaces-toggle[aria-pressed="true"] {
-      background: #7a1f1c;
+      background: #7d1a17;
       color: #ffffff;
-      border-color: #7a1f1c;
+      border-color: #7d1a17;
     }
     .spaces-toggle:focus-visible,
     .spaces-panel button:focus-visible,
@@ -430,7 +438,7 @@
       max-height: calc(100vh - 186px);
       display: flex;
       flex-direction: column;
-      background: rgba(241, 240, 236, 0.97);
+      background: #fff;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong);
@@ -563,7 +571,7 @@
       background: none;
       border: 0;
       padding: 0;
-      color: #7a1f1c;
+      color: #7d1a17;
       font-size: 0.80rem;
       font-weight: 600;
       text-align: left;
@@ -626,7 +634,7 @@
       color: #44475a;
     }
     .link-building strong {
-      color: #15172a;
+      color: #17171b;
       font-weight: 600;
     }
     .spaces-foot {
@@ -829,7 +837,7 @@
     };
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xaeb4b8);
+    scene.background = new THREE.Color(0x17171a);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,

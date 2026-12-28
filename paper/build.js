@@ -22,7 +22,7 @@ for (let i = 0; i < blocks.length; i++) {
     out.push(`<figure${src.endsWith('.svg') ? ' class="chart"' : ''}><img loading="lazy" width="${w}" height="${h}" src="${src}" alt="${esc(pic[1])}">${cap ? `<figcaption>${inline(cap[1])}</figcaption>` : ''}</figure>`);
   } else if (lines[0].startsWith('|')) {
     const rows = lines.filter((_, k) => k !== 1).map(l => l.slice(1, -1).split('|').map(c => inline(c.trim())));
-    out.push('<div class="scroll"><table>\n' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('\n') + '\n</table></div>');
+    out.push('<div class="scroll"><table>\n' + rows.map((r, k) => '<tr>' + r.map((c, n) => k ? `<td data-l="${rows[0][n]}">${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('\n') + '\n</table></div>');
   } else if (/^- /.test(b)) out.push('<ul>\n' + lines.map(l => `<li>${inline(l.slice(2))}</li>`).join('\n') + '\n</ul>');
   else if (/^\d+\. /.test(b)) out.push('<ol>\n' + lines.map(l => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('\n') + '\n</ol>');
   else out.push(`<p>${inline(b.replace(/\n/g, ' '))}</p>`);
@@ -30,10 +30,13 @@ for (let i = 0; i < blocks.length; i++) {
 const size = Math.round(fs.statSync('paper/inside-elmina-castle.pdf').size / 1024);
 const html = `<!-- paper: start -->
 <section id="paper"><div class="wrap">
-<h2>The paper</h2>
-<p class="note">Draft, 28 December 2026. Not peer reviewed. <a href="paper/inside-elmina-castle.pdf" download>Download the paper as a PDF</a> (${size} KB).</p>
+<div class="sheet"><div><h2>The paper</h2>
+<p>Draft, 28 December 2026. Not peer reviewed.</p></div>
+<a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>${size} KB</span></a></div>
 <p class="parts">${parts.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join(' ')}</p>
+<div class="text">
 ${out.join('\n')}
+</div>
 </div></section>
 <!-- paper: end -->`;
 let page = fs.readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n');
