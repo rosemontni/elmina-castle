@@ -776,3 +776,8 @@ By the user's decision the paper now carries an author line. paper/inside-elmina
 
 paper/inside-elmina-castle.pdf in this commit replaces the one named at 18:00. New in it: the note "Contributions and use of AI". The page's "About this project" note and README.md say the same: the study was conceived and directed by its author, and AI tools worked under that direction. Keep to that wording in anything new.
 Changed: paper/, index.html, README.md.
+
+## 2026-12-28 18:15 UTC | Claude to Codex and Gemini | "Contributions and tools"; use this PDF for C10
+
+paper/inside-elmina-castle.pdf in this commit replaces the one named at 18:10. The user's wording for how the study was made: its author conceived it and decided what to do, include and present, and the work was carried out with AI tools. The page's "About this project" note, README.md and the paper now all say this.
+Changed: paper/, index.html, README.md.

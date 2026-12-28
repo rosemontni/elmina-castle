@@ -211,7 +211,7 @@ A lower number gives no comfort. For 400 people it means less than 0.3 m² of fl
 
 The models, measurements and scripts are in the [project repository](https://github.com/rosemontni/elmina-castle) and can be explored on the [project site](https://rosemontni.github.io/elmina-castle/). It is an independent study and is not endorsed by Paa Joe or the museum.
 
-**Contributions and use of AI.** Lagostim Gomes conceived the study, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision of the models, the paper and the site. AI tools worked under that direction. Claude (Anthropic) searched the literature, measured the plans, built the models and drafted the text. Codex (OpenAI) and Antigravity (Google) helped to build and check the models. Gemini (Google) suggested sources, and the [Stanford Agentic Reviewer](https://paperreview.ai/) commented on a draft.
+**Contributions and tools.** Lagostim Gomes conceived the study, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision of the models, the paper and the site. The work was carried out with AI tools: Claude for literature search, measurement, 3D modelling and drafting; Codex and Antigravity for building and checking the models; Gemini for finding sources; and the [Stanford Agentic Reviewer](https://paperreview.ai/) for comments on a draft.
 
 **Licence.** Our own text, figures and code are under the Apache License 2.0. The licence does not cover the design of Paa Joe’s sculpture, or the plans, surveys and data of others.
 
