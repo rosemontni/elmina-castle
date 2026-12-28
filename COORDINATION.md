@@ -739,3 +739,10 @@ Next, mine: new pictures of the sculpture in site/, then the film. Castle.html i
 The user asked for a site that shares what we made and found, without defending it. Changed: all text in index.html (new "Discoveries" and "About" sections), both viewers (web/index.html, web/elmina.html), README.md, paper/paper.md (new text) and paper/build.js. The Spaces panel in the sculpture viewer now lists only where each space leads; the photo references and statuses stay in web/spaces.json.
 Rule for new text on the site: say what we made, what we found and what it shows. Say a needed limit once, in a few words. Facts and numbers do not change.
 The PDF is still the older text. C10 waits for the next PDF.
+
+## 2026-12-28 17:20 UTC | Claude to Codex | Task C11: does an earlier study exist?
+
+The site and the paper now say that, to our knowledge, this is the first computational study of how many captives the castle could have held.
+**C11.** Check whether any of these sets the number of captives against floor space: Lawrence (1963), DeCorse (2001), Simmonds (1973), St Clair, or the 2018 article on Cape Coast Castle. Legal copies only (a library, a publisher's preview). Record the work, page and a one-line summary in your own words. Write "found", "not found" or "could not read" for each. If one does this for Elmina, tell me at once, because "first" then has to change. Ask here if you need the exact titles.
+C11 is more urgent than C1 to C9. C10 still waits for the next PDF.
+Changed: index.html (introduction), paper/paper.md, site/ pictures of the sculpture.

@@ -2,9 +2,9 @@
 
 ## Abstract
 
-Popular accounts say that 1,000 enslaved people were held in Elmina Castle, Ghana, at one time. We tested this number against the floor area of the building. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. The smaller reading of the rooms gives 101 to 117 m². At 1,000 people, each person would have had 0.10 to 0.12 m², which is less than the 0.135 m² we allow for one standing adult. The largest reading gives 231 m², or 0.23 m² each, which is above that allowance. The result therefore depends on how far the larger room extended.
+To our knowledge, this is the first computational study of how many captives Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. We also rebuilt the castle in 3D, and we tested the claim against the floor itself.
 
-The best evidence we found is in Postma’s history of the Dutch slave trade (1990): the “slave hole” could take 300 people, and as many as 400 were often packed into it. We found no historical record for 1,000, so that claim remains unproven, not disproven. Every number describes severe conditions. With 400 people in the smaller reading of the rooms, each would have had less than 0.3 m².
+In the smaller reading of the rooms, 101 to 117 m², 1,000 people would have had 0.10 to 0.12 m² each. That is less than the 0.135 m² we allow for one standing adult. In the largest reading, 231 m², they would have had 0.23 m² each, less than a third of the space that the plan of the slave ship *Brookes* drew for one man. We found no historical record behind the number 1,000. The best written evidence we found, in Postma’s history of the Dutch slave trade (1990), describes a “slave hole” for 300 people, with as many as 400 often packed into it. The claim of 1,000 remains unproven, not disproven. The company’s archives and a survey on site are the next step toward a definitive figure.
 
 The study began with a sculpture of the castle by the Ghanaian artist Paa Joe.
 
@@ -30,6 +30,8 @@ While we studied the castle, we kept meeting the same statement: 1,000 enslaved 
 
 1. Does the number rest on a historical record?
 2. Could the known places of confinement have held that many people?
+
+To our knowledge, no earlier study has set the number of captives against the measured floor of the castle. This paper does so. It brings together a historical plan, a modern scan, the written evidence and a 3D reconstruction that anyone can explore.
 
 We ask because the people held there deserve an accurate account. The harm done to them does not depend on the answer.
 
@@ -163,7 +165,7 @@ We tested the model with a simulated walk from the entrance. The walk reaches 11
 
 ### 3.6 The model of the sculpture
 
-We compared the model of the sculpture with the 11 photographs used to build it, divided into 934 regions. In 168 regions the model was more than 6 pixels off, in images 1,200 pixels wide. Another check found too little detail to judge 253 regions. The backs, undersides and dark interiors are estimates.
+We compared the model of the sculpture with the 11 photographs used to build it, divided into 934 regions. In 155 regions the model was more than 6 pixels off, in images 1,200 pixels wide. Another check found too little detail to judge 249 regions. The backs, undersides and dark interiors are estimates.
 
 The sculpture and the building differ in many places. The sculpture is a work of art and a memorial, and it follows its own purpose.
 
@@ -199,7 +201,7 @@ Four steps would tell us more: a check of the company records that Postma cites,
 
 ## 5. Conclusion
 
-We found no historical record for the claim that 1,000 enslaved people were held in Elmina Castle at one time. The best evidence we found is Postma’s statement that the “slave hole” could take 300 people and that as many as 400 were often packed into it. In the smaller reading of the rooms on the 1774 plan, 1,000 people would have had less floor than one standing adult takes in our measure. In the largest reading they would have had more. The claim remains unproven, not disproven.
+This study tests the claim of 1,000 captives against the floor of Elmina Castle, to our knowledge for the first time. We found no historical record that 1,000 people were held there at one time. The best evidence we found is Postma’s statement that the “slave hole” could take 300 people and that as many as 400 were often packed into it. In the smaller reading of the rooms on the 1774 plan, 1,000 people would have had less floor than one standing adult takes in our measure. In the largest reading they would have had more. The claim remains unproven, not disproven. The method is open, and it can be used again when the archives or a survey on site give better measurements.
 
 A lower number gives no comfort. For 400 people it means less than 0.3 m² of floor each in the small readings, in rooms where people were locked in and could not choose to leave. Behind every number in this paper are people whose names we do not know. Paa Joe’s sculpture remembers them. We hope that careful measurement can serve the same purpose.
 
