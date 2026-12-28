@@ -467,28 +467,33 @@ def yard_things():
 
 
 def drawbridge(a, u, s, w, z, reach):
-    """Timber leaf that lifts towards the fixed half, under a frame with two swinging beams."""
-    leaf = Parts()
+    """Timber leaf hinged at posts in the ditch, lifted from the outer side by chains from two balanced beams.
+    Leaf, beams and chains share one frame: local X is the hinge, local -Y reaches outwards. All turn by 'lift' degrees about -X."""
+    hinge, arm = a + u * reach, reach * .92
+    leaf, beam, chain = Parts(), Parts(), Parts()
     leaf.box(0, -(reach - .03) * K, -.16 * K, (w - .1) * K, (reach - .06) * K, .16 * K, 'CAP')
     for i in range(int(reach / .3)):
         leaf.box(0, -(.29 + i * .3) * K, 0, (w - .16) * K, .26 * K, .03 * K, 'NAVY')
-    o = leaf.finish('leaf', 0)
-    hinge = a + u * reach
-    o.matrix_world = Matrix.Translation((hinge.x * K, hinge.y * K, (z - .02) * K)) @ Matrix.Rotation(atan2(u.y, u.x) - pi / 2, 4, 'Z')
-    o.name = 'Drawbridge leaf'
-    o['lift'] = 80.0
-    tag(o, 'leaves')
+    for k in (-1, 1):
+        x = k * (w / 2 - .25)
+        beam.box(x * K, -(arm + .15) * K, 0, .2 * K, (arm + .15 + reach * .75) * K, .22 * K, 'NAVY')
+        chain.box(x * K, -(arm + .03) * K, 0, .06 * K, .06 * K, 3.62 * K, 'DARK')
+    for y in (reach * .72, reach * .5):                            # weights that balance the leaf
+        beam.box(0, y * K, .02 * K, (w - .5) * K, .24 * K, .18 * K, 'NAVY')
+    beam.box(0, -(arm + .12) * K, .04 * K, (w - .5) * K, .16 * K, .14 * K, 'NAVY')
+    for part, name, up in ((leaf, 'leaf', -.02), (beam, 'beam', 3.62), (chain, 'chain', 0)):
+        o = part.finish(name, 0)
+        o.matrix_world = Matrix.Translation((hinge.x * K, hinge.y * K, (z + up) * K)) @ Matrix.Rotation(atan2(u.y, u.x) - pi / 2, 4, 'Z')
+        o.name = 'Drawbridge ' + name
+        o['lift'], o['part'], o['arm'] = 80.0, name, arm * K
+        tag(o, 'leaves')
     for k in (-1, 1):
         p = hinge + s * k * (w / 2 + .22)
         tag(solid('Drawbridge post', [(p.x - .16, p.y - .16), (p.x + .16, p.y - .16), (p.x + .16, p.y + .16), (p.x - .16, p.y + .16)], z - .3, z + 3.6, 'NAVY'), 'walls')
-        q = [hinge - u * (reach * .95) + s * k * (w / 2 - .25), hinge + u * (reach * .8) + s * k * (w / 2 - .25)]
-        t = s * .1
-        tag(solid('Drawbridge beam', [tuple(q[0] - t), tuple(q[1] - t), tuple(q[1] + t), tuple(q[0] + t)], z + 3.62, z + 3.84, 'NAVY'), 'walls')
-        e = q[0]
-        tag(solid('Drawbridge chain', circle(e.x, e.y, .03, 6), z, z + 3.65, 'DARK'), 'walls')
     p, q = hinge - s * (w / 2 + .38), hinge + s * (w / 2 + .38)
     t = u * .14
-    tag(solid('Drawbridge lintel', [tuple(p - t), tuple(q - t), tuple(q + t), tuple(p + t)], z + 3.3, z + 3.62, 'NAVY'), 'walls')
+    p, q = p - t, q - t                                            # stands clear of the beams' swing
+    tag(solid('Drawbridge lintel', [tuple(p - t), tuple(q - t), tuple(q + t), tuple(p + t)], z + 3.3, z + 3.6, 'NAVY'), 'walls')
 
 
 def west_side():

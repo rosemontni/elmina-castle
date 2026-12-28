@@ -33,7 +33,7 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Sloping buttress in the Great Court | present building | R, about 1 m | P |
 | Stair from the yard to the French Battery, raised wall walk along the river | 1774 | M in plan; heights I | T-C |
 | Upper floor of the "new building": corridor and rooms | 1774 | M in plan | T-D |
-| Drawbridges: outer half lifts, frame in the middle | 1774; today's bridge is fixed | M in plan; frame, beams and chains I | T-F |
+| Drawbridges: outer half lifts, frame in the middle | 1774; the outer frame still stood in the 20th century, the inner bridge is fixed today | M in plan; outer frame, beams and chains R; the same at the inner bridge I; lift angle I | T-F; P: [side view](https://commons.wikimedia.org/wiki/File:Overzicht_ophaalbrug_-_Elmina_-_20375044_-_RCE.jpg), [front](https://commons.wikimedia.org/wiki/File:Elmina_Castle_04.jpg) |
 | Walk between the two ditches to the small southern yard | 1774 | M in plan; level I | T-F |
 | Rooms on the South Bastion | present building | R; 1774 shows an open yard with buildings on its outer side | Z, T-F |
 | Court stairs to the upper rooms, gallery on four pillars | 1774 | M in plan; heights I | T |

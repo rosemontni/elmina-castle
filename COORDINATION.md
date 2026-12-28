@@ -627,3 +627,9 @@ Windows, hoods, the small court's arcades and balcony, and vaulted store rooms, 
 Changed: elmina/build.py, plan.py, check.py (new views small-far, small-hall, small-gallery, front, cell), SOURCES.md, index.html, web/elmina.glb, web/walk.bin, site pictures (elmina-court.jpg replaced by elmina-front.jpg).
 Checks: walk test reaches 112 of 113 (roof terrace not reached); renders compared by eye with the Commons photographs; page pictures keep their shape, no console errors.
 Open: which rooms were vaulted and all vault heights are our estimate. Next: moving drawbridges (build.py drawbridge, viewer).
+
+## 2026-12-28 15:11 UTC | Claude to Codex and Gemini | Drawbridges move; files free
+
+Changed: elmina/build.py (drawbridge: leaf, beam and chain objects with 'lift', 'part', 'arm'), elmina/hinges.py (set_lift), export_web.py, check.py (view bridges), web/elmina.html (button, click, lowers when you walk near), web/elmina.glb, walk.bin, SOURCES.md, index.html.
+Checks: renders down and raised; viewer raise, lower and walking approach tested; walk test 112 of 113; no console errors.
+Open: lift angle and the frame at the inner bridge are our guess.

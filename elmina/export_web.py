@@ -23,7 +23,7 @@ groups = {}
 for o in list(bpy.data.objects):
     if o.type != 'MESH':
         continue
-    leaf = 'hinge' in o
+    leaf = 'hinge' in o or 'lift' in o
     level = 'leaf' if leaf else o.get('level', 'walls')
     names = [(m.name.split('.')[0] if m else 'WALL') for m in o.data.materials]
     if leaf:
@@ -35,10 +35,11 @@ for o in list(bpy.data.objects):
         me.materials.clear()
         for n in names:
             me.materials.append(mats[n if n in mats else 'NAVY'])
-        q = bpy.data.objects.new('Leaf', me)
+        q = bpy.data.objects.new('Leaf' if 'hinge' in o else 'Lift', me)
         q.matrix_world = o.matrix_world
-        for k in ('hinge', 'open_max', 'open_sign', 'inward', 'turn'):
-            q[k] = o[k]
+        for k in ('hinge', 'open_max', 'open_sign', 'inward', 'turn', 'lift', 'part', 'arm'):
+            if k in o:
+                q[k] = o[k]
         out.objects.link(q)
         continue
     bm = bmesh.new()

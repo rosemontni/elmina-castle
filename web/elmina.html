@@ -37,6 +37,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <button id="walk" aria-pressed="false">Walk inside</button>
 <select id="place" aria-label="Go to a place"></select>
 <button id="all">Open all shutters</button>
+<button id="lift">Raise the drawbridges</button>
 <button id="people" aria-pressed="false">Show people at life size</button>
 <p id="hint" role="status">Loading the castle…</p>
 </div>
@@ -81,7 +82,7 @@ orbit.maxDistance = 30;
 cam.position.set(-4, 7.5, 13);
 orbit.target.copy(v(8, 4, 3));
 
-let cells = new Map(), leaves = [], solid = [], walking = false, me = null, path = [], yaw = 0, pitch = 0, dirty = true, clock = new T.Clock();
+let cells = new Map(), leaves = [], bridges = [], solid = [], walking = false, me = null, path = [], yaw = 0, pitch = 0, dirty = true, clock = new T.Clock();
 const key = (i, j) => i * 1000 + j;
 const DIR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const spot = c => v(X0 + (c.i + .5) * C, Y0 + (c.j + .5) * C, c.z);
@@ -113,6 +114,22 @@ function route(from, to) {
   return out.reverse();
 }
 function swing(o, on) { o.want = on ? o.sign * o.max : 0; dirty = true; }
+const AXIS = new T.Vector3(1, 0, 0);
+function pose(g) {                                                 // leaf and beams turn alike, so the chains stay upright
+  const r = new T.Quaternion().setFromAxisAngle(AXIS, -g.now);
+  for (const p of g.parts) {
+    if (p.chain) { const a = new T.Vector3(0, 0, p.arm); p.node.position.copy(p.pos).add(a.clone().applyQuaternion(r).sub(a).applyQuaternion(p.rot)); }
+    else p.node.quaternion.copy(p.rot).multiply(r);
+  }
+}
+const near = g => walking && Math.hypot(g.at.x - cam.position.x, g.at.z - cam.position.z) < 12 * K && Math.abs(g.at.y - cam.position.y) < 6 * K;
+function lift(g, on) {
+  if (on && near(g)) { hint('This drawbridge stays down while you are close to it.'); return; }
+  g.want = on ? g.max : 0;
+  dirty = true;
+  label();
+}
+function label() { $('lift').textContent = bridges.some(g => g.want) ? 'Lower the drawbridges' : 'Raise the drawbridges'; }
 function pair(o) { return leaves.filter(l => l.at.distanceTo(o.at) < .001); }
 function hint(t) { $('hint').textContent = t; }
 function setMode(w) {
@@ -123,7 +140,7 @@ function setMode(w) {
   cam.fov = w ? 65 : 50;
   cam.updateProjectionMatrix();
   path = [];
-  hint(w ? 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door or shutter to open it.' : 'Drag to turn, scroll to come closer. Click a door or shutter to open it.');
+  hint(w ? 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door or shutter to open it.' : 'Drag to turn, scroll to come closer. Click a door, shutter or drawbridge to move it.');
 }
 function go(name) {
   const [x, y, z, dx, dy] = PLACES[name];
@@ -147,6 +164,16 @@ new GLTFLoader().load('elmina.glb', async g => {
     if (o.material.name === 'W_WALL') addStone(o.material, CASTLE);
     o.castShadow = o.receiveShadow = true;
     solid.push(o);
+    let b = o;
+    while (b && b.userData.lift === undefined) b = b.parent;
+    if (b) {
+      const at = b.getWorldPosition(new T.Vector3());
+      let g = bridges.find(q => Math.hypot(q.at.x - at.x, q.at.z - at.z) < .01);
+      if (!g) bridges.push(g = { at, parts: [], now: 0, want: 0, max: b.userData.lift * Math.PI / 180 });
+      if (!g.parts.some(q => q.node === b)) g.parts.push({ node: b, pos: b.position.clone(), rot: b.quaternion.clone(), chain: b.userData.part === 'chain', arm: b.userData.arm });
+      o.userData.bridge = g;
+      return;
+    }
     let p = o;
     while (p && p.userData.hinge === undefined) p = p.parent;
     if (!p) return;
@@ -177,10 +204,11 @@ new GLTFLoader().load('elmina.glb', async g => {
   $('orbit').onclick = () => { setMode(false); cam.position.set(-4, 7.5, 13); orbit.target.copy(v(8, 4, 3)); };
   let open = false;
   $('all').onclick = () => { open = !open; leaves.filter(l => !l.door).forEach(l => swing(l, open)); $('all').textContent = open ? 'Close all shutters' : 'Open all shutters'; };
+  $('lift').onclick = () => { const on = !bridges.some(g => g.want); for (const g of bridges) lift(g, on); };
   $('people').onclick = () => showPeople(!crowd || !crowd.visible);
   setMode(false);
   if (location.hash === '#people') showPeople(true);
-  window.castle = { leaves, cells, go, route, nearest, get me() { return me; }, cam };
+  window.castle = { leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
   if (location.hash === '#walk') go('Outside the entrance');
 }, undefined, () => hint('The castle could not be loaded. Reload the page to try again.'));
 
@@ -228,6 +256,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   ray.setFromCamera(new T.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), cam);
   const hit = ray.intersectObjects(solid, false)[0];
   if (!hit) return;
+  const g = hit.object.userData.bridge;
+  if (g && !walking) { lift(g, !g.want); return; }
   const l = hit.object.userData.leaf;
   if (l) { const on = Math.abs(l.want) < .1; for (const q of [l, l.mate]) if (q) swing(q, on); return; }
   if (!walking) return;
@@ -274,6 +304,14 @@ renderer.setAnimationLoop(() => {
     const s = calm ? 9 : dt * 2.2, d = l.want - l.now;
     l.now = Math.abs(d) <= s ? l.want : l.now + Math.sign(d) * s;
     l.node.quaternion.copy(l.base).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), l.now));
+    dirty = true;
+  }
+  for (const g of bridges) {
+    if (g.want && near(g)) lift(g, false);
+    if (g.now === g.want) continue;
+    const s = calm ? 9 : dt * .55, d = g.want - g.now;
+    g.now = Math.abs(d) <= s ? g.want : g.now + Math.sign(d) * s;
+    pose(g);
     dirty = true;
   }
   if (dirty && leaves.length) { renderer.shadowMap.needsUpdate = true; dirty = false; }
