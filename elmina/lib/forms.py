@@ -300,10 +300,11 @@ def curtain(name, path, z0, z1, t=1.2, batter=1.0):
     return tag(cap(solid(name, off(-batter) + inner, z0, z1, 'WALL', [tuple(p) for p in pts] + inner), z1 - .05), 'walls')
 
 
-def pave(name, poly, z, seed, size=.95):
-    o = c.paving([(x * K, y * K) for x, y in ccw(poly)], z * K + .012, seed, size * K)
-    o.name = name
-    return tag(o, 'floors')
+def pave(name, poly, z, kind='FLAGS', lift=.112):
+    """A floor of real stone, after photographs of the building. The stones themselves are drawn by ground() in finishes.py."""
+    m = Parts()
+    m.flat([(x * K, y * K) for x, y in ccw(poly)], (z - .02) * K, (lift + .02) * K, kind)
+    return tag(m.finish(name, 0), 'floors')
 
 
 def steps(name, x, y, z0, z1, d, w, run, count):

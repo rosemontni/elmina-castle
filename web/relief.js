@@ -53,6 +53,55 @@ export function addStone(material, p) {
   return material;
 }
 
+// Real stone floors of the castle. Same sizes and tones as GROUND in elmina/finishes.py: change both together.
+export const GROUND = {
+  FLAGS: { size: [.40, .62], joint: .030, tones: [[.105, .098, .088], [.25, .225, .185]], fill: [.27, .24, .195], spread: .68 },
+  SETTS: { size: [.24, .30], joint: .026, tones: [[.15, .13, .105], [.29, .255, .205]], fill: [.30, .25, .185], spread: .70 },
+  CELL: { size: [.30, .36], joint: .045, tones: [[.055, .046, .038], [.135, .115, .094]], fill: [.36, .32, .255], spread: .40 },
+  PEBBLES: { size: [.07, .11], joint: .012, tones: [[.045, .040, .026], [.17, .145, .075]], fill: [.05, .045, .035], spread: .45 },
+  SCREED: null };
+const v3 = c => `vec3(${c.map(f).join(',')})`;
+export function addGround(material, p) {
+  const pattern = p ? `
+vec3 cellOf(vec2 q, out float edge){                        // nearest stone, and the distance to its edge
+  vec2 n = floor(q), t = fract(q), near, own; float best = 9.; edge = 9.;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(i, j), o = vec2(sH(n + g), sH(n + g + 57.3)) * .82 + .09 + g - t;
+    float d = dot(o, o); if (d < best) { best = d; near = o; own = g; } }
+  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) { vec2 g = own + vec2(i, j), o = vec2(sH(n + g), sH(n + g + 57.3)) * .82 + .09 + g - t;
+    if (dot(near - o, near - o) > 1e-5) edge = min(edge, dot(.5 * (near + o), normalize(o - near))); }
+  vec2 id = n + own; return vec3(sH(id + 3.1), sH(id + 11.7), sH(id + 23.9)); }
+vec4 ground(vec3 w, float px, out vec3 color){              // w in metres; x: height in metres, y: stone or joint
+  vec3 at = vec3(w.x, -w.z, 0.);
+  vec2 bend = vec2(sF(at * .8), sF(at * .8 + 31.)) * .5 + vec2(sF(at * 2.6 + 7.), sF(at * 2.6 + 19.)) * vec2(${f((p.size[0]) * .8)}, ${f((p.size[1]) * .8)}) + vec2(sF(at * 9. + 3.), sF(at * 9. + 13.)) * .10;
+  float edge; vec3 r = cellOf((at.xy + bend) / vec2(${f(p.size[0])}, ${f(p.size[1])}), edge);
+  float sand = smoothstep(.42, .68, sF(at * .9 + 41.)), away = edge * ${f(Math.sqrt(p.size[0] * p.size[1]))};
+  float wide = ${f(p.joint * .5)} + max(sand + ${f(p.spread - .5)}, 0.) * (.3 + r.y) * ${f(Math.sqrt(p.size[0] * p.size[1]) * .34)};
+  float s = smoothstep(wide, wide + max(${f(p.joint > .02 ? .035 : .012)}, px), away);
+  vec3 stoneTone = mix(${v3(p.tones[0])}, ${v3(p.tones[1])}, clamp(r.x * .62 + (sF(at * 5.) - .3) * .95, 0., 1.));
+  stoneTone = mix(stoneTone, vec3(.22, .13, .085), step(.86, r.z) * .35);
+  color = mix(${v3(p.fill)} * mix(.62, 1., sN(at * 14.)), stoneTone, s);
+  color = mix(color, vec3(.062, .062, .050), smoothstep(.46, .72, sF(at * .55 + 5.)) * .55);
+  return vec4(s * (${f(p.joint > .02 ? .014 : .008)} + r.y * .012 + sN(at * 7.) * .012) + sN(at * 60.) * .0022 * clamp(1.5 - px * 60., 0., 1.), s, 0., 0.); }` : `
+vec4 ground(vec3 w, float px, out vec3 color){
+  vec3 at = vec3(w.x, -w.z, 0.);
+  color = mix(vec3(.10, .095, .083), vec3(.31, .29, .255), smoothstep(.3, .7, sF(at * .5) * .6 + sF(at * 2.1) * .4));
+  return vec4(sN(at * 10.) * .002, 1., 0., 0.); }`;
+  material.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vStone;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvStone = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + glsl(CASTLE) + pattern)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 w = vStone * 7., c, no; float px = max(length(dFdx(w)), length(dFdy(w))), e = max(.006, px * .7);
+  if (abs(normalize(cross(dFdx(w), dFdy(w))).y) > .9) {
+    float a = ground(w, px, c).x, gx = (ground(w + vec3(e, 0., 0.), px, no).x - a) / e, gz = (ground(w + vec3(0., 0., e), px, no).x - a) / e;
+    vec3 g = vec3(gx, 0., gz) * clamp(1.4 - px * 9., 0., 1.);
+    normal = normalize(normal - (viewMatrix * vec4(g, 0.)).xyz);
+    diffuseColor.rgb = c; } }`);
+  };
+  material.customProgramCacheKey = () => 'ground' + (p ? p.size[0] : 0);
+  return material;
+}
+
 // Roof paint of the sculpture: dull, thick and lumpy, red shifting to orange clay. Same idea as clay() in model/materials.py.
 export function addClay(material) {
   material.onBeforeCompile = s => {

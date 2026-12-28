@@ -1,7 +1,7 @@
 """Drawings of the castle cut open, in the colours of the site: cut walls in oxblood, everything else in limewash (owner: Claude).
   blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/drawing.py -- OUTDIR section|plan [--draft]
 section: lengthwise through the larger holding room, looking towards the Great Court. plan: ground floor from above.
-The people are placed by film_people.mjs, with the size and number the simulation gives.
+The people are the ones of film.crowd: 400 in the two rooms at the middle size.
 """
 import os
 import sys
@@ -39,7 +39,7 @@ def flat(name, color, glow=False):
 CUT, LIME, SOFT, PEOPLE = flat('Cut', (.205, .0103, .0086), True), flat('Lime', (.80, .79, .76)), flat('Wood', (.42, .41, .39)), flat('Figure', (.10, .098, .11))
 film.crowd()
 if KIND == 'plan':
-    film.crowd('women', '53', 99)
+    film.crowd('women', '53')
 set_lift(0)
 set_open(1)
 bpy.context.view_layer.update()

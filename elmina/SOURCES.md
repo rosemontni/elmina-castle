@@ -29,7 +29,13 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Service Yard: stores on the river and west sides, passage and stair to the river | 1774 | M in plan, about 1 to 2 m; heights I | T-C |
 | Yard house: a living room, the cooper's shop, a kitchen | 1774 | M in plan; heights I, roof R | T-C, Z |
 | Stone pillar with a wooden dovecote, cistern stair, well | 1774 | M in plan; look I | T-C |
-| Compass of stones in the yard | 1774 and today | M in plan, moved about 2 m; kerb R; the stone pattern is simplified | T-C, P |
+| Compass of stones in the yard | 1774 and today | M in plan, moved about 2 m; kerb, dark pebbles, rays, ring and white marks R, simplified | T-C, P: [compass](https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg) |
+| Floor of the Great Court: large irregular stones, sand and lime over many of them | present building | look and size R, about .3 to .7 m; each stone I | P: [from the court](https://commons.wikimedia.org/wiki/File:Courtyard_of_Elmina_Castle.jpg), [from above](https://commons.wikimedia.org/wiki/File:Castle_of_St._George%E2%80%99s_02.JPG) |
+| Floor of the vaulted rooms: dark stones in pale lime | present building, one room | R; the same in all vaulted rooms of the ranges I | P: [cell](https://commons.wikimedia.org/wiki/File:Castle%2C_Elmina_(P1100188).jpg) |
+| Floor of the Service Yard: small stones, partly under sand | present building | R | P: [compass](https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg) |
+| Wall walks and roof terraces: grey lime screed | present building | R | P: [walk](https://commons.wikimedia.org/wiki/File:Castle_of_St._George%E2%80%99s_03.JPG) |
+| Bastions: large stones as in the court | present building | R on one bastion, the others I | P: [cannons](https://commons.wikimedia.org/wiki/File:Cannons_of_Elmina_Castle.jpg) |
+| Floors of the small court, ledges, approach and South Bastion | | I | none found |
 | Sloping buttress in the Great Court | present building | R, about 1 m | P |
 | Stair from the yard to the French Battery, raised wall walk along the river | 1774 | M in plan; heights I | T-C |
 | Upper floor of the "new building": corridor and rooms | 1774 | M in plan | T-D |
@@ -50,7 +56,7 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Doors: arched, two plank leaves opening inward | | shape R, hinges I; one cell door in a photograph has a single leaf with air holes, opening outward | P |
 | Gate of No Return: line of the passage through the outer wall | | I; the inner door is M | T |
 | Roof terrace beside the round tower: how it was reached | not reachable in the model | none found | |
-| Black ditches, painted paving, lettering, ornamental gate | from Paa Joe's sculpture | artistic choice, not a record | |
+| Lettering, ornamental gate | from Paa Joe's sculpture | artistic choice, not a record | |
 
 ## Where the sources differ
 

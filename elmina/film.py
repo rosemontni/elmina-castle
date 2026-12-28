@@ -1,10 +1,9 @@
 """One continuous shot: from above the river, over the bridges and the Great Court, into the room beneath the soldiers' quarters (owner: Claude).
   blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/film.py -- OUTDIR [--draft] [--check] [--from F] [--to F] [--step N] [--size W]
-The people are the ones the simulation places: number and body size come from simulation/simulation-site.json, and simulation/spread.js spreads them over the floor.
+The people are the ones the simulation places, at the middle room size with 400 held: web/room.json for this room (made by holding_room.mjs), simulation/simulation-site.json for the women's room.
 """
 import json
 import os
-import subprocess
 import sys
 from math import cos, hypot, pi, radians, sin
 
@@ -14,13 +13,14 @@ sys.dont_write_bytecode = True
 import bpy
 from mathutils import Matrix, Vector
 
+import film_staff
 import render as day
 from hinges import set_lift, set_open
 from plan import ROOMS
 
 K, sc = 1 / 7, bpy.context.scene
 FPS = 24
-SHARE, POSE, READING = 301, 'stand', 'small'                       # this room's share when 400 are held in the two rooms
+HELD = '400'                                                       # people in the two rooms together
 GATE = (32.6, 22.4)                                                # under stair 32 of the 1774 key
 STOP = (32.75, 24.35)
 opt = lambda name, d: int(args[args.index(name) + 1]) if name in args else d
@@ -91,33 +91,36 @@ def exposure(t):
     return e + passage + 1.5 * day.ramp(SHUT[1] - .6, 70, t)      # the eye grows used to the dark
 
 
-def crowd():
-    """Everyone the simulation puts in this room, spread over the free floor, with the way in and the sweep of the gate kept clear."""
-    out = os.path.join(bpy.app.tempdir, 'people.json')
-    subprocess.run(['node', os.path.join(HERE, 'film_people.mjs'), out, str(SHARE), POSE, READING, *map(str, (*STOP, *GATE, ROOMS['31'][0], ROOMS['31'][2]))], check=True)
-    here = json.load(open(out))
-    x0, _, y0, _ = ROOMS['31']
+def crowd(who='men', key='31'):
+    """Everyone the simulation puts in this room at this number, sitting or lying where it places them."""
+    data = json.load(open(os.path.join(HERE, '..', *(('web', 'room.json') if who == 'men' else ('simulation', 'simulation-site.json')))))
+    here = data['people'][HELD] if who == 'men' else data['spread']['middle'][HELD]['people'][who]
+    x0, x1, y0, y1 = ROOMS[key]
+    if x1 - x0 < y1 - y0:                                          # the simulation lays every room lengthwise
+        here = [(p[1], y1 - y0 - p[0], p[2] - 90, *p[3:]) for p in here]
+    fine = os.path.join(HERE, '..', 'renders', 'people-film.glb')  # smoother figures: people.py with 20000 triangles each
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(HERE, '..', 'web', 'people.glb'))
+    bpy.ops.import_scene.gltf(filepath=fine if os.path.exists(fine) else os.path.join(HERE, '..', 'web', 'people.glb'))
     new = set(bpy.data.objects) - before
-    src = next(o for o in new if o.type == 'MESH' and o.name.split('.')[0] == POSE)
-    me = src.data.copy()
-    me.transform(src.matrix_world)
-    size = [max(v.co[a] for v in me.vertices) - min(v.co[a] for v in me.vertices) for a in range(3)]
-    print('figure', POSE, [round(s, 3) for s in size], 'people', len(here), flush=True)
-    for o in new:
-        bpy.data.objects.remove(o)
-    m = bpy.data.materials.new('People')
+    m = bpy.data.materials.get('People') or bpy.data.materials.new('People')
     m.use_nodes = True
     b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Base Color'].default_value, b.inputs['Roughness'].default_value = (.17, .155, .14, 1), .95
-    me.materials.clear()
-    me.materials.append(m)
-    me.shade_smooth()
-    for x, y, deg, w, d, h in here:
-        o = bpy.data.objects.new('Person', me)
+    shapes = {}
+    for o in new:
+        if o.type == 'MESH':
+            me = shapes[o.name.split('.')[0]] = o.data.copy()
+            me.transform(o.matrix_world)
+            me.materials.clear()
+            me.materials.append(m)
+            me.shade_smooth()
+    for o in new:
+        bpy.data.objects.remove(o)
+    for x, y, deg, w, d, h, pose in here:
+        o = bpy.data.objects.new('Person', shapes[pose])
         o.matrix_world = Matrix.Translation(Vector((x0 + x, y0 + y, .02)) * K) @ Matrix.Rotation(radians(deg), 4, 'Z') @ Matrix.Diagonal((w * K, d * K, h * K, 1))
         sc.collection.objects.link(o)
+    print(who, len(here), 'people', flush=True)
     return len(here)
 
 
@@ -132,6 +135,12 @@ if __name__ == '__main__':
     crowd()
     set_lift(0)
     set_open(.95)
+    staff = film_staff.add_staff()
+    plain = bpy.data.materials['People']                           # everyone in the film is a plain figure without a face or colours
+    for o in bpy.data.objects:
+        for k, m in enumerate(o.data.materials if o.type == 'MESH' else ()):
+            if m and m.name.startswith('Staff'):
+                o.data.materials[k] = plain
     leaves = [o for o in bpy.data.objects if 'hinge' in o and at_gate(o)]
     print('gate leaves', [(o.name, [round(v / K, 2) for v in o.matrix_world.translation], round(o['open_max']), o['open_sign']) for o in leaves], flush=True)
     names = {o.name for o in leaves}
@@ -159,6 +168,15 @@ if __name__ == '__main__':
             if worst[1] and worst[0] < .4 or up is None or t > 16 and not 1.35 < up < 1.95:
                 print('t %.2f' % t, [round(v, 2) for v in p], 'nearest %.2f %s' % (worst[0], worst[1]), 'above floor', up and round(up, 2), floor[4].name if floor[0] else None)
         raise SystemExit
+    if '--room' in args:                                           # one still at eye level along the larger room, for the page
+        cam.location, cam.data.lens = Vector((*STOP, 1.62)) * K, 21
+        cam.rotation_euler = (Vector((20, 25.15, .75)) - Vector((*STOP, 1.62))).to_track_quat('-Z', 'Y').to_euler()
+        sc.view_settings.exposure = opt('--light', 25) / 10
+        r.resolution_y = round(w * 9 / 20)
+        r.filepath = os.path.join(out, 'room.png')
+        r.image_settings.file_format = 'PNG'
+        bpy.ops.render.render(write_still=True)
+        raise SystemExit
     step = opt('--step', 1)
     for f in range(opt('--from', 0), opt('--to', int(DARK * FPS)), step):
         path = os.path.join(out, 'f%04d.jpg' % f)
@@ -166,6 +184,7 @@ if __name__ == '__main__':
             continue
         t = f / FPS
         p = eye(t) + Vector((0, 0, bob(t)))
+        film_staff.pose_staff(staff, t)
         cam.location = p * K
         cam.rotation_euler = (look(t) - eye(t)).to_track_quat('-Z', 'Y').to_euler()
         cam.data.lens = 34 - 11 * day.ramp(8, 16, t)
