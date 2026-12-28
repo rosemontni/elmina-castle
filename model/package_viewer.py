@@ -5,7 +5,7 @@ import json
 
 root=Path(__file__).resolve().parent.parent
 web=root/'web'
-names=['three.module.min.js','BufferGeometryUtils.js','OrbitControls.js','GLTFLoader.js']
+names=['three.module.min.js','BufferGeometryUtils.js','OrbitControls.js','GLTFLoader.js','relief.js']
 def local_imports(text):
     for name in names:
         text=text.replace("'./"+name+"'", "'castle/"+name+"'")
@@ -26,6 +26,7 @@ if 'const INLINE_SPACES_DATA =' in html:
             lines[i]='    const INLINE_SPACES_DATA = '+json.dumps(atlas).replace('<',r'\u003c')+';'
     html='\n'.join(lines)
     html=html.replace('Corresponding route on the historic plan.', 'No confirmed match in the survey.')
+html=html.replace("<script>if (top === self) location.replace('../index.html#sculpture-3d');</script>\n",'')
 assert html.count("'./castle.glb'")==1 and '<script type="module">' in html
 html=html.replace("'./castle.glb'",json.dumps(uri('model/gltf-binary',(web/'castle.glb').read_bytes())))
 mapping='<script type="importmap">'+json.dumps({'imports':imports})+'</script>'

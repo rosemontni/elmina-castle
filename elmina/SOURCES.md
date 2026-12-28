@@ -55,7 +55,7 @@ No protected plan, survey image or photograph is copied into this repository; fo
 
 ## People and floor area
 
-The table with its sources is on [the research page](https://rosemontni.github.io/elmina-castle/research.html). Floor areas come from the 1774 readings in `plan.py`:
+The table with its sources is on [the site](https://rosemontni.github.io/elmina-castle/#people). Floor areas come from the 1774 readings in `plan.py`:
 room 31, 18.4 by 4.3 m, 79 m2; room 53, 11.1 by 2.0 m, 22 m2. The key places confinement beneath 31 and 33; where 33 ends is not clear. The largest reading, everything up to the hall, gives 45.0 by 4.3 m.
 The split of people by floor area is an assumption.
 

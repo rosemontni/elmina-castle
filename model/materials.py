@@ -3,7 +3,13 @@
 All materials are gloss enamel paint on carved wood, as on the sculpture.
 Colours are linear RGB. The procedural bump uses world position, so apply no UVs.
 """
+import os
+import sys
+
 import bpy
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stonework
 
 SPEC = {
     #  name          linear rgb                 rough  bump   mottling
@@ -52,17 +58,6 @@ def seams(n, l, before, name):
     height = op('MULTIPLY', noise(2.6, 3), .9)                                   # planed timber is never flat
     height = op('ADD', height, op('MULTIPLY', noise(28, 2, (1, 1, 7)), .10))     # brush drag
     height = op('ADD', height, op('MULTIPLY', op('POWER', noise(15, 2), 6), -2.2))  # dents
-    if name == 'WALL':
-        geo, sep = n.new('ShaderNodeNewGeometry'), n.new('ShaderNodeSeparateXYZ')
-        l.new(geo.outputs['Position'], sep.inputs[0])
-        z = op('ADD', sep.outputs[2], op('MULTIPLY', noise(1.7, 2), .035))
-        d = op('ABSOLUTE', op('SUBTRACT', op('FRACT', op('DIVIDE', z, .47)), .5))  # board height .47
-        line = op('SUBTRACT', 1, op('MULTIPLY', d, 95))
-        line = op('MAXIMUM', line, 0)
-        broken = op('GREATER_THAN', noise(3.4, 4, (1, 1, .2)), .5)
-        height = op('ADD', height, op('MULTIPLY', op('MULTIPLY', line, broken), .55))
-        runs = op('MAXIMUM', op('SUBTRACT', noise(11, 2, (1, 1, .1)), .62), 0)
-        height = op('ADD', height, op('MULTIPLY', runs, 1.6))
     bp = n.new('ShaderNodeBump')
     bp.inputs['Strength'].default_value = .55
     bp.inputs['Distance'].default_value = .012
@@ -122,10 +117,21 @@ def mat(name):
         bp.inputs['Strength'].default_value = bump
         bp.inputs['Distance'].default_value = 0.012
         l.new(add.outputs[0], bp.inputs['Height'])
-        out = bp
-        if name in WOOD:
-            out = seams(n, l, bp, name)
-        l.new(out.outputs[0], b.inputs['Normal'])
+        out = bp.outputs[0]
+        if name == 'WALL':
+            height, joint = stonework.relief(n, l, stonework.A)
+            out = stonework.bump(n, l, height, out)
+            dark = n.new('ShaderNodeMixRGB')                       # an open crack holds shadow
+            dark.inputs[2].default_value = (.10, .10, .10, 1)
+            q = n.new('ShaderNodeMath')
+            q.operation, q.inputs[1].default_value = 'MULTIPLY', .35
+            l.new(joint, q.inputs[0])
+            l.new(q.outputs[0], dark.inputs[0])
+            l.new(b.inputs['Base Color'].links[0].from_socket, dark.inputs[1])
+            l.new(dark.outputs[0], b.inputs['Base Color'])
+        elif name in WOOD:
+            out = seams(n, l, bp, name).outputs[0]
+        l.new(out, b.inputs['Normal'])
         if name in WOOD:
             # brushed enamel: gloss changes from stroke to stroke
             rr = n.new('ShaderNodeMapRange')

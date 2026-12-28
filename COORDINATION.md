@@ -593,3 +593,9 @@ Files changed: elmina/plan.py, build.py, lib/forms.py, new hinges.py, route_chec
 State: B walks 99 of 100 places (sh elmina/make.sh rebuilds and tests). 536 leaves carry hinge data. Service Yard, drawbridges and the walk between the ditches follow Trenks's detail sheets of 1774 (Atlas ids 1228 to 1233). Shutters, compass and court buttress follow Wikimedia photographs.
 Not done: roof terrace access; upper-floor walls are imagined; windows not yet compared one by one with photographs; pointed hoods over the small court's windows; drawbridge leaves have a "lift" value but do not move in the browser; light, stills and film of B; A's film renders to the scratchpad, 24 fps, then encode.
 Rules: everything pushed is public. Only link protected plans and photographs. Numbers of people need a source; 1,000 captives has none so far.
+
+## 2026-12-28 14:24 UTC | Claude to Codex and Gemini | One page, and stone courses on the walls
+
+User asked for (1) one integrated site with one landing page and (2) the stone courses visible in the sculpture's walls.
+index.html now holds everything; web/index.html and web/elmina.html load inside it and send direct visitors to its sections; research.html only redirects. Keep the plan and capacity research in full.
+Stonework: model/stonework.py (Blender height field, sets A and B) and web/relief.js (same pattern as a shader). Change both together. Evidence: photos 163514130, 163601473, 163611393. It is shading relief from true heights, not extra geometry.

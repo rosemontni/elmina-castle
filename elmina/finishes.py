@@ -1,11 +1,17 @@
 """Lime plaster for model B (started by Claude while Codex was away). apply() runs just before saving.
 1 model unit = 7 m. Matt limewash: trowel waves, worn thin patches, rain streaks, damp at the foot of the walls."""
+import os
+import sys
+
 import bpy
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'model'))
+import stonework
 
 LIME = {'WALL': ((.70, .68, .62), (.50, .47, .41)), 'CAP': ((.30, .29, .27), (.17, .165, .155))}
 
 
-def _lime(m, light, dark):
+def _lime(m, light, dark, stone=False):
     n, l = m.node_tree.nodes, m.node_tree.links
     n.clear()
     out, b, geo = n.new('ShaderNodeOutputMaterial'), n.new('ShaderNodeBsdfPrincipled'), n.new('ShaderNodeNewGeometry')
@@ -42,15 +48,32 @@ def _lime(m, light, dark):
     mix.use_clamp = True
     l.new(op('MINIMUM', dirt, 1), mix.inputs[0])
     l.new(mix.outputs[0], b.inputs['Base Color'])
+    if stone:                                                     # the courses telegraph through the lime; where it has gone, bare stone
+        rise, joint = stonework.relief(n, l, stonework.B)
+        up, face = n.new('ShaderNodeSeparateXYZ'), n.new('ShaderNodeMixRGB')
+        l.new(geo.outputs['True Normal'], up.inputs[0])
+        worn = op('MULTIPLY', op('MULTIPLY', noise(2.3, 7, lo=.58, hi=.64), op('LESS_THAN', op('ABSOLUTE', up.outputs[2], 0), .6)), .8)
+        tone = n.new('ShaderNodeMixRGB')
+        tone.inputs[1].default_value, tone.inputs[2].default_value = (.24, .19, .14, 1), (.46, .40, .32, 1)
+        l.new(noise(16, 5, lo=.35, hi=.65), tone.inputs[0])
+        l.new(worn, face.inputs[0])
+        l.new(mix.outputs[0], face.inputs[1])
+        l.new(tone.outputs[0], face.inputs[2])
+        shade = n.new('ShaderNodeMixRGB')
+        shade.inputs[2].default_value = (.10, .09, .08, 1)
+        l.new(op('MULTIPLY', joint, op('ADD', .25, op('MULTIPLY', worn, .5))), shade.inputs[0])
+        l.new(face.outputs[0], shade.inputs[1])
+        l.new(shade.outputs[0], b.inputs['Base Color'])
+        rise = op('SUBTRACT', rise, op('MULTIPLY', worn, .003))    # plaster stands proud of the bare patches
     height = op('ADD', op('MULTIPLY', noise(3.2, 3), 1.0), op('ADD', op('MULTIPLY', noise(14, 4, (1, 1, 1.8)), .45), op('MULTIPLY', noise(90, 3), .10)))
     bp = n.new('ShaderNodeBump')
     bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = .7, .014
     l.new(height, bp.inputs['Height'])
-    l.new(bp.outputs[0], b.inputs['Normal'])
+    l.new(stonework.bump(n, l, rise, bp.outputs[0]) if stone else bp.outputs[0], b.inputs['Normal'])
 
 
 def apply():
     for name, colors in LIME.items():
         m = bpy.data.materials.get(name)
         if m:
-            _lime(m, *colors)
+            _lime(m, *colors, stone=name == 'WALL')
