@@ -1,6 +1,6 @@
 // Stone courses under the paint, for the browser. Same pattern as model/stonework.py: change both together.
 // Heights are in model units; the shader turns their slope into the surface normal, so real light finds the joints.
-export const SCULPTURE = { course: .47, length: 1.25, shift: .13, wobble: .010, width: .0075, depth: .0045, ridge: .0025, block: 0, lumps: .0018, keep: .45, upright: .45, dark: .35, wear: 0 };
+export const SCULPTURE = { course: .47, length: 1.25, shift: .13, wobble: .010, width: .0055, depth: .0030, ridge: .0020, block: 0, lumps: .0018, keep: .50, upright: .15, dark: .35, wear: 0 };
 export const CASTLE = { course: .078, length: .17, shift: 0, wobble: .005, width: .0048, depth: .0034, ridge: 0, block: .0022, lumps: .0022, keep: .36, upright: 1, dark: .35, wear: 1 };
 
 const f = x => Number(x).toFixed(5);

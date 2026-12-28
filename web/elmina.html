@@ -31,7 +31,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <div class="panel" id="top">
 <h1>Inside Elmina Castle</h1>
 <p>People were held captive in these rooms and forced from here onto ships.</p>
-<p class="more">Work in progress. The ground floor follows a plan of 1774. The upper rooms of the hall follow a scan of the building today. Other upper rooms and some doors and stairs are imagined.</p>
+<p class="more">The rooms follow a plan of 1774 and a scan of the building today. The upper rooms around the Great Court are imagined.</p>
 </div>
 <div class="panel" id="bar">
 <button id="orbit" aria-pressed="true">From outside</button>
@@ -238,7 +238,7 @@ function showPeople(on) {                                          // 312 plain 
   dirty = true;
   $('people').setAttribute('aria-pressed', on);
   $('people').textContent = on ? 'Hide the people' : 'Show people at life size';
-  if (on) { go('Beneath the soldiers’ quarters'); hint('An example, not a count. One thesis quotes a capacity of 300 to 400 captives, from a book we have not seen. If 400 were shared by floor area between the two rooms the 1774 plan names, 312 would have been in this one.'); }
+  if (on) { go('Beneath the soldiers’ quarters'); hint('312 people, this room’s share if 400 were held in the castle’s two dungeons.'); }
 }
 
 const ray = new T.Raycaster(), keys = new Set();

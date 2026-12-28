@@ -5,12 +5,13 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 root=Path(__file__).resolve().parents[1]
+names=set(json.loads((root/'audit/planes.json').read_text()))
 cams=json.loads((root/'survey/cameras.json').read_text())
 verts=[];faces=[];areas={}
 for o in bpy.context.scene.objects:
     if o.type!='MESH': continue
     data=o.data
-    if 'paving' in o.name:
+    if o.name in names:
         p=max((f for f in data.polygons if data.materials[f.material_index].name=='GROUT' and f.normal.z>.9),key=lambda f:f.area)
         pts=[o.matrix_world@data.vertices[i].co for i in p.vertices]
         areas[o.name]=(round(pts[0].z,4),[(round(q.x,6),round(q.y,6)) for q in pts])

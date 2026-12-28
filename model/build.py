@@ -173,7 +173,7 @@ def joinery():
             o = getattr(c, kind)(w, h, seed=seed, **opts)
             if key == 'HALL+y' and kind == AT:
                 paint(o,'WALL',lambda p,n:p.y<.144)
-            put(o, x, y, z, n)
+            put(o, x, y, z, n, s=(1, 1 if kind == AT else .5, 1))  # the timber stands barely proud of the wall
             o.name = f'{key} {kind}'
 
 
@@ -299,11 +299,13 @@ def outer_walls():
     T = {n: Vector(t) for n, t, _ in OUTER}
     neck = [tuple(Vector(t) - (Vector(b) - Vector(t)) * .28) for _, t, b in OUTER]
     # one closed skin: black skirt, battered wall, flared parapet
-    skirt = offset(base, -.012)
+    skirt = offset(base, -.003)
     skirt[2:4] = base[2:4]
     low = [tuple(Vector(b) + (Vector(b) - Vector(q)) * .2) if 1 <= i <= 4 else k for i, (b, q, k) in enumerate(zip(base, neck, skirt))]
+    for i in (0, 1, 4, 5):  # the front skirt board lies over the foot of the bastions
+        skirt[i], low[i] = (skirt[i][0], -.128), (low[i][0], -.128)
     mid = lambda f: [tuple(Vector(b).lerp(Vector(q), f)) for b, q in zip(base, neck)]
-    rings = [(low, -.30), (skirt, 0), (base, 0), (mid(.33), .45), (mid(.67), .91), (neck, 1.36), (top, 1.50), (top, None)]
+    rings = [(low, -.30), (base, 0), (mid(.33), .45), (mid(.67), .91), (neck, 1.36), (top, 1.50), (top, None)]
     bm = bmesh.new()
     n = len(top)
     # the long walls twist between base and top, so split them finely to avoid creases
@@ -311,7 +313,9 @@ def outer_walls():
     fine = lambda ring: [Vector(ring[i]).lerp(Vector(ring[(i + 1) % n]), j / cuts[i]) for i in range(n) for j in range(cuts[i])]
     tz = [TOP_Z.get(name, PARAPET) for name, *_ in OUTER]
     crest = [tz[i] + (tz[(i + 1) % n] - tz[i]) * j / cuts[i] for i in range(n) for j in range(cuts[i])]
-    layers = [[bm.verts.new((*p, crest[k] if z is None else z)) for k, p in enumerate(fine(ring))] for ring, z in rings]
+    pz = [PAINT_Z.get(name, 0) for name, *_ in OUTER]
+    line = [pz[i] + (pz[(i + 1) % n] - pz[i]) * j / cuts[i] for i in range(n) for j in range(cuts[i])]
+    layers = [[bm.verts.new((*p, crest[k] if z is None else line[k] if z == 0 else z)) for k, p in enumerate(fine(ring))] for ring, z in rings]
     n = sum(cuts)
     bm.faces.new(layers[0][::-1])
     bm.faces.new(layers[-1])
@@ -352,7 +356,7 @@ def outer_walls():
         for u, dz in loops:
             g = at(u)
             m = Parts()
-            m.box(0, -.1, 1.455, .068, .4, .072)
+            m.box(0, -.1, 1.44, .072, .4, .102)
             o = m.finish('l', 0)
             o.matrix_world = frame(g.x, g.y, dz, nrm)
             ks.append(o)
@@ -365,21 +369,18 @@ def outer_walls():
         ks.append(f())
     cut(shell, ks)
     cap(shell, 1.3)
-    paint(shell, 'BASE', lambda p, n: p.z < .001 and not (abs(p.x) < 3.15 and -.08 < p.y < .62))
+    paint(shell, 'BASE', lambda p, n: p.z < .001 and not (abs(p.x) < 3.15 and -.08 < p.y < .62) and not (p.y < 0 and n.y < -.5))
 
     # deep black plinth under the middle and the gate side
     pl = prism('Plinth', [(-2.7, .56), (2.72, .56), (2.72, .6), (2.75, 6.42), (-2.70, 6.612), (-2.722, 5.60), (-2.6, .6)], -.70, -.05, 'BASE')
     cut(pl, [box('p', -1.5, 3.6, 1.4, 5.3, -.50, 1)])
     # front: paint line and skirt sag between the bastions
     m = Parts()
-    # Stop the pale face where it meets the black bastion skirts.
-    m.profile([(-3.11, -.47125), (-2.90, -.52), (3.10, -.52), (3.17, -.50207), (3.17, -.20), (1.98, -.20), (1.98, 0), (-2.16, 0), (-2.16, -.17), (-3.11, -.17)], -.132, .20)
-    m.profile([(-5.14, .02), (-5.14, 0), (-3.11, -.47125), (-3.11, .02)], -.132, .20, 'BASE')
-    m.profile([(3.17, -.50207), (5.13, 0), (5.13, .02), (3.17, .02)], -.132, .20, 'BASE')
+    # The pale face runs on under both bastions, down to a sloping paint line (F, FR, FL, F2).
+    m.profile([(-3.11, -.47125), (-2.90, -.52), (3.10, -.52), (3.17, -.50207), (5.13, 0), (3.17, 0), (3.17, -.20), (1.98, -.20), (1.98, 0), (-2.16, 0), (-2.16, -.17), (-3.11, -.17), (-3.11, 0), (-5.14, 0)], -.132, .20)
     low = m.finish('Low front wall', 0)
     cut(low, [box('p', -.80, .60, -.3, .3, -.262, .2)])
     cap(low, -.25)
-    paint(low, 'BASE', lambda p, n: p.x < -3.11 or p.x > 3.17)
     m = Parts()
     m.profile([(-5.156, 0), (-5.156, -.28), (-3.22, -.79), (3.25, -.77), (5.146, -.28), (5.146, 0), (3.10, -.52), (-2.90, -.52)], -.144, .30, 'BASE')
     m.finish('Front skirt', .006)
@@ -415,7 +416,7 @@ def entrance():
         for v in o.data.vertices:
             px, pz = x + v.co.x * s, z + v.co.z * s
             v.co = (px, tree.ray_cast(Vector((px, -2 + 2.2, pz)), Vector((0, 1, 0)))[0].y + v.co.y - .001, pz)
-    put(c.lettering('signature'), 4.80, -.108, .20, s=(.76, 1, .76), tilt=-.078)
+    put(c.lettering('signature'), 4.80, -.1015, .25, s=(.76, 1, 1.14), tilt=-.1215)
     # gate of no return on the battered +Y wall
     def gate(x, z):
         u = (2.76 - x) / 5.47
@@ -434,8 +435,12 @@ def entrance():
 
 
 def ring_and_court():
-    core = [box('Walk front', -.7, 3.93, 1.0, 1.638, COURT - .1, WALK), box('Walk right', 3.32, 3.93, 1.0, 5.83, COURT - .1, WALK - .001), box('Walk gate side', -1.5, 3.93, 5.06, 5.83, COURT - .1, WALK - .002)]
+    core = [box('Walk front', -.7, 3.93, 1.0, 1.638, COURT - .1, WALK), prism('Walk right', [(3.32, 1.0), (3.93, 1.0), (3.945, 1.63), (4.045, 5.0), (4.06, 5.83), (3.32, 5.83)], COURT - .1, WALK - .001), box('Walk gate side', -1.5, 3.93, 5.06, 5.83, COURT - .1, WALK - .002)]
     face = box('Walk front face', .70, 3.93, .93, 1.02, COURT - .1, WALK - .003)
+    # its outer face runs from tower to tower and leans out at the foot (FR, 163731642)
+    m = Parts()
+    m.solid([[(-.04, 1.25), (.055, 1.25), (0, WALK - .004), (-.04, WALK - .004)]], lambda u, z, i: ((3.945, 4.045)[i] + u, (1.62, 5.02)[i], z), 'WALL')
+    m.finish('Walk right foot', 0)
     cut(face, [box('p', 2.40, 2.64, .8, 1.1, 1.285, 1.74)])
     # 163553859: the stair, stepped reveal and corner door behind the keep.
     cut(core[0], [box('p', 2.09,2.32,1.47,1.7,.105,.515,'CAP'),
@@ -467,7 +472,7 @@ def ring_and_court():
     hole = lambda us, z=1.905: [(u, z, .092, .25, True) for u in us]
     front = [x - .724 for x in (.94, 1.16, 1.37, 1.59, 1.81, 2.03, 2.25, 2.88, 3.05)]
     wall('Outer arcade front', [(.70, .93), (3.25, .93)], .13, WALK, ARCADE + .05, {0: hole(front, 1.93) + [(2.52 - .724, 1.88, .22, .32, False)]})
-    wall('Outer arcade right', [(3.93, 1.6), (3.93, 5.03)], .13, WALK, ARCADE, {0: [(y - 1.6, 1.905 - .033 * (y - 1.83), .092, .25, True) for y in (1.83, 2.09, 2.33, 2.60, 2.87, 3.13, 3.39, 3.65, 3.90, 4.18, 4.47, 4.74)]})
+    wall('Outer arcade right', [(3.944, 1.6), (4.046, 5.03)], .13, WALK, ARCADE, {0: [(y - 1.6, 1.905 - .033 * (y - 1.83), .092, .25, True) for y in (1.83, 2.09, 2.33, 2.60, 2.87, 3.13, 3.39, 3.65, 3.90, 4.18, 4.47, 4.74)]})
     ys = [x for x in (3.26, 3.01, 2.74, 2.47, 2.215, 1.945, 1.685, 1.43, 1.18, .925, .67, .41, .165, -.09, -.35, -.61)]
     wall('Outer arcade gate', [(3.47, 5.83), (-1.0, 5.83)], .13, WALK, ARCADE - .02, {0: [(3.47 - x, 1.91 + .011 * (3.47 - x), .08, .198, True) for x in ys]})
     pts = [(.70, 1.54), (2.89, 1.54), (3.45, 2.02), (3.45, 4.60), (2.93, 5.19), (-.66, 5.19)]
@@ -758,7 +763,7 @@ def soften(o):
         b = o.modifiers.new('Edges', 'BEVEL')
         b.width, b.segments, b.limit_method, b.angle_limit = .002 if plain == 'Great hall' else .005 if 'arcade' in plain else .008, 2, 'ANGLE', .6
         b.harden_normals = plain == 'Outer walls'
-    if plain in ('Outer arcade gate', 'Outer arcade front'):
+    if plain in ('Outer arcade gate', 'Outer arcade front', 'Outer arcade right'):
         # Coalesce coincident bevel vertices at pointed arch tips.
         o.modifiers.new('Arch seams', 'WELD').merge_threshold = .00001
     if plain in ('Round tower', 'Curved wall', 'Outer portal', 'Outer walls'):

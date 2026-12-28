@@ -18,7 +18,7 @@ SPEC = {
     'BASE':         ((0.006, 0.005, 0.005),     0.30,  0.30,  0.20),  # black skirt
     'NAVY':         ((0.006, 0.008, 0.034),     0.24,  0.25,  0.25),  # shutters, doors, arch trim
     'DARK':         ((0.004, 0.004, 0.006),     0.70,  0.00,  0.00),  # inside of openings
-    'ROOF':         ((0.088, 0.0125, 0.0125),   0.24,  0.40,  0.22),  # oxblood roof battens and boards
+    'ROOF':         ((0.062, 0.0085, 0.0085),   0.26,  0.40,  0.22),  # oxblood roof battens and boards
     'GROUT':        ((0.135, 0.150, 0.150),     0.42,  0.20,  0.12),  # paving background
     'STONE_YELLOW': ((0.820, 0.460, 0.190),     0.40,  0.10,  0.00),
     'STONE_PINK':   ((0.780, 0.330, 0.250),     0.40,  0.10,  0.00),

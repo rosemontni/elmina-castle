@@ -142,7 +142,9 @@ def extract(name):
                 blobs=[p.buffer(.025).intersection(poly) for p in seeds]
         for blob in blobs:
             for raw in pieces(blob.intersection(bounds)):
-                q=simplify(raw)
+                # the colour threshold and smoothing eat about .01 off every painted edge
+                q=max(pieces(raw.buffer(.010).intersection(bounds)),key=lambda p:p.area,default=raw)
+                q=simplify(q)
                 if q.area<.0025 or q.area>.066 or q.interiors: continue
                 length,width,_=longest(q)
                 if length>.44 or length<.080 or width<.037 or width> .30: continue

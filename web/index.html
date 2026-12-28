@@ -690,7 +690,7 @@
           North Carolina Museum of Art · Gift of Jack Shainman in memory of Claude Simard (1956–2014), 2021 (2021.13)
         </p>
         <p class="placard-disclaimer">
-          Digital study made from photographs. Not made or endorsed by the artist or the museum.
+          A digital study made from photographs.
         </p>
       </div>
     </section>
@@ -708,7 +708,7 @@
   <section class="spaces-panel" id="spaces-panel" aria-label="Spaces and connections" hidden>
     <div class="spaces-head">
       <div class="spaces-title-row">
-        <h2 class="spaces-heading">Spaces &amp; Connections</h2>
+        <h2 class="spaces-heading">Explore the spaces</h2>
         <button type="button" class="spaces-close" id="spaces-close" aria-label="Close Spaces mode">×</button>
       </div>
       <div class="spaces-picker-row">
@@ -721,9 +721,6 @@
     </div>
     <div class="spaces-body">
       <ul class="space-links" id="space-links"></ul>
-    </div>
-    <div class="spaces-foot">
-      Building notes from <a href="https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html" target="_blank" rel="noopener noreferrer">Zamani Project survey of Elmina Castle (2006)</a>.
     </div>
   </section>
 
@@ -1389,28 +1386,13 @@
       if (!sp) return;
 
       const related = spacesData.links.filter((l) => l.from === spaceId || l.to === spaceId);
-      const counts = { seen: 0, implied: 0, unknown: 0 };
-      for (const l of related) {
-        if (counts[l.status] !== undefined) counts[l.status]++;
-      }
-
-      const floorStr = sp.floor === null || sp.floor === undefined
-        ? 'Floor: unenclosed / unseen'
-        : `Floor: z = ${Number(sp.floor).toFixed(2)}`;
-      const summaryParts = [];
-      if (counts.seen) summaryParts.push(`${counts.seen} seen`);
-      if (counts.implied) summaryParts.push(`${counts.implied} implied`);
-      if (counts.unknown) summaryParts.push(`${counts.unknown} unknown`);
-
-      spaceMeta.innerHTML =
-        `<span class="space-floor">${escapeHtml(floorStr)}</span>` +
-        `<span>${related.length} ${related.length === 1 ? 'link' : 'links'}${summaryParts.length ? ' · ' + escapeHtml(summaryParts.join(', ')) : ''}</span>`;
+      spaceMeta.textContent = related.length ? 'From here you can go to:' : '';
 
       spaceLinksList.innerHTML = '';
       if (related.length === 0) {
         const li = document.createElement('li');
         li.className = 'space-link-item';
-        li.innerHTML = '<p class="link-sculpture">No direct openings or stairs recorded in the photographs.</p>';
+        li.innerHTML = '<p class="link-sculpture">This space stands on its own.</p>';
         spaceLinksList.appendChild(li);
         return;
       }
@@ -1419,24 +1401,14 @@
         const otherId = l.from === spaceId ? l.to : l.from;
         const other = spacesById.get(otherId);
         const otherName = other ? other.name : otherId;
-        const status = l.status || 'unknown';
-        const badgeText = STATUS_LABELS[status] || status;
-        const refParts = [];
-        if (l.photo) {
-          refParts.push(`Photo ${l.photo}${Array.isArray(l.pixel) ? ` (${l.pixel[0]}, ${l.pixel[1]})` : ''}`);
-        }
-
         const li = document.createElement('li');
         li.className = 'space-link-item';
-        const buildingLine = l.building ? `<p class="link-building"><strong>In the building:</strong> ${escapeHtml(l.building)}</p>` : '';
 
         li.innerHTML =
           `<div class="link-top">` +
             `<button type="button" class="space-jump" data-target-space="${escapeHtml(otherId)}">→ ${escapeHtml(otherName)}</button>` +
-            `<span class="status-badge" data-status="${escapeHtml(status)}">${escapeHtml(badgeText)}</span>` +
           `</div>` +
-          `<p class="link-sculpture"><strong>${escapeHtml(l.kind || 'Connection')}</strong>${l.notes ? ' — ' + escapeHtml(l.notes) : ''}${refParts.length ? ` <span class="link-ref">[${escapeHtml(refParts.join(' '))}]</span>` : ''}</p>` +
-          buildingLine;
+          `<p class="link-sculpture">${escapeHtml(l.kind || 'Connection')}</p>`;
 
         const jumpBtn = li.querySelector('.space-jump');
         jumpBtn.addEventListener('click', () => {

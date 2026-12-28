@@ -23,6 +23,8 @@ OUTER = [
 ]
 # the curtain walls beside the gate are lower than the rest
 TOP_Z = {'FL_E': 1.615, 'FR_E': 1.613}
+# the paint line drops on the curtain wall between the right-hand bastions (R, FR)
+PAINT_Z = {'FR_C': -.085, 'BR_C': -.085, 'BR_B': -.02}
 # crenels and loopholes per wall: (from, to, axis, crenels, loopholes), each (centre, height correction)
 CRENELS = [
     ('BR_E', 'BL_A', 'x', ((2.40, 0), (1.68, .01), (.95, .01), (.21, .015), (-.52, .02), (-1.26, .015), (-2.02, .03)),
@@ -41,7 +43,7 @@ ARCH_HOLES = [('FL_D', 'FL_E'), ('FR_B', 'FR_C'), ('BR_C', 'BR_B'), ('BR_D', 'BR
 TOWERS = {  # x0, x1, y0, y1, top
     'TFR': (3.20, 3.95, .88, 1.63, 2.93), 'TBR': (3.44, 4.10, 5.00, 5.85, 2.90), 'TBL': (-1.68, -.87, 5.28, 6.11, 2.98),
 }
-ROUND = (-3.15, 4.58, .64, 3.45)
+ROUND = (-3.15, 4.58, .566, 3.42)
 OCTAGON = [(-1.60, .97), (-1.60, .55), (-1.38, .37), (-.85, .37), (-.64, .56), (-.64, .97)]
 OCT_TOP = 3.36
 KEEP = (1.79, 3.38, 2.88, 3.90, 1.71)

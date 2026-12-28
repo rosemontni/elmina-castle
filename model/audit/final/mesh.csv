@@ -57,7 +57,7 @@ Court step.007,108,0,0,0,0,0
 Court step.008,108,0,0,0,0,0
 Court step.009,108,0,0,0,0,0
 Courtyard floor,12,0,0,0,0,0
-Courtyard paving,16468,0,0,0,0,0
+Courtyard paving,15596,0,0,0,0,0
 Crossed rail,180,0,0,0,0,0
 Curved skirt,44,0,0,0,0,0
 Curved wall,444,0,0,0,0,0
@@ -117,7 +117,7 @@ Hall threshold,12,0,0,0,0,0
 I-y arch_trim,844,0,0,0,0,0
 I-y arch_trim.001,844,0,0,0,0,0
 Inner arcade,5528,0,0,1,0,2
-Inner court paving,5292,0,0,0,0,0
+Inner court paving,5368,0,0,0,0,0
 Inner gate arch,796,0,0,4,0,0
 KEEP+y arch_shutter,1152,0,0,0,0,0
 KEEP+y arch_shutter.001,1152,0,0,0,0,0
@@ -159,7 +159,7 @@ Lean-to painted sill,128,0,0,0,0,0
 Lean-to rail,12,0,0,0,0,0
 Lean-to rail.001,12,0,0,0,0,0
 Lean-to roof,1488,0,0,0,0,0
-Low front wall,76,0,0,0,0,0
+Low front wall,68,0,0,0,0,0
 Lower shed roof,1488,0,0,0,0,0
 Moat floor,12,0,0,0,0,0
 Niche sill,12,0,0,0,0,0
@@ -176,15 +176,15 @@ Octagonal window.004,300,0,0,0,0,0
 Octagonal window.005,300,0,0,0,0,0
 Outer arcade front,1716,0,0,6,0,8
 Outer arcade gate,524,0,0,0,0,0
-Outer arcade right,1740,0,0,1,0,0
+Outer arcade right,396,0,0,0,0,0
 Outer portal,1564,0,0,0,0,0
-Outer walls,16596,0,0,0,0,8
+Outer walls,15062,0,0,1851,0,43
 Plinth,40,0,0,0,0,0
 Portal | carved keystone,348,0,0,0,0,0
 Portal | scalloped crown and capitals,2316,0,0,0,0,0
 Quarter steps,2176,0,0,0,0,0
 Quarter steps.001,3264,0,0,0,0,0
-Round tower,3480,0,0,0,0,1
+Round tower,3504,0,0,0,0,1
 Round tower window,844,0,0,0,0,0
 Round tower window.001,844,0,0,0,0,0
 Round tower window.002,844,0,0,0,0,0
@@ -195,7 +195,7 @@ Scrolled wall,392,0,0,0,0,0
 Side landing,12,0,0,0,0,0
 Stage,108,0,0,0,0,0
 Stage back,108,0,0,0,0,0
-Stage paving,2816,0,0,0,0,0
+Stage paving,2972,0,0,0,0,0
 TBL+x panel_door,720,0,0,0,0,0
 TBL+y shutter_window,704,0,0,0,0,0
 TBL-x panel_door,720,0,0,0,0,0
@@ -211,13 +211,13 @@ TFR+y panel_door,720,0,0,0,0,0
 TFR-x shutter_window,704,0,0,0,0,0
 TFR-y shutter_window,704,0,0,0,0,0
 TFR-y shutter_window.001,704,0,0,0,0,0
-Terrace paving 0,3904,0,0,0,0,0
-Terrace paving 1,968,0,0,0,0,0
-Terrace paving 2,432,0,0,0,0,0
-Terrace paving 3,2928,0,0,0,0,0
-Terrace paving 4,536,0,0,0,0,0
-Terrace paving 5,2696,0,0,0,0,0
-Terrace paving 6,4648,0,0,0,0,0
+Terrace paving 0,3408,0,0,0,0,0
+Terrace paving 1,1192,0,0,0,0,0
+Terrace paving 2,304,0,0,0,0,0
+Terrace paving 3,3036,0,0,0,0,0
+Terrace paving 4,872,0,0,0,0,0
+Terrace paving 5,2472,0,0,0,0,0
+Terrace paving 6,4316,0,0,0,0,0
 Threshold,12,0,0,0,0,0
 Tower TBL,1116,0,0,0,0,0
 Tower TBR,1116,0,0,0,0,0
@@ -257,8 +257,9 @@ WARE-x arch_trim.002,844,0,0,0,0,0
 Walk front,1262,0,0,0,0,0
 Walk front face,224,0,0,0,0,0
 Walk gate side,532,0,0,0,0,0
-Walk paving,8460,0,0,0,0,0
-Walk right,220,0,0,0,0,0
+Walk paving,9592,0,0,0,0,0
+Walk right,244,0,0,0,0,0
+Walk right foot,108,0,0,0,0,0
 Warehouse,1038,0,0,0,0,0
 Warehouse sill,12,0,0,0,0,0
 Warehouse sill.001,12,0,0,0,0,0

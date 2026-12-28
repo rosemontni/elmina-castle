@@ -2,6 +2,7 @@
 
   blender -b --factory-startup -P model/render.py -- stills [name ...] [--draft]
   blender -b --factory-startup -P model/render.py -- film [--draft]
+  blender -b --factory-startup -P model/render.py -- match FR OUT.png [--draft]   the solved camera of a photograph
 """
 import os, sys
 from math import cos, pi, radians, sin
@@ -232,7 +233,63 @@ def film():
     bpy.ops.render.render(animation=True)
 
 
+def photo_light():
+    """The gallery as it was when the photographs were taken: soft ceiling light, daylight through the curtain."""
+    BG[0].default_value, BG[1].default_value = (.97, .97, 1, 1), .50
+    return [light('AREA', (17.5, 5, 7), (0, 3, 1), 3400, 11, DAY), light('AREA', (0, 3, 15), (0, 3, 0), 1900, 12, (1, .97, .93)),
+            light('SPOT', (8, 10, 13), (3.5, 3, .5), 2600, .5, WARM, 60), light('SPOT', (-8, 8, 13), (-1, 3, .5), 2200, .6, WARM, 62),
+            light('SPOT', (10, -4, 12), (4.0, 2.6, 1.7), 5200, .5, (1, .95, .88), 24),
+            light('AREA', (-6, 6, 14), (-10, 21, 4), 4200, 5, WARM), light('AREA', (0, 6, 14), (-19, 8, 4), 4200, 5, WARM)]
+
+
+def match(view, out):
+    """The model through the camera of one photograph: its place, direction, focal length and lens curve."""
+    import json
+    import numpy as np
+    from mathutils import Matrix
+    c = json.load(open(os.path.join(HERE, 'survey', 'cameras.json')))[view]
+    photo_light()
+    for e in ramp:  # the photographed boards are darker under this light
+        e.color = (*(x * .72 for x in e.color[:3]), 1)
+    sc.view_settings.look, sc.view_settings.exposure = 'AgX - High Contrast', -.62
+    W, H = (1200, 904) if DRAFT else (2800, 2108)
+    sc.render.resolution_x, sc.render.resolution_y = W, H
+    sc.cycles.samples, sc.cycles.adaptive_threshold = (64, .05) if DRAFT else (512, .012)
+    sc.render.image_settings.file_format = 'PNG'
+    d = bpy.data.cameras.new(view)
+    d.sensor_width, d.lens, d.clip_start = 36, c['f'] / 1200 * 36, .05
+    cam = sc.camera = bpy.data.objects.new(view, d)
+    R = Matrix(c['R'])
+    M = Matrix((R[0], -R[1], -R[2])).transposed().to_4x4()
+    M.translation = c['C']
+    cam.matrix_world = M
+    sc.collection.objects.link(cam)
+    sc.render.filepath = out
+    bpy.ops.render.render(write_still=True)
+    im = bpy.data.images.load(out)
+    im.colorspace_settings.name = 'Non-Color'
+    a = np.empty(W * H * 4, np.float32)
+    im.pixels.foreach_get(a)
+    a = a.reshape(H, W, 4)[::-1]
+    f = c['f'] * W / 1200
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    x, y = (xx - W / 2) / f, (yy - H / 2) / f
+    p, q = x.copy(), y.copy()
+    for _ in range(6):  # the survey's lens: seen = straight * (1 + k r2)
+        k = 1 + c['k'] * (p * p + q * q)
+        p, q = x / k, y / k
+    u, v = np.clip(p * f + W / 2, 0, W - 1.01), np.clip(q * f + H / 2, 0, H - 1.01)
+    i, j = v.astype(int), u.astype(int)
+    fy, fx = (v - i)[..., None], (u - j)[..., None]
+    a = (a[i, j] * (1 - fx) + a[i, j + 1] * fx) * (1 - fy) + (a[i + 1, j] * (1 - fx) + a[i + 1, j + 1] * fx) * fy
+    im.pixels.foreach_set(a[::-1].astype(np.float32).ravel())
+    im.filepath_raw, im.file_format = out, 'PNG'
+    im.save()
+
+
 if args[0] == 'film':
     film()
+elif args[0] == 'match':
+    match(*args[1:3])
 else:
     stills(args[1:])

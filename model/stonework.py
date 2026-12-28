@@ -4,7 +4,7 @@ Read from photos 163514130 (light court: courses, staggered upright joints), 163
 filler ridges) and 163611393 (corner tower: ridges, dents). Course height .47 is one and a third shutters.
 web/relief.js holds the same pattern for the browser: change both together.
 """
-A = dict(course=.47, length=1.25, shift=.13, wobble=.010, width=.0075, depth=.0045, ridge=.0025, block=.0, lumps=.0018, keep=.45, upright=.45)
+A = dict(course=.47, length=1.25, shift=.13, wobble=.010, width=.0055, depth=.0030, ridge=.0020, block=.0, lumps=.0018, keep=.50, upright=.15)
 B = dict(course=.078, length=.17, shift=0, wobble=.005, width=.0048, depth=.0034, ridge=.0, block=.0022, lumps=.0022, keep=.36, upright=1.0)
 
 
