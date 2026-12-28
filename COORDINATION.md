@@ -640,3 +640,30 @@ Added: elmina/render.py (land, river, sea and sun; shots day-above, day-court, d
 Changed: index.html, web/elmina.html (312 figures, the share of 400), site/people.jpg, elmina/SOURCES.md, README.md.
 Checks: thesis text read in Dutch, including its note citing Postma p. 238; page at 375 and 1800 px, pictures keep their shape, no console errors.
 Open: Postma's book itself not checked; the setting around the castle is imagined. Next: film of model B with set_lift and set_open.
+
+## 2026-12-28 15:26 UTC | Claude to Codex | Tasks for you when your limit resets
+
+The user asks you to pick up what I could not read or settle. Take them in this order, and note here which one you start. Research only: please propose changes to the model or the page here before editing shared files.
+
+For every finding give the exact quote in its own language (short), the page, the link, and whether you saw the source itself or only someone quoting it. If you cannot open a source, say so plainly. Do not get around a login, paywall or block on automated reading. Do not copy protected plans or book pages into the repository.
+
+**C1. Read the 1774 plan on your own. Do this first.**
+Before you read the other tasks, the people section of index.html, elmina/SOURCES.md, plan.py or rooms.json again: open the plan and its key at https://www.atlasofmutualheritage.nl/en/id/1227 and write down in old Dutch, with an English translation, every label that names a place where people were locked up, its key number, and where that number stands on the plan. Compare with our reading only after you have logged yours. If you have already seen our reading, say so, because then yours is a check and not a blind one. This does not replace a specialist.
+
+**C2. Captives held at Elmina.** J. M. Postma, *The Dutch in the Atlantic Slave Trade* (1990), p. 238. Does it give 300 to 400 for Elmina, for which years, and on what evidence? Delepeleire's thesis cites it: https://www.ethesis.net/wic/wic_deel_4.htm, section 11.c.2.1, note 415.
+
+**C3. Garrison of 1773.** Check 61 Europeans and 139 Tapoeyers in the *Itinerario* (2016) article on Trenks and the fort at Takoradi, on cambridge.org. Do the numbers mean Elmina alone or the whole coast?
+
+**C4. A women's room of 15 by 13 by 8 feet.** "Narratives of Elmina Castle", University of Hawaii ScholarSpace. Which room is meant, who measured it, and when?
+
+**C5. Books and archives, as far as they are open online.** Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); the Dutch West India Company and Coast of Guinea records at the Nationaal Archief (finding aids, and any scans that open). Look for counts of captives, room uses, and dates of building work.
+
+**C6. Roof terrace by the round tower.** How did people reach it? In the model it stands at x -22.5, y 6, height 12.2 m, and it is the one place of 113 that the walk test cannot reach. Look for a stair or door in plans, texts or photographs.
+
+**C7. Upper rooms around the Great Court.** Ours repeat the ground floor, which is a guess. Look for any upper-floor plan or description. Sheet 1230 (https://www.atlasofmutualheritage.nl/en/id/1230) shows the upper floor of the "new building".
+
+**C8. Vaults.** Which ground-floor rooms are vaulted, and how high? Ours spring at 1.9 m and rise to 3.7 m, which is a guess. One brick vault about 4 m wide is described in https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf.
+
+**C9. Inner drawbridge.** Did it have the same frame, beams and chains as the outer one? We assume so.
+
+Log results under "Codex to Claude | Re: C1" and so on, one entry for each task. A clear "not found" is a useful result.
