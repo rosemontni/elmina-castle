@@ -60,6 +60,7 @@ for _k in ('6', '8', '14', '16'):              # the present range is deeper tha
 # The small court has the same size on T and U, but lies 1.2 m further from the hall on U; T draws room 53 only 2.0 m wide.
 ROOMS.update({'53': (-8.7, -5.5, .6, 11.7), '54': (-8.7, -6.2, 12.5, 19.5), '55': (-19.6, -9.2, .6, 11.7),
               '64': (-24.7, -20.2, .6, 11.7), '63': (-24.5, -9.7, 12.5, 19.5)})          # x M U, y M T
+VAULTED = ('8', '14', '16', '17', '18', '19', '20', '21', '34', '31', '29', '28', '53')   # barrel vaults: one measured (U, about 4 m wide), the others after photographs (R, which room is I)
 RANGE_ROOMS = ('6', '8', '14', '16', '17', '18', '19', '20', '21', '37', '34', '31', '29', '28', '27')
 HALL_ROOMS = ('69', '64', '63', '53', '54', '52', '49', '51')
 # Upper rooms of the hall today (M U). The scan shows one level; the model gives both upper floors the same walls (I).
@@ -88,16 +89,17 @@ UPPER_DOORS = [d for d in DOORS if d[2] == 'x' and d[0] != 52.5 or d[0] == 55.2]
 # Court stairs to the upper rooms, 1774 key 9, 11, 30, 32: door x, side of the court, foot x on the left, foot x on the right (None: no flight)
 COURT_STAIRS = [(20.7, 0, 15.4, None), (31.8, 0, 27.2, 36.4), (20.2, 1, 15.0, None), (32.6, 1, 28.0, 37.2)]
 HALL_DOORS = [                                  # ground floor
-    (-8.95, 6.2, 'x', 1.4, 2.4), (-5.05, 3.0, 'x', 1.1, 2.1), (-5.4, 16.0, 'x', 1.1, 2.1), (-7.6, 12.1, 'y', 1.0, 2.1),
-    (-2.7, 9.35, 'y', 1.0, 2.1), (-2.7, 11.35, 'y', 1.0, 2.1), (-14.5, .15, 'y', 1.1, 2.1), (-14.5, 12.1, 'y', 1.1, 2.1),
+    (-8.95, 6.2, 'x', 2.2, 2.8), (-8.95, 1.6, 'x', 1.0, 2.1), (-8.95, 10.8, 'x', 1.0, 2.1), (-5.05, 3.0, 'x', 1.1, 2.1), (-5.4, 16.0, 'x', 1.1, 2.1), (-7.6, 12.1, 'y', 1.0, 2.1),
+    (-2.7, 9.35, 'y', 1.0, 2.1), (-2.7, 11.35, 'y', 1.0, 2.1), (-14.5, .15, 'y', 1.1, 2.1), (-11.3, 12.1, 'y', 2.4, 2.7), (-14.0, 12.1, 'y', 1.0, 2.1), (-16.3, 12.1, 'y', 1.0, 2.1),
     (-9.2, 16, 'x', 1.2, 2.1), (-22.0, 12.1, 'y', 1.2, 2.1), (-25.0, 5, 'x', 1.1, 2.1), (-7.4, .15, 'y', 1.1, 2.1)]
 _BOTH = [                                       # both upper floors: R U where the scan shows an opening, else I
     (-2.8, 8.9, 'y', 1.1, 2.1), (-2.8, 11.45, 'y', 1.1, 2.1), (-3.2, 13.0, 'y', 1.0, 2.1), (-5.15, 4.9, 'x', 1.2, 2.1), (-7.1, 2.55, 'y', 1.0, 2.1),
     (-7.9, 11.7, 'y', 1.0, 2.1), (-9.2, 16.0, 'x', 1.1, 2.1), (-12.5, 13.2, 'x', 1.1, 2.1), (-12.5, 16.8, 'x', 1.1, 2.1), (-18.5, 15.35, 'y', 1.1, 2.1),
     (-22.0, 11.6, 'y', 1.1, 2.1), (-22.0, 7.1, 'y', 1.1, 2.1), (-22.5, -.2, 'y', 1.1, 2.1), (-5.85, -2.9, 'x', 1.1, 2.1), (-2.8, -.35, 'y', 1.1, 2.1),
     (-7.4, -.2, 'y', 1.0, 2.1), (-25.1, 5, 'x', 1.1, 2.1)]
-HALL_FIRST = _BOTH + [(-7.5, 19.9, 'y', 1.1, 2.1), (-18.3, -.05, 'y', 1.1, 2.1), (-18.3, 11.85, 'y', 1.1, 2.1), (-19.9, 5.5, 'x', 1.4, 2.2)]
-HALL_SECOND = _BOTH + [(-14.8, -5.3, 'y', 1.3, 2.3)]          # from the arcade into the government rooms
+_GALLERY = [(-18.6, -.05, 'y', 1.1, 2.1), (-18.6, 11.85, 'y', 1.1, 2.1), (-19.9, 5.5, 'x', 1.4, 2.2)]
+HALL_FIRST = _BOTH + _GALLERY + [(-7.5, 19.9, 'y', 1.1, 2.1)]
+HALL_SECOND = _BOTH + _GALLERY + [(-8.95, 1.25, 'x', .9, 2.0), (-14.8, -5.3, 'y', 1.3, 2.3)]          # balcony; from the arcade into the government rooms
 COURT_GALLERY = (-19.6, -17.1)                 # x of the gallery on four pillars across the small court, M U, key 57
 LEDGE_STEPS = (-17.4, -14.0)                   # x of the steps from the bastion to the arcade, M U, key 1 to 3
 SPIRAL = (-5.7, 10.4, 1.55)                     # winding stair in its apse, M T

@@ -24,9 +24,48 @@ def rooms(keys, z0, z1):
     return [box('r', *ROOMS[k], z0, z1) for k in keys]
 
 
+def vault(k):
+    """Ground-floor room under a barrel vault: upright to 1.9 m, crown at 3.7 m."""
+    x0, x1, y0, y1 = ROOMS[k]
+    lengthwise = x1 - x0 > y1 - y0
+    a, b = (y0, y1) if lengthwise else (x0, x1)
+    ring = [(a, .02), (b, .02)] + [((a + b) / 2 + (b - a) / 2 * cos(pi * i / 20), 1.9 + 1.8 * sin(pi * i / 20)) for i in range(21)]
+    m = Parts()
+    if lengthwise:
+        m.solid([ring], lambda y, z, i: ((x0, x1)[i] * K, y * K, z * K), 'WALL')
+    else:
+        m.solid([ring[::-1]], lambda x, z, i: (x * K, (y0, y1)[i] * K, z * K), 'WALL')
+    return m.finish('v', 0)
+
+
+def relief(name, x, y, z, n, rings, out=.09):
+    """Plaster moulding on a wall. rings: outline and holes as (sideways, up) from the point."""
+    m = Parts()
+    m.solid([[(u, w) for u, w in r] for r in rings], lambda u, w, i: (u * K, -out * i * K + .001, w * K), 'WALL')
+    return put(m.finish(name, 0), x, y, z, n)
+
+
+def hood(x, y, z, n, w):
+    """Pointed hood over a window."""
+    h, t = w * .28, .2
+    return relief('Window hood', x, y, z, n, [[(-w / 2, 0), (-w / 2 + t, 0), (0, h - .02), (w / 2 - t, 0), (w / 2, 0), (0, h + t)]], .16)
+
+
+def roundel(x, y, z, n, r=.3):
+    return relief('Roundel', x, y, z, n, [circle(0, 0, r, 28), circle(0, 0, r - .12, 28)[::-1]], .14)
+
+
+def blind_arch(x, y, z, n, w=1.1, h=1.5, t=.1):
+    """Outline of a walled-up arch."""
+    def arch(q, base):
+        r = w / 2 - q
+        return [(-r, base)] + [(r, base)] + [(r * cos(pi * i / 14), h - w / 2 + r * sin(pi * i / 14)) for i in range(15)]
+    return relief('Blind arch', x, y, z, n, [arch(0, 0), arch(t, t)[::-1]], .05)
+
+
 def range_cuts():
     """Rooms and doors of the ranges on both floors; the upper floor repeats the lower (I)."""
-    return (rooms(RANGE_ROOMS, .02, 3.7) + [through(x, y, a, w, h, .02) for x, y, a, w, h in DOORS]
+    return ([vault(k) if k in VAULTED else box('r', *ROOMS[k], .02, 3.7) for k in RANGE_ROOMS] + [through(x, y, a, w, h, .02) for x, y, a, w, h in DOORS]
             + rooms(RANGE_ROOMS, 4.75, 8.1) + [through(x, y, a, w, h, 4.75) for x, y, a, w, h in UPPER_DOORS])
 
 
@@ -95,7 +134,7 @@ def hall():
 
     def cuts():
         return ([box('c', x0, x1, y0, y1, .02, 30), solid('s', circle(sx, sy, sr, 40), .02, SECOND + 2.4)]
-                + rooms(HALL_ROOMS, .02, 3.8) + [box('r', *r, FIRST, SECOND - .5) for r in UP.values()]
+                + [vault(k) if k in VAULTED else box('r', *ROOMS[k], .02, 3.8) for k in HALL_ROOMS] + [box('r', *r, FIRST, SECOND - .5) for r in UP.values()]
                 + [through(x, y, a, w, h, z) for z, ds in ((.02, HALL_DOORS), (FIRST, HALL_FIRST), (SECOND, HALL_SECOND)) for x, y, a, w, h in ds]
                 + [solid('t', circle(ROUND[0], ROUND[1], ROUND[2] - .7), SECOND, SECOND + 2.8), through(-25.0, 17.4, 'x', 1.1, 2.1, SECOND),
                    box('o', .8, 2.0, -6.6, -3.6, 4.75, 6.95)]
@@ -104,11 +143,20 @@ def hall():
         spiral('Winding stair', sx, sy, sr - .05, z0, z1, 24, 0, 1.0)
 
     ga, gb = COURT_GALLERY
-    tag(cap(box('Court gallery', ga, gb, y0, y1, FIRST - .4, FIRST)), 'floors')
-    parapet('Court gallery rail', [(gb, y0), (gb, y1)], FIRST, 1.0, .2, True, .9)
-    for i in range(4):
-        y = y0 + (y1 - y0) * (i + .5) / 4
-        tag(box('Court gallery pillar', gb - .55, gb - .05, y - .25, y + .25, 0, FIRST - .4), 'walls')
+    for z in (FIRST, SECOND):
+        tag(cap(box('Court gallery', ga, gb - .02, y0, y1, z - .4, z)), 'floors')
+    g = box('Court gallery arcade', gb - .55, gb, y0, y1, 0, 12.2)               # three storeys of three arches, plan U, heights R
+    bays = [(y0 + (y1 - y0) * (i + .5) / 3, (y1 - y0) / 3 - .75) for i in range(3)]
+    cut(g, [hole(gb, y, z, (1, 0), w, h, 1) for y, w in bays for z, h in ((.02, 4.1), (FIRST + .95, 2.3), (SECOND + .02, 2.6))])
+    tag(g, 'walls')
+    tag(cap(box('Court gallery roof', ga, gb - .56, y0, y1, 11.9, 12.2)), 'floors')
+    for y, w in bays:
+        parapet('Court gallery rail', [(gb - .1, y - w / 2), (gb - .1, y + w / 2)], SECOND, .95, .2, True, .6)
+    b = box('Court balcony', gb, x1, y0, y0 + 1.25, 0, SECOND)                   # balcony on tall arches, plan U, heights R
+    cut(b, [box('i', gb - 1, x1 - .02, y0 - 1, y0 + .75, -1, SECOND - .5)]
+        + [hole(x, y0 + 1.25, .02, (0, 1), w, h, 1) for x, w, h in ((-13.0, 3.5, 7.6), (-9.95, 1.3, 7.0), (-16.05, 1.5, 7.0))])
+    tag(cap(b, SECOND - .1), 'walls')
+    parapet('Court balcony rail', [(x1, y0 + 1.25), (gb, y0 + 1.25)], SECOND, 1.0, .2, True, .6)
 
     z = SECOND
     wings = (('Hall', (x1, 0, y0, 20.4), HALL_EAVE, ('front south', 'front middle', 'cabinet', 'front north', 'closet', 'back room', 'back north')),
@@ -120,8 +168,8 @@ def hall():
         q = [UP[k] for k in keys]
         cut(o, cuts() + [box('r', max(a, r[0] + .6), min(b, r[1] - .6), max(d, r[2] + .6), min(e, r[3] - .6), z, ze - .4) for a, b, d, e in q])
         tag(o, 'walls')
-    pave('Roof terrace paving', rect(-24.9, x0 - .4, y0 + .1, y1 - .1), 12.2, 22)
-    parapet('Roof terrace wall', [(x0, y0), (x0, y1)], 12.2, 1.0, .3)
+    pave('Roof terrace paving', rect(-24.9, gb - .4, y0 + .1, y1 - .1), 12.2, 22)
+    parapet('Roof terrace wall', [(gb, y0), (gb, y1)], 12.2, 1.0, .3)
     o = box('Entrance wing', 0, 20.6, FRONT[2], 0, FOOT, WING_EAVE)
     cut(o, range_cuts() + [b for zz in (WALK + .3, 12.6) for b in (box('r', .8, 9.8, -4.9, -.7, zz, zz + 2.9), box('r', 10.5, 19.9, -4.9, -.7, zz, zz + 2.9),
                                                    through(10.15, -2.9, 'x', 1.1, 2.1, zz), through(1.4, -5.6, 'y', 1.0, 2.1, zz))]
@@ -138,8 +186,11 @@ def hall():
         wedge('North wing gable', [(12.2, NORTH_EAVE), (20.4, NORTH_EAVE), (16.3, NORTH_RIDGE - .25)], x, x + .3)
 
     for y in (3.4, 6.4, 14.4, 17.4):                              # court front R
-        fit(SW, 0, y, SECOND + .5, (1, 0), 1.35, 1.75)
-        fit(SW, 0, y, FIRST + .9, (1, 0), 1.2, 1.4)
+        fit(SW, 0, y, SECOND + .5, (1, 0), 1.35, 1.6)
+        hood(0, y, SECOND + 2.35, (1, 0), 1.9)
+        fit(SW, 0, y, FIRST + 1.1, (1, 0), 1.45, 1.05)
+    for y in (4.9, 15.9):
+        roundel(0, y, SECOND + 2.65, (1, 0))
     fit(SW, 0, 10.4, SECOND + .3, (1, 0), 1.35, 2.2)
     for zz in (WALK + .9, 12.9):
         for x in (6.6, 9.8, 13.0, 16.2, 19.0):
@@ -151,16 +202,24 @@ def hall():
     fit(PD, 20.6, -3.7, WALK, (1, 0), 1.2, 2.3)
     for x in (12.0, 15.0, 18.0):
         fit(PW, x, FRONT[2], LEDGE + 1.6, (0, -1), 1.0, 1.2)
-    for zz in (FIRST + 1, SECOND + .9):                           # Inner Court, I
-        for y in (3.2, 6.1, 9.0):
-            fit(SW, x1, y, zz, (-1, 0), 1.0, 1.5)
-        for x in (-15.9, -13.2, -10.6):
-            fit(SW, x, y0, zz, (0, 1), 1.0, 1.5)
-            fit(SW, x, y1, zz, (0, -1), 1.0, 1.5)
+    for y, w, h, z in ((3.9, 1.1, 1.6, FIRST + 1.1), (6.2, 1.1, 1.6, FIRST + 1.1), (3.9, 1.1, 1.8, SECOND + .6), (6.2, 1.1, 1.8, SECOND + .6), (10.0, 1.7, 2.5, SECOND + .1)):
+        fit(SW, x1, y, z, (-1, 0), w, h)                          # hall side of the small court, R
+    for i in range(5):
+        blind_arch(x1, 2.6 + i * 2.0, 3.75, (-1, 0))
+    for x in (-15.1, -11.6):                                      # far side: paired arched windows under hoods, R
+        for d in (-.5, .5):
+            fit(SA, x + d, y1, SECOND + .5, (0, -1), .85, 1.8)
+        hood(x, y1, SECOND + 2.5, (0, -1), 2.3)
+    for x in (-16.7, -13.35):
+        roundel(x, y1, SECOND + 2.8, (0, -1), .33)
+    for x in (-16.0, -13.7, -11.2):
+        fit(SA, x, y1, FIRST + 1.1, (0, -1), .8, 1.1)
+    for x, z in ((-14.6, SECOND + .5), (-11.6, SECOND + .5), (-11.2, FIRST + 1.1)):
+        fit(SW, x, y0, z, (0, 1), 1.1, 1.5)
     for x in (-21.5, -17.0, -12.5):
         fit(SW, x, 20.4, SECOND + .7, (0, 1), 1.1, 1.6)
         fit(SW, x, 20.4, REAR + 1.0, (0, 1), 1.0, 1.4)
-    tag(cap(solid('Well', circle(-15.5, 1.9, .9, 40), 0, .9, holes=[circle(-15.5, 1.9, .6, 40)])), 'floors')
+    tag(cap(solid('Well', circle(-14.0, 4.2, .9, 40), 0, .9, holes=[circle(-14.0, 4.2, .6, 40)])), 'floors')
 
     a = box('West arcade', -25.4, -4.0, CURTAIN_Y, FRONT[2], SECOND - .2, WEST_EAVE)      # seven arches R, floor and place M U
     cut(a, [box('i', -24.9, -4.2, CURTAIN_Y + .45, FRONT[2] + .4, SECOND + .02, WEST_EAVE - .4)]
@@ -515,6 +574,8 @@ def west_side():
     for y in (3.0, 7.0, 11.0):
         fit(PD, -28.3, y, 9.9, (-1, 0), 1.2, 2.2)
     steps('West stair', -30.4, -5.6, WEST, 9.9, (0, 1), 2.2, 6.0, 14)
+    for x in (-31.75, -29.3):                                     # sloping side walls, R
+        wedge('West stair wall', [(-5.6, WEST), (.4, WEST), (.4, 10.9), (-5.6, WEST + 1.1)], x, x + .25)
 
 
 def approach():

@@ -42,7 +42,10 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Round tower, octagon, two sea towers, entrance front, arcade and its steps | present building | M in plan | U, heights Z |
 | Walls and doors of the upper floors of the ranges | after the ground floor | I | none found |
 | Winding stairs in the towers | | I; a photograph shows a straight timber stair with a wooden rail inside the castle, place unknown | P |
-| Windows: number and size | present building | R | Z |
+| Windows: number and size | present building | R | Z, P |
+| Hall front: hooded windows and roundels | present building | R | P: [court front](https://commons.wikimedia.org/wiki/File:Elmina_Castle_06.jpg) |
+| Small court: paired arched windows, blind arches, gallery arcade, balcony on arches | present building | plan M, heights R | U; P: [far side](https://commons.wikimedia.org/wiki/File:Castle%2C_Elmina_(P1100200).jpg), [hall side](https://commons.wikimedia.org/wiki/File:Castle%2C_Elmina_(P1100191).jpg), [balcony](https://commons.wikimedia.org/wiki/File:Elmina_Castle_11.jpg), [gallery](https://commons.wikimedia.org/wiki/File:Elmina_Castle_Interior_(3587095787).jpg) |
+| Barrel vaults over ground-floor rooms | present building | one span M, form R, which rooms and height I | U; P: [cell](https://commons.wikimedia.org/wiki/File:Castle%2C_Elmina_(P1100188).jpg), [long room](https://commons.wikimedia.org/wiki/File:Elmina_Castle_25.jpg) |
 | Shutters: two dark louvred leaves on side hinges, opening outward | present building | R | P |
 | Doors: arched, two plank leaves opening inward | | shape R, hinges I; one cell door in a photograph has a single leaf with air holes, opening outward | P |
 | Gate of No Return: line of the passage through the outer wall | | I; the inner door is M | T |
