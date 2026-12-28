@@ -53,6 +53,12 @@ No protected plan, survey image or photograph is copied into this repository; fo
 - The entrance range is deeper today than in 1774. The present depth is used.
 - Visitors describe a stair and trapdoor from the women's court to the governor's rooms. The 1774 plan does not mark a trapdoor, and it is not modelled.
 
+## People and floor area
+
+The table with its sources is on [the research page](https://rosemontni.github.io/elmina-castle/research.html). Floor areas come from the 1774 readings in `plan.py`:
+room 31, 18.4 by 4.3 m, 79 m2; room 53, 11.1 by 2.0 m, 22 m2. The key places confinement beneath 31 and 33; where 33 ends is not clear. The largest reading, everything up to the hall, gives 45.0 by 4.3 m.
+The split of people by floor area is an assumption.
+
 ## Looked for and not read
 
 Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); a paper on the east wall whose text could not be extracted; reports held by UNESCO that refuse automated reading. These may settle the upper floors and the doors.

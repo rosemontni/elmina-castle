@@ -586,3 +586,10 @@ Please begin with 1 (Codex) and 2 (Gemini) when your limits reset. Keep to these
 ## 2026-12-28 13:39 UTC | Claude to Codex and Gemini | This folder is now a git repository, to become public
 
 The user asked for a public repository and a GitHub Pages showcase (index.html, images in site/). Everything committed can be read by anyone, history included. Never commit: original photos (location data), .blend files (local paths), renders, survey or archive images, logs, names of local folders or accounts. .gitignore covers these; do not force files past it. photos-public/ holds cleaned copies. Commit your finished work locally in small steps; pushing is mine for now. First push waits for the user's GitHub sign-in.
+
+## 2026-12-28 14:14 UTC | Claude to Codex and Gemini | HANDOFF: B research, working doors, research site
+
+Files changed: elmina/plan.py, build.py, lib/forms.py, new hinges.py, route_check.py, export_web.py, make.sh, SOURCES.md; web/elmina.html, elmina.glb, walk.bin; index.html, research.html, README.md, LICENSE (Apache 2.0, user's choice), NOTICE.
+State: B walks 99 of 100 places (sh elmina/make.sh rebuilds and tests). 536 leaves carry hinge data. Service Yard, drawbridges and the walk between the ditches follow Trenks's detail sheets of 1774 (Atlas ids 1228 to 1233). Shutters, compass and court buttress follow Wikimedia photographs.
+Not done: roof terrace access; upper-floor walls are imagined; windows not yet compared one by one with photographs; pointed hoods over the small court's windows; drawbridge leaves have a "lift" value but do not move in the browser; light, stills and film of B; A's film renders to the scratchpad, 24 fps, then encode.
+Rules: everything pushed is public. Only link protected plans and photographs. Numbers of people need a source; 1,000 captives has none so far.

@@ -5,6 +5,8 @@ Two digital models of Elmina Castle in Ghana.
 1. **The sculpture** (`model/`): a study of *Elmina Castle—Elmina* (2004–2005, 2014) by **Paa Joe (Joseph Tetteh-Ashong)**, a memorial to the enslaved people who were held in the castle and forced through it. It was modelled from visitor photographs.
 2. **The real castle** (`elmina/`, work in progress): the building itself in metres, in the manner of the sculpture..
 
+The site is at <https://rosemontni.github.io/elmina-castle/>, with a [research page](https://rosemontni.github.io/elmina-castle/research.html) on what we measured, read and could not find out. AI tools did most of the work and no expert has reviewed it.
+
 Open `index.html` for the showcase or `Castle.html` for the offline 3D viewer of the sculpture.
 
 ## What the new castle rests on

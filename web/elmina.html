@@ -37,6 +37,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <button id="walk" aria-pressed="false">Walk inside</button>
 <select id="place" aria-label="Go to a place"></select>
 <button id="all">Open all shutters</button>
+<button id="people" aria-pressed="false">Show people at life size</button>
 <p id="hint" role="status">Loading the castle…</p>
 </div>
 <script type="module">
@@ -47,7 +48,7 @@ const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
   'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 6, -1, 0], 'Small court': [-10, 8, 0, -1, 0],
-  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
+  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [22.6, 25, 0, 1, 0], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
 const v = (x, y, z) => new T.Vector3(x * K, z * K, -y * K);
 const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -174,10 +175,39 @@ new GLTFLoader().load('elmina.glb', async g => {
   $('orbit').onclick = () => { setMode(false); cam.position.set(-4, 7.5, 13); orbit.target.copy(v(8, 4, 3)); };
   let open = false;
   $('all').onclick = () => { open = !open; leaves.filter(l => !l.door).forEach(l => swing(l, open)); $('all').textContent = open ? 'Close all shutters' : 'Open all shutters'; };
+  $('people').onclick = () => showPeople(!crowd || !crowd.visible);
   setMode(false);
+  if (location.hash === '#people') showPeople(true);
   window.castle = { leaves, cells, go, route, nearest, get me() { return me; }, cam };
   if (location.hash === '#walk') go('Outside the entrance');
 }, undefined, () => hint('The castle could not be loaded. Reload the page to try again.'));
+
+let crowd = null;
+function showPeople(on) {                                          // 390 plain figures: this room's share if 500 were held in the two rooms of 1774
+  if (!crowd) {
+    const pts = [[0, 0], [.13, 0], [.14, .5], [.16, .8], [.2, 1.0], [.215, 1.25], [.205, 1.36], [.15, 1.43], [.07, 1.47], [.058, 1.52], ...Array.from({ length: 11 }, (_, i) => { const t = -.95 + i * .2521; return [.092 * Math.cos(t), 1.665 + .135 * Math.sin(t)]; })];
+    const body = new T.LatheGeometry(pts.map(p => new T.Vector2(p[0] * K, p[1] * K * .92)), 24);
+    body.scale(1, 1, .72);
+    crowd = new T.InstancedMesh(body, new T.MeshStandardMaterial({ color: 0x8f8a82, roughness: .95 }), 390);
+    crowd.castShadow = crowd.receiveShadow = true;
+    const x0 = 22.0, x1 = 40.0, y0 = 23.0, y1 = 26.9, nx = 39, m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0);
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 390; i++) {
+      const a = i % nx, b = Math.floor(i / nx), h = .88 + rnd() * .16;
+      const p = v(x0 + (a + .5 + (rnd() - .5) * .25) * (x1 - x0) / nx, y0 + (b + .5 + (rnd() - .5) * .25) * (y1 - y0) / 10, .02);
+      m.compose(p, q.setFromAxisAngle(up, rnd() * 6.283), new T.Vector3(1, h, 1));
+      crowd.setMatrixAt(i, m);
+    }
+    crowd.frustumCulled = false;
+    scene.add(crowd);
+  }
+  crowd.visible = on;
+  dirty = true;
+  $('people').setAttribute('aria-pressed', on);
+  $('people').textContent = on ? 'Hide the people' : 'Show people at life size';
+  if (on) { go('Beneath the soldiers’ quarters'); hint('A Dutch history magazine says 500 people could be held here at times. Shared by floor area between the two rooms the 1774 plan names, about 390 would have stood in this one.'); }
+}
 
 const ray = new T.Raycaster(), keys = new Set();
 let down = null;

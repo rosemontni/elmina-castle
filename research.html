@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research: Elmina Castle, after Paa Joe</title>
+<meta name="description" content="What we measured, read and could not find out about Elmina Castle and Paa Joe's sculpture of it, with sources.">
+<style>
+:root{--lime:#f1f0ec;--ink:#15172a;--ox:#7a1f1c;--soft:#55586a;--line:#c9c8c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lime);color:var(--ink);font:1.08rem/1.6 Palatino,"Palatino Linotype","Book Antiqua",serif}
+a{color:var(--ox);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.wrap{max-width:70rem;margin:auto;padding:0 1.25rem}
+header{padding:2rem 0 1rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:1.4rem 0 1rem;font-weight:500;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.18;margin:0 0 .8rem;font-weight:500;text-wrap:balance}
+h3{font-size:1.12rem;margin:1.6rem 0 .3rem}
+p,li{max-width:42rem}
+p{margin:0 0 1rem}
+section{padding:2.6rem 0}
+section .wrap{border-top:1px solid var(--line);padding-top:2.6rem}
+.note{border:1px solid var(--line);padding:1rem 1.2rem;max-width:44rem;background:#fbfaf7}
+.scroll{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;min-width:38rem;font-size:1rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.num{white-space:nowrap}
+svg{display:block;width:100%;height:auto}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 .6rem}
+.controls label{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+input[type=range]{width:min(22rem,70vw);accent-color:var(--ox)}
+output{font-weight:600}
+.open{display:inline-block;background:var(--ox);color:#fff;padding:.7rem 1.2rem;text-decoration:none;margin:.6rem 0}
+.open:hover{background:#5c1513}
+#say{min-height:3.4em}
+footer{padding:2rem 0 4rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="index.html">Elmina Castle, after Paa Joe</a>
+<h1>What we measured, what we read, and what we could not find out</h1>
+<p>People were held captive in Elmina Castle and forced from it onto ships. This page shares our study of the building and of Paa Joe's sculpture of it, with the source for each claim, so that others can check, correct and use it.</p>
+<p class="note">AI tools did most of this work, directed by one person. No historian, archaeologist or architect has reviewed it. Please check the sources before you rely on a number, and <a href="https://github.com/rosemontni/elmina-castle/issues">tell us about errors</a>.</p>
+</div></header>
+<main>
+<section><div class="wrap">
+<h2>How many people lived here, and how many were held here?</h2>
+<p>Popular accounts often give 1,000 captives at a time. We found no record behind that number. These are the figures we did find.</p>
+<div class="scroll"><table>
+<tr><th>When</th><th>Who</th><th>How many</th><th>Where the figure comes from</th></tr>
+<tr><td>1482 to 1484</td><td>Men under the first Portuguese governor</td><td class="num">about 60</td><td><a href="https://fortalezas.no.comunidades.net/sao-jorge-da-mina">A Portuguese site on fortresses</a>; original not seen</td></tr>
+<tr><td>1500s</td><td>Portuguese residents, a limit set by the Crown</td><td class="num">50 to 60</td><td><a href="https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina">J. L. Ferreira, Encyclopaedia of Portuguese Expansion</a>, 2009</td></tr>
+<tr><td>1645</td><td>Europeans under Dutch rule, 69 of them the garrison</td><td class="num">85</td><td rowspan="2"><a href="https://manuherbstein.com/menu5/elmina.htm">Reading notes published by Manu Herbstein</a>; the original book not checked</td></tr>
+<tr><td>1645</td><td>Enslaved people who worked for the castle</td><td class="num">184</td></tr>
+<tr><td>1682</td><td>White soldiers, with perhaps as many Black soldiers. The castle had room for a garrison of 200</td><td class="num">100 to 200</td><td>The same notes, from a description of the time</td></tr>
+<tr><td>1700s, at busy times</td><td>Captives held for the ships</td><td class="num">up to 500</td><td><a href="https://www.historischnieuwsblad.nl/slavenhandel-een-marginale-business/">Historisch Nieuwsblad</a>, which says the number is hard to establish</td></tr>
+<tr><td>Not dated</td><td>Captives, 600 men and 400 women</td><td class="num">1,000</td><td>Travel pages only; no record found</td></tr>
+</table></div>
+<p>So a garrison of 200 belongs to the Dutch castle of the 1680s, not to the Portuguese one. The change was also not a clean one from warehouse to prison. Ferreira writes that the Portuguese fortress itself became an important centre of the slave trade in the 1500s. We have no reliable floor plan of the Portuguese castle, so we do not draw it.</p>
+
+<h3>The rooms at true scale</h3>
+<p>The plan of 1774 names two places of confinement: one beneath the soldiers' and the chief bookkeeper's quarters, and one for women near the small court. We measured both on the plan. Each mark is one standing person, 45 by 30 centimetres.</p>
+<div class="controls">
+<label for="n">People held <input type="range" id="n" min="50" max="1000" step="10" value="500"> <output id="nout" for="n">500</output></label>
+<label><input type="checkbox" id="big"> Count the whole range as one space</label>
+</div>
+<p id="say" role="status"></p>
+<div class="scroll"><svg id="plan" viewBox="-0.6 -1.6 46.6 9.8" role="img" aria-labelledby="ptitle" style="min-width:44rem"><title id="ptitle">Two rooms drawn to scale with one mark for each person</title></svg></div>
+<p>The key does not say where the space beneath the bookkeeper's quarters ends. The smaller reading is the room under the soldiers alone. The larger one adds everything up to the hall, which is surely too much, because the plan also shows stores there. We share people between the rooms by floor area. That is our assumption, and other rooms may have been used at busy times.</p>
+<a class="open" href="web/elmina.html#people">Stand in this room with 390 people</a>
+<p>In 1774 the soldiers had their quarters directly above it. The figures in the 3D room are plain and all alike on purpose. They show space, not persons.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>What the 1774 surveys show</h2>
+<p>J. F. Trenks drew the castle in 1774 on one main plan and several detail sheets. We laid them over today's outline from OpenStreetMap. The main plan's scale agrees to about 1 percent, and the sheet of the Service Yard to about two metres.</p>
+<ul>
+<li>A compass of stones was laid in the Service Yard. It is on the sheet of 1774, and <a href="https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg">a photograph of 2025</a> shows one there still.</li>
+<li>Both ditches were crossed by drawbridges. Between the ditches a walk led to a small yard in the south.</li>
+<li>The yard held stores, a smithy, a cooper's shop, a kitchen, a well, a cistern stair and a stone pillar with a wooden dovecote.</li>
+<li>The sea wall was widened in 1782 and 1783, so the outline from the sea is later than the plan of 1774.</li>
+</ul>
+<p>Leonardo de Ferrari's plans of 1655 also show upper floors. They draw an even, symmetrical fortress that fits neither Trenks nor the building today, so we did not use them.</p>
+<p><a href="https://github.com/rosemontni/elmina-castle/blob/main/elmina/SOURCES.md">Every part of the model with its source and how sure we are</a></p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Can you walk it?</h2>
+<p>We test the model by walking it from the entrance: a person 1.75 metres tall, steps up to 60 centimetres, doors open. The test now reaches 99 of 100 chosen places. The first version reached 45 of 91. Many walls and stairs on the upper floors are our own guesses, so this shows that the model holds together, not that the real routes ran this way.</p>
+<p><a href="web/elmina.html">Walk through the castle</a> or read the <a href="https://github.com/rosemontni/elmina-castle/blob/main/elmina/route_check.py">test itself</a>.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>The sculpture and the castle</h2>
+<p>Paa Joe (Joseph Tetteh-Ashong) made <cite>Elmina Castle—Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)</cite> in 2004 and 2005 from wood, enamel and nails. It is an artwork and a memorial, and nothing here is a list of its mistakes.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Sculpture</th><th>Castle</th></tr>
+<tr><td>Courtyard</td><td>Double stair, raised stage and balcony on the short side</td><td>The same group, still there today</td></tr>
+<tr><td>Ground</td><td>Painted stones in yellow, pink and maroon</td><td>Grey stone paving</td></tr>
+<tr><td>Ditches</td><td>One black band around the base</td><td>Two ditches on the land side</td></tr>
+<tr><td>Words</td><td>Title, dates and "The Gate of No Return" lettered on the walls</td><td>A narrow, plain opening. The name is probably modern, says <a href="https://silverandsails.com/ports/elmina">one history site</a></td></tr>
+</table></div>
+<h3>How close our model of the sculpture is</h3>
+<p>We worked out the camera position of 11 photographs and compared the model with each. We checked 934 regions of these views. In 168 the model was more than 6 pixels off, in images 1,200 pixels wide, and 253 had too little detail to judge. Undersides, backs and dark interiors are estimates. The <a href="https://github.com/rosemontni/elmina-castle/blob/main/model/audit/findings.md">review</a> and the <a href="https://github.com/rosemontni/elmina-castle/blob/main/model/audit/estimated.md">list of estimated parts</a> are public.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>What we could not find out</h2>
+<ul>
+<li>How many people were held at one time, from the Dutch company's own records.</li>
+<li>How the upper floors were divided, apart from the "new building" in the Service Yard.</li>
+<li>The exact line of the passage from the inner door to the Gate of No Return.</li>
+<li>Whether the stair and trapdoor that guides describe, from the women's court to the governor's rooms, is old. The plan of 1774 marks no trapdoor, and we do not model one.</li>
+</ul>
+<p>Two books are likely to help, and we have not been able to read them: A. W. Lawrence, <cite>Trade Castles and Forts of West Africa</cite> (1963), and Christopher DeCorse, <cite>An Archaeology of Elmina</cite> (2001). So are the records of the Dutch West India Company in the Nationaal Archief.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Use it</h2>
+<p>The <a href="https://github.com/rosemontni/elmina-castle">repository</a> holds the measurements, the scripts that build both models and the tests. Our own work is under the <a href="LICENSE">Apache License 2.0</a>. This does not cover Paa Joe's design, or the surveys, plans, photographs and map data of others. See the <a href="NOTICE">notice</a>.</p>
+<p>The survey of the castle as it stands is the work of the <a href="https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html">Zamani Project</a>. The plans are kept by the Nationaal Archief and shown in the <a href="https://www.atlasofmutualheritage.nl/en/id/1227">Atlas of Mutual Heritage</a>. Outline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="index.html">Back to the two models</a></div></footer>
+<script>
+const $ = id => document.getElementById(id), svg = $('plan'), NS = 'http://www.w3.org/2000/svg';
+const ROOMS = { small: [[18.4, 4.3]], big: [[45.0, 4.3]] }, WOMEN = [11.1, 2.0];
+const add = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; svg.append(e); return e; };
+function fill(x, y, w, h, n) {
+  const cols = Math.max(1, Math.ceil(Math.sqrt(n * w / h * .3 / .3))), rows = Math.ceil(n / cols);
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const cx = x + (i % cols + .5) * w / cols, cy = y + (Math.floor(i / cols) + .5) * h / rows;
+    d += `M${(cx - .225).toFixed(2)} ${cy.toFixed(2)}a.225 .15 0 1 0 .45 0a.225 .15 0 1 0 -.45 0`;
+  }
+  add('path', { d, fill: '#15172a', 'fill-opacity': .72 });
+}
+function draw() {
+  const n = +$('n').value, [w, h] = ROOMS[$('big').checked ? 'big' : 'small'][0], a = w * h, b = WOMEN[0] * WOMEN[1], m = Math.round(n * a / (a + b));
+  svg.querySelectorAll(':not(title)').forEach(e => e.remove());
+  for (const [x, y, W, H, k, t] of [[0, 0, w, h, m, 'Beneath the soldiers’ quarters'], [0, 6, ...WOMEN, n - m, 'Women’s room']]) {
+    add('rect', { x: x - .15, y: y - .15, width: W + .3, height: H + .3, fill: '#fff', stroke: '#7a1f1c', 'stroke-width': .3 });
+    add('text', { x: x - .3, y: y - .55, 'font-size': .85, fill: '#15172a', 'font-family': 'Palatino, serif' }, `${t}, ${W} × ${H.toFixed(1)} m`);
+    fill(x, y, W, H, k);
+  }
+  add('path', { d: 'M14 7.6h5m-5 -.2v.4m5 -.4v.4', stroke: '#15172a', 'stroke-width': .07, fill: 'none' });
+  add('text', { x: 14, y: 7.2, 'font-size': .75, fill: '#15172a', 'font-family': 'Palatino, serif' }, '5 metres');
+  const each = (a + b) / n;
+  $('nout').textContent = n.toLocaleString('en');
+  $('say').textContent = `${n.toLocaleString('en')} people in ${Math.round(a + b)} square metres: ${each.toFixed(2)} square metres each. ` +
+    (each < .15 ? 'Marks overlap here. This many people could hardly fit, even standing.' : each < .3 ? 'There is room to stand pressed together, but not for all to sit or lie down.' : each < .8 ? 'There is room to sit, but not for all to lie down.' : 'There is just room for everyone to lie down.');
+}
+$('n').oninput = $('big').onchange = draw;
+draw();
+</script>
+</body>
+</html>
