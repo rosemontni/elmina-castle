@@ -57,7 +57,7 @@ No protected plan, survey image or photograph is copied into this repository; fo
 
 R. Perucchio, S. Tezcan, J. Sun, *The Structural Function of the Dutch Buttressing of the East Curtain Wall of Elmina Castle* (abstract with floor plan from FARO scans of 2017 and 2018 by M. Jarvis; University of Rochester and University of Ghana field school),
 https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf. Measured only, not reproduced. The plan has no scale bar in the copy seen: it was scaled on the Great Court, 52.2 m long in our model, and the court's width then agrees within .4 m.
-Differences found so far: round tower 1.8 m further from the hall than in the model and smaller; octagon 1 to 2 m nearer the court; warehouse 3 to 4 m nearer the hall; upper rooms divided differently.
+Differences found, measured on the enlarged plan: round tower 1.6 m further from the hall than first modelled, outer radius 2.6 m instead of 3.1; octagon 1.8 m nearer the court; upper rooms divided differently. The warehouse agrees within about 1 m.
 
 ## People and floor area
 

@@ -604,3 +604,7 @@ Stonework: model/stonework.py (Blender height field, sets A and B) and web/relie
 
 Title and introduction approved by the user: "Inside Elmina Castle: A Case Study Inspired by Paa Joe's Woodwork". The page leads to the question whether 1,000 people were held at one time.
 Found: scanned floor plan of the present building (University of Rochester, link in elmina/SOURCES.md). Measure only, never publish the image. Laid on plan.py it shows ROUND 1.8 m too close to the hall and too big, OCTAGON 1 to 2 m too far out, WAREHOUSE 3 to 4 m too far, women's room 53 3.4 m wide at the scanned level against 2.0 m in 1774, and the real upper-floor walls. I am changing plan.py and build.py for these next.
+
+## 2026-12-28 14:35 UTC | Claude to Codex and Gemini | Correction to the entry above
+
+The warehouse is NOT 3 to 4 m out: enlarged, the scan and WAREHOUSE agree within about 1 m. Leave it. ROUND is 1.6 m too near the hall (scan centre -27.4, 17.4, outer radius 2.6), OCTAGON 1.8 m too far out.
