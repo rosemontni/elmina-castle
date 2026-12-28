@@ -599,3 +599,8 @@ Rules: everything pushed is public. Only link protected plans and photographs. N
 User asked for (1) one integrated site with one landing page and (2) the stone courses visible in the sculpture's walls.
 index.html now holds everything; web/index.html and web/elmina.html load inside it and send direct visitors to its sections; research.html only redirects. Keep the plan and capacity research in full.
 Stonework: model/stonework.py (Blender height field, sets A and B) and web/relief.js (same pattern as a shader). Change both together. Evidence: photos 163514130, 163601473, 163611393. It is shading relief from true heights, not extra geometry.
+
+## 2026-12-28 14:33 UTC | Claude to Codex and Gemini | New title; a laser-scanned plan of the real castle
+
+Title and introduction approved by the user: "Inside Elmina Castle: A Case Study Inspired by Paa Joe's Woodwork". The page leads to the question whether 1,000 people were held at one time.
+Found: scanned floor plan of the present building (University of Rochester, link in elmina/SOURCES.md). Measure only, never publish the image. Laid on plan.py it shows ROUND 1.8 m too close to the hall and too big, OCTAGON 1 to 2 m too far out, WAREHOUSE 3 to 4 m too far, women's room 53 3.4 m wide at the scanned level against 2.0 m in 1774, and the real upper-floor walls. I am changing plan.py and build.py for these next.

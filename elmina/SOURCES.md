@@ -53,10 +53,16 @@ No protected plan, survey image or photograph is copied into this repository; fo
 - The entrance range is deeper today than in 1774. The present depth is used.
 - Visitors describe a stair and trapdoor from the women's court to the governor's rooms. The 1774 plan does not mark a trapdoor, and it is not modelled.
 
+## Laser scan of the present building
+
+R. Perucchio, S. Tezcan, J. Sun, *The Structural Function of the Dutch Buttressing of the East Curtain Wall of Elmina Castle* (abstract with floor plan from FARO scans of 2017 and 2018 by M. Jarvis; University of Rochester and University of Ghana field school),
+https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf. Measured only, not reproduced. The plan has no scale bar in the copy seen: it was scaled on the Great Court, 52.2 m long in our model, and the court's width then agrees within .4 m.
+Differences found so far: round tower 1.8 m further from the hall than in the model and smaller; octagon 1 to 2 m nearer the court; warehouse 3 to 4 m nearer the hall; upper rooms divided differently.
+
 ## People and floor area
 
 The table with its sources is on [the site](https://rosemontni.github.io/elmina-castle/#people). Floor areas come from the 1774 readings in `plan.py`:
-room 31, 18.4 by 4.3 m, 79 m2; room 53, 11.1 by 2.0 m, 22 m2. The key places confinement beneath 31 and 33; where 33 ends is not clear. The largest reading, everything up to the hall, gives 45.0 by 4.3 m.
+room 31, 18.4 by 4.3 m, 79 m2; room 53, 11.1 by 2.0 m, 22 m2. In the Rochester scan room 53 is about 3.4 m wide (38 m2), probably at the floor above. The key places confinement beneath 31 and 33; where 33 ends is not clear. The largest reading, everything up to the hall, gives 45.0 by 4.3 m.
 The split of people by floor area is an assumption.
 
 ## Looked for and not read
