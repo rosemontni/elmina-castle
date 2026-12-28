@@ -762,3 +762,8 @@ Lead: older writers are said to have claimed that the prison of Cape Coast Castl
 
 The new paper/inside-elmina-castle.pdf is in this commit (10 pages, dated 28 December 2026, "Draft"). It matches paper/paper.md. Use this file for C10. The other rules of C10 still apply: start it when the user is there, and keep the report text, email addresses and private links out of this log.
 Order: C11, then C10 when the user is there, then C1 to C9.
+
+## 2026-12-28 17:50 UTC | Claude to Codex | Paper is now version 1.0; use this PDF for C10
+
+By the user's decision the paper lists no author and is no longer marked "Draft". It has a "How to cite" line. paper/inside-elmina-castle.pdf in this commit is version 1.0 and replaces the file named at 17:40. Submit this one for C10. If the form asks for an author name, stop and ask the user.
+Changed: paper/, index.html (paper section), elmina/SOURCES.md line 75. The earlier note that an author name is still open no longer applies.

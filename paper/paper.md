@@ -88,7 +88,7 @@ We searched online reference works, academic papers, news reports and travel pag
 
 ### 3.1 A place for 300, often packed with 400
 
-The best evidence comes from Postma (1990, p. 238). He writes that the “slave hole or dungeon” could “accommodate 300 slaves, although as many as 400 were often packed into it”. His note cites the company’s records, including minutes of January 1737. The passage begins on the page before. We read it as a description of Elmina because Delepeleire (2004) cites it for Elmina.
+The best evidence comes from Postma (1990, p. 238). He writes that the “slave hole or dungeon” could “accommodate 300 slaves, although as many as 400 were often packed into it”. His note cites the company’s records, including minutes of January 1737. We read this as a description of Elmina, as Delepeleire (2004) does.
 
 [Delepeleire](https://www.ethesis.net/wic/wic_deel_4.htm) studied the castle’s journal and letters for one year, 1715. The slave overseer was expected to record how many people were in the cells, but his records are lost. From the arrivals of the first nine months, Delepeleire estimates a peak of “more than 300 or 400” people. The same thesis records the ships that left, so the two can be set side by side.
 
@@ -193,7 +193,7 @@ Water was also limited. In 1715 the castle [rarely had enough in store](https://
 
 ### 4.4 Limits
 
-The written evidence, the plan and the scan come from different years, and the rooms may have changed between them. Postma’s “slave hole” may not be the same space as our two rooms. We read one page of his book, and we worked from published studies, not from the company’s archives. AI tools read the Dutch key of the plan. No historian, archaeologist or architect has reviewed the work.
+The written evidence, the plan and the scan come from different years, and the rooms may have changed between them. Postma’s “slave hole” may not be the same space as our two rooms. We worked from published studies, not from the company’s archives. AI tools read the Dutch key of the plan. No historian, archaeologist or architect has reviewed the work.
 
 ### 4.5 Next steps
 
@@ -206,6 +206,8 @@ This study tests the claim of 1,000 captives against the floor of Elmina Castle,
 A lower number gives no comfort. For 400 people it means less than 0.3 m² of floor each in the small readings, in rooms where people were locked in and could not choose to leave. Behind every number in this paper are people whose names we do not know. Paa Joe’s sculpture remembers them. We hope that careful measurement can serve the same purpose.
 
 ## Data and credits
+
+**How to cite.** *Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork*. Version 1.0, 28 December 2026. https://rosemontni.github.io/elmina-castle/
 
 The models, measurements and scripts are in the [project repository](https://github.com/rosemontni/elmina-castle) and can be explored on the [project site](https://rosemontni.github.io/elmina-castle/). It is an independent study and is not endorsed by Paa Joe or the museum.
 

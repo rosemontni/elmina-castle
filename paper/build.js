@@ -5,6 +5,7 @@ const PICTURES = {  // current renders on the site stand in for the files named 
   'figure-3-rooms.svg': ['paper/figure-3-rooms.svg', 720, 300], 'figure-4-space-per-person.svg': ['paper/figure-4-space-per-person.svg', 760, 420] };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = s => esc(s).replace(/\[((?:[^\[\]])+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/(^|\s)(https:\/\/[^\s<]+)/g, '$1<a href="$2">$2</a>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
 const slug = s => 'paper-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const blocks = fs.readFileSync('paper/paper.md', 'utf8').replace(/\r\n/g, '\n').trim().split(/\n{2,}/);
@@ -31,7 +32,7 @@ const size = Math.round(fs.statSync('paper/inside-elmina-castle.pdf').size / 102
 const html = `<!-- paper: start -->
 <section id="paper"><div class="wrap">
 <div class="sheet"><div><h2>The paper</h2>
-<p>Draft, 28 December 2026</p></div>
+<p>Version 1.0, 28 December 2026</p></div>
 <a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>${size} KB</span></a></div>
 <p class="parts">${parts.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join(' ')}</p>
 <div class="text">
