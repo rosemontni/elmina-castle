@@ -31,4 +31,8 @@ Needs Blender 5.3.
 - Viewer: three.js, MIT.
 - Made by rosemontni with Claude, Codex and Antigravity.
 
-`photos-public/` holds resized photographs without location data. Photographs with visitors in view were left out. No license has been chosen for this repository.
+`photos-public/` holds resized photographs without location data. Photographs with visitors in view were left out. 
+
+## License
+
+Our own work (code, research and models) is under the [Apache License 2.0](LICENSE). The license does not cover Paa Joe's design, or the survey material, plans, photographs and map data of others; see [NOTICE](NOTICE).

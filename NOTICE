@@ -1,0 +1,11 @@
+Elmina Castle, after Paa Joe
+Copyright 2026 the project's authors (github.com/rosemontni/elmina-castle)
+
+The Apache License 2.0 covers this project's own work: code, measurements, text and the modelling itself.
+
+It does not cover the work of others:
+- The design of the sculpture "Elmina Castle—Elmina" by Paa Joe (Joseph Tetteh-Ashong). Rights in the artwork stay with
+  the artist. This includes its likeness in photos-public/, site/, web/castle.glb and Castle.html.
+- Survey images, plans and photographs of other people that are cited or linked. They are not copied here.
+- OpenStreetMap data behind the castle's outline: (c) OpenStreetMap contributors, ODbL 1.0.
+- three.js in web/ and inside Castle.html: MIT License, (c) three.js authors.
