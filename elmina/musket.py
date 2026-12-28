@@ -1,6 +1,8 @@
 """Dutch flintlock musket with bayonet for the guards of the film (owner: Claude). Metres, muzzle towards +x, lock on the -y side.
 Total length 61 1/4 in, barrel 44 in, calibre .81: "Dutch" musket about 1730-1740, https://emuseum.history.org/objects/21559/dutch-musket
-The shape of stock and lock is drawn from common pieces of the time; bayonet length (43 cm) and wear are estimated.
+Flat bayonet after Colonial Williamsburg 2004-6, Low Countries c.1740-60,
+https://emuseum.colonialwilliamsburg.org/objects/70011/dutch-flatbladed-bayonet
+Separate comparators. Fit, blade thickness, taper, wear and issue at Elmina are inferred.
   blender -b --factory-startup --python-exit-code 1 -P elmina/musket.py -- OUT.png     renders a test picture"""
 import math
 import sys
@@ -164,11 +166,21 @@ def musket(bayonet=True):
     add(wire('Trigger', [(B - .058, 0, -.040), (B - .056, 0, -.054), (B - .064, 0, -.066)], .0024, steel, 1.5))
     if bayonet:
         e, d = LENGTH, .036
-        add(loft('Socket', [(e - .078, 0, .0158, .0158), (e - .072, 0, .0165, .0165), (e - .004, 0, .0160, .0160), (e, 0, .0168, .0168), (e + .002, 0, .0125, .0125)], steel, 32, 2))
-        add(wire('Elbow', [(e - .010, -.014, 0), (e - .006, -.026, 0), (e + .010, -d, 0), (e + .035, -d, 0)], .0062, steel))
-        blade = [(e + .02 + .43 * u, w) for u, w in ((0, .008), (.06, .0145), (.5, .0125), (.9, .0075), (1, .0008))]
-        v = [p for x, w in blade for p in ((x, -d + w * .35, w), (x, -d + w * .35, -w), (x, -d - w * .55, 0))]
-        add(mesh('Blade', v, [(0, 1, 2)] + [(3 * k + a, 3 * k + 3 + a, 3 * k + 3 + (a + 1) % 3, 3 * k + (a + 1) % 3) for k in range(4) for a in range(3)] + [(12, 14, 13)], steel, 0, .0006))
+        rear = e - 2.875 * INCH
+        tip = rear + 15.875 * INCH
+        root = tip - 11.875 * INCH
+        add(loft('Socket', [(rear, 0, .0158, .0158), (rear + .006, 0, .0165, .0165), (e - .004, 0, .0160, .0160), (e, 0, .0168, .0168)], steel, 32, 2))
+        add(wire('Elbow', [(e - .010, -.014, 0), (e - .006, -.026, 0), (e + .010, -d, 0), (root + .006, -d, 0)], .0062, steel))
+        blade = [(root + (tip-root)*u, 1.1875*INCH*.5*scale)
+                 for u, scale in ((0, .54), (.06, 1), (.5, .81), (.9, .46), (1, .04))]
+        section = [(0, 1), (.18, .55), (.18, -.55), (0, -1), (-.18, -.55), (-.18, .55)]
+        v = [(x, -d + w*y, w*z) for x,w in blade for y,z in section]
+        faces = [tuple(range(6)), tuple(range(len(v)-6, len(v)))]
+        for i in range(0, len(v)-6, 6):
+            for j in range(6):
+                a, b = i+j, i+(j+1)%6
+                faces.append((a, a+6, b+6, b))
+        add(mesh('Blade', v, faces, steel, 0, .0001))
     return parts
 
 

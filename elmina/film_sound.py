@@ -1,6 +1,8 @@
-"""Sound for the castle film, computed from noise and tones: sea, footsteps, gate, lock (owner: Claude).
+"""Sound for the castle film from five recordings in elmina/sounds: sea, footsteps, lock. The groan of the gate is computed (owner: Claude).
   python elmina/film_sound.py OUT.wav
 Times follow KEYS and SHUT in film.py; the steps follow its walking movement."""
+import os
+import subprocess
 import sys
 import wave
 
@@ -35,33 +37,59 @@ def room(x, seconds, wet):
     return np.array(out)
 
 
-# sea: slow swells of filtered noise, near from above, faint behind walls, fainter once the gate is shut
-sea = []
-for c in range(2):
-    swell = .55 + .28 * np.sin(2 * np.pi * t / 8.7 + c * .5) + .17 * np.sin(2 * np.pi * t / 5.3 + 1 + c * .4)
-    x = band(rng.normal(size=n), 70, 900) * swell + .5 * band(rng.normal(size=n), 700, 3800) * swell ** 3
-    dull = band(x, 50, 240)
-    inside = ramp(26.5, 28, t) * (1 - ramp(29.8, 31.5, t)) * .7 + ramp(46, 49.5, t)
-    level = (1 - .35 * ramp(6, 17, t)) * (1 - .3 * ramp(30, 34, t))
-    sea.append((x * (1 - inside) + dull * inside * (1 - .55 * ramp(58.6, 62.2, t))) * level)
-sea = np.array(sea)
-sea *= .055 / np.sqrt((sea[:, :R * 10] ** 2).mean())
+def tape(name, channels=1):
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds', name + '.mp3')
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', str(channels), '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, channels).T.astype(float)
 
-# steps: one for each low point of the walking movement, stone underfoot, wood on the lifting parts of the two bridges
-walk, wood = np.zeros(n), np.zeros(n)
+
+# sea: recorded waves, near from above, faint behind walls, fainter once the gate is shut
+waves, over = tape('866070', 2), 5 * R                              # 66 s, joined to itself with a slow cross-fade
+fade = ramp(0, over, np.arange(over))
+sea = np.concatenate([waves[:, :-over], waves[:, -over:] * (1 - fade) + waves[:, :over] * fade, waves[:, over:]], 1)[:, :n]
+inside = ramp(26.5, 28, t) * (1 - ramp(29.8, 31.5, t)) * .7 + ramp(46, 49.5, t)
+level = (1 - .35 * ramp(6, 17, t)) * (1 - .3 * ramp(30, 34, t))
+sea = np.array([(x * (1 - inside) + band(x, 50, 260) * inside * (1 - .55 * ramp(58.6, 62.2, t))) * level for x in sea])
+sea *= .036 / np.sqrt((sea[:, :R * 10] ** 2).mean())
+
+
+# steps: whole recorded steps in the order they were walked, one for each low point of the walking movement
+def cut_steps(name, a, b):
+    x = tape(name)[0]
+    h = R // 100
+    db = 20 * np.log10(np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-6)
+    rise, on = np.maximum(0, db[2:] - db[:-2]), []
+    for i in np.argsort(-rise):
+        if rise[i] < 8:
+            break
+        if a < i / 100 < b and all(abs(i - j) > 40 for j in on) and db[i:i + 6].max() > np.percentile(db, 90) - 14:
+            on.append(i)
+    out = []
+    for i, j in zip(sorted(on), sorted(on)[1:]):
+        if not 45 < j - i < 85:
+            continue
+        q = x[max(0, i * h - 480):j * h - 480].copy()
+        q[:240] *= np.linspace(0, 1, 240)
+        q[-1920:] *= np.linspace(1, 0, 1920) ** 2
+        out.append(q / np.abs(q).max())
+    return out
+
+
+stone, planks = cut_steps('409610', 16, 33), cut_steps('253090', 3.5, 10.5)
+print('steps cut: stone', len(stone), 'wood', len(planks))
+walk, wood, indoors, a, b = np.zeros(n), np.zeros(n), np.zeros(n), 0, 0
 for k in range(200):
     at = (k + .75) / 1.75
     if not 16.6 < at < 52.0:
         continue
-    m = int(.22 * R)
-    s = np.arange(m) / R
     onwood = 17.4 < at < 19.8 or 22.9 < at < 24.6
-    hit = band(rng.normal(size=m), 90, 420 if onwood else 1300) * np.exp(-s * (26 if onwood else 42))
-    grit = band(rng.normal(size=m), 1500, 5000) * np.exp(-((s - .05) / .03) ** 2) * .25
-    q = hit / np.abs(hit).max() + grit
-    i = int((at + rng.normal(0, .012)) * R)
-    (wood if onwood else walk)[i:i + m] += q * rng.uniform(.8, 1.05) * .15 * (1 if at < 50 else .7)
-steps = room(walk, .9, .35) + room(wood, .3, .3)
+    q = planks[b % len(planks)] if onwood else stone[a % len(stone)]
+    a, b = a + (not onwood), b + onwood
+    q = q * rng.uniform(.85, 1.05) * (.30 if onwood else .26) * (1 if at < 50 else .7)
+    i = int((at - .01 + rng.normal(0, .010)) * R)
+    under = 26.3 < at < 30 or at > 46                               # the gate passage and the vaulted room ring
+    (wood if onwood else indoors if under else walk)[i:i + len(q)] += q
+steps = room(walk, .5, .10) + room(wood, .3, .12) + room(indoors, 1.3, .45)
 
 # gate: two leaves turning on iron, meeting; then a bolt and the lock
 gate = np.zeros(n)
@@ -71,7 +99,7 @@ pitch = 74 + 16 * np.sin(2 * np.pi * .4 * s) + 5 * np.cumsum(rng.normal(size=m))
 grain = np.clip(np.sin(2 * np.pi * np.cumsum(pitch) / R), .55, 1) - .55
 groan = band(grain * (1 + .6 * rng.normal(size=m)), 130, 900) * np.sin(np.pi * s / 3.5) ** .7
 i = int(58.65 * R)
-gate[i:i + m] += groan / np.abs(groan).max() * .06
+gate[i:i + m] += groan / np.abs(groan).max() * .035
 
 
 def strike(at, tones, decay, noise, level, length=1.2):
@@ -84,14 +112,15 @@ def strike(at, tones, decay, noise, level, length=1.2):
     gate[i:i + m] += level * x / np.abs(x).max()
 
 
-strike(62.12, [(58, 1, 9), (91, .7, 11), (143, .4, 16)], 30, .9, .52)
-i, m = int(63.0 * R), int(.42 * R)
-slide = band(rng.normal(size=m), 500, 2600) * np.hanning(m) * (1 + .5 * np.sin(2 * np.pi * 31 * np.arange(m) / R))
-gate[i:i + m] += slide / np.abs(slide).max() * .10
-strike(63.42, [(412, .8, 26), (1130, .5, 34), (187, 1, 20)], 60, .8, .34)
-strike(64.05, [(1480, .5, 42), (2350, .3, 55), (640, .8, 36)], 90, .8, .20)
-strike(64.24, [(980, .5, 38), (310, 1, 24)], 70, .8, .30)
-gate = room(gate, 1.7, .55)
+strike(62.12, [(58, 1, 9), (91, .7, 11), (143, .4, 16)], 30, .9, .34)     # the weight of the leaves
+door = tape('661641')[0]                                               # a cell door shut, then locked
+for a, b, at, loud in ((1.22, 3.6, 62.03, .50), (8.05, 10.4, 63.40, .42)):
+    q = door[int(a * R):int(b * R)].copy()
+    q[:240] *= np.linspace(0, 1, 240)
+    q[-9600:] *= np.linspace(1, 0, 9600)
+    i = int(at * R)
+    gate[i:i + len(q)] += loud * q / np.abs(q).max()
+gate = room(gate, 1.7, .30)
 
 mix = (sea + steps + gate) * (ramp(0, 2, t) * (1 - ramp(77.5, 83, t)))
 peak = np.abs(mix).max()

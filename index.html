@@ -188,6 +188,13 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 .stage .do button{position:static}
 .stage>video{width:100%;height:100%;display:block;background:var(--dark)}.stage:has(video){aspect-ratio:16/9;height:auto;max-height:84vh}
 @media(max-width:44rem){.do{position:static;padding:.8rem var(--side)}.stage:has(.do){background:none}.dark .stage .do{background:var(--dark)}}
+.film-line{padding:0 var(--side) 1.2em}.film-line p{margin:0;color:#fff;font-size:1.15em}
+.screen{background:var(--dark);margin-bottom:clamp(2.4rem,4vw,4.5rem)}.screen img{width:100%;height:auto;display:block}
+.screen .play{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:#fff}
+.screen .play::before{content:"";border:0;width:clamp(4.5rem,9vw,9rem);aspect-ratio:1;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.6v10.8l9-5.4z' fill='%237d1a16'/%3E%3C/svg%3E") center/62% no-repeat;transition:transform .2s}
+.screen .play span{background:rgba(13,13,15,.82);padding:.45em .9em}
+.screen .play:hover{background:none;color:#fff}.screen .play:hover::before{transform:scale(1.08)}.screen .play:focus-visible{outline:4px solid #fff;outline-offset:-8px}
+@media(prefers-reduced-motion:reduce){.screen .play::before{transition:none}}
 .pairwrap{padding-bottom:clamp(2.4rem,4vw,4.5rem)}
 .pairwrap p{color:#d5d5d9;font-size:.94em;padding:1.1em var(--side) 0;margin:0}
 /* one picture turns into another while the reader scrolls */
@@ -249,7 +256,9 @@ summary::marker{color:var(--ox)}
 <main>
 <section id="sculpture" class="dark" style="padding-top:0">
 <figure class="pairwrap" id="compare"><div class="pair"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-photograph.jpg" alt="Photograph of Paa Joe’s white wooden castle with dark red roofs on a gallery floor, seen from the front right with the courtyard open"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-model.jpg" alt="Our digital model of the same sculpture from the same place"><b>Photograph</b><b>Our model</b><i></i><input type="range" min="0" max="100" value="50" aria-label="Move the line between the photograph and our model" aria-valuetext="Half photograph, half model"></div><p>Paa Joe’s sculpture on the left, and our 3D model from the same camera position on the right. Drag the line.</p></figure>
-<div class="stage" id="sculpture-3d" data-src="web/index.html" data-title="Turn the sculpture in 3D"><img loading="lazy" width="1800" height="1126" src="site/7-from-above.jpg" alt="The whole model of the sculpture seen from above, with its red roofs and painted paving"><div class="do"><button type="button">Turn the sculpture in 3D</button><button type="button" data-film="site/sculpture-film.mp4" data-title="Film of our 3D model of Paa Joe’s sculpture">Play a film of it, 26 seconds</button></div></div>
+<div class="film-line"><p>A short film moves round our model of the sculpture, over its courtyard, and ends at the Gate of No Return. 26 seconds, no sound.</p></div>
+<div class="stage screen" id="sculpture-film"><img loading="lazy" width="1920" height="1080" src="site/sculpture-film.jpg" alt="A frame of the film: the white model from above its courtyard, with red roofs and painted paving"><button type="button" class="play" data-film="site/sculpture-film.mp4" data-title="Film of our 3D model of Paa Joe’s sculpture"><span>Play the film</span></button></div>
+<div class="stage" id="sculpture-3d" data-src="web/index.html" data-title="Turn the sculpture in 3D"><img loading="lazy" width="1800" height="1126" src="site/7-from-above.jpg" alt="The whole model of the sculpture seen from above, with its red roofs and painted paving"><div class="do"><button type="button">Turn the sculpture in 3D</button></div></div>
 </section>
 <section id="castle" style="padding-top:0">
 <div class="turn"><div class="hold"><div class="two"><img loading="lazy" width="1800" height="1126" src="site/3-courtyard.jpg" alt="Courtyard of the sculpture with its double stair, white walls and brightly painted paving"><img loading="lazy" width="1800" height="1126" src="site/castle-stair.jpg" alt="The same courtyard in our model of the real castle, with a stone floor, taller walls and the sea behind"></div>
@@ -272,9 +281,9 @@ summary::marker{color:var(--ox)}
 <p class="lead">To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle could have held. Every figure has the size of a real person, and no two bodies overlap. As many people as possible lie down or sit. Someone stands only when there is no room left to sit.</p></div>
 <div class="steps"><div class="hold"><svg id="walk" role="img" aria-label="The two rooms from above, with the people drawn to scale"></svg><p class="key"><span><i style="background:#b9b7b0"></i>lying</span><span><i style="background:#6c6b70"></i>sitting</span><span><i style="background:#a3211c"></i>standing</span></p><div class="words">
 <div class="step on" data-n="0" data-r="large"><h3>The missing wall</h3><p>The plan does not show where the larger room ended. We tested three lengths: 19, 26 and 46 metres. The dotted lines mark the two shorter ones. We begin with the middle length.</p></div>
-<div class="step" data-n="300" data-r="middle"><h3>300 people</h3><p>The historian Johannes Postma gives this as the capacity of the castle’s “slave hole”. Each person has 0.48 square metres. About a third can lie down while the others sit.</p></div>
-<div class="step" data-n="400" data-r="middle"><h3>400 people</h3><p>Postma writes that as many as 400 were often packed in. Each person has 0.36 square metres. Everyone can still sit, but only 42 can lie down while the others sit. People held for weeks would have had to sleep in turns.</p></div>
-<div class="step" data-n="500" data-r="middle"><h3>500 people</h3><p>Now there is no room for everyone to sit. At any moment, 66 people have to stand. Standing for days harms people severely, so they would have had to take turns. At this length the limit for sitting is about 450 people.</p></div>
+<div class="step" data-n="300" data-r="middle"><h3>300 people</h3><p>The historian Johannes Postma gives this as the capacity of a “slave hole” that we think was in this castle. Each person has 0.48 square metres. About a third can lie down while the others sit.</p></div>
+<div class="step" data-n="400" data-r="middle"><h3>400 people</h3><p>Postma writes that as many as 400 were often packed in. Each person has 0.36 square metres. Everyone can still sit, but in this arrangement only 42 can lie down while the others sit. People held for weeks would have had to sleep in turns.</p></div>
+<div class="step" data-n="500" data-r="middle"><h3>500 people</h3><p>Now there is no room for everyone to sit. In this arrangement, 66 people have to stand at any moment. Standing for days harms people severely, so they would have had to take turns. At this length the limit for sitting is about 450 people.</p></div>
 <div class="step" data-n="1000" data-r="middle"><h3>1,000 people?</h3><p>Each would have 0.14 square metres, a square with sides of 38 centimetres. That is less floor than in any of the overcrowded prisons we compared, so we leave this room empty.</p></div>
 <div class="step" data-n="1000" data-r="large"><h3>1,000 people in the longest room</h3><p>If the room ran on for 46 metres, 1,000 people would have had 0.25 square metres each. Even then, only 613 can sit. The other 387 stand.</p></div></div></div></div>
 <div class="wrap explore" id="explore"><h3 style="margin-top:0">Try other numbers</h3>
@@ -287,7 +296,7 @@ summary::marker{color:var(--ox)}
 <p style="padding-bottom:var(--room);margin:0"><a href="#paper-2-sources-and-method">How the simulation works</a>, and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a>.</p></div>
 </section>
 <section id="inside" class="dark"><div class="wrap tell"><h2>At eye level</h2>
-<p class="lead">The same 400 people, seen from the gate. With the middle room size, 338 of them are in this room and 62 in the women’s room. This is one possible arrangement. Who they were, and where each of them sat, is not recorded.</p></div>
+<p class="lead">The same 400 people, seen from the gate and moved a little to keep it clear. With the middle room size, 338 of them are in this room and 62 in the women’s room. This is one possible arrangement. Who they were, and where each of them sat, is not recorded.</p></div>
 <div class="stage" id="people-3d" data-src="web/elmina.html#people=400" data-title="Walk into this room with 400 people held"><img loading="lazy" width="2600" height="1170" src="site/room.jpg" alt="A long, dark vaulted room with light from two small openings. People sit close together on the floor as far as the end wall"><div class="do"><button type="button">Walk into this room in 3D</button></div></div>
 </section>
 <section id="people" style="padding:0"><div class="finding"><div class="wrap">
