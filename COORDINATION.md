@@ -790,3 +790,7 @@ paper/inside-elmina-castle.pdf in this commit replaces the one named at 18:15. T
 
 The user asked that no text on the site sound machine-written. For anything you write that visitors can read: use plain sentences and descriptive headings, as on a museum label. Avoid "X, not Y" contrasts, slogans as headings, closing lines that repeat the point, groups of three for rhythm, and dramatic phrasing.
 Changed: text in index.html, web/elmina.html and README.md. The menu item "Discoveries" is now "The building". Numbers are the same. New on the page: with 400 people, 0.25 to 0.58 square metres each, from the same two readings of the rooms. The paper gets its own pass, so C10 waits for that PDF.
+
+## 2026-12-28 18:55 UTC | Claude to Codex | Paper in plain wording; C10 can go ahead
+
+paper/inside-elmina-castle.pdf in this commit has the plain wording and replaces the one from 18:25. Use it, or a newer one in the repository, for C10.

@@ -2,9 +2,9 @@
 
 ## Abstract
 
-To our knowledge, this is the first computational study of how many captives Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. We also rebuilt the castle in 3D, and we tested the claim against the floor itself.
+To our knowledge, this is the first computational study of how many captives Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. We also built a 3D model of the castle and compared the claim with the measured floor area.
 
-In the smaller reading of the rooms, 101 to 117 m², 1,000 people would have had 0.10 to 0.12 m² each. That is less than the 0.135 m² we allow for one standing adult. In the largest reading, 231 m², they would have had 0.23 m² each, less than a third of the space that the plan of the slave ship *Brookes* drew for one man. We found no historical record behind the number 1,000. The best written evidence we found, in Postma’s history of the Dutch slave trade (1990), describes a “slave hole” for 300 people, with as many as 400 often packed into it. The claim of 1,000 remains unproven, not disproven. The company’s archives and a survey on site are the next step toward a definitive figure.
+In the smaller reading of the rooms, 101 to 117 m², 1,000 people would have had 0.10 to 0.12 m² each. That is less than the 0.135 m² we allow for one standing adult. In the largest reading, 231 m², they would have had 0.23 m² each, less than a third of the space that the plan of the slave ship *Brookes* allowed for one man. We found no historical record for the figure of 1,000. It remains unproven. The best written evidence we found is in Postma’s history of the Dutch slave trade (1990), which gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. A definitive figure would require work in the company’s archives and a survey on site.
 
 The study began with a sculpture of the castle by the Ghanaian artist Paa Joe.
 
@@ -14,7 +14,7 @@ The study began with a sculpture of the castle by the Ghanaian artist Paa Joe.
 
 Paa Joe (Joseph Tetteh-Ashong, born 1947) is a Ghanaian artist known for figurative coffins. His sculpture *Elmina Castle – Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)* belongs to the [North Carolina Museum of Art](https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/). It is made of wood, enamel and nails, and is about 3.1 m long. The words “The Gate of No Return” are painted in red above its back doors.
 
-The work caught our attention, and we set out to build a faithful 3D model of it. That task led us to the building itself, and then to the people who were held there.
+We began by making a 3D model of the sculpture. We then studied the building and the people who were held there.
 
 ![Digital model of Paa Joe’s sculpture seen from above, with red roofs, white walls and painted paving](sculpture-model.jpg)
 
@@ -26,14 +26,14 @@ The Portuguese built the castle in 1482, first to protect the trade in gold. It 
 
 ### 1.3 The question
 
-While we studied the castle, we kept meeting the same statement: 1,000 enslaved people were held inside it at one time. We asked two questions.
+While studying the castle, we often read that 1,000 enslaved people were held inside it at one time. We asked two questions.
 
 1. Does the number rest on a historical record?
 2. Could the known places of confinement have held that many people?
 
-To our knowledge, no earlier study has set the number of captives against the measured floor of the castle. This paper does so. It brings together a historical plan, a modern scan, the written evidence and a 3D reconstruction that anyone can explore.
+To our knowledge, no earlier study has set the number of captives against the measured floor of the castle. This paper makes that comparison, using a plan of 1774, a modern laser scan and written sources.
 
-We ask because the people held there deserve an accurate account. The harm done to them does not depend on the answer.
+An accurate number matters to the history of the people who were held there.
 
 ## 2. Sources and method
 
@@ -71,7 +71,7 @@ The key does not show where the space under number 33 ends, so we use a small an
 
 ![Three outlines drawn to one scale: the larger room at 18.4 by 4.3 m, its largest reading at 45.0 by 4.3 m, and the women’s room at 11.1 by 2.0 m or 3.4 m](figure-3-rooms.svg)
 
-*Figure 3. The outlines behind our areas, drawn to one scale. The diagram shows sizes, not positions.*
+*Figure 3. The outlines behind our areas, drawn to one scale. The rooms are not shown in their real positions.*
 
 ### 2.4 Space per person
 
@@ -86,11 +86,11 @@ We searched online reference works, academic papers, news reports and travel pag
 
 ## 3. Results
 
-### 3.1 A place for 300, often packed with 400
+### 3.1 Written evidence for the number of captives
 
-The best evidence comes from Postma (1990, p. 238). He writes that the “slave hole or dungeon” could “accommodate 300 slaves, although as many as 400 were often packed into it”. His note cites the company’s records, including minutes of January 1737. We read this as a description of Elmina, as Delepeleire (2004) does.
+The best evidence we found is in Postma (1990, p. 238), who writes that the “slave hole or dungeon” could “accommodate 300 slaves, although as many as 400 were often packed into it”. The note cites the company’s records, including minutes of January 1737. We read this as a description of Elmina, as Delepeleire (2004) does.
 
-[Delepeleire](https://www.ethesis.net/wic/wic_deel_4.htm) studied the castle’s journal and letters for one year, 1715. The slave overseer was expected to record how many people were in the cells, but his records are lost. From the arrivals of the first nine months, Delepeleire estimates a peak of “more than 300 or 400” people. The same thesis records the ships that left, so the two can be set side by side.
+[Delepeleire](https://www.ethesis.net/wic/wic_deel_4.htm) studied the castle’s journal and letters for one year, 1715. The slave overseer was expected to record how many people were in the cells, but his records are lost. From the arrivals of the first nine months, Delepeleire estimates a peak of “more than 300 or 400” people. The same thesis records the ships that left. The table compares these departures with the arrivals.
 
 | 1715 | Arrivals on record | Departures by ship on record |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ The best evidence comes from Postma (1990, p. 238). He writes that the “slave 
 | Within these nine months, dates not given | About 200 from the Ivory Coast | |
 | **Total** | **About 390** | **394** |
 
-About as many people left as arrived. If everyone arrived as early as the record allows and nobody died, the highest point came just before 7 August. The castle then held about 285 people more than on 1 January. The number on 1 January and the purchases at Elmina itself are unknown, so the true peak of 1715 remains open.
+About as many people left as arrived. If everyone arrived as early as the record allows and nobody died, the highest point came just before 7 August. The castle then held about 285 people more than on 1 January. The number on 1 January and the purchases at Elmina itself are unknown, so we cannot give the peak for 1715.
 
 ### 3.2 Where the number 1,000 appears
 
@@ -119,7 +119,7 @@ We found 1,000 in news reports, a travel blog and community websites. One report
 
 Two accounts also describe single rooms. A [Dutch travel guide](https://www.afrika.nl/ghana/reisgids/fort-van-elmina/) gives rooms of 10 by 5 m with 150 people in each, or 0.33 m² per person. A [report from a University of Potsdam field trip](https://www.uni-potsdam.de/en/headlines-and-featured-stories/detail/2023-12-18-auf-nach-ghana-tag-67-auf-elmina-castle-in-die-dunkle-vergangenheit) repeats a figure of 400 men in a room of about 30 m², or 0.08 m² per person. At 45 by 30 cm each, 400 standing adults would need 54 m².
 
-### 3.3 The named rooms are small
+### 3.3 Floor area per person in the named rooms
 
 ![Bar chart of floor area per person at 400, 500 and 1,000 people for three readings of the rooms](figure-4-space-per-person.svg)
 
@@ -136,15 +136,15 @@ The next table shows how many people would fit in each room at different allowan
 | Women’s room, 1774 width | 22 m² | 164 | 132 | 30 |
 | Women’s room, scan width | 38 m² | 280 | 224 | 51 |
 
-The length of the larger room matters most. At 0.135 m² each, 1,000 people need 135 m². The larger room would then have to be about 23 to 26 m long, not 18.4 m. The plan leaves this open.
+At 0.135 m² each, 1,000 people need 135 m². The larger room would then have to be about 23 to 26 m long. In the small reading it is 18.4 m long. The plan does not show its full length.
 
-Postma’s figures fit every reading. In the small readings, 300 people would have had 0.34 to 0.39 m² each, and 400 would have had 0.25 to 0.29 m².
+Postma’s figures are possible in every reading. In the small readings, 300 people would have had 0.34 to 0.39 m² each, and 400 would have had 0.25 to 0.29 m².
 
-The conditions were severe at every number. In every reading, 400 people would have had less space each than the plan of the *Brookes* drew for one man.
+In every reading, 400 people would have had less space each than the plan of the *Brookes* allowed for one man.
 
-### 3.4 The castle also housed its staff
+### 3.4 Residents of the castle
 
-The castle was a workplace and a home for its garrison. The number of residents changed with its owners.
+The castle also housed its garrison and staff. The number of residents changed over time.
 
 | Period | Residents | Number |
 | --- | --- | --- |
@@ -155,7 +155,7 @@ The castle was a workplace and a home for its garrison. The number of residents 
 
 In 1715 the staff was much smaller. The castle and the nearby fort together had 78 men, of whom 29 were soldiers (Delepeleire, 2004). The figures for 1645 and 1682 come from Lawrence (1963), as quoted in [reading notes by Manu Herbstein](https://manuherbstein.com/menu5/elmina.htm).
 
-The 1774 plan puts these lives very close together. The soldiers’ quarters were directly above the larger place of confinement.
+On the 1774 plan, the soldiers’ quarters are directly above the larger place of confinement.
 
 ### 3.5 The model of the castle
 
@@ -167,25 +167,25 @@ We tested the model with a simulated walk from the entrance. The walk reaches 11
 
 We compared the model of the sculpture with the 11 photographs used to build it, divided into 934 regions. In 155 regions the model was more than 6 pixels off, in images 1,200 pixels wide. Another check found too little detail to judge 249 regions. The backs, undersides and dark interiors are estimates.
 
-The sculpture and the building differ in many places. The sculpture is a work of art and a memorial, and it follows its own purpose.
+The sculpture is a work of art and differs from the building in many places. We kept these differences in the model of the sculpture.
 
 ## 4. Discussion
 
 ### 4.1 What the result means
 
-The answer turns on one length. If the larger room was as short as the small reading, 1,000 people would have had less than our standing allowance in the two rooms. If it was a few metres longer, they would have had more.
+The result depends on the length of the larger room. If the larger room was as short as the small reading, 1,000 people would have had less than our standing allowance in the two rooms. If it was a few metres longer, they would have had more.
 
 The footprint of the castle is [over 8,000 m²](https://par.nsf.gov/servlets/purl/10353774), and it had many stores. If some of these also held people, the total could have been higher.
 
 ### 4.2 People also waited on ships
 
-In 1715 the trade at Elmina came in waves. The company bought many people only when a ship was waiting. In November the head of the castle [ordered the other forts to stop buying](https://www.ethesis.net/wic/wic_deel_4.htm), because no other ship was available. He feared that long confinement in the cells would make the captives ill, and he described this as a loss to the company.
+In 1715 the trade at Elmina was irregular. The company bought many people only when a ship was waiting. In November the head of the castle [ordered the other forts to stop buying](https://www.ethesis.net/wic/wic_deel_4.htm), because no other ship was available. He feared that long confinement in the cells would make the captives ill, and he described this as a loss to the company.
 
-Postma (1990, p. 238) reports the same concern from another company director. Captives who waited long were at great risk of dying, and feeding them was costly. He adds that people at Elmina were put to work while they waited, and that some were taken on board before a ship was ready to leave. The waiting could be deadly. In 1705, 95 people died out of a group of about 650 who boarded at Elmina.
+Postma (1990, p. 238) reports the same concern from another company director. Captives who waited long were at great risk of dying, and feeding them was costly. Postma adds that people at Elmina were put to work while they waited, and that some were taken on board before a ship was ready to leave. In 1705, 95 people died out of a group of about 650 who boarded at Elmina.
 
 Captives did not always wait in the castle until a full ship was ready. The Dutch ship *Leusden* lay on the coast from May to November 1737 and took people on board in stages. She left Elmina with about 700. Some had already spent [more than three months in the hold](https://pure.uva.nl/ws/files/1369555/97466_11.pdf). The size of a ship’s load therefore does not tell us how many people the castle held.
 
-Earlier voyages of the same ship show how uneven the supply was. In 1724 she arrived when captives at Elmina were very scarce. In November 1725 she left with 747 people. For the voyage of 1722, [Balai](https://pure.uva.nl/ws/files/1369553/97465_10.pdf) states that no data are known on how many people died while they waited in the castle.
+Earlier voyages of the same ship show that the supply varied. In 1724 she arrived when captives at Elmina were very scarce. In November 1725 she left with 747 people. For the voyage of 1722, [Balai](https://pure.uva.nl/ws/files/1369553/97465_10.pdf) states that no data are known on how many people died while they waited in the castle.
 
 ### 4.3 Water
 
@@ -193,17 +193,17 @@ Water was also limited. In 1715 the castle [rarely had enough in store](https://
 
 ### 4.4 Limits
 
-The written evidence, the plan and the scan come from different years, and the rooms may have changed between them. Postma’s “slave hole” may not be the same space as our two rooms. We worked from published studies, not from the company’s archives. AI tools read the Dutch key of the plan. No historian, archaeologist or architect has reviewed the work.
+The written evidence, the plan and the scan come from different years, and the rooms may have changed between them. Postma’s “slave hole” may not be the same space as our two rooms. We worked from published studies and did not consult the company’s archives. AI tools read the Dutch key of the plan. No historian, archaeologist or architect has reviewed the work.
 
 ### 4.5 Next steps
 
-Four steps would tell us more: a check of the company records that Postma cites, a study of the castle’s journals for the busiest years, an expert reading of the 1774 key, and a direct measurement of the two rooms. Ghanaian historians and the guides at the castle could also help to trace where the number 1,000 came from.
+Further work should include a check of the company records that Postma cites, a study of the castle’s journals for the busiest years, an expert reading of the 1774 key, and a direct measurement of the two rooms. Ghanaian historians and the guides at the castle could also help to trace where the number 1,000 came from.
 
 ## 5. Conclusion
 
-This study tests the claim of 1,000 captives against the floor of Elmina Castle, to our knowledge for the first time. We found no historical record that 1,000 people were held there at one time. The best evidence we found is Postma’s statement that the “slave hole” could take 300 people and that as many as 400 were often packed into it. In the smaller reading of the rooms on the 1774 plan, 1,000 people would have had less floor than one standing adult takes in our measure. In the largest reading they would have had more. The claim remains unproven, not disproven. The method is open, and it can be used again when the archives or a survey on site give better measurements.
+This study compares the claim of 1,000 captives with the measured floor area of Elmina Castle, to our knowledge for the first time. We found no historical record that 1,000 people were held there at one time. Postma gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. In the smaller reading of the rooms on the 1774 plan, 1,000 people would have had less floor than one standing adult takes in our measure. In the largest reading they would have had more. The claim of 1,000 remains unproven. The calculation can be repeated if the archives or a survey on site give better measurements.
 
-A lower number gives no comfort. For 400 people it means less than 0.3 m² of floor each in the small readings, in rooms where people were locked in and could not choose to leave. Behind every number in this paper are people whose names we do not know. Paa Joe’s sculpture remembers them. We hope that careful measurement can serve the same purpose.
+At 400 people, the small readings give less than 0.3 m² of floor for each person. The rooms were locked.
 
 ## Data and credits
 
