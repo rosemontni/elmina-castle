@@ -805,3 +805,7 @@ The simulation replaces the drawing of the two rooms on the page: varied body si
 Ready in renders/sim-wip/ (not in git): sim-page.js adds the section "Simulation of the two rooms" after the opening of index.html, sim-view.js shows the same people in the 3D room of web/elmina.html. Each takes the site folder as its argument; run once on a copy first. test-data.mjs makes stand-in data only, never publish it.
 Next: (1) turn the real results into web/rooms-sim.json: rooms[small|large][men|women] = [length, width]; people[small|large][stand|sit|lie][men|women] = [x, y, turn, width, depth, height] in placing order; (2) replace @@NOTE@@ with one line on method and body sizes; (3) check the numbers against the paper, test at 390 and 1366 px, publish; (4) then release C10.
 Also open: the sculpture film is rendering to a temporary folder; it needs checking and encoding at 24 fps.
+
+## 2026-12-28 20:15 UTC | Claude | Film of the sculpture on the page
+
+Added site/sculpture-film.mp4 (26 s, 24 fps, 1080p, no sound) and its still, shown in the sculpture section of index.html. Checked all 624 frames for jumps. Next: a film of the castle, and the room simulation when its results arrive.

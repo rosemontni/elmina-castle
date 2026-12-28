@@ -73,6 +73,9 @@ header a,.finding a,footer a{text-decoration-color:#a9a9b0}
 @media(min-width:140rem){.pics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:44rem){.pics{grid-template-columns:minmax(0,1fr)}}
 figure{margin:0}
+.film{margin-top:4px}
+.film video{display:block;width:100%;height:auto;max-height:88vh;background:var(--dark)}
+.film figcaption{padding-inline:var(--side)}
 .compare{background:var(--dark);color:#fff;margin-top:clamp(2.5rem,5vw,5rem);padding-bottom:clamp(1.8rem,3vw,3.4rem)}
 .compare h3{margin:0;padding:clamp(2rem,3.6vw,4rem) var(--side) clamp(1.2rem,2vw,2rem)}
 .pair{position:relative;width:min(100%,calc(88vh*2000/1506));margin:0 auto;--at:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
@@ -181,6 +184,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <div class="pair"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-photograph.jpg" alt="Photograph of Paa Joe’s white wooden castle with dark red roofs on a gallery floor, seen from the front right with the courtyard open"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-model.jpg" alt="Our digital model of the same sculpture from the same place"><b>Photograph</b><b>Our model</b><i></i><input type="range" min="0" max="100" value="50" aria-label="Move the line between the photograph and our model" aria-valuetext="Half photograph, half model"></div>
 <figcaption>Left: Paa Joe’s sculpture at the North Carolina Museum of Art. Right: our 3D model from the same camera position. Drag the line to compare them.</figcaption>
 </figure>
+<figure class="film"><video controls playsinline muted preload="none" width="1920" height="1080" poster="site/sculpture-film.jpg" src="site/sculpture-film.mp4" aria-label="Film of the 3D model of Paa Joe’s sculpture"></video><figcaption>Film of our 3D model of the sculpture, showing the entrance, the courtyard and the Gate of No Return. 26 seconds, no sound.</figcaption></figure>
 <div class="pics">
 <figure><img loading="lazy" width="1800" height="1126" src="site/5-entrance.jpg" alt="Entrance side with the ornamental gate and red lettering"><figcaption>The entrance side</figcaption></figure>
 <figure><img loading="lazy" width="1800" height="1126" src="site/3-courtyard.jpg" alt="Courtyard with double stair and painted paving"><figcaption>The courtyard</figcaption></figure>
