@@ -6,7 +6,7 @@ Two digital models of Elmina Castle in Ghana.
 2. **The real castle** (`elmina/`): the building itself in metres, in the manner of the sculpture.
 3. **The paper** (`paper/`): the full text, its PDF and the script that puts it on the page (`node paper/build.js`).
 
-The site is at <https://rosemontni.github.io/elmina-castle/>, one page with both castles in 3D and what we found out about the building and the people held in it. rosemontni directed the work, and AI tools (Claude, Codex and Antigravity) did most of it. It has not been peer reviewed.
+The site is at <https://rosemontni.github.io/elmina-castle/>, one page with both castles in 3D and what we found out about the building and the people held in it. It has not been peer reviewed.
 
 Open `index.html` for the showcase or `Castle.html` for the offline 3D viewer of the sculpture.
 
@@ -32,7 +32,7 @@ Needs Blender 5.3.
 - Plans of 1774 by J. F. Trenks: Nationaal Archief, VEL0779 and its detail sheets, seen at the [Atlas of Mutual Heritage](https://www.atlasofmutualheritage.nl/en/id/1227). Not included here.
 - Footprint: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
 - Viewer: three.js, MIT.
-- Made by rosemontni with Claude, Codex and Antigravity.
+- Study: Lagostim Gomes conceived it, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision. AI tools worked under that direction: Claude searched the literature, measured the plans, built the models and drafted the text, and Codex and Antigravity helped to build and check the models.
 
 `photos-public/` holds resized photographs without location data. Photographs with visitors in view were left out. 
 
