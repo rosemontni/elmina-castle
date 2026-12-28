@@ -761,7 +761,7 @@
     import * as THREE from './three.module.min.js';
     import { OrbitControls } from './OrbitControls.js';
     import { GLTFLoader } from './GLTFLoader.js';
-    import { addStone, SCULPTURE } from './relief.js';
+    import { addStone, addClay, SCULPTURE } from './relief.js';
 
     const stage = document.getElementById('stage');
     const placard = document.getElementById('placard');
@@ -844,7 +844,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMappingExposure = 1.32;
     renderer.shadowMap.enabled = true;
     // The lights and geometry are stationary during orbit.
     renderer.shadowMap.autoUpdate = false;
@@ -906,7 +906,7 @@
     }
 
     scene.environment = buildGalleryEnvironment();
-    scene.environmentIntensity = 0.30;
+    scene.environmentIntensity = 0.62;
 
     // Warm-neutral museum lighting: soft shadows without acne, no blue cast in the courtyard
     const hemiLight = new THREE.HemisphereLight(0xebe7df, 0x2c2a27, 0.62);
@@ -1262,7 +1262,14 @@
                 node.material = baseMat;
               } else {
                 node.material.envMapIntensity = 0.55;
-                if (mName.replace('__web__', '') === 'WALL') addStone(node.material, SCULPTURE);
+                const paint = mName.replace('__web__', '');
+                if (paint === 'WALL' || paint === 'CAP') {
+                  // a thick, glossy coat of enamel over the wood
+                  if (!node.material.isMeshPhysicalMaterial) {
+                    const coat = new THREE.MeshPhysicalMaterial({ name: mName, color: node.material.color.clone(), roughness: node.material.roughness, metalness: 0, clearcoat: paint === 'WALL' ? 0.7 : 0.4, clearcoatRoughness: 0.2, envMapIntensity: 0.55 });
+                    node.material = paint === 'WALL' ? addStone(coat, SCULPTURE) : coat;
+                  }
+                } else if (paint === 'ROOF') addClay(node.material);
               }
             }
           }

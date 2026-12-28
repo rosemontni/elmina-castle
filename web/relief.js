@@ -1,6 +1,6 @@
 // Stone courses under the paint, for the browser. Same pattern as model/stonework.py: change both together.
 // Heights are in model units; the shader turns their slope into the surface normal, so real light finds the joints.
-export const SCULPTURE = { course: .47, length: 1.25, shift: .13, wobble: .010, width: .0055, depth: .0030, ridge: .0020, block: 0, lumps: .0018, keep: .50, upright: .15, dark: .35, wear: 0 };
+export const SCULPTURE = { course: .47, length: 1.25, shift: .13, wobble: .010, width: .0055, depth: .0024, ridge: .0022, block: 0, lumps: .0011, keep: .57, upright: .15, dark: .35, wear: 0 };
 export const CASTLE = { course: .078, length: .17, shift: 0, wobble: .005, width: .0048, depth: .0034, ridge: 0, block: .0022, lumps: .0022, keep: .36, upright: 1, dark: .35, wear: 1 };
 
 const f = x => Number(x).toFixed(5);
@@ -25,7 +25,7 @@ vec2 stone(vec3 w, vec3 n, float px){                       // x: height, y: ope
   float shown = clamp((sF(w * 2.6 / unit + 11.) - ${f(p.keep)}) * 9., .12, 1.) * step(abs(n.y), .6);
   float crack = smoothstep(0., 1., 1. - d / width) * shown * ${f(p.width)} / width;
   float h = -crack * ${f(p.depth)} * width / ${f(p.width)};
-  h += max(0., 1. - abs(d - width * 2.2) / (width * 1.8)) * step(.52, sN(w * 6.)) * step(abs(n.y), .6) * ${f(p.ridge)};
+  h += max(0., 1. - abs(d - width * 2.2) / (width * 1.8)) * step(.60, sN(w * 6.)) * step(abs(n.y), .6) * ${f(p.ridge)};
   h += sH(vec2(r, floor(x) + .37)) * ${f(p.block)} * step(abs(n.y), .6);
   h += sF(w * 3.4 / unit) * ${f(p.lumps * 3)} + sN(w * vec3(15., 45., 15.) / unit) * ${f(p.lumps * .35)} * clamp(1. - px * 20. / unit, 0., 1.);
   return vec2(h, crack);
@@ -50,5 +50,25 @@ export function addStone(material, p) {
 }`);
   };
   material.customProgramCacheKey = () => 'stone' + p.course;
+  return material;
+}
+
+// Roof paint of the sculpture: dull, thick and lumpy, red shifting to orange clay. Same idea as clay() in model/materials.py.
+export function addClay(material) {
+  material.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vStone;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvStone = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + glsl(SCULPTURE) + `
+float lump(vec3 w, float px){ return sF(w * 14.) * .0075 + sN(w * 60.) * .0016 * clamp(1.6 - px * 90., 0., 1.); }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 dx = dFdx(vStone), dy = dFdy(vStone), flat3 = normalize(cross(dx, dy));
+  float px = max(length(dx), length(dy)), e = max(.004, px * .7), a = lump(vStone, px);
+  vec3 t = normalize(abs(flat3.y) > .9 ? cross(flat3, vec3(1,0,0)) : cross(flat3, vec3(0,1,0))), b = cross(flat3, t);
+  vec3 g = t * (lump(vStone + t * e, px) - a) / e + b * (lump(vStone + b * e, px) - a) / e;
+  normal = normalize(normal - (viewMatrix * vec4(g, 0.)).xyz);
+  diffuseColor.rgb *= mix(vec3(.66, .62, .66), vec3(.90, .92, .86), smoothstep(.38, .66, sF(vStone * 4.)));
+}`);
+  };
+  material.customProgramCacheKey = () => 'clay';
   return material;
 }

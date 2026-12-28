@@ -235,11 +235,12 @@ def film():
 
 def photo_light():
     """The gallery as it was when the photographs were taken: soft ceiling light, daylight through the curtain."""
+    SOFT = (1, .95, .90)
     BG[0].default_value, BG[1].default_value = (.97, .97, 1, 1), .50
-    return [light('AREA', (17.5, 5, 7), (0, 3, 1), 3400, 11, DAY), light('AREA', (0, 3, 15), (0, 3, 0), 1900, 12, (1, .97, .93)),
-            light('SPOT', (8, 10, 13), (3.5, 3, .5), 2600, .5, WARM, 60), light('SPOT', (-8, 8, 13), (-1, 3, .5), 2200, .6, WARM, 62),
+    return [light('AREA', (17.5, 5, 7), (0, 3, 1), 3400, 11, DAY), light('AREA', (0, 3, 15), (0, 3, 0), 1900, 12, (1, .98, .97)),
+            light('SPOT', (8, 10, 13), (3.5, 3, .5), 2600, .5, SOFT, 60), light('SPOT', (-8, 8, 13), (-1, 3, .5), 2200, .6, SOFT, 62),
             light('SPOT', (10, -4, 12), (4.0, 2.6, 1.7), 5200, .5, (1, .95, .88), 24),
-            light('AREA', (-6, 6, 14), (-10, 21, 4), 4200, 5, WARM), light('AREA', (0, 6, 14), (-19, 8, 4), 4200, 5, WARM)]
+            light('AREA', (-6, 6, 14), (-10, 21, 4), 4200, 5, SOFT), light('AREA', (0, 6, 14), (-19, 8, 4), 4200, 5, SOFT)]
 
 
 def match(view, out):

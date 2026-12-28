@@ -4,7 +4,7 @@ Read from photos 163514130 (light court: courses, staggered upright joints), 163
 filler ridges) and 163611393 (corner tower: ridges, dents). Course height .47 is one and a third shutters.
 web/relief.js holds the same pattern for the browser: change both together.
 """
-A = dict(course=.47, length=1.25, shift=.13, wobble=.010, width=.0055, depth=.0030, ridge=.0020, block=.0, lumps=.0018, keep=.50, upright=.15)
+A = dict(course=.47, length=1.25, shift=.13, wobble=.010, width=.0055, depth=.0024, ridge=.0022, block=.0, lumps=.0011, keep=.57, upright=.15)
 B = dict(course=.078, length=.17, shift=0, wobble=.005, width=.0048, depth=.0034, ridge=.0, block=.0022, lumps=.0022, keep=.36, upright=1.0)
 
 
@@ -60,10 +60,10 @@ def relief(n, l, p):
     h = op('MULTIPLY', crack, -p['depth'])
     if p['ridge']:                                                                 # filler squeezed out beside the joint
         r = op('MAXIMUM', op('SUBTRACT', 1, op('DIVIDE', op('ABSOLUTE', op('SUBTRACT', d, p['width'] * 2.2)), p['width'] * 1.8)), 0)
-        h = op('ADD', h, op('MULTIPLY', op('MULTIPLY', op('MULTIPLY', r, op('GREATER_THAN', noise(6, 4), .52)), upright), p['ridge']))
-        s = op('MAXIMUM', op('SUBTRACT', noise(9, 3, (1, 1, 5)), .64), 0)          # short level scars all over the wall
+        h = op('ADD', h, op('MULTIPLY', op('MULTIPLY', op('MULTIPLY', r, op('GREATER_THAN', noise(6, 4), .60)), upright), p['ridge']))
+        s = op('MAXIMUM', op('SUBTRACT', noise(9, 3, (1, 1, 5)), .69), 0)          # short level scars all over the wall
         h = op('ADD', h, op('MULTIPLY', op('MINIMUM', op('MULTIPLY', s, 14), 1), .0012))
-        h = op('ADD', h, op('MULTIPLY', op('POWER', noise(15, 2), 6), -.022))      # dents
+        h = op('ADD', h, op('MULTIPLY', op('POWER', noise(15, 2), 7), -.012))      # a few dents, half filled with paint
     if p['block']:                                                                 # each stone sits a little proud or shy
         h = op('ADD', h, op('MULTIPLY', op('MULTIPLY', rand(row, col), upright), p['block']))
     h = op('ADD', h, op('MULTIPLY', noise(3.4 / unit, 3), p['lumps'] * 3))

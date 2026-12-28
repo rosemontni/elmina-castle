@@ -215,7 +215,7 @@ def wall(name, pts, thick, z0, z1, holes=None, closed=False):
     return cap(o, z1 - .01)
 
 
-def battens(name, slopes, ridges, pitch=.15, r=.034, board=.035):
+def battens(name, slopes, ridges, pitch=.15, r=.034, board=.052):
     """Timber roof. slopes: 3D polygons whose first edge is the eave. ridges: ((a, b), ...)."""
     m = Parts()
     ix = m.color('ROOF')
@@ -243,13 +243,14 @@ def battens(name, slopes, ridges, pitch=.15, r=.034, board=.035):
             lo, hi = min(vs) - .018, max(vs) - .01
             ring = [(r * cos(t), r * 1.05 * sin(t)) for t in (pi * i / 8 for i in range(9))]
             wob = .004 * sin(j * 2.7 + len(poly))
-            m.solid([ring], lambda x, z, i: to(u + x + wob * i, (lo, hi)[i], z - .004), 'ROOF')
+            fat = 1 + .07 * sin(j * 5.1 + len(poly) * 1.7)            # hand-planed: no two battens alike
+            m.solid([ring], lambda x, z, i: to(u + x * fat + wob * i, (lo, hi)[i], z * (2 - fat) - .004), 'ROOF')
     for a, b in ridges:
         a, b = Vector(a), Vector(b)
         d = (b - a).normalized()
         s = d.cross(Vector((0, 0, 1))).normalized()
         n = s.cross(d)
-        ring = [(-.042, -.01), (.042, -.01), (.042, .036), (.018, .052), (-.018, .052), (-.042, .036)]
+        ring = [(-.047, -.01), (.047, -.01), (.047, .030), (.029, .034), (.027, .052), (-.027, .052), (-.029, .034), (-.047, .030)]  # stepped board, photo 163514130
         m.solid([ring], lambda x, z, i: (a, b)[i] + s * x + n * z + d * (.02 if i else -.02), 'ROOF')
     return m.finish(name, .004, 1)
 
@@ -305,7 +306,14 @@ def outer_walls():
     for i in (0, 1, 4, 5):  # the front skirt board lies over the foot of the bastions
         skirt[i], low[i] = (skirt[i][0], -.128), (low[i][0], -.128)
     mid = lambda f: [tuple(Vector(b).lerp(Vector(q), f)) for b, q in zip(base, neck)]
-    rings = [(low, -.30), (base, 0), (mid(.33), .45), (mid(.67), .91), (neck, 1.36), (top, 1.50), (top, None)]
+    def flare(t, z0=1.14, z1=1.50):                                # soft outward curve below the battlement, photo 163355556
+        ring = []
+        for b, q, e in zip(base, neck, top):
+            b, q, e = Vector(b), Vector(q), Vector(e)
+            p, slope = b.lerp(q, z0 / 1.36), (q - b) * ((z1 - z0) / 1.36)
+            ring.append(tuple(p * (2 * t ** 3 - 3 * t * t + 1) + slope * (t ** 3 - 2 * t * t + t) + e * (3 * t * t - 2 * t ** 3)))
+        return ring, z0 + (z1 - z0) * t
+    rings = [(low, -.30), (base, 0), (mid(.33), .45), (mid(.67), .91)] + [flare(i / 10) for i in range(11)] + [(top, None)]
     bm = bmesh.new()
     n = len(top)
     # the long walls twist between base and top, so split them finely to avoid creases
