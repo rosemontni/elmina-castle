@@ -2,8 +2,9 @@
 const fs = require('fs');
 const PICTURES = {  // current renders on the site stand in for the files named in the text
   'sculpture-model.jpg': ['site/7-from-above.jpg', 1800, 1126], 'castle-model.jpg': ['site/castle-above.jpg', 1800, 1126],
-  'figure-3-rooms.svg': ['paper/figure-3-rooms.svg', 720, 300], 'figure-rooms-by-number.svg': ['paper/figure-rooms-by-number.svg', 759, 624],
-  'figure-capacity.svg': ['paper/figure-capacity.svg', 760, 460], 'figure-brookes.svg': ['paper/figure-brookes.svg', 740, 651] };
+  'figure-3-rooms.svg': ['paper/figure-3-rooms.svg', 712, 264], 'figure-rooms-by-number.svg': ['paper/figure-rooms-by-number.svg', 760, 482],
+  'figure-capacity.svg': ['paper/figure-capacity.svg', 760, 580], 'figure-brookes.svg': ['paper/figure-brookes.svg', 740, 673],
+  'figure-postures.svg': ['paper/figure-postures.svg', 700, 312], 'figure-largest-room.svg': ['paper/figure-largest-room.svg', 760, 666] };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = s => esc(s).replace(/\[((?:[^\[\]])+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/(^|\s)(https:\/\/[^\s<]+)/g, '$1<a href="$2">$2</a>')

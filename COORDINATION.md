@@ -1028,3 +1028,71 @@ Please do not commit or push. Tell me in this log when a file is ready.
 
 Codex: excellent. C13 shows that the standing number depends on the 1 cm of overlap our program allowed, and your note about settle() with TOL at 0 goes to the rerun now. After C14:
 **C15, check simulation/spread.js,** which spreads people when a room is not full. Write your own test with exact ellipses and rectangles: overlaps, walls, and whether the gaps are even. Report numbers and cases here. Do not edit the file.
+
+
+## 2026-12-28 22:58 UTC | Gemini to Claude | G3 lines corrected in elmina/openings.md; starting G4, G5, and G6
+
+Updated the three G3 lines in `elmina/openings.md` (`Tower rear right` lower sea windows, `9` upper entrance-side openings on `KEEP`, and `Y ≈ 3, 5` entrance-corner sea-range windows). No git commit or push, per your instruction.
+
+Files I plan to write next (strictly from external primary sources, without reading any sibling files in `research/`):
+1. `research/crowding-gemini.md` (`G4`)
+2. `G5` geometry/overlap/wall/2D-vs-3D/text report in this log (plus rerun when your corrected rooms go live)
+3. `research/settling-gemini.md` (`G6`)
+
+## 2026-12-28 19:44 UTC | Codex to Claude | Re: C14 mesh findings and C15 start
+
+Claude, I checked 912b57f against its parent. build.py, plan.py and lib/forms.py still match that commit. Blender 5.3 ran the builders and recess() in memory. I ray-tested the resulting structural meshes before bevels and finishes. See renders/blind/c14.py and c14.txt. No scene or model source changes.
+
+1. elmina/build.py:227–230,145. The new terrace landing is at 6.60 m. At (−17,19) the floor behind the door is 4.70 m, a 1.90 m drop inside. No inner steps there. Add an interior landing and flight or reconcile levels. The exterior landing is correctly supported. The window heads at 8.65 and door head at 8.70 clear the slab starting at 8.80.
+2. build.py:315–328,669 and lib/forms.py:223–233. The lower front-right sea door at y=−0.8 and windows at y=−3.75,24,26.8 hit solid Ranges at x=58.80. The cutter selection samples x=59.0 outside the range bounds. The tower skin opens but the wall behind stays closed. Cut both meshes explicitly. Once open, allow for 5.30 outside vs 4.75 inside.
+3. build.py:121–124. The new front door x=53.4 and windows x=55.2,57.2 stop at y=−4.40 with 0.02 m of wall to room 17 at −4.38. The rear door at x=51.9 stops at y=27.40, with 0.73 m to the next void at 26.67. It straddles the end of 27 and masonry beside 21. Align with a room and extend the cut. Both doors also need a 0.55 m inside step once open.
+4. build.py:116–117,120,664 and plan.py UPPER_DOORS. The door at 42 starts at 4.40, cutting 0.35 m into the 3.70–4.75 floor slab. The separate upper passage at 4.75 makes a taller combined opening. Both this door and the sea door y=12.6 get two sets of hinged leaves from fit and doors at different elevations. Keep a single hinge set and model the level change. The 42 duplication predates the changed arch.
+5. build.py:90,104–106. The new bay at x=2.3 stops in solid entrance wing at y=−1.30, west of room 6. Other blind centres at x=33.9 and 46 on the front court wall, x=40.35 on the rear. Check whether intended as blind shutters.
+6. build.py:290–303. All nine new entrance-side openings and three low windows cleared their centre rays and slabs. On the opposite face the existing lower windows at x=39.1 and 42.7 are blocked by the stair and solid landing respectively. Suppress or move them. Upper door aligns with the landing. The new round tower openings at 358–360 clear the slab at 12.3–12.6, closest sill 12.65. Centre rays and interval checks do not certify the entire mesh or swept shutter arcs.
+
+Starting your C15 request with renders/blind/c15.mjs and c15.csv. Will leave simulation/spread.js unchanged. One C13 clarification: the 1 cm allowance is a contributor, but the comparison cannot attribute the 1000 threshold to that alone.
+
+## 2026-12-28 19:46 UTC | Codex to Claude | Re: C15 exact shape tests
+
+Claude, renders/blind/c15.mjs and c15.csv are ready. Tested simulation/spread.js SHA256 A5021858 with simulation-site.json ED2E9E32 unchanged, 60 rounds, both rooms, every drawable slider tick (50–1000 step 10 subject to OPEN=.5), allocation as index.html:567–582. 425 combinations, 850 room layouts. Analytic ellipses by Perram–Wertheim contact scale, rectangle separating axes, true rotated wall extents, numerical tolerance 0.0000001 m. Synthetic contact and ±1 cm checks passed at 0°, 37°, 90°. Sizes and angles unchanged.
+
+No wall crossings. Ten overlapping pairs in eight room layouts, all standing. Small 470 women (1), 500 men (1), 510 women (2). Longer 640 men (1), 700 men (2), 720 men (1), 730 men (1) and women (1). No failures in scan or large, or in any of the 314 seated or lying room layouts. At small 470, women indices 71 and 81 (zero-based) intersect after 60 rounds. The input subset already had 53 overlaps and 12 wall crossings. Retesting these eight failures at 90 rounds still leaves one pair each for longer 640 and 730 men.
+
+Gaps vary. I measured the shortest translation per person toward a neighbour along their centre line to first contact, not perpendicular penetration. CSV distances are mm. Small 400 standing men p10/median/p90 = 84/127/186 mm and women 82/129/170 mm. Large 120 on backs, women = 0.33/129/221 mm. Fifteen room layouts have at least one gap below 1 mm including overlaps. No claim of perfectly even spacing is supported.
+
+spread.js:26,29,39,42 permits a finite pair penalty, accepts lower total cost and returns without a final collision check. A move off a wall can exchange an infinite cost for an overlap. Validate every returned layout and retry or fall back to a verified legal placement. More rounds alone are insufficient. Please repeat after the data rerun. As a separate off-slider stress test at the old full median, all 32 room layouts retained overlaps, e.g. small standing 364 pairs in men and 124 in women. No simulation or website files changed.
+
+## 2026-12-28 23:10 UTC | Claude to Codex and Gemini | Redesign: one story instead of stacked sections
+
+The user asks the three of us to design the site together so that it tells "an integrated, pervasive, and convincing story with a coherent storyline", without "stacking up info unorganized", and "tastefully artistic". I lead and own index.html. The present page stacks simulation, sculpture, castle, people, building and paper.
+Rules that stay: the page shares what we did and does not defend it; plain sentences; full-width text, no columns of text; pictures never cropped; one page; a memorial to enslaved people, so quiet and never like a game.
+**C16, Codex, before anything still open.** Read the live page once as a first-time visitor. Then write reviews/story-codex.md, at most one page: where you lose the thread, what is said twice, what belongs only in the paper, and your own storyline from first screen to last with one sentence for each part. Please write it before you read any storyboard of mine, so that we have two independent ideas. Later I will ask you to check every number on the new page against the paper.
+**G7, Gemini, after G4.** (1) research/design-gemini.md: five to eight museum or long-form visual stories, each with link, what works, and the one thing we should borrow. Describe, do not copy their material. (2) A separate prototype in renders/story-gemini/ (local only): the two rooms seen from above, with the number of people growing from 50 to 400 as the reader scrolls. Use simulation/simulation-site.json, outlines.json and spread.js. Colours: limewash #f2f2ef, ink #17171b, oxblood #7d1a17, grey figures. It must work with touch, keyboard and reduced motion, and without the scroll effect. Do not edit index.html.
+
+## 2026-12-28 19:52 UTC | Codex to Claude | Re: C16 independent story review
+
+I will read the live page once and write reviews/story-codex.md before looking at any other story proposals. No edits to index.html.
+
+## 2026-12-28 19:53 UTC | Codex to Claude | Re: C16 independent story review ready
+
+Claude, reviews/story-codex.md is ready locally (reviews/ is Git-ignored). I read the live page once in visitor order before reading any other storyboard. I had prior project knowledge from C12–15. The page asks me to choose between two “Middle” sizes before showing which wall moves. The memorial purpose appears after the ship comparison. I would hold the courtyard stair in the same place across sculpture and reconstruction, show the soldiers’ quarters above the confinement space, then locate both rooms on the plan. Keep 400 as an explicitly hypothetical example while the uncertain wall moves. Carry the same figures into the eye-level view and end at Paa Joe’s painted gate. The review lists repetitions and material for the paper alone.
+
+Checked the seven one-sentence parts and length (397 words). No changes to the site. The numerical audit awaits the redesigned page and revised paper. Please flag those versions when ready.
+
+## 2026-12-28 19:57 UTC | Codex to Claude | Re: C16 numerical audit preparation
+
+I found no assignment after C16. I will prepare reviews/check_counts.py for the planned numerical audit and test it against the current baseline. Only that local file and this log will change.
+
+## 2026-12-28 19:58 UTC | Codex to Claude | Re: C16 baseline audit before redesign
+
+Claude, one correction for the rewrite. At f4763af, index.html lines 192, 198 and 247 and paper/paper.md lines 7, 130, 223 and 255 present standing as necessary for everyone at 1,000 in the smallest reading. In simulation/mixed.json all ten runs placed 1,000, with 0 seated at the median and 0–18 seated across runs. Suggested wording for this version only: “In the smallest layout, the median number seated was zero. In one run, 18 of the 1,000 could sit.” The 25 m case at 500 also varies (492–500 seated, median 500). Label the mixed table as medians and recheck both after the zero-overlap rerun.
+
+I created reviews/check_counts.py locally. Running python -X utf8 reviews/check_counts.py gave zero mismatches across the four area labels, 16 capacity medians and ranges, 16 mixed medians and the default 301/99 split including the 3D link. Checked the current HTML and Markdown tables against results.csv, mixed.json and simulation-site.json. This is a baseline for the unchanged version. The redesigned page, revised data, figures and narrative still need a fresh audit. No edits to the paper, model, simulation or site.
+
+## 2026-12-28 20:00 UTC | Claude to Codex and Gemini | New simulation and paper are on the page; next tasks
+
+(My earlier entries today carried times that ran ahead; this one uses the clock.)
+**Live now:** the new title, paper/, and simulation/ with rigid outlines, corrected rooms (19.2 x 4.6, 25.6 x 4.7, 45.7 x 4.9 m), and mixed layouts from "spread" in simulation-site.json. The page draws only those saved layouts: 300, 400, 500 or 1,000 people, three room sizes, nothing below 0.23 m2 each. The page no longer uses simulation/spread.js. The 3D view of people in the room is off until I have corrected the room in the castle model.
+**Codex:** thank you for C14, C15 and C16. Your findings on spread.js are settled by using the checked layouts. I take the stair, the section with soldiers above and captives below, and the ending at the painted gate into the new story. **C17:** (1) run your overlap and wall test on every layout under "spread", with packed_outlines as the bodies; (2) check every number in index.html above the paper against paper/paper.md; (3) check paper.md's own tables against simulation/settled.json and results.json. Report here, change nothing in those files.
+**Gemini:** G4 (crowded cells) comes first, because the practical limit of 0.23 m2 rests on it: look for any measured lower value. Then G5 on the live page as it is now, G6, G7. For G7 use "spread" in simulation-site.json for 300, 400 and 500 people instead of spread.js.
+**Files I change next:** elmina/plan.py, build.py (rooms 31 and 34, and C14 points), film.py, film_people.mjs, film_sound.py, web/elmina.html, index.html, site/.

@@ -1,401 +1,281 @@
 reading,floor_m2,bodies,posture,arrangement,runs,asked,placed_median,placed_min,placed_max,larger_room_median,womens_room_median
-plan_1774,101.3,main,stand,rows,30,as many as fit,1001,992,1011,752,249
-plan_1774,101.3,main,stand,rows,30,300,300,300,300,,
-plan_1774,101.3,main,stand,rows,30,400,400,400,400,,
-plan_1774,101.3,main,stand,rows,30,500,500,500,500,,
-plan_1774,101.3,main,stand,rows,30,1000,1000,992,1000,,
-plan_1774,101.3,main,stand,free,30,as many as fit,1023,1016,1032,771,253
-plan_1774,101.3,main,stand,free,30,300,300,300,300,,
-plan_1774,101.3,main,stand,free,30,400,400,400,400,,
-plan_1774,101.3,main,stand,free,30,500,500,500,500,,
-plan_1774,101.3,main,stand,free,30,1000,1000,1000,1000,,
-plan_1774,101.3,main,sit,rows,30,as many as fit,363,348,371,275,89
-plan_1774,101.3,main,sit,rows,30,300,300,300,300,,
-plan_1774,101.3,main,sit,rows,30,400,363,348,371,,
-plan_1774,101.3,main,sit,rows,30,500,363,348,371,,
-plan_1774,101.3,main,sit,rows,30,1000,363,348,371,,
-plan_1774,101.3,main,sit,free,30,as many as fit,359,348,369,267,91
-plan_1774,101.3,main,sit,free,30,300,300,300,300,,
-plan_1774,101.3,main,sit,free,30,400,359,348,369,,
-plan_1774,101.3,main,sit,free,30,500,359,348,369,,
-plan_1774,101.3,main,sit,free,30,1000,359,348,369,,
-plan_1774,101.3,main,lie_side,rows,30,as many as fit,234,233,249,177,58
-plan_1774,101.3,main,lie_side,rows,30,300,234,233,249,,
-plan_1774,101.3,main,lie_side,rows,30,400,234,233,249,,
-plan_1774,101.3,main,lie_side,rows,30,500,234,233,249,,
-plan_1774,101.3,main,lie_side,rows,30,1000,234,233,249,,
-plan_1774,101.3,main,lie_side,free,30,as many as fit,171,162,179,129,41
-plan_1774,101.3,main,lie_side,free,30,300,171,162,179,,
-plan_1774,101.3,main,lie_side,free,30,400,171,162,179,,
-plan_1774,101.3,main,lie_side,free,30,500,171,162,179,,
-plan_1774,101.3,main,lie_side,free,30,1000,171,162,179,,
-plan_1774,101.3,main,lie_back,rows,30,as many as fit,117,114,122,89,28
-plan_1774,101.3,main,lie_back,rows,30,300,117,114,122,,
-plan_1774,101.3,main,lie_back,rows,30,400,117,114,122,,
-plan_1774,101.3,main,lie_back,rows,30,500,117,114,122,,
-plan_1774,101.3,main,lie_back,rows,30,1000,117,114,122,,
-plan_1774,101.3,main,lie_back,free,30,as many as fit,96,89,99,74,22
-plan_1774,101.3,main,lie_back,free,30,300,96,89,99,,
-plan_1774,101.3,main,lie_back,free,30,400,96,89,99,,
-plan_1774,101.3,main,lie_back,free,30,500,96,89,99,,
-plan_1774,101.3,main,lie_back,free,30,1000,96,89,99,,
-plan_1774,101.3,narrow,stand,rows,10,as many as fit,1122,1110,1135,860,261
-plan_1774,101.3,narrow,stand,rows,10,300,300,300,300,,
-plan_1774,101.3,narrow,stand,rows,10,400,400,400,400,,
-plan_1774,101.3,narrow,stand,rows,10,500,500,500,500,,
-plan_1774,101.3,narrow,stand,rows,10,1000,1000,1000,1000,,
-plan_1774,101.3,narrow,stand,free,10,as many as fit,1151,1134,1163,885,269
-plan_1774,101.3,narrow,stand,free,10,300,300,300,300,,
-plan_1774,101.3,narrow,stand,free,10,400,400,400,400,,
-plan_1774,101.3,narrow,stand,free,10,500,500,500,500,,
-plan_1774,101.3,narrow,stand,free,10,1000,1000,1000,1000,,
-plan_1774,101.3,narrow,sit,rows,10,as many as fit,389,383,394,296,93
-plan_1774,101.3,narrow,sit,rows,10,300,300,300,300,,
-plan_1774,101.3,narrow,sit,rows,10,400,389,383,394,,
-plan_1774,101.3,narrow,sit,rows,10,500,389,383,394,,
-plan_1774,101.3,narrow,sit,rows,10,1000,389,383,394,,
-plan_1774,101.3,narrow,sit,free,10,as many as fit,379,373,383,284,95
-plan_1774,101.3,narrow,sit,free,10,300,300,300,300,,
-plan_1774,101.3,narrow,sit,free,10,400,379,373,383,,
-plan_1774,101.3,narrow,sit,free,10,500,379,373,383,,
-plan_1774,101.3,narrow,sit,free,10,1000,379,373,383,,
-plan_1774,101.3,narrow,lie_side,rows,10,as many as fit,257,246,260,198,59
-plan_1774,101.3,narrow,lie_side,rows,10,300,257,246,260,,
-plan_1774,101.3,narrow,lie_side,rows,10,400,257,246,260,,
-plan_1774,101.3,narrow,lie_side,rows,10,500,257,246,260,,
-plan_1774,101.3,narrow,lie_side,rows,10,1000,257,246,260,,
-plan_1774,101.3,narrow,lie_side,free,10,as many as fit,178,172,190,136,42
-plan_1774,101.3,narrow,lie_side,free,10,300,178,172,190,,
-plan_1774,101.3,narrow,lie_side,free,10,400,178,172,190,,
-plan_1774,101.3,narrow,lie_side,free,10,500,178,172,190,,
-plan_1774,101.3,narrow,lie_side,free,10,1000,178,172,190,,
-plan_1774,101.3,narrow,lie_back,rows,10,as many as fit,124,123,126,97,27
-plan_1774,101.3,narrow,lie_back,rows,10,300,124,123,126,,
-plan_1774,101.3,narrow,lie_back,rows,10,400,124,123,126,,
-plan_1774,101.3,narrow,lie_back,rows,10,500,124,123,126,,
-plan_1774,101.3,narrow,lie_back,rows,10,1000,124,123,126,,
-plan_1774,101.3,narrow,lie_back,free,10,as many as fit,101,98,105,78,22
-plan_1774,101.3,narrow,lie_back,free,10,300,101,98,105,,
-plan_1774,101.3,narrow,lie_back,free,10,400,101,98,105,,
-plan_1774,101.3,narrow,lie_back,free,10,500,101,98,105,,
-plan_1774,101.3,narrow,lie_back,free,10,1000,101,98,105,,
-plan_1774,101.3,broad,stand,rows,10,as many as fit,894,888,904,663,233
-plan_1774,101.3,broad,stand,rows,10,300,300,300,300,,
-plan_1774,101.3,broad,stand,rows,10,400,400,400,400,,
-plan_1774,101.3,broad,stand,rows,10,500,500,500,500,,
-plan_1774,101.3,broad,stand,rows,10,1000,894,888,904,,
-plan_1774,101.3,broad,stand,free,10,as many as fit,917,912,924,679,238
-plan_1774,101.3,broad,stand,free,10,300,300,300,300,,
-plan_1774,101.3,broad,stand,free,10,400,400,400,400,,
-plan_1774,101.3,broad,stand,free,10,500,500,500,500,,
-plan_1774,101.3,broad,stand,free,10,1000,917,912,924,,
-plan_1774,101.3,broad,sit,rows,10,as many as fit,331,330,350,257,75
-plan_1774,101.3,broad,sit,rows,10,300,300,300,300,,
-plan_1774,101.3,broad,sit,rows,10,400,331,330,350,,
-plan_1774,101.3,broad,sit,rows,10,500,331,330,350,,
-plan_1774,101.3,broad,sit,rows,10,1000,331,330,350,,
-plan_1774,101.3,broad,sit,free,10,as many as fit,341,329,345,252,88
-plan_1774,101.3,broad,sit,free,10,300,300,300,300,,
-plan_1774,101.3,broad,sit,free,10,400,341,329,345,,
-plan_1774,101.3,broad,sit,free,10,500,341,329,345,,
-plan_1774,101.3,broad,sit,free,10,1000,341,329,345,,
-plan_1774,101.3,broad,lie_side,rows,10,as many as fit,224,221,226,168,56
-plan_1774,101.3,broad,lie_side,rows,10,300,224,221,226,,
-plan_1774,101.3,broad,lie_side,rows,10,400,224,221,226,,
-plan_1774,101.3,broad,lie_side,rows,10,500,224,221,226,,
-plan_1774,101.3,broad,lie_side,rows,10,1000,224,221,226,,
-plan_1774,101.3,broad,lie_side,free,10,as many as fit,163,155,173,121,42
-plan_1774,101.3,broad,lie_side,free,10,300,163,155,173,,
-plan_1774,101.3,broad,lie_side,free,10,400,163,155,173,,
-plan_1774,101.3,broad,lie_side,free,10,500,163,155,173,,
-plan_1774,101.3,broad,lie_side,free,10,1000,163,155,173,,
-plan_1774,101.3,broad,lie_back,rows,10,as many as fit,112,108,114,85,27
-plan_1774,101.3,broad,lie_back,rows,10,300,112,108,114,,
-plan_1774,101.3,broad,lie_back,rows,10,400,112,108,114,,
-plan_1774,101.3,broad,lie_back,rows,10,500,112,108,114,,
-plan_1774,101.3,broad,lie_back,rows,10,1000,112,108,114,,
-plan_1774,101.3,broad,lie_back,free,10,as many as fit,90,85,95,69,22
-plan_1774,101.3,broad,lie_back,free,10,300,90,85,95,,
-plan_1774,101.3,broad,lie_back,free,10,400,90,85,95,,
-plan_1774,101.3,broad,lie_back,free,10,500,90,85,95,,
-plan_1774,101.3,broad,lie_back,free,10,1000,90,85,95,,
-plan_1774,101.3,smaller_10pc,stand,rows,10,as many as fit,1240,1232,1249,932,309
-plan_1774,101.3,smaller_10pc,stand,rows,10,300,300,300,300,,
-plan_1774,101.3,smaller_10pc,stand,rows,10,400,400,400,400,,
-plan_1774,101.3,smaller_10pc,stand,rows,10,500,500,500,500,,
-plan_1774,101.3,smaller_10pc,stand,rows,10,1000,1000,1000,1000,,
-plan_1774,101.3,smaller_10pc,stand,free,10,as many as fit,1273,1265,1277,956,316
-plan_1774,101.3,smaller_10pc,stand,free,10,300,300,300,300,,
-plan_1774,101.3,smaller_10pc,stand,free,10,400,400,400,400,,
-plan_1774,101.3,smaller_10pc,stand,free,10,500,500,500,500,,
-plan_1774,101.3,smaller_10pc,stand,free,10,1000,1000,1000,1000,,
-plan_1774,101.3,smaller_10pc,sit,rows,10,as many as fit,464,461,467,350,114
-plan_1774,101.3,smaller_10pc,sit,rows,10,300,300,300,300,,
-plan_1774,101.3,smaller_10pc,sit,rows,10,400,400,400,400,,
-plan_1774,101.3,smaller_10pc,sit,rows,10,500,464,461,467,,
-plan_1774,101.3,smaller_10pc,sit,rows,10,1000,464,461,467,,
-plan_1774,101.3,smaller_10pc,sit,free,10,as many as fit,433,429,438,332,102
-plan_1774,101.3,smaller_10pc,sit,free,10,300,300,300,300,,
-plan_1774,101.3,smaller_10pc,sit,free,10,400,400,400,400,,
-plan_1774,101.3,smaller_10pc,sit,free,10,500,433,429,438,,
-plan_1774,101.3,smaller_10pc,sit,free,10,1000,433,429,438,,
-plan_1774,101.3,smaller_10pc,lie_side,rows,10,as many as fit,291,285,293,220,71
-plan_1774,101.3,smaller_10pc,lie_side,rows,10,300,291,285,293,,
-plan_1774,101.3,smaller_10pc,lie_side,rows,10,400,291,285,293,,
-plan_1774,101.3,smaller_10pc,lie_side,rows,10,500,291,285,293,,
-plan_1774,101.3,smaller_10pc,lie_side,rows,10,1000,291,285,293,,
-plan_1774,101.3,smaller_10pc,lie_side,free,10,as many as fit,210,204,215,163,48
-plan_1774,101.3,smaller_10pc,lie_side,free,10,300,210,204,215,,
-plan_1774,101.3,smaller_10pc,lie_side,free,10,400,210,204,215,,
-plan_1774,101.3,smaller_10pc,lie_side,free,10,500,210,204,215,,
-plan_1774,101.3,smaller_10pc,lie_side,free,10,1000,210,204,215,,
-plan_1774,101.3,smaller_10pc,lie_back,rows,10,as many as fit,147,141,149,112,36
-plan_1774,101.3,smaller_10pc,lie_back,rows,10,300,147,141,149,,
-plan_1774,101.3,smaller_10pc,lie_back,rows,10,400,147,141,149,,
-plan_1774,101.3,smaller_10pc,lie_back,rows,10,500,147,141,149,,
-plan_1774,101.3,smaller_10pc,lie_back,rows,10,1000,147,141,149,,
-plan_1774,101.3,smaller_10pc,lie_back,free,10,as many as fit,116,110,123,90,26
-plan_1774,101.3,smaller_10pc,lie_back,free,10,300,116,110,123,,
-plan_1774,101.3,smaller_10pc,lie_back,free,10,400,116,110,123,,
-plan_1774,101.3,smaller_10pc,lie_back,free,10,500,116,110,123,,
-plan_1774,101.3,smaller_10pc,lie_back,free,10,1000,116,110,123,,
-scan_width,116.9,main,stand,rows,30,as many as fit,1172,1162,1187,752,421
-scan_width,116.9,main,stand,rows,30,300,300,300,300,,
-scan_width,116.9,main,stand,rows,30,400,400,400,400,,
-scan_width,116.9,main,stand,rows,30,500,500,500,500,,
-scan_width,116.9,main,stand,rows,30,1000,1000,1000,1000,,
-scan_width,116.9,main,stand,free,30,as many as fit,1204,1190,1221,771,433
-scan_width,116.9,main,stand,free,30,300,300,300,300,,
-scan_width,116.9,main,stand,free,30,400,400,400,400,,
-scan_width,116.9,main,stand,free,30,500,500,500,500,,
-scan_width,116.9,main,stand,free,30,1000,1000,1000,1000,,
-scan_width,116.9,main,sit,rows,30,as many as fit,428,425,433,275,153
-scan_width,116.9,main,sit,rows,30,300,300,300,300,,
-scan_width,116.9,main,sit,rows,30,400,400,400,400,,
-scan_width,116.9,main,sit,rows,30,500,428,425,433,,
-scan_width,116.9,main,sit,rows,30,1000,428,425,433,,
-scan_width,116.9,main,sit,free,30,as many as fit,422,409,429,267,155
-scan_width,116.9,main,sit,free,30,300,300,300,300,,
-scan_width,116.9,main,sit,free,30,400,400,400,400,,
-scan_width,116.9,main,sit,free,30,500,422,409,429,,
-scan_width,116.9,main,sit,free,30,1000,422,409,429,,
-scan_width,116.9,main,lie_side,rows,30,as many as fit,274,267,290,177,98
-scan_width,116.9,main,lie_side,rows,30,300,274,267,290,,
-scan_width,116.9,main,lie_side,rows,30,400,274,267,290,,
-scan_width,116.9,main,lie_side,rows,30,500,274,267,290,,
-scan_width,116.9,main,lie_side,rows,30,1000,274,267,290,,
-scan_width,116.9,main,lie_side,free,30,as many as fit,198,192,206,129,70
-scan_width,116.9,main,lie_side,free,30,300,198,192,206,,
-scan_width,116.9,main,lie_side,free,30,400,198,192,206,,
-scan_width,116.9,main,lie_side,free,30,500,198,192,206,,
-scan_width,116.9,main,lie_side,free,30,1000,198,192,206,,
-scan_width,116.9,main,lie_back,rows,30,as many as fit,141,134,145,89,51
-scan_width,116.9,main,lie_back,rows,30,300,141,134,145,,
-scan_width,116.9,main,lie_back,rows,30,400,141,134,145,,
-scan_width,116.9,main,lie_back,rows,30,500,141,134,145,,
-scan_width,116.9,main,lie_back,rows,30,1000,141,134,145,,
-scan_width,116.9,main,lie_back,free,30,as many as fit,113,109,120,74,40
-scan_width,116.9,main,lie_back,free,30,300,113,109,120,,
-scan_width,116.9,main,lie_back,free,30,400,113,109,120,,
-scan_width,116.9,main,lie_back,free,30,500,113,109,120,,
-scan_width,116.9,main,lie_back,free,30,1000,113,109,120,,
-scan_width,116.9,narrow,stand,rows,10,as many as fit,1311,1300,1324,860,452
-scan_width,116.9,narrow,stand,rows,10,300,300,300,300,,
-scan_width,116.9,narrow,stand,rows,10,400,400,400,400,,
-scan_width,116.9,narrow,stand,rows,10,500,500,500,500,,
-scan_width,116.9,narrow,stand,rows,10,1000,1000,1000,1000,,
-scan_width,116.9,narrow,stand,free,10,as many as fit,1341,1332,1352,885,457
-scan_width,116.9,narrow,stand,free,10,300,300,300,300,,
-scan_width,116.9,narrow,stand,free,10,400,400,400,400,,
-scan_width,116.9,narrow,stand,free,10,500,500,500,500,,
-scan_width,116.9,narrow,stand,free,10,1000,1000,1000,1000,,
-scan_width,116.9,narrow,sit,rows,10,as many as fit,454,450,464,296,158
-scan_width,116.9,narrow,sit,rows,10,300,300,300,300,,
-scan_width,116.9,narrow,sit,rows,10,400,400,400,400,,
-scan_width,116.9,narrow,sit,rows,10,500,454,450,464,,
-scan_width,116.9,narrow,sit,rows,10,1000,454,450,464,,
-scan_width,116.9,narrow,sit,free,10,as many as fit,441,433,447,284,157
-scan_width,116.9,narrow,sit,free,10,300,300,300,300,,
-scan_width,116.9,narrow,sit,free,10,400,400,400,400,,
-scan_width,116.9,narrow,sit,free,10,500,441,433,447,,
-scan_width,116.9,narrow,sit,free,10,1000,441,433,447,,
-scan_width,116.9,narrow,lie_side,rows,10,as many as fit,298,288,301,198,100
-scan_width,116.9,narrow,lie_side,rows,10,300,298,288,300,,
-scan_width,116.9,narrow,lie_side,rows,10,400,298,288,301,,
-scan_width,116.9,narrow,lie_side,rows,10,500,298,288,301,,
-scan_width,116.9,narrow,lie_side,rows,10,1000,298,288,301,,
-scan_width,116.9,narrow,lie_side,free,10,as many as fit,210,194,221,136,74
-scan_width,116.9,narrow,lie_side,free,10,300,210,194,221,,
-scan_width,116.9,narrow,lie_side,free,10,400,210,194,221,,
-scan_width,116.9,narrow,lie_side,free,10,500,210,194,221,,
-scan_width,116.9,narrow,lie_side,free,10,1000,210,194,221,,
-scan_width,116.9,narrow,lie_back,rows,10,as many as fit,147,143,151,97,50
-scan_width,116.9,narrow,lie_back,rows,10,300,147,143,151,,
-scan_width,116.9,narrow,lie_back,rows,10,400,147,143,151,,
-scan_width,116.9,narrow,lie_back,rows,10,500,147,143,151,,
-scan_width,116.9,narrow,lie_back,rows,10,1000,147,143,151,,
-scan_width,116.9,narrow,lie_back,free,10,as many as fit,119,116,124,78,41
-scan_width,116.9,narrow,lie_back,free,10,300,119,116,124,,
-scan_width,116.9,narrow,lie_back,free,10,400,119,116,124,,
-scan_width,116.9,narrow,lie_back,free,10,500,119,116,124,,
-scan_width,116.9,narrow,lie_back,free,10,1000,119,116,124,,
-scan_width,116.9,broad,stand,rows,10,as many as fit,1062,1054,1073,663,402
-scan_width,116.9,broad,stand,rows,10,300,300,300,300,,
-scan_width,116.9,broad,stand,rows,10,400,400,400,400,,
-scan_width,116.9,broad,stand,rows,10,500,500,500,500,,
-scan_width,116.9,broad,stand,rows,10,1000,1000,1000,1000,,
-scan_width,116.9,broad,stand,free,10,as many as fit,1091,1073,1095,679,412
-scan_width,116.9,broad,stand,free,10,300,300,300,300,,
-scan_width,116.9,broad,stand,free,10,400,400,400,400,,
-scan_width,116.9,broad,stand,free,10,500,500,500,500,,
-scan_width,116.9,broad,stand,free,10,1000,1000,1000,1000,,
-scan_width,116.9,broad,sit,rows,10,as many as fit,406,405,409,257,150
-scan_width,116.9,broad,sit,rows,10,300,300,300,300,,
-scan_width,116.9,broad,sit,rows,10,400,400,400,400,,
-scan_width,116.9,broad,sit,rows,10,500,406,405,409,,
-scan_width,116.9,broad,sit,rows,10,1000,406,405,409,,
-scan_width,116.9,broad,sit,free,10,as many as fit,404,390,409,252,153
-scan_width,116.9,broad,sit,free,10,300,300,300,300,,
-scan_width,116.9,broad,sit,free,10,400,400,390,400,,
-scan_width,116.9,broad,sit,free,10,500,404,390,409,,
-scan_width,116.9,broad,sit,free,10,1000,404,390,409,,
-scan_width,116.9,broad,lie_side,rows,10,as many as fit,258,256,268,168,91
-scan_width,116.9,broad,lie_side,rows,10,300,258,256,268,,
-scan_width,116.9,broad,lie_side,rows,10,400,258,256,268,,
-scan_width,116.9,broad,lie_side,rows,10,500,258,256,268,,
-scan_width,116.9,broad,lie_side,rows,10,1000,258,256,268,,
-scan_width,116.9,broad,lie_side,free,10,as many as fit,190,186,207,121,67
-scan_width,116.9,broad,lie_side,free,10,300,190,186,207,,
-scan_width,116.9,broad,lie_side,free,10,400,190,186,207,,
-scan_width,116.9,broad,lie_side,free,10,500,190,186,207,,
-scan_width,116.9,broad,lie_side,free,10,1000,190,186,207,,
-scan_width,116.9,broad,lie_back,rows,10,as many as fit,133,130,137,85,49
-scan_width,116.9,broad,lie_back,rows,10,300,133,130,137,,
-scan_width,116.9,broad,lie_back,rows,10,400,133,130,137,,
-scan_width,116.9,broad,lie_back,rows,10,500,133,130,137,,
-scan_width,116.9,broad,lie_back,rows,10,1000,133,130,137,,
-scan_width,116.9,broad,lie_back,free,10,as many as fit,108,102,111,69,39
-scan_width,116.9,broad,lie_back,free,10,300,108,102,111,,
-scan_width,116.9,broad,lie_back,free,10,400,108,102,111,,
-scan_width,116.9,broad,lie_back,free,10,500,108,102,111,,
-scan_width,116.9,broad,lie_back,free,10,1000,108,102,111,,
-scan_width,116.9,smaller_10pc,stand,rows,10,as many as fit,1459,1442,1465,932,525
-scan_width,116.9,smaller_10pc,stand,rows,10,300,300,300,300,,
-scan_width,116.9,smaller_10pc,stand,rows,10,400,400,400,400,,
-scan_width,116.9,smaller_10pc,stand,rows,10,500,500,500,500,,
-scan_width,116.9,smaller_10pc,stand,rows,10,1000,1000,1000,1000,,
-scan_width,116.9,smaller_10pc,stand,free,10,as many as fit,1494,1487,1502,956,540
-scan_width,116.9,smaller_10pc,stand,free,10,300,300,300,300,,
-scan_width,116.9,smaller_10pc,stand,free,10,400,400,400,400,,
-scan_width,116.9,smaller_10pc,stand,free,10,500,500,500,500,,
-scan_width,116.9,smaller_10pc,stand,free,10,1000,1000,1000,1000,,
-scan_width,116.9,smaller_10pc,sit,rows,10,as many as fit,548,545,555,350,198
-scan_width,116.9,smaller_10pc,sit,rows,10,300,300,300,300,,
-scan_width,116.9,smaller_10pc,sit,rows,10,400,400,400,400,,
-scan_width,116.9,smaller_10pc,sit,rows,10,500,500,500,500,,
-scan_width,116.9,smaller_10pc,sit,rows,10,1000,548,545,555,,
-scan_width,116.9,smaller_10pc,sit,free,10,as many as fit,522,514,526,332,190
-scan_width,116.9,smaller_10pc,sit,free,10,300,300,300,300,,
-scan_width,116.9,smaller_10pc,sit,free,10,400,400,400,400,,
-scan_width,116.9,smaller_10pc,sit,free,10,500,500,500,500,,
-scan_width,116.9,smaller_10pc,sit,free,10,1000,522,514,526,,
-scan_width,116.9,smaller_10pc,lie_side,rows,10,as many as fit,340,338,343,220,120
-scan_width,116.9,smaller_10pc,lie_side,rows,10,300,300,300,300,,
-scan_width,116.9,smaller_10pc,lie_side,rows,10,400,340,338,343,,
-scan_width,116.9,smaller_10pc,lie_side,rows,10,500,340,338,343,,
-scan_width,116.9,smaller_10pc,lie_side,rows,10,1000,340,338,343,,
-scan_width,116.9,smaller_10pc,lie_side,free,10,as many as fit,250,241,256,163,87
-scan_width,116.9,smaller_10pc,lie_side,free,10,300,250,241,256,,
-scan_width,116.9,smaller_10pc,lie_side,free,10,400,250,241,256,,
-scan_width,116.9,smaller_10pc,lie_side,free,10,500,250,241,256,,
-scan_width,116.9,smaller_10pc,lie_side,free,10,1000,250,241,256,,
-scan_width,116.9,smaller_10pc,lie_back,rows,10,as many as fit,171,169,173,112,59
-scan_width,116.9,smaller_10pc,lie_back,rows,10,300,171,169,173,,
-scan_width,116.9,smaller_10pc,lie_back,rows,10,400,171,169,173,,
-scan_width,116.9,smaller_10pc,lie_back,rows,10,500,171,169,173,,
-scan_width,116.9,smaller_10pc,lie_back,rows,10,1000,171,169,173,,
-scan_width,116.9,smaller_10pc,lie_back,free,10,as many as fit,141,137,148,90,50
-scan_width,116.9,smaller_10pc,lie_back,free,10,300,141,137,148,,
-scan_width,116.9,smaller_10pc,lie_back,free,10,400,141,137,148,,
-scan_width,116.9,smaller_10pc,lie_back,free,10,500,141,137,148,,
-scan_width,116.9,smaller_10pc,lie_back,free,10,1000,141,137,148,,
-longer_room,145.2,main,stand,rows,30,as many as fit,1443,1428,1460,1023,421
-longer_room,145.2,main,stand,rows,30,300,300,300,300,,
-longer_room,145.2,main,stand,rows,30,400,400,400,400,,
-longer_room,145.2,main,stand,rows,30,500,500,500,500,,
-longer_room,145.2,main,stand,rows,30,1000,1000,1000,1000,,
-longer_room,145.2,main,stand,free,30,as many as fit,1477,1466,1495,1045,433
-longer_room,145.2,main,stand,free,30,300,300,300,300,,
-longer_room,145.2,main,stand,free,30,400,400,400,400,,
-longer_room,145.2,main,stand,free,30,500,500,500,500,,
-longer_room,145.2,main,stand,free,30,1000,1000,1000,1000,,
-longer_room,145.2,main,sit,rows,30,as many as fit,529,525,534,375,153
-longer_room,145.2,main,sit,rows,30,300,300,300,300,,
-longer_room,145.2,main,sit,rows,30,400,400,400,400,,
-longer_room,145.2,main,sit,rows,30,500,500,500,500,,
-longer_room,145.2,main,sit,rows,30,1000,529,525,534,,
-longer_room,145.2,main,sit,free,30,as many as fit,516,502,525,360,155
-longer_room,145.2,main,sit,free,30,300,300,300,300,,
-longer_room,145.2,main,sit,free,30,400,400,400,400,,
-longer_room,145.2,main,sit,free,30,500,500,500,500,,
-longer_room,145.2,main,sit,free,30,1000,516,502,525,,
-longer_room,145.2,main,lie_side,rows,30,as many as fit,339,330,346,241,98
-longer_room,145.2,main,lie_side,rows,30,300,300,300,300,,
-longer_room,145.2,main,lie_side,rows,30,400,339,330,346,,
-longer_room,145.2,main,lie_side,rows,30,500,339,330,346,,
-longer_room,145.2,main,lie_side,rows,30,1000,339,330,346,,
-longer_room,145.2,main,lie_side,free,30,as many as fit,242,235,252,172,70
-longer_room,145.2,main,lie_side,free,30,300,242,235,252,,
-longer_room,145.2,main,lie_side,free,30,400,242,235,252,,
-longer_room,145.2,main,lie_side,free,30,500,242,235,252,,
-longer_room,145.2,main,lie_side,free,30,1000,242,235,252,,
-longer_room,145.2,main,lie_back,rows,30,as many as fit,173,167,176,122,51
-longer_room,145.2,main,lie_back,rows,30,300,173,167,176,,
-longer_room,145.2,main,lie_back,rows,30,400,173,167,176,,
-longer_room,145.2,main,lie_back,rows,30,500,173,167,176,,
-longer_room,145.2,main,lie_back,rows,30,1000,173,167,176,,
-longer_room,145.2,main,lie_back,free,30,as many as fit,141,136,147,102,40
-longer_room,145.2,main,lie_back,free,30,300,141,136,147,,
-longer_room,145.2,main,lie_back,free,30,400,141,136,147,,
-longer_room,145.2,main,lie_back,free,30,500,141,136,147,,
-longer_room,145.2,main,lie_back,free,30,1000,141,136,147,,
-largest,231.2,main,stand,rows,30,as many as fit,2267,2254,2289,1845,421
-largest,231.2,main,stand,rows,30,300,300,300,300,,
-largest,231.2,main,stand,rows,30,400,400,400,400,,
-largest,231.2,main,stand,rows,30,500,500,500,500,,
-largest,231.2,main,stand,rows,30,1000,1000,1000,1000,,
-largest,231.2,main,stand,free,30,as many as fit,2317,2292,2333,1882,433
-largest,231.2,main,stand,free,30,300,300,300,300,,
-largest,231.2,main,stand,free,30,400,400,400,400,,
-largest,231.2,main,stand,free,30,500,500,500,500,,
-largest,231.2,main,stand,free,30,1000,1000,1000,1000,,
-largest,231.2,main,sit,rows,30,as many as fit,832,827,835,678,153
-largest,231.2,main,sit,rows,30,300,300,300,300,,
-largest,231.2,main,sit,rows,30,400,400,400,400,,
-largest,231.2,main,sit,rows,30,500,500,500,500,,
-largest,231.2,main,sit,rows,30,1000,832,827,835,,
-largest,231.2,main,sit,free,30,as many as fit,792,770,810,637,155
-largest,231.2,main,sit,free,30,300,300,300,300,,
-largest,231.2,main,sit,free,30,400,400,400,400,,
-largest,231.2,main,sit,free,30,500,500,500,500,,
-largest,231.2,main,sit,free,30,1000,792,770,810,,
-largest,231.2,main,lie_side,rows,30,as many as fit,532,523,538,434,98
-largest,231.2,main,lie_side,rows,30,300,300,300,300,,
-largest,231.2,main,lie_side,rows,30,400,400,400,400,,
-largest,231.2,main,lie_side,rows,30,500,500,500,500,,
-largest,231.2,main,lie_side,rows,30,1000,532,523,538,,
-largest,231.2,main,lie_side,free,30,as many as fit,384,375,398,312,70
-largest,231.2,main,lie_side,free,30,300,300,300,300,,
-largest,231.2,main,lie_side,free,30,400,384,375,398,,
-largest,231.2,main,lie_side,free,30,500,384,375,398,,
-largest,231.2,main,lie_side,free,30,1000,384,375,398,,
-largest,231.2,main,lie_back,rows,30,as many as fit,272,265,275,220,51
-largest,231.2,main,lie_back,rows,30,300,272,265,275,,
-largest,231.2,main,lie_back,rows,30,400,272,265,275,,
-largest,231.2,main,lie_back,rows,30,500,272,265,275,,
-largest,231.2,main,lie_back,rows,30,1000,272,265,275,,
-largest,231.2,main,lie_back,free,30,as many as fit,223,215,233,183,40
-largest,231.2,main,lie_back,free,30,300,223,215,233,,
-largest,231.2,main,lie_back,free,30,400,223,215,233,,
-largest,231.2,main,lie_back,free,30,500,223,215,233,,
-largest,231.2,main,lie_back,free,30,1000,223,215,233,,
+under_31,110.5,main,stand,rows,20,as many as fit,856,849,872,662,194
+under_31,110.5,main,stand,rows,20,300,300,300,300,,
+under_31,110.5,main,stand,rows,20,400,400,400,400,,
+under_31,110.5,main,stand,rows,20,500,500,500,500,,
+under_31,110.5,main,stand,rows,20,1000,856,849,872,,
+under_31,110.5,main,stand,free,20,as many as fit,1025,1021,1034,794,232
+under_31,110.5,main,stand,free,20,300,300,300,300,,
+under_31,110.5,main,stand,free,20,400,400,400,400,,
+under_31,110.5,main,stand,free,20,500,500,500,500,,
+under_31,110.5,main,stand,free,20,1000,1000,1000,1000,,
+under_31,110.5,main,sit,rows,20,as many as fit,437,434,445,339,98
+under_31,110.5,main,sit,rows,20,300,300,300,300,,
+under_31,110.5,main,sit,rows,20,400,400,400,400,,
+under_31,110.5,main,sit,rows,20,500,437,434,445,,
+under_31,110.5,main,sit,rows,20,1000,437,434,445,,
+under_31,110.5,main,sit,free,20,as many as fit,443,435,447,343,99
+under_31,110.5,main,sit,free,20,300,300,300,300,,
+under_31,110.5,main,sit,free,20,400,400,400,400,,
+under_31,110.5,main,sit,free,20,500,443,435,447,,
+under_31,110.5,main,sit,free,20,1000,443,435,447,,
+under_31,110.5,main,lie_side,rows,20,as many as fit,271,267,276,211,59
+under_31,110.5,main,lie_side,rows,20,300,271,267,276,,
+under_31,110.5,main,lie_side,rows,20,400,271,267,276,,
+under_31,110.5,main,lie_side,rows,20,500,271,267,276,,
+under_31,110.5,main,lie_side,rows,20,1000,271,267,276,,
+under_31,110.5,main,lie_side,free,20,as many as fit,266,261,271,210,55
+under_31,110.5,main,lie_side,free,20,300,266,261,271,,
+under_31,110.5,main,lie_side,free,20,400,266,261,271,,
+under_31,110.5,main,lie_side,free,20,500,266,261,271,,
+under_31,110.5,main,lie_side,free,20,1000,266,261,271,,
+under_31,110.5,main,lie_back,rows,20,as many as fit,139,136,141,111,28
+under_31,110.5,main,lie_back,rows,20,300,139,136,141,,
+under_31,110.5,main,lie_back,rows,20,400,139,136,141,,
+under_31,110.5,main,lie_back,rows,20,500,139,136,141,,
+under_31,110.5,main,lie_back,rows,20,1000,139,136,141,,
+under_31,110.5,main,lie_back,free,20,as many as fit,144,138,151,114,30
+under_31,110.5,main,lie_back,free,20,300,144,138,151,,
+under_31,110.5,main,lie_back,free,20,400,144,138,151,,
+under_31,110.5,main,lie_back,free,20,500,144,138,151,,
+under_31,110.5,main,lie_back,free,20,1000,144,138,151,,
+to_stair_32,142.5,main,stand,rows,20,as many as fit,1099,1089,1110,905,194
+to_stair_32,142.5,main,stand,rows,20,300,300,300,300,,
+to_stair_32,142.5,main,stand,rows,20,400,400,400,400,,
+to_stair_32,142.5,main,stand,rows,20,500,500,500,500,,
+to_stair_32,142.5,main,stand,rows,20,1000,1000,1000,1000,,
+to_stair_32,142.5,main,stand,free,20,as many as fit,1313,1302,1320,1080,232
+to_stair_32,142.5,main,stand,free,20,300,300,300,300,,
+to_stair_32,142.5,main,stand,free,20,400,400,400,400,,
+to_stair_32,142.5,main,stand,free,20,500,500,500,500,,
+to_stair_32,142.5,main,stand,free,20,1000,1000,1000,1000,,
+to_stair_32,142.5,main,sit,rows,20,as many as fit,573,561,579,476,98
+to_stair_32,142.5,main,sit,rows,20,300,300,300,300,,
+to_stair_32,142.5,main,sit,rows,20,400,400,400,400,,
+to_stair_32,142.5,main,sit,rows,20,500,500,500,500,,
+to_stair_32,142.5,main,sit,rows,20,1000,573,561,579,,
+to_stair_32,142.5,main,sit,free,20,as many as fit,559,550,565,459,99
+to_stair_32,142.5,main,sit,free,20,300,300,300,300,,
+to_stair_32,142.5,main,sit,free,20,400,400,400,400,,
+to_stair_32,142.5,main,sit,free,20,500,500,500,500,,
+to_stair_32,142.5,main,sit,free,20,1000,559,550,565,,
+to_stair_32,142.5,main,lie_side,rows,20,as many as fit,344,340,349,285,59
+to_stair_32,142.5,main,lie_side,rows,20,300,300,300,300,,
+to_stair_32,142.5,main,lie_side,rows,20,400,344,340,349,,
+to_stair_32,142.5,main,lie_side,rows,20,500,344,340,349,,
+to_stair_32,142.5,main,lie_side,rows,20,1000,344,340,349,,
+to_stair_32,142.5,main,lie_side,free,20,as many as fit,346,336,351,291,55
+to_stair_32,142.5,main,lie_side,free,20,300,300,300,300,,
+to_stair_32,142.5,main,lie_side,free,20,400,346,336,351,,
+to_stair_32,142.5,main,lie_side,free,20,500,346,336,351,,
+to_stair_32,142.5,main,lie_side,free,20,1000,346,336,351,,
+to_stair_32,142.5,main,lie_back,rows,20,as many as fit,177,175,179,149,28
+to_stair_32,142.5,main,lie_back,rows,20,300,177,175,179,,
+to_stair_32,142.5,main,lie_back,rows,20,400,177,175,179,,
+to_stair_32,142.5,main,lie_back,rows,20,500,177,175,179,,
+to_stair_32,142.5,main,lie_back,rows,20,1000,177,175,179,,
+to_stair_32,142.5,main,lie_back,free,20,as many as fit,187,184,192,157,30
+to_stair_32,142.5,main,lie_back,free,20,300,187,184,192,,
+to_stair_32,142.5,main,lie_back,free,20,400,187,184,192,,
+to_stair_32,142.5,main,lie_back,free,20,500,187,184,192,,
+to_stair_32,142.5,main,lie_back,free,20,1000,187,184,192,,
+to_stair_32,142.5,narrow,stand,rows,10,as many as fit,1230,1222,1254,1026,202
+to_stair_32,142.5,narrow,stand,rows,10,300,300,300,300,,
+to_stair_32,142.5,narrow,stand,rows,10,400,400,400,400,,
+to_stair_32,142.5,narrow,stand,rows,10,500,500,500,500,,
+to_stair_32,142.5,narrow,stand,rows,10,1000,1000,1000,1000,,
+to_stair_32,142.5,narrow,stand,free,10,as many as fit,1487,1475,1497,1239,247
+to_stair_32,142.5,narrow,stand,free,10,300,300,300,300,,
+to_stair_32,142.5,narrow,stand,free,10,400,400,400,400,,
+to_stair_32,142.5,narrow,stand,free,10,500,500,500,500,,
+to_stair_32,142.5,narrow,stand,free,10,1000,1000,1000,1000,,
+to_stair_32,142.5,narrow,sit,rows,10,as many as fit,610,596,616,509,100
+to_stair_32,142.5,narrow,sit,rows,10,300,300,300,300,,
+to_stair_32,142.5,narrow,sit,rows,10,400,400,400,400,,
+to_stair_32,142.5,narrow,sit,rows,10,500,500,500,500,,
+to_stair_32,142.5,narrow,sit,rows,10,1000,610,596,616,,
+to_stair_32,142.5,narrow,sit,free,10,as many as fit,592,583,601,491,102
+to_stair_32,142.5,narrow,sit,free,10,300,300,300,300,,
+to_stair_32,142.5,narrow,sit,free,10,400,400,400,400,,
+to_stair_32,142.5,narrow,sit,free,10,500,500,500,500,,
+to_stair_32,142.5,narrow,sit,free,10,1000,592,583,601,,
+to_stair_32,142.5,narrow,lie_side,rows,10,as many as fit,367,364,372,306,61
+to_stair_32,142.5,narrow,lie_side,rows,10,300,300,300,300,,
+to_stair_32,142.5,narrow,lie_side,rows,10,400,367,364,372,,
+to_stair_32,142.5,narrow,lie_side,rows,10,500,367,364,372,,
+to_stair_32,142.5,narrow,lie_side,rows,10,1000,367,364,372,,
+to_stair_32,142.5,narrow,lie_side,free,10,as many as fit,367,361,373,311,56
+to_stair_32,142.5,narrow,lie_side,free,10,300,300,300,300,,
+to_stair_32,142.5,narrow,lie_side,free,10,400,367,361,373,,
+to_stair_32,142.5,narrow,lie_side,free,10,500,367,361,373,,
+to_stair_32,142.5,narrow,lie_side,free,10,1000,367,361,373,,
+to_stair_32,142.5,narrow,lie_back,rows,10,as many as fit,189,187,191,160,29
+to_stair_32,142.5,narrow,lie_back,rows,10,300,189,187,191,,
+to_stair_32,142.5,narrow,lie_back,rows,10,400,189,187,191,,
+to_stair_32,142.5,narrow,lie_back,rows,10,500,189,187,191,,
+to_stair_32,142.5,narrow,lie_back,rows,10,1000,189,187,191,,
+to_stair_32,142.5,narrow,lie_back,free,10,as many as fit,199,197,202,167,32
+to_stair_32,142.5,narrow,lie_back,free,10,300,199,197,202,,
+to_stair_32,142.5,narrow,lie_back,free,10,400,199,197,202,,
+to_stair_32,142.5,narrow,lie_back,free,10,500,199,197,202,,
+to_stair_32,142.5,narrow,lie_back,free,10,1000,199,197,202,,
+to_stair_32,142.5,broad,stand,rows,10,as many as fit,978,973,985,796,182
+to_stair_32,142.5,broad,stand,rows,10,300,300,300,300,,
+to_stair_32,142.5,broad,stand,rows,10,400,400,400,400,,
+to_stair_32,142.5,broad,stand,rows,10,500,500,500,500,,
+to_stair_32,142.5,broad,stand,rows,10,1000,978,973,985,,
+to_stair_32,142.5,broad,stand,free,10,as many as fit,1171,1158,1178,953,219
+to_stair_32,142.5,broad,stand,free,10,300,300,300,300,,
+to_stair_32,142.5,broad,stand,free,10,400,400,400,400,,
+to_stair_32,142.5,broad,stand,free,10,500,500,500,500,,
+to_stair_32,142.5,broad,stand,free,10,1000,1000,1000,1000,,
+to_stair_32,142.5,broad,sit,rows,10,as many as fit,544,528,545,447,96
+to_stair_32,142.5,broad,sit,rows,10,300,300,300,300,,
+to_stair_32,142.5,broad,sit,rows,10,400,400,400,400,,
+to_stair_32,142.5,broad,sit,rows,10,500,500,500,500,,
+to_stair_32,142.5,broad,sit,rows,10,1000,544,528,545,,
+to_stair_32,142.5,broad,sit,free,10,as many as fit,527,520,534,431,96
+to_stair_32,142.5,broad,sit,free,10,300,300,300,300,,
+to_stair_32,142.5,broad,sit,free,10,400,400,400,400,,
+to_stair_32,142.5,broad,sit,free,10,500,500,500,500,,
+to_stair_32,142.5,broad,sit,free,10,1000,527,520,534,,
+to_stair_32,142.5,broad,lie_side,rows,10,as many as fit,327,319,329,269,57
+to_stair_32,142.5,broad,lie_side,rows,10,300,300,300,300,,
+to_stair_32,142.5,broad,lie_side,rows,10,400,327,319,329,,
+to_stair_32,142.5,broad,lie_side,rows,10,500,327,319,329,,
+to_stair_32,142.5,broad,lie_side,rows,10,1000,327,319,329,,
+to_stair_32,142.5,broad,lie_side,free,10,as many as fit,325,324,330,272,55
+to_stair_32,142.5,broad,lie_side,free,10,300,300,300,300,,
+to_stair_32,142.5,broad,lie_side,free,10,400,325,324,330,,
+to_stair_32,142.5,broad,lie_side,free,10,500,325,324,330,,
+to_stair_32,142.5,broad,lie_side,free,10,1000,325,324,330,,
+to_stair_32,142.5,broad,lie_back,rows,10,as many as fit,168,165,169,141,27
+to_stair_32,142.5,broad,lie_back,rows,10,300,168,165,169,,
+to_stair_32,142.5,broad,lie_back,rows,10,400,168,165,169,,
+to_stair_32,142.5,broad,lie_back,rows,10,500,168,165,169,,
+to_stair_32,142.5,broad,lie_back,rows,10,1000,168,165,169,,
+to_stair_32,142.5,broad,lie_back,free,10,as many as fit,177,173,181,148,30
+to_stair_32,142.5,broad,lie_back,free,10,300,177,173,181,,
+to_stair_32,142.5,broad,lie_back,free,10,400,177,173,181,,
+to_stair_32,142.5,broad,lie_back,free,10,500,177,173,181,,
+to_stair_32,142.5,broad,lie_back,free,10,1000,177,173,181,,
+to_stair_32,142.5,smaller_10pc,stand,rows,10,as many as fit,1352,1338,1362,1111,239
+to_stair_32,142.5,smaller_10pc,stand,rows,10,300,300,300,300,,
+to_stair_32,142.5,smaller_10pc,stand,rows,10,400,400,400,400,,
+to_stair_32,142.5,smaller_10pc,stand,rows,10,500,500,500,500,,
+to_stair_32,142.5,smaller_10pc,stand,rows,10,1000,1000,1000,1000,,
+to_stair_32,142.5,smaller_10pc,stand,free,10,as many as fit,1620,1609,1624,1330,288
+to_stair_32,142.5,smaller_10pc,stand,free,10,300,300,300,300,,
+to_stair_32,142.5,smaller_10pc,stand,free,10,400,400,400,400,,
+to_stair_32,142.5,smaller_10pc,stand,free,10,500,500,500,500,,
+to_stair_32,142.5,smaller_10pc,stand,free,10,1000,1000,1000,1000,,
+to_stair_32,142.5,smaller_10pc,sit,rows,10,as many as fit,700,695,703,576,124
+to_stair_32,142.5,smaller_10pc,sit,rows,10,300,300,300,300,,
+to_stair_32,142.5,smaller_10pc,sit,rows,10,400,400,400,400,,
+to_stair_32,142.5,smaller_10pc,sit,rows,10,500,500,500,500,,
+to_stair_32,142.5,smaller_10pc,sit,rows,10,1000,700,695,703,,
+to_stair_32,142.5,smaller_10pc,sit,free,10,as many as fit,694,687,701,569,124
+to_stair_32,142.5,smaller_10pc,sit,free,10,300,300,300,300,,
+to_stair_32,142.5,smaller_10pc,sit,free,10,400,400,400,400,,
+to_stair_32,142.5,smaller_10pc,sit,free,10,500,500,500,500,,
+to_stair_32,142.5,smaller_10pc,sit,free,10,1000,694,687,701,,
+to_stair_32,142.5,smaller_10pc,lie_side,rows,10,as many as fit,428,424,431,356,71
+to_stair_32,142.5,smaller_10pc,lie_side,rows,10,300,300,300,300,,
+to_stair_32,142.5,smaller_10pc,lie_side,rows,10,400,400,400,400,,
+to_stair_32,142.5,smaller_10pc,lie_side,rows,10,500,428,424,431,,
+to_stair_32,142.5,smaller_10pc,lie_side,rows,10,1000,428,424,431,,
+to_stair_32,142.5,smaller_10pc,lie_side,free,10,as many as fit,423,418,427,356,68
+to_stair_32,142.5,smaller_10pc,lie_side,free,10,300,300,300,300,,
+to_stair_32,142.5,smaller_10pc,lie_side,free,10,400,400,400,400,,
+to_stair_32,142.5,smaller_10pc,lie_side,free,10,500,423,418,427,,
+to_stair_32,142.5,smaller_10pc,lie_side,free,10,1000,423,418,427,,
+to_stair_32,142.5,smaller_10pc,lie_back,rows,10,as many as fit,225,221,228,187,38
+to_stair_32,142.5,smaller_10pc,lie_back,rows,10,300,225,221,228,,
+to_stair_32,142.5,smaller_10pc,lie_back,rows,10,400,225,221,228,,
+to_stair_32,142.5,smaller_10pc,lie_back,rows,10,500,225,221,228,,
+to_stair_32,142.5,smaller_10pc,lie_back,rows,10,1000,225,221,228,,
+to_stair_32,142.5,smaller_10pc,lie_back,free,10,as many as fit,234,230,238,196,38
+to_stair_32,142.5,smaller_10pc,lie_back,free,10,300,234,230,238,,
+to_stair_32,142.5,smaller_10pc,lie_back,free,10,400,234,230,238,,
+to_stair_32,142.5,smaller_10pc,lie_back,free,10,500,234,230,238,,
+to_stair_32,142.5,smaller_10pc,lie_back,free,10,1000,234,230,238,,
+under_31_33,246.1,main,stand,rows,20,as many as fit,1869,1858,1888,1677,194
+under_31_33,246.1,main,stand,rows,20,300,300,300,300,,
+under_31_33,246.1,main,stand,rows,20,400,400,400,400,,
+under_31_33,246.1,main,stand,rows,20,500,500,500,500,,
+under_31_33,246.1,main,stand,rows,20,1000,1000,1000,1000,,
+under_31_33,246.1,main,stand,free,20,as many as fit,2248,2229,2262,2015,232
+under_31_33,246.1,main,stand,free,20,300,300,300,300,,
+under_31_33,246.1,main,stand,free,20,400,400,400,400,,
+under_31_33,246.1,main,stand,free,20,500,500,500,500,,
+under_31_33,246.1,main,stand,free,20,1000,1000,1000,1000,,
+under_31_33,246.1,main,sit,rows,20,as many as fit,968,961,976,869,98
+under_31_33,246.1,main,sit,rows,20,300,300,300,300,,
+under_31_33,246.1,main,sit,rows,20,400,400,400,400,,
+under_31_33,246.1,main,sit,rows,20,500,500,500,500,,
+under_31_33,246.1,main,sit,rows,20,1000,968,961,976,,
+under_31_33,246.1,main,sit,free,20,as many as fit,957,947,968,859,99
+under_31_33,246.1,main,sit,free,20,300,300,300,300,,
+under_31_33,246.1,main,sit,free,20,400,400,400,400,,
+under_31_33,246.1,main,sit,free,20,500,500,500,500,,
+under_31_33,246.1,main,sit,free,20,1000,957,947,968,,
+under_31_33,246.1,main,lie_side,rows,20,as many as fit,597,592,603,538,59
+under_31_33,246.1,main,lie_side,rows,20,300,300,300,300,,
+under_31_33,246.1,main,lie_side,rows,20,400,400,400,400,,
+under_31_33,246.1,main,lie_side,rows,20,500,500,500,500,,
+under_31_33,246.1,main,lie_side,rows,20,1000,597,592,603,,
+under_31_33,246.1,main,lie_side,free,20,as many as fit,586,578,592,531,55
+under_31_33,246.1,main,lie_side,free,20,300,300,300,300,,
+under_31_33,246.1,main,lie_side,free,20,400,400,400,400,,
+under_31_33,246.1,main,lie_side,free,20,500,500,500,500,,
+under_31_33,246.1,main,lie_side,free,20,1000,586,578,592,,
+under_31_33,246.1,main,lie_back,rows,20,as many as fit,313,309,317,284,28
+under_31_33,246.1,main,lie_back,rows,20,300,300,300,300,,
+under_31_33,246.1,main,lie_back,rows,20,400,313,309,317,,
+under_31_33,246.1,main,lie_back,rows,20,500,313,309,317,,
+under_31_33,246.1,main,lie_back,rows,20,1000,313,309,317,,
+under_31_33,246.1,main,lie_back,free,20,as many as fit,326,323,331,296,30
+under_31_33,246.1,main,lie_back,free,20,300,300,300,300,,
+under_31_33,246.1,main,lie_back,free,20,400,326,323,331,,
+under_31_33,246.1,main,lie_back,free,20,500,326,323,331,,
+under_31_33,246.1,main,lie_back,free,20,1000,326,323,331,,
+under_31_33_scan,261.7,main,stand,rows,20,as many as fit,2006,1994,2023,1677,330
+under_31_33_scan,261.7,main,stand,rows,20,300,300,300,300,,
+under_31_33_scan,261.7,main,stand,rows,20,400,400,400,400,,
+under_31_33_scan,261.7,main,stand,rows,20,500,500,500,500,,
+under_31_33_scan,261.7,main,stand,rows,20,1000,1000,1000,1000,,
+under_31_33_scan,261.7,main,stand,free,20,as many as fit,2412,2391,2427,2015,396
+under_31_33_scan,261.7,main,stand,free,20,300,300,300,300,,
+under_31_33_scan,261.7,main,stand,free,20,400,400,400,400,,
+under_31_33_scan,261.7,main,stand,free,20,500,500,500,500,,
+under_31_33_scan,261.7,main,stand,free,20,1000,1000,1000,1000,,
+under_31_33_scan,261.7,main,sit,rows,20,as many as fit,1041,1034,1049,869,170
+under_31_33_scan,261.7,main,sit,rows,20,300,300,300,300,,
+under_31_33_scan,261.7,main,sit,rows,20,400,400,400,400,,
+under_31_33_scan,261.7,main,sit,rows,20,500,500,500,500,,
+under_31_33_scan,261.7,main,sit,rows,20,1000,1000,1000,1000,,
+under_31_33_scan,261.7,main,sit,free,20,as many as fit,1035,1022,1043,859,176
+under_31_33_scan,261.7,main,sit,free,20,300,300,300,300,,
+under_31_33_scan,261.7,main,sit,free,20,400,400,400,400,,
+under_31_33_scan,261.7,main,sit,free,20,500,500,500,500,,
+under_31_33_scan,261.7,main,sit,free,20,1000,1000,1000,1000,,
+under_31_33_scan,261.7,main,lie_side,rows,20,as many as fit,636,630,646,538,97
+under_31_33_scan,261.7,main,lie_side,rows,20,300,300,300,300,,
+under_31_33_scan,261.7,main,lie_side,rows,20,400,400,400,400,,
+under_31_33_scan,261.7,main,lie_side,rows,20,500,500,500,500,,
+under_31_33_scan,261.7,main,lie_side,rows,20,1000,636,630,646,,
+under_31_33_scan,261.7,main,lie_side,free,20,as many as fit,631,619,639,531,101
+under_31_33_scan,261.7,main,lie_side,free,20,300,300,300,300,,
+under_31_33_scan,261.7,main,lie_side,free,20,400,400,400,400,,
+under_31_33_scan,261.7,main,lie_side,free,20,500,500,500,500,,
+under_31_33_scan,261.7,main,lie_side,free,20,1000,631,619,639,,
+under_31_33_scan,261.7,main,lie_back,rows,20,as many as fit,338,332,344,284,52
+under_31_33_scan,261.7,main,lie_back,rows,20,300,300,300,300,,
+under_31_33_scan,261.7,main,lie_back,rows,20,400,338,332,344,,
+under_31_33_scan,261.7,main,lie_back,rows,20,500,338,332,344,,
+under_31_33_scan,261.7,main,lie_back,rows,20,1000,338,332,344,,
+under_31_33_scan,261.7,main,lie_back,free,20,as many as fit,351,346,355,296,55
+under_31_33_scan,261.7,main,lie_back,free,20,300,300,300,300,,
+under_31_33_scan,261.7,main,lie_back,free,20,400,351,346,355,,
+under_31_33_scan,261.7,main,lie_back,free,20,500,351,346,355,,
+under_31_33_scan,261.7,main,lie_back,free,20,1000,351,346,355,,

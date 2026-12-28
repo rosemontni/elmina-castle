@@ -1,4 +1,4 @@
-# Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork
+# Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held
 
 A simulation of how many captives the rooms of Elmina Castle in Ghana could have held, two digital models of the castle, and the paper.
 

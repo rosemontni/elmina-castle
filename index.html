@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork</title>
+<title>Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held</title>
 <meta name="description" content="Could Elmina Castle have held 1,000 captives? A simulation of its rooms, with Paa Joe’s sculpture and the real building in 3D.">
-<meta property="og:title" content="Inside Elmina Castle">
+<meta property="og:title" content="Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held">
 <meta property="og:description" content="Could Elmina Castle have held 1,000 captives? A simulation of its rooms, with Paa Joe’s sculpture and the real building in 3D.">
 <meta property="og:image" content="https://rosemontni.github.io/elmina-castle/site/opening-wide.jpg">
 <meta name="theme-color" content="#0a0a0c">
@@ -185,29 +185,28 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <nav aria-label="On this page"><div class="wrap"><a class="home" href="#top">Inside Elmina Castle</a><a href="#rooms">Simulation</a><a href="#sculpture">The sculpture</a><a href="#castle">The real castle</a><a href="#people">The people</a><a href="#research">The building</a><a href="#paper">Paper</a>
 <a href="#sources">Sources</a><a href="#credits">About</a></div></nav>
 <header id="top"><div class="opening">
-<div class="title"><h1>Inside Elmina Castle <span>A Case Study Inspired by Paa Joe’s Woodwork</span></h1></div>
+<div class="title"><h1>Inside Elmina Castle <span>A Simulation of the Rooms Where Captives Were Held</span></h1></div>
 <picture><source media="(max-width:52rem)" width="1200" height="904" srcset="site/opening-tall.jpg"><img width="2600" height="1056" src="site/opening-wide.jpg" alt="Digital model of Paa Joe’s white sculpture of Elmina Castle, lit alone in a dark gallery"></picture>
 </div><div class="wrap intro">
-<p class="lead">To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle could have held. Many accounts say that 1,000 people were held there at one time. We took the two rooms named on a Dutch plan of 1774, placed people of measured body size on their floors, and counted how many fit when standing, sitting and lying down.</p>
-<p>We found no historical record for the figure of 1,000. At the smallest room size, 1,000 people fit only if everyone stands, touching the people around them. At every size 300 people can all sit. At none can 1,000 all sit. A more exact figure would need research in the archives of the Dutch West India Company and a survey of the building. <a href="#rooms">Try the simulation</a></p>
+<p class="lead">To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle could have held. Many accounts say that 1,000 people were held there at one time. We took the two rooms named on a Dutch plan of 1774 and placed people of measured body size on their floors.</p>
+<p>We found no historical record for the figure of 1,000. The plan does not show where the larger room ended, so we tested three sizes. At the middle size, 400 people have 0.36 square metres each, and all of them can sit or lie down. For 1,000 people, the smallest and middle sizes give each person far less floor than the most crowded prison cells for which we found measurements. The largest size gives about the same as those cells. A more exact answer would need research in the archives of the Dutch West India Company and a survey of the building. <a href="#rooms">Try the simulation</a></p>
 <p>The project started with Paa Joe’s sculpture of the castle, in the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">People’s Collection of the North Carolina Museum of Art</a> (NCMA). We made a 3D model of the sculpture, and then studied the building and the people who were held in it.</p>
 </div></header>
 <main>
 <section id="rooms"><div class="wrap">
 <h2>Simulation of the two rooms</h2>
-<p class="lead">The plan of 1774 names two rooms where captives were locked up. This simulation places people of measured body size on their floors, at true scale. At the smallest room size, 1,000 people fit only if everyone stands, touching the people around them. At every size 300 people can all sit. At none can 1,000 all sit.</p>
-<p>Choose the number of people, their position and the room size. The plan does not show where the larger room ended, so we tested several sizes.</p>
+<p class="lead">The plan of 1774 names two rooms where captives were locked up. This simulation spreads people of measured body size over their floors, at true scale. As many as possible lie down or sit. People stand only where there is no room to sit.</p>
+<p>Choose the number of people and the room size. The plan does not show where the larger room ended, so we tested three sizes.</p>
 <form class="set" onsubmit="return false">
-<div><label class="n" for="many">People held <output id="manyout" for="many">400</output></label><input type="range" id="many" min="50" max="1000" step="10" value="400"></div>
-<fieldset><legend>Position</legend><div class="pick"><label><input type="radio" name="pose" value="stand" checked><span>Standing</span></label><label><input type="radio" name="pose" value="sit"><span>Sitting</span></label><label><input type="radio" name="pose" value="lie"><span>Lying on the side</span></label><label><input type="radio" name="pose" value="lie_back"><span>Lying on the back</span></label></div></fieldset>
-<fieldset><legend>Room size, both rooms together</legend><div class="pick"><label><input type="radio" name="read" value="small" checked><span>Smallest, 101 m²</span></label><label><input type="radio" name="read" value="scan"><span>Middle, 117 m²</span></label><label><input type="radio" name="read" value="longer"><span>Middle, 145 m²</span></label><label><input type="radio" name="read" value="large"><span>Largest, 231 m²</span></label></div></fieldset>
+<fieldset><legend>People held</legend><div class="pick"><label><input type="radio" name="many" value="300"><span>300</span></label><label><input type="radio" name="many" value="400" checked><span>400</span></label><label><input type="radio" name="many" value="500"><span>500</span></label><label><input type="radio" name="many" value="1000"><span>1,000</span></label></div></fieldset>
+<fieldset><legend>Room size, both rooms together</legend><div class="pick"><label><input type="radio" name="read" value="small"><span>Smallest, 111 m²</span></label><label><input type="radio" name="read" value="middle" checked><span>Middle, 143 m²</span></label><label><input type="radio" name="read" value="large"><span>Largest, 246 m²</span></label></div></fieldset>
 </form>
 <p id="fit" role="status"></p>
 <div class="floor" tabindex="0" role="region" aria-label="Plan of the two rooms"><svg id="floor" role="img" aria-labelledby="floort"><title id="floort">The two rooms from above, with the people drawn to scale</title></svg></div>
-<button class="see" type="button" id="see">See the larger room in 3D</button>
-<p>Heights come from African-born adults recorded in Trinidad in 1813, and body widths from surveys in Ghana and Nigeria. The floor is taken as flat and free. The geometric limit counts bodies only. It leaves out the space a person needs to move and breathe. The larger room is 18.4 metres long at the smallest size and 45 metres long at the largest. <a href="#paper-2-sources-and-method">How the simulation works</a> and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a></p>
+<p>The most crowded prison cells for which we found measurements, <a href="https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf">in Haiti in 2021</a>, gave each person 0.23 square metres of floor. At that crowding, the two rooms hold 480 people at the smallest size, 619 at the middle size and 1,070 at the largest. The simulation draws no scene beyond this limit.</p>
+<p>Heights come from African-born adults recorded in Trinidad in 1813, and body widths from surveys in Ghana and Nigeria. The floor is taken as flat and free. The larger room is 19.2 metres long at the smallest size, 25.6 at the middle size and 45.7 at the largest. <a href="#paper-2-sources-and-method">How the simulation works</a> and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a></p>
 <h3>Space for one person, beside the slave ship <cite>Brookes</cite></h3>
-<p>Opponents of the slave trade published the plan of the <cite>Brookes</cite> in 1788 to show its cruelty. It gave each man 0.74 square metres. At Elmina, 400 people would have had 0.25 square metres each at the smallest room size and 0.58 at the largest. The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.</p>
+<p>Opponents of the slave trade published the plan of the <cite>Brookes</cite> in 1788 to show its cruelty. It gave each man 0.74 square metres. At Elmina, 400 people would have had 0.36 square metres each at the middle room size and 0.62 at the largest. The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.</p>
 <figure class="chart brookes" tabindex="0" role="group" aria-label="Space for one person, drawn to one scale"><img loading="lazy" width="740" height="651" src="paper/figure-brookes.svg" alt="Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people."></figure>
 </div></section>
 <section id="sculpture">
@@ -244,11 +243,11 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 </div></section>
 <section id="people"><div class="finding"><div class="wrap">
 <h2>Were 1,000 people held here at one time?</h2>
-<p class="lead">The figure of 1,000 appears in news reports and on travel pages. We found no historical record for it, and it remains unproven. The historian Johannes Postma describes a dungeon, which we take to be the one at Elmina. He gives its capacity as 300 people and says that up to 400 were often held there. The plan of 1774 shows two rooms where people were locked up. If 1,000 people had been held in these two rooms, each would have had between 0.10 and 0.23 square metres of floor. In our <a href="#rooms">simulation</a>, at the smallest room size, 1,000 people fit only if everyone stands, touching the people around them. With 400 people, each would have had between 0.25 and 0.58 square metres.</p>
+<p class="lead">The figure of 1,000 appears in news reports and on travel pages. We found no historical record for it, and it remains unproven. The historian Johannes Postma describes a dungeon, which we take to be the one at Elmina. He gives its capacity as 300 people and says that up to 400 were often held there. The plan of 1774 shows two rooms where people were locked up. If 1,000 people had been held in these two rooms, each would have had between 0.11 and 0.25 square metres of floor. In the most crowded prison cells for which we found measurements, each person had 0.23. With 400 people, each would have had between 0.28 and 0.62 square metres.</p>
 <dl class="sums">
 <div><dt>People held at one time, according to news reports and travel pages</dt><dd>1,000</dd></div>
 <div><dt>Capacity of the dungeon, and the number often held there, according to Postma</dt><dd>300 to 400</dd></div>
-<div><dt>Floor area for each of 1,000 people in the two rooms</dt><dd>0.10 to 0.23 m<sup>2</sup></dd></div>
+<div><dt>Floor area for each of 1,000 people in the two rooms</dt><dd>0.11 to 0.25 m<sup>2</sup></dd></div>
 </dl>
 </div></div><div class="wrap">
 <h3 style="margin-top:0">Residents and captives, 1482 to the 1700s</h3>
@@ -266,10 +265,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <p>The Portuguese built the castle in 1482 to protect the gold trade, and in the 1500s it became an important centre of the slave trade. The Dutch took it in 1637 and made it their headquarters on the coast. Its soldiers, clerks and enslaved workers lived in the castle, where the captives were also held.</p>
 
 <p>The <a href="#rooms">simulation</a> shows how many people fit in the two rooms where captives were locked up.</p>
-</div><div class="split left"><div class="say">
-<h3 style="margin-top:0">The larger room with 301 people</h3>
-<p>If 400 people stood in the two rooms of the plan, the simulation places 301 of them in this one. The soldiers slept directly above. The brick vault follows <a href="https://commons.wikimedia.org/wiki/File:Castle%2C_Elmina_(P1100188).jpg">photographs of the cells</a>. Plain figures stand for the people.</p>
-</div><div class="show"><div class="stage" id="people-3d" data-src="web/elmina.html#people=301,stand,small" data-title="Stand in this room with 301 people"><img loading="lazy" width="1600" height="705" src="site/people.jpg" alt="Plain grey figures standing close together in a long vaulted room"><button type="button">Stand in this room with 301 people</button></div></div></div>
+</div>
 </section>
 <section id="research"><div class="wrap">
 <h2>What we learned about the building</h2>
@@ -299,12 +295,12 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <section id="paper"><div class="wrap">
 <div class="sheet"><div><h2>The paper</h2>
 <p>Lagostim Gomes et al.<br>Version 1.0, 28 December 2026</p></div>
-<a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>1491 KB</span></a></div>
+<a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>1284 KB</span></a></div>
 <p class="parts"><a href="#paper-abstract">Abstract</a> <a href="#paper-1-introduction">1. Introduction</a> <a href="#paper-2-sources-and-method">2. Sources and method</a> <a href="#paper-3-results">3. Results</a> <a href="#paper-4-discussion">4. Discussion</a> <a href="#paper-5-conclusion">5. Conclusion</a> <a href="#paper-data-and-credits">Data and credits</a> <a href="#paper-references">References</a></p>
 <div class="text">
 <h3 id="paper-abstract">Abstract</h3>
-<p>To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We took the two places of confinement named on a Dutch plan of 1774, placed people of measured body size on their floors, and counted how many fit when standing, sitting and lying down. We ran each case 30 times for four readings of the size of the rooms.</p>
-<p>In the smallest reading, 101 m², 1,023 people fit if everyone stands and touches the people around them. If everyone sits with knees drawn up, 363 fit. If everyone lies on their side, 234 fit. At 1,000 people, everyone would have had to stand. At 500, about 287 could have sat while the others stood. In the largest reading, 231 m², 1,000 people could have been in the rooms with about 733 of them sitting. In every reading, 300 people could all have sat. In none could 1,000 people all have sat.</p>
+<p>To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We took the two places of confinement named on a Dutch plan of 1774 and placed people of measured body size on their floors. The plan does not show where the larger room ended, so we tested three room sizes: 111, 143 and 246 m². We compared the results with the most crowded prison cells for which we found measurements, where each person had 0.23 m² of floor.</p>
+<p>At 400 people, the middle room size gives 0.36 m² for each person. In the simulation about 360 of them sit and 40 lie down. At 1,000 people, the smallest and middle sizes give 0.11 and 0.14 m² each, far less than in the most crowded cells. The largest size gives 0.25 m², about the same as in those cells. There, about 610 people sit, 390 have to stand, and no one has room to lie down.</p>
 <p>We found no historical record for the figure of 1,000 at Elmina. It remains unproven. The best written evidence we found is in Postma’s history of the Dutch slave trade (1990), which gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. A definitive figure would require work in the company’s archives and a survey on site.</p>
 <p>The study began with a sculpture of the castle by the Ghanaian artist Paa Joe.</p>
 <h3 id="paper-1-introduction">1. Introduction</h3>
@@ -314,8 +310,8 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <li>Does the number rest on a historical record?</li>
 <li>Could the known places of confinement have held that many people, and in what conditions?</li>
 </ol>
-<p>To answer the second question we built a simulation. It places people of measured body size in the two rooms that a plan of 1774 names as places of confinement, and it counts how many fit in each posture. Figure 1 shows the result for the smallest reading of the rooms. To our knowledge, no earlier study has set the number of captives against the measured floor of the castle.</p>
-<figure class="chart"><img loading="lazy" width="759" height="624" src="paper/figure-rooms-by-number.svg" alt="Floor plans of the two rooms with 300, 400, 500 and 1,000 people. At 300 all sit. At 400 most sit and some stand. At 500 more than half sit. At 1,000 all stand and touch."><figcaption>Geometric limit: bodies touching on all sides, with no room to move or breathe freely. Figure 1. Simulated floor plans of the two rooms, seen from above, at the size they have on the plan of 1774. For each number of people, as many as possible sit and the others stand. One typical run is shown for each number.</figcaption></figure>
+<p>To answer the second question we built a simulation. It places people of measured body size in the two rooms that a plan of 1774 names as places of confinement, and shows how many could lie down, how many could sit and how many would have had to stand. The plan’s key says where the captives were held but does not show where the larger room ended, so we tested several room sizes. Figure 1 shows the middle size. To our knowledge, no earlier study has set the number of captives against the measured floor of the castle.</p>
+<figure class="chart"><img loading="lazy" width="760" height="482" src="paper/figure-rooms-by-number.svg" alt="Floor plans of the two rooms with 300, 400 and 500 people, spread over the floor. At 300 about two thirds sit and one third lie. At 400 most sit. At 500 most sit and some stand. For 1,000 people only the floor area per person is given."><figcaption>Figure 1. Simulated floor plans of the two rooms at the middle size, seen from above. People are spread over the free floor. As many as possible lie down or sit, and people stand only where there is no room to sit. One typical run is shown for each number.</figcaption></figure>
 <p>An accurate number matters to the history of the people who were held there.</p>
 <h4>1.2 The sculpture</h4>
 <p>Paa Joe (Joseph Tetteh-Ashong, born 1947) is a Ghanaian artist known for figurative coffins. His sculpture <em>Elmina Castle – Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)</em> belongs to the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">North Carolina Museum of Art</a>. It is made of wood, enamel and nails, and is about 3.1 m long. The words “The Gate of No Return” are painted in red above its back doors.</p>
@@ -338,62 +334,90 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <p>The first model is a study of the sculpture, made from photographs taken in the museum. The second is a model of the real castle in metres. Each part of the second model is marked as measured, read from an image, or imagined.</p>
 <figure><img loading="lazy" width="1800" height="1126" src="site/castle-above.jpg" alt="Digital model of the real castle seen from above the entrance, with towers, courts and drawbridge, and the sea behind it"><figcaption>Figure 3. Our model of the real castle, seen from above the entrance. The layout follows the plans and surveys. The colours, lettering, painted paving and ornamental gate follow the sculpture. The land and sea are a simple imagined setting.</figcaption></figure>
 <h4>2.3 The rooms</h4>
-<p>The key of the 1774 plan names two places of confinement. We read them as follows.</p>
+<p>The key of the 1774 plan names two places of confinement.</p>
 <ul>
-<li><strong>The larger room</strong> lies beneath the soldiers’ quarters (number 31) and the chief bookkeeper’s quarters (number 33). Room 31 measures 18.4 by 4.3 m on the plan, and we give the space beneath it the same outline.</li>
+<li><strong>The larger room</strong> lies beneath the soldiers’ quarters (number 31) and the chief bookkeeper’s quarters (number 33). We read the entry as “en legt onder No 31 &amp; 33 het Slaven gat daartoe de Poorten onder de Trappen No 30 &amp; 32 gaan”: the slaves’ hole lies beneath 31 and 33 and is reached by the gates under the stairs at 30 and 32. A second reading of the handwriting has “Mans gat”, the men’s hole.</li>
 <li><strong>The women’s room</strong> (number 53) lies beside a small inner court. It measures 11.1 by 2.0 m on the plan. In the laser scan, which may show the floor above, it is about 3.4 m wide.</li>
 </ul>
 <p>A separate study supports the position of both rooms. <a href="https://www.ethesis.net/wic/wic_deel_2.htm">Delepeleire (2004)</a> places the men’s cells under the large soldiers’ quarters, along the northeast wall. He places the women’s cells beside the small inner court of the governor’s quarters.</p>
-<p>The key does not show where the space under number 33 ends, so we use several readings. The small reading is the part under number 31. The large reading takes the whole range up to the hall, 45.0 by 4.3 m, including some stores. With the women’s room, the small reading gives 101 m² at the width of 1774 and 117 m² at the scanned width. The large reading gives up to 231 m². We also tested a larger room 25 m long, which gives 145 m² with the women’s room at the scanned width.</p>
-<figure class="chart"><img loading="lazy" width="720" height="300" src="paper/figure-3-rooms.svg" alt="Three outlines drawn to one scale: the larger room at 18.4 by 4.3 m, its largest reading at 45.0 by 4.3 m, and the women’s room at 11.1 by 2.0 m or 3.4 m"><figcaption>Figure 4. The outlines behind our areas, drawn to one scale. The rooms are not shown in their real positions.</figcaption></figure>
+<p>The rooms were measured twice on a scan of the plan, by two AI tools working independently. The results agree within 0.1 m. Room 31 is 19.2 by 4.6 m, or 89 m², with an uncertainty of 6 m². The space of number 33, as far as the next wall, is 26.4 by 5.1 m, or 135 m², with an uncertainty of 8 m².</p>
+<p>The key does not give the far end of the larger room. The next entry seems to describe a warehouse beneath numbers 34 to 36, so the room may have ended somewhere under 33. We tested three room sizes, each as one rectangle:</p>
+<ul>
+<li><strong>Smallest:</strong> beneath 31 only, 19.2 by 4.6 m. This leaves out number 33 and serves as a lower limit.</li>
+<li><strong>Middle:</strong> beneath 31 and on to stair 32, 25.6 by 4.7 m. This is the shortest room that fits the key, which names both quarters and both stairs.</li>
+<li><strong>Largest:</strong> beneath all of 31 and 33, 45.7 by 4.9 m. This is the longest room that fits the key.</li>
+</ul>
+<p>With the women’s room, the floor is 111 m² at the smallest size, 143 m² at the middle size and 246 m² at the largest. The scanned width of the women’s room raises 246 to 262 m².</p>
+<figure class="chart"><img loading="lazy" width="712" height="264" src="paper/figure-3-rooms.svg" alt="Outlines drawn to one scale: the larger room at 19.2 by 4.6 m, 25.6 by 4.7 m and 45.7 by 4.9 m, and the women’s room at 11.1 by 2.0 m or 3.4 m"><figcaption>Figure 4. The outlines used in the simulation, drawn to one scale. The rooms are not shown in their real positions.</figcaption></figure>
 <h4>2.4 The simulation</h4>
-<p><strong>Bodies.</strong> Each simulated person has their own height, shoulder breadth and chest depth. The mean heights are 163.3 cm for men and 153.9 cm for women. They come from African-born adults recorded in Trinidad in 1813 (<a href="https://www.scielo.org.mx/pdf/alhe/v20n2/v20n2a1.pdf">Flores Guzmán, 2013</a>, table 3, from Higman). We found no body widths from the period, so we took proportions from two modern surveys: 307 bus passengers in <a href="https://ugspace.ug.edu.gh/bitstreams/6dac15bc-f918-4280-93de-6e6627fe49db/download">Accra</a> (Tetteh and others, 2017) and 600 farm workers in <a href="https://ajol.info/index.php/njt/article/view/150251/139825">south-eastern Nigeria</a> (Oduma and Oluka, 2017). The two surveys differ in shoulder breadth, and we used the middle value. This gives a mean of 46 cm for men and 43 cm for women. Chest depth is 0.51 of shoulder breadth, the ratio in a recent <a href="https://arxiv.org/abs/2508.19865">crowd model</a> (Dufour and others, 2025). Sizes vary from person to person by the amount found in Accra.</p>
-<p><strong>Postures.</strong> A standing person is an ellipse as wide as the shoulders and as deep as the chest. A sitting person has the knees drawn up and takes a rectangle as wide as the shoulders and as long as the distance from buttock to knee. People lie on the back or on the side. No one sits or lies on another person or between another person’s legs.</p>
-<p><strong>Placing.</strong> We used two arrangements. In the first, people are in rows. In the second, they start at random places and face random directions, and the program pushes them apart until no one overlaps another person or a wall by more than about 1 cm. In both, people who do not fit are taken out. We report the arrangement that holds more people. We placed men in the larger room and women in the women’s room, and shared the people between the rooms by how many each can hold. Each case was run 30 times with different people. We give the middle value and the range.</p>
-<p><strong>A given number of people.</strong> For 300, 400, 500 and 1,000 people, we divided each room along its length into a part for sitting and a part for standing. We then looked for the largest number who could sit while everyone else had room to stand. We ran each of these cases 10 times.</p>
+<p><strong>Bodies.</strong> Each simulated person has their own height, shoulder breadth and chest depth. The mean heights are 163.3 cm for men and 153.9 cm for women. They come from African-born adults recorded in Trinidad in 1813 (<a href="https://www.scielo.org.mx/pdf/alhe/v20n2/v20n2a1.pdf">Flores Guzmán, 2013</a>, table 3, from Higman). We found no body widths from the period, so we took proportions from two modern surveys: 307 bus passengers in <a href="https://ugspace.ug.edu.gh/bitstreams/6dac15bc-f918-4280-93de-6e6627fe49db/download">Accra</a> (Tetteh and others, 2017) and 600 farm workers in <a href="https://ajol.info/index.php/njt/article/view/150251/139825">south-eastern Nigeria</a> (Oduma and Oluka, 2017). The two surveys differ in shoulder breadth, and we used the middle value. This gives a mean of 46 cm for men and 43 cm for women. Chest depth is 0.51 of shoulder breadth, the ratio in a recent <a href="https://arxiv.org/abs/2508.19865">crowd model</a> (Dufour and others, 2025). The distance from buttock to knee is 33 percent of height for men and 31 percent for women. Sizes vary from person to person by the amount found in Accra: the standard deviation is about 4 percent of height for men and 6 percent for women, and 9 percent of shoulder breadth for both. People are placed in random order and are not sorted by size.</p>
+<p><strong>Postures.</strong> People stand, sit with the knees drawn up, lie on the side, or lie flat on the back. Each has a rigid outline, shown in Figure 5. A standing person takes the breadth of the shoulders and the depth of the chest. A sitting person takes the breadth of the shoulders and the distance from buttock to knee, and is narrower at the hips and knees. A lying person takes their full height, and on the side the depth of the chest. No body overlaps or squeezes another, and no one sits or lies on another person or between another person’s legs.</p>
+<figure class="chart"><img loading="lazy" width="700" height="312" src="paper/figure-postures.svg" alt="The four body outlines seen from above, drawn to one scale: standing, sitting with the knees drawn up, lying on the side, and lying flat on the back"><figcaption>Figure 5. The four postures from above, at the mean size of the men. The drawn figures stay inside the outlines used in the simulation.</figcaption></figure>
+<p><strong>A given number of people.</strong> For 300, 400, 500 and 1,000 people, the program lets as many people as possible lie down, half of them on the side and half on the back, while everyone else has room to sit. If they cannot all sit, as many as possible sit and the others stand. People close to a wall sit with their backs to it, and the others face different directions. The program then spreads everyone over the free floor, with a gap of about 5 cm or more between one person and the next. This way of spreading people is our assumption. Men are in the larger room and women in the women’s room, in proportion to the space. Each case was run five times with different people. We give the middle value.</p>
+<p><strong>The tightest packing.</strong> We also counted how many people would fit in one posture if their bodies touched, in two ways. In the first, people are placed in rows. In the second, they start at random places and face random directions, and the program pushes them apart. In both, people who do not fit are taken out until no outlines overlap. We ran each case 20 times, and we report the arrangement that holds more people. This number is a limit set by geometry. People do not settle like this, and we do not draw it.</p>
+<p><strong>Checks.</strong> A separate program measured every saved floor plan for overlap. A second simulation was written by another AI tool from a description of the method alone, before it saw our program.</p>
 <p><strong>Assumptions.</strong> The whole floor is free and flat. Doors, steps, buckets, water, irons and uneven walls are left out, and so are paths to move through the room. All of these would lower the numbers. Everyone is an adult. Children take less space, so we also ran the simulation with bodies 10 percent smaller in every direction.</p>
-<h4>2.5 The plan of the slave ship <em>Brookes</em></h4>
+<h4>2.5 The most crowded prison cells</h4>
+<p>To judge how much crowding people have been kept in for days or weeks, we looked for measurements of floor area in overcrowded prisons.</p>
+<div class="scroll"><table>
+<tr><th>Place</th><th>Floor for each person</th><th>What was reported</th></tr>
+<tr><td data-l="Place"><a href="https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf">Haiti, 2021</a>, three places of detention (United Nations)</td><td data-l="Floor for each person">0.23, 0.26 and 0.31 m² in the most crowded cells</td><td data-l="What was reported">A detainee said that people had to stand day and night, and that someone had to get up so that another could lie down</td></tr>
+<tr><td data-l="Place"><a href="https://www.icrc.org/eng/resources/documents/misc/57jmug.htm">Rwanda, 1995</a> (Red Cross)</td><td data-l="Floor for each person">0.25 m², or four people to the square metre</td><td data-l="What was reported">Detainees were unable to lie down</td></tr>
+<tr><td data-l="Place"><a href="https://www.msf.org/malawi-detained-having-dream">Maula prison, Malawi, 2015</a> (Médecins Sans Frontières)</td><td data-l="Floor for each person">0.29 m², from 204 people in a cell of 60 m²</td><td data-l="What was reported">People sat in rows for fifteen hours a day</td></tr>
+</table></div>
+<p>We use the lowest value, 0.23 m², as the practical limit. The simulation draws no scene with less floor than this for each person. Such crowding causes great harm. In Gitarama prison in Rwanda, where each person had less than half a square metre, <a href="https://www.msf.fr/sites/default/files/1995-06-01-MSF.pdf">902 people died in nine months</a>, about one in eight. For comparison, the Red Cross <a href="https://www.icrc.org/en/doc/assets/files/publications/icrc-002-4083.pdf">recommends at least 3.4 m²</a> for each person in a shared cell.</p>
+<h4>2.6 The plan of the slave ship <em>Brookes</em></h4>
 <p>For comparison we use the plan of the British slave ship <em>Brookes</em>, which opponents of the slave trade <a href="https://understandingslavery.com/artefact/description-of-a-slave-ship-about-1788/">first published in 1788</a> to show its cruelty. The plan follows the space allowed under the Act of 1788 that regulated the trade. Each man had <a href="https://www.archives.gov/exhibits/documented-rights/exhibit/section1/detail/ship-stowage-transcript.html">6 feet by 1 foot 4 inches</a>, or 0.74 m². Each woman had 5 feet 10 inches by 1 foot 4 inches, or 0.72 m², and each boy had 5 feet by 1 foot 2 inches, or 0.54 m². The print adds that so much space was seldom allowed. The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.</p>
-<h4>2.6 Written sources</h4>
+<h4>2.7 Written sources</h4>
 <p>We searched online reference works, academic papers, news reports and travel pages for the number of people in the castle, mostly in English and Dutch, in December 2026.</p>
 <h3 id="paper-3-results">3. Results</h3>
-<h4>3.1 How many people fit</h4>
-<figure class="chart"><img loading="lazy" width="760" height="460" src="paper/figure-capacity.svg" alt="Bar chart of the largest number of people placed in the two rooms, by posture, for four readings of the rooms"><figcaption>Figure 5. The largest number of people placed in the two rooms together, by posture. Middle value of 30 runs. The dashed line marks 1,000.</figcaption></figure>
+<h4>3.1 The rooms at 300, 400, 500 and 1,000 people</h4>
+<p>The table gives the floor for each person and the postures people take in the simulation when as many as possible lie down or sit. “Beyond the limit” means less than 0.23 m² each, the floor in the most crowded prison cells we found.</p>
 <div class="scroll"><table>
-<tr><th>Reading of the rooms</th><th>Floor</th><th>Standing</th><th>Sitting</th><th>Lying on the side</th><th>Lying on the back</th></tr>
-<tr><td data-l="Reading of the rooms">Plan of 1774</td><td data-l="Floor">101 m²</td><td data-l="Standing">1,023 (1,016–1,032)</td><td data-l="Sitting">363 (348–371)</td><td data-l="Lying on the side">234 (233–249)</td><td data-l="Lying on the back">117 (114–122)</td></tr>
-<tr><td data-l="Reading of the rooms">Women’s room at the scanned width</td><td data-l="Floor">117 m²</td><td data-l="Standing">1,204 (1,190–1,221)</td><td data-l="Sitting">428 (425–433)</td><td data-l="Lying on the side">274 (267–290)</td><td data-l="Lying on the back">141 (134–145)</td></tr>
-<tr><td data-l="Reading of the rooms">Larger room 25 m long</td><td data-l="Floor">145 m²</td><td data-l="Standing">1,477 (1,466–1,495)</td><td data-l="Sitting">529 (525–534)</td><td data-l="Lying on the side">339 (330–346)</td><td data-l="Lying on the back">173 (167–176)</td></tr>
-<tr><td data-l="Reading of the rooms">Largest reading</td><td data-l="Floor">231 m²</td><td data-l="Standing">2,317 (2,292–2,333)</td><td data-l="Sitting">832 (827–835)</td><td data-l="Lying on the side">532 (523–538)</td><td data-l="Lying on the back">272 (265–275)</td></tr>
+<tr><th>Room size</th><th>300 people</th><th>400 people</th><th>500 people</th><th>1,000 people</th></tr>
+<tr><td data-l="Room size">Smallest, 111 m²</td><td data-l="300 people">0.37 m² each. 33 lie, 267 sit</td><td data-l="400 people">0.28 m² each. 330 sit, 70 stand</td><td data-l="500 people">0.22 m² each. Beyond the limit</td><td data-l="1,000 people">0.11 m² each. Beyond the limit</td></tr>
+<tr><td data-l="Room size">Middle, 143 m²</td><td data-l="300 people">0.48 m² each. 109 lie, 191 sit</td><td data-l="400 people">0.36 m² each. 42 lie, 358 sit</td><td data-l="500 people">0.29 m² each. 434 sit, 66 stand</td><td data-l="1,000 people">0.14 m² each. Beyond the limit</td></tr>
+<tr><td data-l="Room size">Largest, 246 m²</td><td data-l="300 people">0.82 m² each. 300 lie</td><td data-l="400 people">0.62 m² each. 254 lie, 146 sit</td><td data-l="500 people">0.49 m² each. 180 lie, 320 sit</td><td data-l="1,000 people">0.25 m² each. 613 sit, 387 stand</td></tr>
+<tr><td data-l="Room size">Largest, with the scanned width of the women’s room, 262 m²</td><td data-l="300 people">0.87 m² each. 300 lie</td><td data-l="400 people">0.65 m² each. 302 lie, 98 sit</td><td data-l="500 people">0.52 m² each. 227 lie, 273 sit</td><td data-l="1,000 people">0.26 m² each. 706 sit, 294 stand</td></tr>
 </table></div>
-<p>Only standing brings the number to 1,000. In the smallest reading, the 1,023 people who fit are pressed together, about 10 to each square metre. In the largest reading, 832 people could sit and 532 could lie on their side.</p>
-<h4>3.2 The rooms at 300, 400, 500 and 1,000 people</h4>
-<p>The next table gives the largest number who could sit while everyone else stood.</p>
+<p>At 300 people, no one has to stand in any room size. At 400, everyone can sit or lie in all but the smallest size. There, 70 people have to stand, with 0.28 m² each. At 500, the smallest size is beyond the limit, and 66 people have to stand in the middle size.</p>
+<p>At 1,000 people, the smallest and middle sizes give each person about 50 to 60 percent of the floor in the most crowded cells. The largest size gives slightly more floor than those cells. About 610 people sit, 390 stand, and no one has room to lie down. Figure 6 shows this room.</p>
+<figure class="chart"><img loading="lazy" width="760" height="666" src="paper/figure-largest-room.svg" alt="Floor plans of the largest room size with 300, 400, 500 and 1,000 people. At 300 to 500 people sit and lie. At 1,000 they fill the floor, sitting and standing."><figcaption>Figure 6. Simulated floor plans at the largest room size. The rule for placing people is the same as in Figure 1.</figcaption></figure>
+<h4>3.2 The practical limit and the tightest packing</h4>
+<figure class="chart"><img loading="lazy" width="760" height="580" src="paper/figure-capacity.svg" alt="Bar chart for four room sizes. The first bar in each group is the practical limit. The bars below it give the tightest packing for people standing, sitting, lying on the side and lying flat."><figcaption>Figure 7. The number of people at the practical limit of 0.23 m² each, and the tightest packing in each posture. The dashed line marks 1,000.</figcaption></figure>
 <div class="scroll"><table>
-<tr><th>Reading of the rooms</th><th>300 people</th><th>400 people</th><th>500 people</th><th>1,000 people</th></tr>
-<tr><td data-l="Reading of the rooms">Plan of 1774, 101 m²</td><td data-l="300 people">All sit</td><td data-l="400 people">342 sit</td><td data-l="500 people">287 sit</td><td data-l="1,000 people">All stand</td></tr>
-<tr><td data-l="Reading of the rooms">Women’s room at the scanned width, 117 m²</td><td data-l="300 people">All sit</td><td data-l="400 people">All sit</td><td data-l="500 people">383 sit</td><td data-l="1,000 people">110 sit</td></tr>
-<tr><td data-l="Reading of the rooms">Larger room 25 m long, 145 m²</td><td data-l="300 people">All sit</td><td data-l="400 people">All sit</td><td data-l="500 people">All sit</td><td data-l="1,000 people">261 sit</td></tr>
-<tr><td data-l="Reading of the rooms">Largest reading, 231 m²</td><td data-l="300 people">All sit</td><td data-l="400 people">All sit</td><td data-l="500 people">All sit</td><td data-l="1,000 people">733 sit</td></tr>
+<tr><th>Room size</th><th>Practical limit</th><th>Standing</th><th>Sitting</th><th>Lying on the side</th><th>Lying flat</th></tr>
+<tr><td data-l="Room size">Smallest, 111 m²</td><td data-l="Practical limit">480</td><td data-l="Standing">1,025</td><td data-l="Sitting">443</td><td data-l="Lying on the side">271</td><td data-l="Lying flat">144</td></tr>
+<tr><td data-l="Room size">Middle, 143 m²</td><td data-l="Practical limit">619</td><td data-l="Standing">1,313</td><td data-l="Sitting">573</td><td data-l="Lying on the side">346</td><td data-l="Lying flat">187</td></tr>
+<tr><td data-l="Room size">Largest, 246 m²</td><td data-l="Practical limit">1,070</td><td data-l="Standing">2,248</td><td data-l="Sitting">968</td><td data-l="Lying on the side">597</td><td data-l="Lying flat">326</td></tr>
+<tr><td data-l="Room size">Largest, with the scanned width of the women’s room, 262 m²</td><td data-l="Practical limit">1,137</td><td data-l="Standing">2,412</td><td data-l="Sitting">1,041</td><td data-l="Lying on the side">636</td><td data-l="Lying flat">351</td></tr>
 </table></div>
-<p>At 300 people, everyone could sit in every reading. At 400, everyone could sit in every reading except the smallest, where about 58 people would have had to stand. At 1,000, some people would have had to stand in every reading. In the smallest reading that was everyone.</p>
-<p>Lying down takes more floor. In the two smallest readings, 300 people could not all lie down at once, even on their side. In the largest reading, 500 people could all lie on their side, and 272 could lie on the back.</p>
-<h4>3.3 Body size and crowding</h4>
-<p>Body size changes the count. The table gives the smallest reading of the rooms.</p>
+<p>The last four columns give the tightest packing, the middle value of 20 runs. In that packing, 1,025 standing people fit in the smallest size, about 9 to each square metre, with their bodies touching. The most crowded cells we found held about four. In the largest size, 1,000 people could all sit only in the tightest packing, and only if the women’s room had its scanned width.</p>
+<p>The practical limit is about 480 people for the smallest size, 620 for the middle and 1,070 for the largest. The measured floor is uncertain by about 6 percent, so 1,000 people in the largest size is close to the limit.</p>
+<h4>3.3 Checks of the simulation</h4>
+<p><strong>Overlap.</strong> The separate check found no overlap in any of the floor plans with 300 to 1,000 people. In the tightest packings, five pairs of bodies overlap by up to about 0.5 mm in the saved files, because positions are saved to the nearest millimetre. We tested 76 packings of single rooms at full precision and found no overlap. In the floor plans, the typical distance to the nearest person is about 5 cm. It reaches about 9 cm where 300 people have the largest floor.</p>
+<p><strong>A second program.</strong> The second simulation used its own values where our description was incomplete, for example for the spread of body sizes. The table gives the tightest packing from both programs, ours first.</p>
 <div class="scroll"><table>
-<tr><th>Bodies</th><th>Standing</th><th>Sitting</th><th>Lying on the side</th></tr>
-<tr><td data-l="Bodies">Middle value, used above</td><td data-l="Standing">1,023</td><td data-l="Sitting">363</td><td data-l="Lying on the side">234</td></tr>
-<tr><td data-l="Bodies">Shoulder breadth from Accra</td><td data-l="Standing">1,151</td><td data-l="Sitting">389</td><td data-l="Lying on the side">257</td></tr>
-<tr><td data-l="Bodies">Shoulder breadth from Nigeria</td><td data-l="Standing">917</td><td data-l="Sitting">341</td><td data-l="Lying on the side">224</td></tr>
-<tr><td data-l="Bodies">Middle value, 10 percent smaller</td><td data-l="Standing">1,273</td><td data-l="Sitting">464</td><td data-l="Lying on the side">291</td></tr>
+<tr><th>Room size</th><th>Standing</th><th>Sitting</th><th>Lying on the side</th><th>Lying flat</th></tr>
+<tr><td data-l="Room size">Smallest, 111 m²</td><td data-l="Standing">1,025 and 1,033</td><td data-l="Sitting">443 and 393</td><td data-l="Lying on the side">271 and 272</td><td data-l="Lying flat">144 and 133</td></tr>
+<tr><td data-l="Room size">Middle, 143 m²</td><td data-l="Standing">1,313 and 1,341</td><td data-l="Sitting">573 and 521</td><td data-l="Lying on the side">346 and 355</td><td data-l="Lying flat">187 and 176</td></tr>
+<tr><td data-l="Room size">Largest, 246 m²</td><td data-l="Standing">2,248 and 2,339</td><td data-l="Sitting">968 and 875</td><td data-l="Lying on the side">597 and 612</td><td data-l="Lying flat">326 and 300</td></tr>
 </table></div>
-<p>With the shoulder breadth of the Nigerian survey, 1,000 people do not fit in the smallest reading, even standing.</p>
-<p>We also tested the program with the body sizes of a published crowd model, 49 by 25 cm on average. That model reaches 7.2 people to the square metre when packed at random (Dufour and others, 2025). Ours reaches 8.7, because it keeps moving people until the gaps are closed. The same paper reports that real crowds sometimes exceed 8. Our standing numbers are therefore upper limits.</p>
+<p>For standing people and for people lying on the side, the two programs agree within about 4 percent. For sitting, the second program places 9 to 11 percent fewer. The description it worked from made a sitting person a full rectangle, and ours is now narrower at the hips and knees. For lying flat it places 6 to 8 percent fewer.</p>
+<p><strong>Body size.</strong> The table gives the tightest packing at the middle room size.</p>
+<div class="scroll"><table>
+<tr><th>Bodies</th><th>Standing</th><th>Sitting</th><th>Lying on the side</th><th>Lying flat</th></tr>
+<tr><td data-l="Bodies">Middle value, used above</td><td data-l="Standing">1,313</td><td data-l="Sitting">573</td><td data-l="Lying on the side">346</td><td data-l="Lying flat">187</td></tr>
+<tr><td data-l="Bodies">Shoulder breadth from Accra</td><td data-l="Standing">1,487</td><td data-l="Sitting">610</td><td data-l="Lying on the side">367</td><td data-l="Lying flat">199</td></tr>
+<tr><td data-l="Bodies">Shoulder breadth from Nigeria</td><td data-l="Standing">1,171</td><td data-l="Sitting">544</td><td data-l="Lying on the side">327</td><td data-l="Lying flat">177</td></tr>
+<tr><td data-l="Bodies">Middle value, 10 percent smaller</td><td data-l="Standing">1,620</td><td data-l="Sitting">700</td><td data-l="Lying on the side">428</td><td data-l="Lying flat">234</td></tr>
+</table></div>
+<p><strong>Standing crowds.</strong> We also tested the program with the body sizes of a published crowd model, 49 by 25 cm on average. That model reaches 7.2 people to the square metre when packed at random (Dufour and others, 2025). Ours reaches 8.0, because it keeps moving people until the gaps are closed. The same paper reports that real crowds sometimes exceed 8.</p>
 <h4>3.4 Space per person beside the <em>Brookes</em></h4>
-<figure class="chart"><img loading="lazy" width="740" height="651" src="paper/figure-brookes.svg" alt="Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people."><figcaption>Figure 6. Space per person on the plan of the Brookes and in the rooms at Elmina, drawn to one scale.</figcaption></figure>
-<p>If the floor is divided equally, 400 people would have had 0.25 m² each in the smallest reading and 0.58 m² in the largest. Both are less than the <em>Brookes</em> plan allowed for one man. At 1,000 people the figures are 0.10 and 0.23 m². Only 300 people in the largest reading, at 0.77 m² each, would have had as much floor as a man on the ship.</p>
+<figure class="chart"><img loading="lazy" width="740" height="673" src="paper/figure-brookes.svg" alt="Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes, with body outlines. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people."><figcaption>Figure 8. Space per person on the plan of the Brookes and in the rooms at Elmina, drawn to one scale. The outlines are people of the mean size used in the simulation. A man’s shoulders are wider than the space the plan allowed.</figcaption></figure>
+<p>If the floor is divided equally, 400 people have 0.36 m² each at the middle room size and 0.62 m² at the largest. Both are less than the 0.74 m² that the <em>Brookes</em> plan allowed for one man. Only 300 people at the largest size, with 0.82 m² each, have more floor than a man on the ship.</p>
 <h4>3.5 Written evidence for the number of captives</h4>
-<p>The best evidence we found is in Postma (1990, p. 238), who writes that the “slave hole or dungeon” could “accommodate 300 slaves, although as many as 400 were often packed into it”. The note cites the company’s records, including minutes of January 1737. We read this as a description of Elmina, as Delepeleire (2004) does.</p>
+<p>The best evidence we found is in Postma (1990, p. 238), who writes that the “slave hole or dungeon” could “accommodate 300 slaves, although as many as 400 were often packed into it”. The note cites the company’s records, including minutes of January 1737. We read this as a description of Elmina, as Delepeleire (2004) does. The key of the 1774 plan gives the same name, “Slaven gat”, in our reading.</p>
 <p><a href="https://www.ethesis.net/wic/wic_deel_4.htm">Delepeleire</a> studied the castle’s journal and letters for one year, 1715. The slave overseer was expected to record how many people were in the cells, but his records are lost. From the arrivals of the first nine months, Delepeleire estimates a peak of “more than 300 or 400” people. The same thesis records the ships that left. The table compares these departures with the arrivals.</p>
 <div class="scroll"><table>
 <tr><th>1715</th><th>Arrivals on record</th><th>Departures by ship on record</th></tr>
@@ -403,7 +427,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <tr><td data-l="1715">Within these nine months, dates not given</td><td data-l="Arrivals on record">About 200 from the Ivory Coast</td><td data-l="Departures by ship on record"></td></tr>
 <tr><td data-l="1715"><strong>Total</strong></td><td data-l="Arrivals on record"><strong>About 390</strong></td><td data-l="Departures by ship on record"><strong>394</strong></td></tr>
 </table></div>
-<p>About as many people left as arrived. If everyone arrived as early as the record allows and nobody died, the highest point came just before 7 August. The castle then held about 285 people more than on 1 January. The number on 1 January and the purchases at Elmina itself are unknown, so we cannot give the peak for 1715.</p>
+<p>About as many people left as arrived. If everyone arrived as early as the record allows and nobody died, the highest point came just before 7 August. The castle then held at most about 285 people more than on 1 January. The number on 1 January and the purchases at Elmina itself are unknown, so we cannot give the peak for 1715.</p>
 <h4>3.6 Where the number 1,000 appears</h4>
 <p>We found 1,000 in news reports, a travel blog and community websites. One report repeats a tour guide. None of them names a historical document. Some describe the space available and others the number of people held. Other accounts give very different numbers.</p>
 <div class="scroll"><table>
@@ -434,13 +458,13 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <p>The laser scan agrees with our model of the Great Court, the ranges around it, the hall and the warehouse to about 1 m. It also led us to move the round tower by 1.6 m and the eight-sided tower by 1.8 m.</p>
 <p>We tested the model with a simulated walk from the entrance. The walk reaches 112 of 113 chosen places. Many of the doors and stairs on the way are imagined.</p>
 <h4>3.9 The model of the sculpture</h4>
-<p>We compared the model of the sculpture with the 11 photographs used to build it, divided into 934 regions. In 155 regions the model was more than 6 pixels off, in images 1,200 pixels wide. Another check found too little detail to judge 249 regions. The backs, undersides and dark interiors are estimates.</p>
+<p>We compared the model of the sculpture with the 11 photographs used to build it, divided into 934 regions, in images 1,200 pixels wide. Most regions line up within 6 pixels. In 155 regions the model was further off. In 249 regions there was too little detail to judge. The backs, undersides and dark interiors are estimates.</p>
 <p>The sculpture is a work of art and differs from the building in many places. We kept these differences in the model of the sculpture.</p>
 <h3 id="paper-4-discussion">4. Discussion</h3>
 <h4>4.1 What the simulation shows</h4>
-<p>The figure of 1,000 and Postma’s figures describe different conditions. At 300 people, everyone could sit. At 400, all or most could sit, and only in the largest reading could they all lie down at the same time. At 1,000 in the smallest reading, everyone would have had to stand and touch the people around them for as long as that number was held.</p>
-<p>The result depends on the length of the larger room, which the plan does not show in full. A larger room 25 m long would have let about a quarter of 1,000 people sit. In the largest reading about three quarters could sit.</p>
-<p>The simulation gives the number of bodies that fit. It does not show how many people were held there. The written evidence we found gives 300 to 400.</p>
+<p>The figure of 1,000 and Postma’s figures describe different conditions. At 300 people, everyone can sit, and some can lie down in every room size. At 400, everyone can sit in the middle and largest sizes, with little room to lie down in the middle one. In that size, people held for weeks would have had to take turns to lie down and sleep.</p>
+<p>Whether 1,000 people could have been held depends on the length of the larger room, which the plan does not show in full. At the smallest and middle sizes, each person would have had far less floor than in the most crowded prison cells we found. At the largest size, the floor for each person is about the same as in those cells, and nearly four in ten people have to stand.</p>
+<p>The simulation shows what the rooms would have been like at a given number. It does not show how many people were held there. The written evidence we found gives 300 to 400.</p>
 <p>The footprint of the castle is <a href="https://par.nsf.gov/servlets/purl/10353774">over 8,000 m²</a>, and it had many stores. If some of these also held people, the total could have been higher.</p>
 <h4>4.2 People also waited on ships</h4>
 <p>In 1715 the trade at Elmina was irregular. The company bought many people only when a ship was waiting. In November the head of the castle <a href="https://www.ethesis.net/wic/wic_deel_4.htm">ordered the other forts to stop buying</a>, because no other ship was available. He feared that long confinement in the cells would make the captives ill, and he described this as a loss to the company.</p>
@@ -454,23 +478,28 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <h4>4.5 Next steps</h4>
 <p>Further work should include a check of the company records that Postma cites, a study of the castle’s journals for the busiest years, an expert reading of the 1774 key, and a direct measurement of the two rooms. Ghanaian historians and the guides at the castle could also help to trace where the number 1,000 came from.</p>
 <h3 id="paper-5-conclusion">5. Conclusion</h3>
-<p>This study simulates the rooms of confinement at Elmina Castle with people of measured body size, to our knowledge for the first time. In the smallest reading of the rooms, 1,000 people fit only if all of them stand and touch. In the largest reading, they fit with about 733 sitting. In no reading could 1,000 people all sit or all lie down at once. In every reading, 300 people could all sit.</p>
+<p>This study simulates the rooms of confinement at Elmina Castle with people of measured body size, to our knowledge for the first time. At 300 people, everyone could sit in every room size we tested. At 400, the middle size gives 0.36 m² for each person, about half the space that the plan of the <em>Brookes</em> allowed for one man. At 1,000, the smallest and middle sizes give much less floor than the most crowded prison cells for which we found measurements. The largest size gives about the same as those cells, with no room for anyone to lie down.</p>
 <p>We found no historical record that 1,000 people were held at Elmina at one time, and the claim remains unproven. Postma gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. The simulation can be run again if the archives or a survey on site give better measurements.</p>
 <h3 id="paper-data-and-credits">Data and credits</h3>
-<p><strong>How to cite.</strong> Lagostim Gomes et al. (2026). <em>Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork</em>. Version 1.0, 28 December 2026. <a href="https://rosemontni.github.io/elmina-castle/">https://rosemontni.github.io/elmina-castle/</a></p>
+<p><strong>How to cite.</strong> Lagostim Gomes et al. (2026). <em>Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held</em>. Version 1.0, 28 December 2026. <a href="https://rosemontni.github.io/elmina-castle/">https://rosemontni.github.io/elmina-castle/</a></p>
 <p>The simulation, its results, the models and the measurements are in the <a href="https://github.com/rosemontni/elmina-castle">project repository</a> and can be explored on the <a href="https://rosemontni.github.io/elmina-castle/">project site</a>. It is an independent study and is not endorsed by Paa Joe or the museum.</p>
-<p><strong>Contributions and tools.</strong> Lagostim Gomes conceived the study, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision of the models, the paper and the site. The work was carried out with AI tools: Claude for literature search, interpreting Dutch sources, measurement, 3D modelling and drafting, and for coordinating the other tools and bringing their findings together; Codex and Antigravity for building and checking the models; Gemini for finding sources; and the <a href="https://paperreview.ai/">Stanford Agentic Reviewer</a> for comments on a draft.</p>
+<p><strong>Contributions and tools.</strong> Lagostim Gomes conceived the study, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision of the models, the paper and the site. The work was carried out with AI tools: Claude for literature search, interpreting Dutch sources, measurement, 3D modelling and drafting, and for coordinating the other tools and bringing their findings together; Codex and Antigravity for building and checking the models, and Codex for measuring the rooms and simulating them a second time; Gemini for finding sources; and the <a href="https://paperreview.ai/">Stanford Agentic Reviewer</a> for comments on a draft.</p>
 <p><strong>Licence.</strong> Our own text, figures and code are under the Apache License 2.0. The licence does not cover the design of Paa Joe’s sculpture, or the plans, surveys and data of others.</p>
 <h3 id="paper-references">References</h3>
 <ul>
 <li>Apoh, W., Anquandah, J. and Amenyo-Xa, S. (2018). <a href="https://ugspace.ug.edu.gh/bitstreams/c992b564-9c5e-485b-9186-44b749ede1b8/download">Shit, blood, artifacts, and tears: interrogating visitor perceptions and archaeological residues at Ghana’s Cape Coast Castle slave dungeon</a>. <em>Journal of African Diaspora Archaeology and Heritage</em> 7(2), 105–130.</li>
 <li>Balai, L. W. (2011). <em>Het slavenschip Leusden</em>, <a href="https://pure.uva.nl/ws/files/1369555/97466_11.pdf">part 5</a>. PhD thesis, University of Amsterdam. Also the chapter on the ship’s earlier voyages.</li>
+<li>BINUH (2021). <a href="https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf"><em>« N ap mouri » : rapport sur les conditions de détention en Haïti</em></a>. Human rights service of the United Nations Integrated Office in Haiti, June 2021, p. 9.</li>
 <li>Bosman, M. (2013). <a href="https://www.historischnieuwsblad.nl/slavenhandel-een-marginale-business/">Slavenhandel: een marginale business</a>. <em>Historisch Nieuwsblad</em>.</li>
 <li>Delepeleire, Y. (2004). <em>Nederlands Elmina: een socio-economische analyse van de Tweede Westindische Compagnie in West-Afrika in 1715</em>. Thesis, Ghent University. Sections on <a href="https://www.ethesis.net/wic/wic_deel_2.htm">the castle</a>, <a href="https://www.ethesis.net/wic/wic_deel_3.htm">the staff</a> and <a href="https://www.ethesis.net/wic/wic_deel_4.htm">the trade</a>.</li>
 <li>Dufour, O., Stapelle, M. and Nicolas, A. (2025). <a href="https://arxiv.org/abs/2508.19865">LEMONS, an open-source platform for generating non-circular, anthropometry-based pedestrian shapes</a>. arXiv 2508.19865.</li>
 <li>Ferreira, J. L. (2009). <a href="https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina">São Jorge da Mina</a>. <em>Encyclopaedia of Portuguese Expansion</em>.</li>
 <li>Flores Guzmán, R. A. (2013). <a href="https://www.scielo.org.mx/pdf/alhe/v20n2/v20n2a1.pdf">The feeding of slave population in the United States, the Caribbean, and Brazil</a>. <em>América Latina en la Historia Económica</em> 20(2), 5–35. Table 3, from Higman (1979).</li>
 <li>Herbstein, M. <a href="https://manuherbstein.com/menu5/elmina.htm">Reading notes on Elmina</a>.</li>
+<li>International Committee of the Red Cross. <a href="https://www.icrc.org/eng/resources/documents/misc/57jmug.htm">Rwanda: 1995 Retrospective Newsletter</a>.</li>
+<li>International Committee of the Red Cross (2012). <a href="https://www.icrc.org/en/doc/assets/files/publications/icrc-002-4083.pdf"><em>Water, Sanitation, Hygiene and Habitat in Prisons: Supplementary Guidance</em></a>.</li>
+<li>Médecins Sans Frontières (1995). <a href="https://www.msf.fr/sites/default/files/1995-06-01-MSF.pdf">Report on the prisoners of Gitarama</a>, 23 June 1995. In French.</li>
+<li>Médecins Sans Frontières (2015). <a href="https://www.msf.org/malawi-detained-having-dream">Malawi: Detained for having a dream</a>, 24 July 2015.</li>
 <li>National Archives (USA). <a href="https://www.archives.gov/exhibits/documented-rights/exhibit/section1/detail/ship-stowage-transcript.html">Stowage of the British slave ship <em>Brookes</em></a>, transcript.</li>
 <li>North Carolina Museum of Art. <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/"><em>Elmina Castle – Elmina</em></a>, object 2021.13.</li>
 <li>Oduma, O. and Oluka, S. I. (2017). <a href="https://ajol.info/index.php/njt/article/view/150251/139825">Comparative analysis of anthropometric dimensions of male and female agricultural workers in south-eastern Nigeria</a>. <em>Nigerian Journal of Technology</em> 36(1), 261–266.</li>
@@ -555,20 +584,20 @@ pair.addEventListener('pointerup', follow);                       // a tap; a sw
 pair.addEventListener('pointermove', e => { if (!pair.hasPointerCapture(e.pointerId) || from !== null && Math.abs(e.clientX - from) < 6) return; from = null; follow(e); });
 bar.addEventListener('input', () => show(+bar.value));
 }
-Promise.all([import('./simulation/spread.js'), ...['simulation-site', 'outlines'].map(f => fetch(`simulation/${f}.json`).then(r => r.json()))]).then(([{ spread }, data, outlines]) => {
-data.outlines ??= outlines;
+fetch('simulation/simulation-site.json').then(r => r.json()).then(data => {
 const $ = id => document.getElementById(id), svg = $('floor'), NS = 'http://www.w3.org/2000/svg', form = document.querySelector('.set');
-const DO = { stand: 'standing', sit: 'sitting', lie: 'lying on the side', lie_back: 'lying on the back' }, NAME = { small: 'plan_1774', scan: 'scan_width', longer: 'longer_room', large: 'largest' };
 const add = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; svg.append(e); };
 function shape(points, x, y, t, w, d) {                             // an outline from above, fitted to one person: w across, d front to back
   const c = Math.cos(t), s = Math.sin(t);
   return 'M' + points.map(([u, v]) => `${(x + u * w * c + v * d * s).toFixed(3)} ${(y + u * w * s - v * d * c).toFixed(3)}`).join('L') + 'Z';
 }
-const OPEN = .5, done = new Map();                                // people are drawn up to this share of the geometric limit, where everyone still has free floor around them
-let late = 0;
+function words(c) {                                                 // "358 sit and 42 lie down"
+  const say = [[c.lie + c.lie_back, 'lie down'], [c.sit, 'sit'], [c.stand, 'stand']].filter(q => q[0]).sort((a, b) => b[0] - a[0]);
+  return say.length === 1 ? `All of them can ${say[0][1]}` : say.map(q => q.join(' ')).join(' and ');
+}
 function draw() {
-  const n = +$('many').value, pose = form.elements.pose.value, read = form.elements.read.value, size = data.rooms[read], all = data.people[read][pose];
-  const [W, H] = size.men, [w, h] = size.women, area = W * H + w * h, max = data.capacity[read][pose].median, fit = n <= max * OPEN ? n : 0, men = all.men.length, ask = { men: Math.round(fit * men / (men + all.women.length)) }; ask.women = fit - ask.men;
+  const n = +form.elements.many.value, read = form.elements.read.value, size = data.rooms[read], scene = data.spread[read][n];
+  const [W, H] = size.men, [w, h] = size.women, area = W * H + w * h;
   const wide = W + .8, fs = Math.min(W > 30 ? 1.1 : .85, Math.max(14, Math.min(21, innerWidth / 70)) * wide / Math.max(svg.parentNode.clientWidth, W > 30 ? 660 : 0)), top = fs * 1.6 + .4, y2 = H + top + .9, bar = w + 1.4;
   svg.setAttribute('viewBox', `-.4 ${-top} ${wide} ${(y2 + h + .5 + top).toFixed(2)}`);
   svg.style.minWidth = W > 30 ? '660px' : '';
@@ -576,13 +605,10 @@ function draw() {
   for (const [who, name, Y, rw, rh] of [['men', 'Beneath the soldiers’ quarters', 0, W, H], ['women', 'Women’s room', y2, w, h]]) {
     add('text', { x: -.3, y: Y - .4 - fs * .25, 'font-size': fs }, `${name}, ${rw.toFixed(1)} × ${rh.toFixed(1)} m`);
     add('rect', { x: -.15, y: Y - .15, width: rw + .3, height: rh + .3, fill: '#fff', stroke: '#7d1a17', 'stroke-width': .3 });
-    if (!fit) { add('text', { x: rw / 2, y: Y + rh / 2 + fs * .35, 'font-size': fs, 'text-anchor': 'middle' }, 'Not drawn'); continue; }
-    const key = [who, pose, read, ask[who]].join();
-    if (!done.has(key)) { clearTimeout(late); late = setTimeout(() => { for (const [q, a, b] of [['men', W, H], ['women', w, h]]) done.set([q, pose, read, ask[q]].join(), spread(all[q].slice(0, ask[q]), a, b, pose === 'stand', 60)); draw(); }, 90); }
-    const here = done.get(key) ?? [];
+    if (!scene) { add('text', { x: rw / 2, y: Y + rh / 2 + fs * .35, 'font-size': fs, 'text-anchor': 'middle' }, 'Not drawn'); continue; }
     let body = '', head = '';
-    for (const [px, py, deg, bw, bd] of here) {
-      const at = [px, Y + rh - py, -deg / 57.2958, bw, bd];
+    for (const [px, py, deg, bw, bd, , pose] of scene.people[who]) {
+      const at = [px, Y + rh - py, -deg / 57.29578, bw, bd];
       body += shape(data.outlines[pose].body, ...at); head += shape(data.outlines[pose].head, ...at);
     }
     add('path', { d: body, fill: '#77777d' }); add('path', { d: head, fill: '#3b3b41' });
@@ -590,14 +616,10 @@ function draw() {
   const bx = Math.min(bar, W - 5.2), by = y2 + h;
   add('path', { d: `M${bx} ${by}h5m-5 -.2v.4m5 -.4v.4`, stroke: '#17171b', 'stroke-width': .07, fill: 'none' });
   add('text', { x: bx, y: by - .4, 'font-size': fs * .85 }, '5 metres');
-  $('manyout').textContent = n.toLocaleString('en');
-  const each = `With ${n.toLocaleString('en')} people, there are ${(area / n).toFixed(2)} square metres for each. `;
-  $('fit').textContent = each + (fit ? `They are drawn ${DO[pose]}, spread over the floor.` : `${DO[pose][0].toUpperCase() + DO[pose].slice(1)}, there would be too little free floor to spread them out. The drawing and the 3D room stop at half the geometric limit.`) + ` The geometric limit ${DO[pose]} is ${max.toLocaleString('en')}: bodies touching on all sides, with no room to move or breathe freely.`;
-  $('see').hidden = !fit;
-  $('see').dataset.view = `web/elmina.html#people=${ask.men},${pose},${read}`;
+  const many = n.toLocaleString('en'), each = (area / n).toFixed(2);
+  $('fit').textContent = scene ? `With ${many} people, each has ${each} square metres of floor. ${words(scene.counts)}.` : `With ${many} people, each would have ${each} square metres of floor. That is less than in the most crowded prison cells for which we found measurements, so there is no drawing.`;
 }
 form.oninput = draw; addEventListener('resize', draw); draw();
-$('see').onclick = () => { const s = document.getElementById('people-3d'); open(s, $('see').dataset.view, 'The larger room with the people from the simulation'); s.scrollIntoView({ block: 'center' }); };
 });
 </script>
 </body>

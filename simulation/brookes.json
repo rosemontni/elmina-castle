@@ -22,52 +22,52 @@
  ],
  "elmina": [
   {
-   "reading": "Plan of 1774, 101 m²",
+   "reading": "Middle room size, 143 m²",
    "people": 300,
-   "area_m2": 0.338,
-   "length_at_that_width_m": 0.831
+   "area_m2": 0.475,
+   "length_at_that_width_m": 1.169
   },
   {
-   "reading": "Plan of 1774, 101 m²",
+   "reading": "Middle room size, 143 m²",
    "people": 400,
-   "area_m2": 0.253,
-   "length_at_that_width_m": 0.623
+   "area_m2": 0.356,
+   "length_at_that_width_m": 0.877
   },
   {
-   "reading": "Plan of 1774, 101 m²",
+   "reading": "Middle room size, 143 m²",
    "people": 500,
-   "area_m2": 0.203,
-   "length_at_that_width_m": 0.499
+   "area_m2": 0.285,
+   "length_at_that_width_m": 0.701
   },
   {
-   "reading": "Plan of 1774, 101 m²",
+   "reading": "Middle room size, 143 m²",
    "people": 1000,
-   "area_m2": 0.101,
-   "length_at_that_width_m": 0.249
+   "area_m2": 0.143,
+   "length_at_that_width_m": 0.351
   },
   {
-   "reading": "Largest reading, 231 m²",
+   "reading": "Largest room size, 246 m²",
    "people": 300,
-   "area_m2": 0.771,
-   "length_at_that_width_m": 1.897
+   "area_m2": 0.82,
+   "length_at_that_width_m": 2.019
   },
   {
-   "reading": "Largest reading, 231 m²",
+   "reading": "Largest room size, 246 m²",
    "people": 400,
-   "area_m2": 0.578,
-   "length_at_that_width_m": 1.422
+   "area_m2": 0.615,
+   "length_at_that_width_m": 1.514
   },
   {
-   "reading": "Largest reading, 231 m²",
+   "reading": "Largest room size, 246 m²",
    "people": 500,
-   "area_m2": 0.462,
-   "length_at_that_width_m": 1.138
+   "area_m2": 0.492,
+   "length_at_that_width_m": 1.211
   },
   {
-   "reading": "Largest reading, 231 m²",
+   "reading": "Largest room size, 246 m²",
    "people": 1000,
-   "area_m2": 0.231,
-   "length_at_that_width_m": 0.569
+   "area_m2": 0.246,
+   "length_at_that_width_m": 0.606
   }
  ]
 }

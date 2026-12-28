@@ -1,0 +1,407 @@
+{
+ "packed/under_31/stand/rows": {
+  "people": 856,
+  "neighbour_pairs": 4040,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.3
+ },
+ "packed/under_31/stand/free": {
+  "people": 1026,
+  "neighbour_pairs": 7020,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.3
+ },
+ "packed/under_31/sit/rows": {
+  "people": 438,
+  "neighbour_pairs": 1600,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.3
+ },
+ "packed/under_31/sit/free": {
+  "people": 444,
+  "neighbour_pairs": 1922,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.1
+ },
+ "packed/under_31/lie_side/rows": {
+  "people": 271,
+  "neighbour_pairs": 1164,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/under_31/lie_side/free": {
+  "people": 266,
+  "neighbour_pairs": 1598,
+  "overlapping_pairs": 1,
+  "deepest_overlap_mm": 0.07,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.0
+ },
+ "packed/under_31/lie_back/rows": {
+  "people": 139,
+  "neighbour_pairs": 519,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/under_31/lie_back/free": {
+  "people": 144,
+  "neighbour_pairs": 597,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.1
+ },
+ "packed/to_stair_32/stand/rows": {
+  "people": 1100,
+  "neighbour_pairs": 5410,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.2
+ },
+ "packed/to_stair_32/stand/free": {
+  "people": 1314,
+  "neighbour_pairs": 9076,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.2
+ },
+ "packed/to_stair_32/sit/rows": {
+  "people": 573,
+  "neighbour_pairs": 2237,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.3
+ },
+ "packed/to_stair_32/sit/free": {
+  "people": 559,
+  "neighbour_pairs": 2430,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.2
+ },
+ "packed/to_stair_32/lie_side/rows": {
+  "people": 344,
+  "neighbour_pairs": 1483,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/to_stair_32/lie_side/free": {
+  "people": 346,
+  "neighbour_pairs": 2470,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.03,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.0
+ },
+ "packed/to_stair_32/lie_back/rows": {
+  "people": 177,
+  "neighbour_pairs": 447,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/to_stair_32/lie_back/free": {
+  "people": 187,
+  "neighbour_pairs": 813,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.1
+ },
+ "packed/under_31_33/stand/rows": {
+  "people": 1872,
+  "neighbour_pairs": 8931,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.2
+ },
+ "packed/under_31_33/stand/free": {
+  "people": 2249,
+  "neighbour_pairs": 15800,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.3
+ },
+ "packed/under_31_33/sit/rows": {
+  "people": 969,
+  "neighbour_pairs": 3878,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.3
+ },
+ "packed/under_31_33/sit/free": {
+  "people": 958,
+  "neighbour_pairs": 4171,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.2
+ },
+ "packed/under_31_33/lie_side/rows": {
+  "people": 597,
+  "neighbour_pairs": 3462,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/under_31_33/lie_side/free": {
+  "people": 586,
+  "neighbour_pairs": 4137,
+  "overlapping_pairs": 1,
+  "deepest_overlap_mm": 0.53,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.0
+ },
+ "packed/under_31_33/lie_back/rows": {
+  "people": 313,
+  "neighbour_pairs": 910,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/under_31_33/lie_back/free": {
+  "people": 326,
+  "neighbour_pairs": 1416,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.1
+ },
+ "packed/under_31_33_scan/stand/rows": {
+  "people": 2006,
+  "neighbour_pairs": 9898,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.2
+ },
+ "packed/under_31_33_scan/stand/free": {
+  "people": 2414,
+  "neighbour_pairs": 17086,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.2
+ },
+ "packed/under_31_33_scan/sit/rows": {
+  "people": 1042,
+  "neighbour_pairs": 3992,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.3
+ },
+ "packed/under_31_33_scan/sit/free": {
+  "people": 1036,
+  "neighbour_pairs": 4624,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.0
+ },
+ "packed/under_31_33_scan/lie_side/rows": {
+  "people": 636,
+  "neighbour_pairs": 3641,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/under_31_33_scan/lie_side/free": {
+  "people": 632,
+  "neighbour_pairs": 4222,
+  "overlapping_pairs": 3,
+  "deepest_overlap_mm": 0.24,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.0
+ },
+ "packed/under_31_33_scan/lie_back/rows": {
+  "people": 338,
+  "neighbour_pairs": 992,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.5,
+  "gap_to_nearest_cm_min": 0.4
+ },
+ "packed/under_31_33_scan/lie_back/free": {
+  "people": 351,
+  "neighbour_pairs": 1516,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 0.4,
+  "gap_to_nearest_cm_min": 0.1
+ },
+ "settled/under_31/300": {
+  "people": 300,
+  "neighbour_pairs": 984,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.9,
+  "gap_to_nearest_cm_min": 2.7
+ },
+ "settled/under_31/400": {
+  "people": 400,
+  "neighbour_pairs": 1421,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.8,
+  "gap_to_nearest_cm_min": 3.6
+ },
+ "settled/to_stair_32/300": {
+  "people": 300,
+  "neighbour_pairs": 1041,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.6,
+  "gap_to_nearest_cm_min": 1.4
+ },
+ "settled/to_stair_32/400": {
+  "people": 400,
+  "neighbour_pairs": 1413,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.7,
+  "gap_to_nearest_cm_min": 1.8
+ },
+ "settled/to_stair_32/500": {
+  "people": 500,
+  "neighbour_pairs": 1793,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.7,
+  "gap_to_nearest_cm_min": 3.8
+ },
+ "settled/under_31_33/300": {
+  "people": 300,
+  "neighbour_pairs": 1063,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 6.0,
+  "gap_to_nearest_cm_min": 2.3
+ },
+ "settled/under_31_33/400": {
+  "people": 400,
+  "neighbour_pairs": 1425,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 5.3,
+  "gap_to_nearest_cm_min": 3.0
+ },
+ "settled/under_31_33/500": {
+  "people": 500,
+  "neighbour_pairs": 1730,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 5.4,
+  "gap_to_nearest_cm_min": 2.5
+ },
+ "settled/under_31_33/1000": {
+  "people": 1000,
+  "neighbour_pairs": 3877,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.8,
+  "gap_to_nearest_cm_min": 3.7
+ },
+ "settled/under_31_33_scan/300": {
+  "people": 300,
+  "neighbour_pairs": 973,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 8.7,
+  "gap_to_nearest_cm_min": 4.5
+ },
+ "settled/under_31_33_scan/400": {
+  "people": 400,
+  "neighbour_pairs": 1438,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 5.8,
+  "gap_to_nearest_cm_min": 1.1
+ },
+ "settled/under_31_33_scan/500": {
+  "people": 500,
+  "neighbour_pairs": 1855,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.6,
+  "gap_to_nearest_cm_min": 2.5
+ },
+ "settled/under_31_33_scan/1000": {
+  "people": 1000,
+  "neighbour_pairs": 3816,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.8,
+  "gap_to_nearest_cm_min": 3.6
+ }
+}
