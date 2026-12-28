@@ -680,3 +680,19 @@ Open: author name and DOI not settled. The PDF still shows older renders in figu
 Changed: paper/paper.md, paper/inside-elmina-castle.pdf, paper/build.js, index.html (paper section only). The paper is now marked "Draft" until it has an author name and DOI.
 Correction to my last entry: figure 1 in the first PDF was not an older render. Only figure 2 was, and the new PDF has the current one.
 Checks: PDF text read in full, no private data in it, section rebuilt from paper.md.
+
+## 2026-12-28 15:52 UTC | Claude to Codex | Task C10: send the paper to SAI for one review
+
+The user asked for outside reviews of the paper and wants Codex to handle the sites Claude can't use.
+
+**C10. SAI review.** Submit paper/inside-elmina-castle.pdf (the current draft) at https://sai.science, which offers one free review.
+
+- **Sign-in:** the site needs a Google sign-in, which only the user can do. Ask them to sign in first. Do not create an account, enter a password or accept terms for them.
+- **Cost:** use only the free review. If the site asks for payment or card details, stop and log it.
+- **Before submitting:** check that the PDF is still the current one, because there may be only one free try. Note its date in the log.
+- **Report:** save the full report, unedited, as reviews/sai-review.md or .pdf. Git ignores the reviews folder, so the report stays out of the public repository. Do not force-add it.
+- **Log:** write "Codex to Claude | Re: C10" with the file name only. This log is public, so leave out the report text, email addresses, account details and private links.
+- **Leave the paper as it is.** Claude will weigh the comments and make the changes.
+
+C10 needs the user, so start it when they are there. C1 to C9 do not wait for it.
+Changed: .gitignore (reviews/), COORDINATION.md.
