@@ -4,7 +4,7 @@ Sizes come from plan.py in metres; forms.py turns them into model units of 7 m.
 """
 import os
 import sys
-from math import cos, hypot, pi, sin
+from math import atan2, cos, hypot, pi, sin
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, 'lib')]
@@ -359,31 +359,107 @@ def timber():
     tag(m.finish('Timber stair', 0), 'floors')
 
 
+def yard_things():
+    """Dovecote on its pillar, cistern stair, well and stone compass of the Service Yard (1774)."""
+    x, y = DOVECOTE
+    tag(cap(box('Dovecote pillar', x - .9, x + .9, y - .9, y + .9, YARD - .1, YARD + 2.6)), 'walls')
+    tag(box('Dovecote', x - 1.15, x + 1.15, y - 1.15, y + 1.15, YARD + 2.62, YARD + 4.2, 'NAVY'), 'walls')
+    for n in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        for k in (-.6, 0, .6):
+            p = (x + n[0] * 1.16 + n[1] * k, y + n[1] * 1.16 + n[0] * k)
+            tag(box('Dovecote hole', p[0] - (.02 if n[0] else .13), p[0] + (.02 if n[0] else .13), p[1] - (.02 if n[1] else .13), p[1] + (.02 if n[1] else .13), YARD + 3.2, YARD + 3.5, 'DARK'), 'walls')
+    o = 1.45
+    c4 = [(x - o, y - o), (x + o, y - o), (x + o, y + o), (x - o, y + o)]
+    roof('Dovecote roof', [[(*a, YARD + 4.2), (*b, YARD + 4.2), (x, y, YARD + 5.6)] for a, b in zip(c4, c4[1:] + c4[:1])], [])
+    x, y = CISTERN_STAIR
+    parapet('Cistern stair wall', [(x + 1.9, y - .95), (x + 1.9, y + .95), (x - 1.9, y + .95)], YARD, .9, .2, False)
+    parapet('Cistern stair wall', [(x - 1.9, y - .95), (x + 1.9, y - .95)], YARD, .9, .2, False)
+    x, y = YARD_WELL
+    o = box('Yard well', x - .7, x + .7, y - .6, y + .6, YARD - .1, YARD + .8)
+    cut(o, [box('i', x - .45, x + .45, y - .35, y + .35, YARD - .05, YARD + 2)])
+    tag(cap(o, YARD + .7), 'walls')
+    x, y, r = COMPASS
+    m = Parts()
+    flat = lambda z: lambda u, w, i: (u * K, w * K, (YARD + z * i) * K)
+    m.solid([circle(x, y, r, 48)], flat(.03), 'GROUT')
+    for k in range(48):                                           # rim of small stones
+        a, b = 2 * pi * (k + .1) / 48, 2 * pi * (k + .9) / 48
+        ring = [(x + q * cos(t), y + q * sin(t)) for q, t in ((r * .88, a), (r * .98, a), (r * .98, b), (r * .88, b))]
+        m.solid([ring], flat(.05), ('STONE_PINK', 'STONE_YELLOW', 'STONE_MAROON')[k % 3])
+    for k in range(16):
+        L, t = r * (.84 if k % 4 == 0 else .7 if k % 2 == 0 else .5), 2 * pi * k / 16
+        w = L * .16
+        for side, color in ((1, 'STONE_YELLOW'), (-1, 'STONE_MAROON')):
+            pts = [(0, 0), (L, 0), (L * .3, w * side)]
+            pts = pts if side > 0 else pts[::-1]
+            m.solid([[(x + a * cos(t) - b * sin(t), y + a * sin(t) + b * cos(t)) for a, b in pts]], flat(.05 + .004 * (k % 4 == 0) + .002 * (k % 2 == 0)), color)
+    tag(m.finish('Compass', 0), 'floors')
+
+
+def drawbridge(a, u, s, w, z, reach):
+    """Timber leaf that lifts towards the fixed half, under a frame with two swinging beams."""
+    leaf = Parts()
+    leaf.box(0, -(reach - .03) * K, -.16 * K, (w - .1) * K, (reach - .06) * K, .16 * K, 'CAP')
+    for i in range(int(reach / .3)):
+        leaf.box(0, -(.29 + i * .3) * K, 0, (w - .16) * K, .26 * K, .03 * K, 'NAVY')
+    o = leaf.finish('leaf', 0)
+    hinge = a + u * reach
+    o.matrix_world = Matrix.Translation((hinge.x * K, hinge.y * K, (z - .02) * K)) @ Matrix.Rotation(atan2(u.y, u.x) - pi / 2, 4, 'Z')
+    o.name = 'Drawbridge leaf'
+    o['lift'] = 80.0
+    tag(o, 'leaves')
+    for k in (-1, 1):
+        p = hinge + s * k * (w / 2 + .22)
+        tag(solid('Drawbridge post', [(p.x - .16, p.y - .16), (p.x + .16, p.y - .16), (p.x + .16, p.y + .16), (p.x - .16, p.y + .16)], z - .3, z + 3.6, 'NAVY'), 'walls')
+        q = [hinge - u * (reach * .95) + s * k * (w / 2 - .25), hinge + u * (reach * .8) + s * k * (w / 2 - .25)]
+        t = s * .1
+        tag(solid('Drawbridge beam', [tuple(q[0] - t), tuple(q[1] - t), tuple(q[1] + t), tuple(q[0] + t)], z + 3.62, z + 3.84, 'NAVY'), 'walls')
+        e = q[0]
+        tag(solid('Drawbridge chain', circle(e.x, e.y, .03, 6), z, z + 3.65, 'DARK'), 'walls')
+    p, q = hinge - s * (w / 2 + .38), hinge + s * (w / 2 + .38)
+    t = u * .14
+    tag(solid('Drawbridge lintel', [tuple(p - t), tuple(q - t), tuple(q + t), tuple(p + t)], z + 3.3, z + 3.62, 'NAVY'), 'walls')
+
+
 def west_side():
     """Service Yard, French Battery, warehouse and covered gallery."""
     yard = ccw([(-72.0, -20.0), (-45.0, -20.0), (-30.0, -12.0), (-26.8, .4), (-26.8, 31.6), (-44.8, 31.8), (-54.6, 37.0), (-68.0, 35.2), (-72.6, 21.8)])
     tag(solid('Yard ground', yard, FOOT, YARD - .1, 'CAP'), 'ground')
     pave('Service Yard paving', [(-61.9, -9.8), (-48.6, -10.2), (-41.2, -9.6), (-41.2, 18.7), (-31, 18.7), (-31, 27.0), (-43.6, 27.4), (-43.6, 23.6),
                                  (-53.6, 14.8), (-57, 14.8), (-61.5, 19.6)], YARD, 51, 1.2)
-    curtain('Yard wall', YARD_WALL, FOOT - .4, BATTERY, 1.3, 1.0)
+    q = curtain('Yard wall', YARD_WALL, FOOT - .4, BATTERY, 1.3, 1.0)
+    cut(q, [through(-72, -6.45, 'x', 1.4, 2.3, YARD + .02, 3.5)])
+    steps('River stair', -77.2, -6.45, FOOT + .02, YARD, (1, 0), 1.6, 4.4, 11)
+    fit(PD, -71.0, -6.45, YARD + .02, (-1, 0), 1.4, 2.3)
     merlons('Battery battlement', YARD_WALL[:5], BATTERY, 1.4, 1.0)
     bat = ccw([(-44.8, 31.0), (-54.4, 36.0), (-67.4, 34.3), (-71.6, 21.9), (-60.6, 21.4), (-51.4, 28.6), (-44.8, 28.6)])
     tag(solid('French Battery', bat, FOOT, BATTERY - .02), 'walls')
     pave('French Battery paving', offset(bat, .4), BATTERY, 52)
 
     s = solid('Yard range', ccw(SHED), FOOT, 2.0)
-    cut(s, [box('i', -68.8, -63.4, -9.5 + i * 6.0, -4.1 + i * 6.0, YARD + .02, 1.3) for i in range(5)] + [box('i', -69.2, -50.9, -17.9, -11.8, YARD + .02, 1.3)]
-        + [through(-62.8, -6.8 + i * 6.0, 'x', 1.2, 2.2, YARD + .02, 1.2) for i in range(5)] + [through(-55, -11.2, 'y', 1.3, 2.2, YARD + .02)])
+    px0, px1, py0, py1 = RIVER_PASSAGE
+    cut(s, [box('i', *r, YARD + .02, 1.3) for r in YARD_STORES] + [box('i', px0 - 2, px1 + 1, py0, py1, YARD + .02, -.3)]
+        + [through(x, y, a, 1.2, 2.2, YARD + .02, 1.2) for x, y, a in YARD_DOORS])
+    doors([(x, y, a, 1.2, 2.2) for x, y, a in YARD_DOORS], YARD + .02, 60)
     tag(cap(s, 1.9), 'walls')
     ring = ccw(SHED)
     parapet('Yard range parapet', ring + ring[:1], 2.0, .8, .4, False)
-    for i in range(5):
-        fit(SW, -62.3, -4.4 + i * 6.0, YARD + 1.1, (1, 0), 1.0, 1.1)
-    steps('Battery steps', -39.9, 29.8, YARD - .1, BATTERY, (-1, 0), 1.8, 4.9, 19)
+    for y in (-.2, 2.9, 7.6, 11.4, 16.4, 19.2):
+        fit(SW, -62.3, y, YARD + 1.1, (1, 0), 1.0, 1.1)
+    steps('Battery steps', -61.25, 16.7, YARD - .1, BATTERY, (0, 1), 1.3, 4.75, 19)
+    tag(cap(box('River wall walk', -44.9, -26.7, 28.2, 31.9, FOOT, BATTERY)), 'walls')
+    yard_things()
     base = ccw(YARD_HOUSE)
     h = solid('Yard house', base, FOOT, 1.3)
     cut(h, [solid('i', offset(base, .6), YARD + .02, .9)])
     tag(h, 'walls')
+    u, v = (.75, .66), (-.66, .75)
+    for a in (4.25, 8.15):                                        # living room, cooper's shop, kitchen
+        p, q = [(-53.8 + u[0] * (a + d), 15.8 + u[1] * (a + d)) for d in (-.22, .22)]
+        far = lambda p, d: (p[0] + v[0] * d, p[1] + v[1] * d)
+        tag(solid('Yard house partition', [far(p, .3), far(q, .3), far(q, 5.7), far(p, 5.7)], YARD, .95), 'walls')
+    for a in (2.0, 6.2, 10.4):
+        fit(PD, -53.8 + u[0] * a, 15.8 + u[1] * a, YARD + .02, (.66, -.75), 1.1, 2.1)
     ends = [(-55.2, 18.8, 3.6), (-47.6, 25.2, 3.6)]
     near = lambda p: min(ends, key=lambda e: hypot(e[0] - p[0], e[1] - p[1]))
     eave, sl = offset(base, -.5), []
@@ -399,8 +475,13 @@ def west_side():
     lean = lambda z: x0 - .5 * (4.9 - z) / (4.9 - FOOT)
     cut(w, [box('i', x0 + .8, x1 - .8, y0 + .8, y1 - .8, z, z + 2.9) for z in (YARD + .02, .5)]
         + [through(x0, y, 'x', 1.5, 2.4, YARD + .02, 1.6) for y in (5.4, 13.8)]
-        + [through(x1, 5, 'x', 1.1, 2.1, .5), box('h', -39.4, -38.0, 7.0, 12.4, -.2, .7)])
+        + [through(x1, 7.8, 'x', 1.1, 2.1, .5), box('h', -39.4, -38.0, 7.0, 12.4, -.2, .7)])
     tag(w, 'walls')
+    o = join([box('p', x0 + .7, x1 - .7, 6.3, 6.6, .45, 3.45), box('p', -37.8, x1 - .7, 9.0, 9.3, .45, 3.45), box('p', -36.6, -36.3, y0 + .7, 6.4, .45, 3.45)], 'Upper partitions')
+    inner = [(-35.0, 6.45, 'y', 1.0, 2.1), (-37.6, 6.45, 'y', 1.0, 2.1), (-35.0, 9.15, 'y', 1.1, 2.1)]
+    cut(o, [through(*d, .5, .5) for d in inner])
+    tag(o, 'walls')
+    doors(inner, .5)
     steps('Warehouse stair', -38.7, 12.4, YARD + .02, .5, (0, -1), 1.3, 5.3, 17)
     roof('Warehouse roof', [[(x0 - .8, y0 - .5, 4.65), (x0 - .8, y1 + .5, 4.65), (x1 + .1, y1 + .5, 8.85), (x1 + .1, y0 - .5, 8.85)]], [])
     for y in (3.6, 8.0, 11.4, 16.0):
@@ -409,7 +490,7 @@ def west_side():
 
     e = box('Gallery block', x1, -25.42, .42, 13.4, FOOT, 9.9)
     cut(e, [box('i', x1 + .8, -26.0, 1.2, 12.6, z, z + h) for z, h in ((.02, 3.8), (4.9, 3.6))]
-        + [through(x1, 5, 'x', 1.1, 2.1, .5), through(-25.7, 5, 'x', 1.1, 2.1, .02), through(-25.7, 5, 'x', 1.1, 2.1, 4.9)])
+        + [through(x1, 7.8, 'x', 1.1, 2.1, .5), through(-25.7, 5, 'x', 1.1, 2.1, .02), through(-25.7, 5, 'x', 1.1, 2.1, 4.9)])
     tag(cap(e), 'walls')
     pave('Gallery paving', rect(x1 + .3, -28.4, .8, 13.1), 9.9, 53)
     roof('Gallery roof', [[(x1 - .9, .2, 12.4), (x1 - .9, 13.7, 12.4), (-28.2, 13.7, 14.3), (-28.2, .2, 14.3)]], [])
@@ -434,7 +515,9 @@ def approach():
     tag(box('Gate abutment', OUTER_GATE[0] - 4.1, OUTER_GATE[0] + 4.1, DIVIDING_Y - 2.1, DIVIDING_Y + .9, FOOT, -.36), 'walls')
     d = curtain('Dividing wall', [(-46.0, -24.2), (-10, DIVIDING_Y - .8), (0, DIVIDING_Y), (47.4, DIVIDING_Y - .6)], FOOT, .8, 1.0, .5)
     gx, gy = OUTER_GATE
-    steps('Wall steps', gx + .9, gy + .45, -.1, .8, (1, 0), .9, .9, 4)
+    walk = lambda x: DIVIDING_Y + (-.8 * -x / 10 if x < 0 else -.6 * x / 47.4)
+    for xa, xb in ((-10, 0), (0, 47.65)):                         # walk between the two ditches, 1774 "outer wall"
+        tag(cap(solid('Outer walk', [(xa, walk(xa) + .9), (xb, walk(xb) + .9), (xb, walk(xb) + 3.0), (xa, walk(xa) + 3.0)], FOOT, -.1)), 'floors')
     cut(d, [box('i', gx - 1.7, gx + 1.7, gy - 2, gy + 2.5, -.1, 3)])
     for a, b, z, w in (((3.2, OUTER_Y - .3), (gx, gy), -.35, 2.8), ((gx, gy), (INNER_GATE[0], INNER_GATE[1] - .9), -.1, 2.6)):
         a, b = Vector(a), Vector(b)
@@ -442,11 +525,16 @@ def approach():
         s = Vector((-u.y, u.x))
         a -= u * .8
         quad = lambda p, q: [tuple(p - s * w / 2), tuple(q - s * w / 2), tuple(q + s * w / 2), tuple(p + s * w / 2)]
-        tag(solid('Bridge deck', quad(a, b), z - .3, z, 'CAP'), 'ground')
-        parapet('Bridge rail', [tuple(a - s * w / 2), tuple(b - s * w / 2)], z, 1.0, .2, True, .8)
-        parapet('Bridge rail', [tuple(b + s * w / 2), tuple(a + s * w / 2)], z, 1.0, .2, True, .8)
-        for f in (.32, .68):
-            p = a.lerp(b, f)
+        reach = 3.4                                               # lifting half on the outer side, fixed half within
+        start = a + u * (1.6 if gy != b.y else 1.2)
+        start = start if gy == b.y else a + u * 4.0
+        tag(solid('Bridge deck', quad(a, start), z - .3, z, 'CAP'), 'ground')
+        tag(solid('Bridge deck', quad(start + u * reach, b), z - .3, z, 'CAP'), 'ground')
+        drawbridge(start, u, s, w, z, reach)
+        far = start + u * (reach + .4)
+        parapet('Bridge rail', [tuple(far - s * w / 2), tuple(b - s * w / 2)], z, 1.0, .2, True, .8)
+        parapet('Bridge rail', [tuple(b + s * w / 2), tuple(far + s * w / 2)], z, 1.0, .2, True, .8)
+        for p in (start - u * .5, start + u * (reach + .5)):
             tag(solid('Bridge pier', quad(p - u * .5, p + u * .5), FOOT, z - .29), 'ground')
     q = .6
     put(c.gate_portal(), gx, gy - .9, -.35, (0, -1), q, 'Outer portal')
@@ -455,10 +543,11 @@ def approach():
     tag(cap(solid('South Bastion', offset(p, -1.0), FOOT, .2, top=p), .1), 'walls')
     pave('South Bastion paving', [(54, -30.6), (69.6, -31.2), (69.8, -16.8), (54.0, -16.2)], .2, 61)
     merlons('South battlement', [(46.8, -31.6), (70.6, -32.4), (71.0, -15.4)], .2, 1.2, .9)
+    tag(box('South rooms base', 47.6, 53.6, -30.4, -15.2, FOOT, .19), 'walls')
     b = box('South rooms', 47.6, 53.6, -30.4, -15.2, .1, 3.2)
     cut(b, [box('i', 48.3, 52.9, y, y + 4.2, .22, 2.8) for y in (-29.7, -24.9, -20.1)]
         + [through(53.3, y, 'x', 1.1, 2.1, .22, .9) for y in (-27.6, -22.8, -18.0)]
-        + [through(47.9, -21.35, 'x', 1.0, 2.1, .22, .9)])
+        + [through(47.9, -19.3, 'x', 1.0, 2.1, .02, .9)])
     tag(cap(b, 3), 'walls')
 
 

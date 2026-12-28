@@ -9,11 +9,11 @@ Open `index.html` for the showcase or `Castle.html` for the offline 3D viewer of
 
 ## What the new castle rests on
 
-Every size is in `elmina/plan.py`.
+Every size is in `elmina/plan.py`; `elmina/SOURCES.md` lists the source of each part.
 
 - **Measured:** the outline, the main levels (to about half a metre) and the ground-floor rooms, which follow a plan of 1774.
 - **Read from images:** the number and size of most windows and doors.
-- **Imagined:** most upper-floor rooms, several inner doors and stairs, and the exact line of the passage to the Gate of No Return.
+- **Imagined:** most upper-floor walls, some stairs, how doors and shutters were made, and the exact line of the passage to the Gate of No Return.
 
 ## Build
 
@@ -26,7 +26,7 @@ Needs Blender 5.3.
 
 - Sculpture: Paa Joe (Joseph Tetteh-Ashong). This is an independent study, not made or endorsed by the artist.
 - Survey of the castle: [Zamani Project, Elmina Castle](https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html), used as a reference. All rights reserved by the project; none of its images or models are included here.
-- Plan of 1774 by J. F. Trenks: Nationaal Archief, VEL0779A, seen at the [Atlas of Mutual Heritage](https://www.atlasofmutualheritage.nl/en/id/1227). Not included here.
+- Plans of 1774 by J. F. Trenks: Nationaal Archief, VEL0779 and its detail sheets, seen at the [Atlas of Mutual Heritage](https://www.atlasofmutualheritage.nl/en/id/1227). Not included here.
 - Footprint: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
 - Viewer: three.js, MIT.
 - Made by rosemontni with Claude, Codex and Antigravity.

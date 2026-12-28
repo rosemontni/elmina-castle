@@ -66,7 +66,7 @@ places = {'inner gate': (6.9, -10, 0), 'Great Court': (20, 10, 0), 'stage': (5, 
           'entrance walk': (35, -3, plan.WALK), 'sea walk': (55, 10, plan.WALK), 'rear walk': (20, 25, plan.WALK), 'sea terrace': (64, 10, plan.BASTION),
           'entrance ledge': (30, -9, plan.LEDGE), 'rear ledge': (20, 30, plan.REAR), 'rear terrace': (-16, 25, plan.REAR), 'west bastion': (-30, -14, plan.WEST),
           'west arcade': (-14, -8.2, plan.WEST), 'gallery': (-30, 6, 9.9), 'warehouse ground': (-36, 10, plan.YARD), 'warehouse upper': (-36, 8, .5), 'gallery block ground': (-29, 6, 0),
-          'gallery block upper': (-29, 6, 4.9), 'Service Yard': (-50, 5, plan.YARD), 'French Battery': (-62, 28, plan.BATTERY), 'court block ground': (42, 10, 0),
+          'gallery block upper': (-29, 6, 4.9), 'Service Yard': (-50, 5, plan.YARD), 'river passage': (-66, -6.4, plan.YARD), 'smithy': (-66, 15, plan.YARD), 'yard store': (-66, 5, plan.YARD), 'west store': (-64, -15, plan.YARD), 'cooper': (-50.5, 23.5, plan.YARD), 'outer walk': (30, -19.3, -.1), 'new building large room': (-35, 13, .5), 'new building small room': (-34.5, 4, .5), 'French Battery': (-62, 28, plan.BATTERY), 'court block ground': (42, 10, 0),
           'court block upper': (42, 10, 4.2), 'South Bastion': (60, -24, .2), 'roof terrace': (-21.5, 6, 12.2), 'Gate of No Return passage': (38, 31.2, 0),
           'entrance wing 1': (15, -3.5, plan.WALK + .3), 'entrance wing 2': (15, -3.5, 12.6), 'round tower 1': (-25.8, 16.9, plan.SECOND), 'round tower 2': (-25.8, 16.9, 12.6),
           'octagon 1': (1, -9, 4.75), 'octagon 2': (1, -9, plan.WALK + .3), 'octagon 3': (1, -9, 12.6), 'court gallery': (-17, 6, plan.FIRST)}

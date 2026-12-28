@@ -1,0 +1,53 @@
+# What the new castle rests on
+
+M measured on a scaled drawing, R read from an image or text, I imagined. Sizes are in `plan.py`.
+No protected plan, survey image or photograph is copied into this repository; follow the links.
+
+## Sources
+
+| Key | Source | Shows | Terms |
+|---|---|---|---|
+| T | J. F. Trenks, ground plan, 1774, Nationaal Archief VEL0779A, [Atlas of Mutual Heritage 1227](https://www.atlasofmutualheritage.nl/en/id/1227) | main castle with a key of 69 places | ask the Nationaal Archief before reuse |
+| T-C | same surveyor, 10 February 1774, VEL0779C, [1229](https://www.atlasofmutualheritage.nl/en/id/1229) | Service Yard ("Kattenplaats"), workshops, French Battery | same |
+| T-D | same, January 1774, VEL0779D, [1230](https://www.atlasofmutualheritage.nl/en/id/1230) | General's and Church batteries, upper floor of the "new building" | same |
+| T-E, T-G | same, 1774, VEL0779E and G, [1231](https://www.atlasofmutualheritage.nl/en/id/1231), [1233](https://www.atlasofmutualheritage.nl/en/id/1233) | the two sea batteries and the curtains, with the guns | same |
+| T-F | same, 1774, [1232](https://www.atlasofmutualheritage.nl/en/id/1232) | two ditches, outer wall, two bridges, small yard to the south | same |
+| T-B | same, VEL0779B, [1228](https://www.atlasofmutualheritage.nl/en/id/1228) | sea wall widened, 1782 to 1783 | same |
+| F | J. W. van Overmeer Fisscher, 1786, VEL0776, [1226](https://www.atlasofmutualheritage.nl/en/id/1226) | whole castle with a short key | same |
+| O | [OpenStreetMap](https://www.openstreetmap.org/copyright) footprint | present outline | ODbL |
+| Z | [Zamani Project](https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html) | present building: views, plan, section | all rights reserved |
+
+## Details
+
+| Part | Built as | Evidence | Source |
+|---|---|---|---|
+| Outline, main levels | present building | M, levels to about .5 m | O, Z |
+| Ground-floor rooms of the main castle | 1774 | M | T |
+| Service Yard: stores on the river and west sides, passage and stair to the river | 1774 | M in plan, about 1 to 2 m; heights I | T-C |
+| Yard house: a living room, the cooper's shop, a kitchen | 1774 | M in plan; heights I, roof R | T-C, Z |
+| Stone pillar with a wooden dovecote, cistern stair, well | 1774 | M in plan; look I | T-C |
+| Compass rose of small stones in the yard | 1774 | R; the handwritten label is hard to read; pattern I | T-C |
+| Stair from the yard to the French Battery, raised wall walk along the river | 1774 | M in plan; heights I | T-C |
+| Upper floor of the "new building": corridor and rooms | 1774 | M in plan | T-D |
+| Drawbridges: outer half lifts, frame in the middle | 1774; today's bridge is fixed | M in plan; frame, beams and chains I | T-F |
+| Walk between the two ditches to the small southern yard | 1774 | M in plan; level I | T-F |
+| Rooms on the South Bastion | present building | R; 1774 shows an open yard with buildings on its outer side | Z, T-F |
+| Court stairs to the upper rooms, gallery on four pillars | 1774 | M in plan; heights I | T |
+| Room uses on the upper floors | 1774 | R | T |
+| Walls and doors of the upper floors of the ranges and hall | after the ground floor | I | none found |
+| Winding stairs in the towers | | I | none found |
+| Windows: number and size | present building | R | Z |
+| Doors and shutters: two leaves, plank or louvred, on side hinges | | I | none found |
+| Gate of No Return: line of the passage through the outer wall | | I; the inner door is M | T |
+| Roof terrace beside the round tower: how it was reached | not reachable in the model | none found | |
+| Black ditches, painted paving, lettering, ornamental gate | from Paa Joe's sculpture | artistic choice, not a record | |
+
+## Where the sources differ
+
+- The building mixes periods: outside as it stands now, inside and yards as in 1774. The sea wall is the later, widened one (1782 to 1783).
+- The entrance range is deeper today than in 1774. The present depth is used.
+- Visitors describe a stair and trapdoor from the women's court to the governor's rooms. The 1774 plan does not mark a trapdoor, and it is not modelled.
+
+## Looked for and not read
+
+Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); a paper on the east wall whose text could not be extracted; reports held by UNESCO that refuse automated reading. These may settle the upper floors, doors and shutters.

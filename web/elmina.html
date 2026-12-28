@@ -47,7 +47,7 @@ const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
   'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 6, -1, 0], 'Small court': [-10, 8, 0, -1, 0],
-  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
+  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
 const v = (x, y, z) => new T.Vector3(x * K, z * K, -y * K);
 const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

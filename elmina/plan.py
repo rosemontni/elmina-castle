@@ -5,6 +5,9 @@ Origin: hall's court face, on the inner face of the entrance range, at the floor
 
 Sources
   T  J. F. Trenks, ground plan 1774, Nationaal Archief VEL0779A (its scale bar gives .0995 m per reading unit)
+  T2 The same surveyor's detail sheets of 1774 in the same archive: VEL0779C yard and French Battery, D two batteries and the
+     new building, E and G sea batteries, F bridges and outer wall (Atlas of Mutual Heritage ids 1229 to 1233);
+     VEL0779B sea wall widened 1782 to 1783 (id 1228). T2 laid on O agrees within about 2 m.
   O  OpenStreetMap footprint, ODbL, turned to the long axis (its y + 2.0)
   Z  Zamani Project: plan, sections and views of the present building, read against their scale bars
 Evidence: M measured on a scaled drawing, R read from an image, I imagined.
@@ -100,6 +103,14 @@ SOUTH = [(46.8, -31.6), (70.6, -32.4), (71.0, -14.6), (52.0, -12.9)]
 SHED = [(-71.0, -18.4), (-49.8, -19.3), (-49.4, -10.7), (-62.6, -10.2), (-62.0, 21.3), (-69.4, 21.6)]
 YARD_HOUSE = [(-60.4, 19.8), (-56.4, 15.2), (-53.8, 15.8), (-44.3, 24.2), (-44.6, 27.6), (-51.2, 27.6)]
 WAREHOUSE = (-40.4, -32.4, 1.4, 18.4)
+
+# Service Yard, 1774 (M T2, places within about 1 m; heights I)
+YARD_STORES = [(-68.8, -63.4, -10.6, -8.4), (-68.8, -63.4, -4.6, 1.9), (-68.8, -63.4, 2.4, 9.2), (-68.8, -63.4, 9.8, 20.6),   # river range
+               (-68.8, -60.4, -17.9, -11.8), (-59.8, -55.9, -17.9, -11.8), (-55.3, -50.9, -17.9, -11.8)]                    # west range
+RIVER_PASSAGE = (-69.3, -62.0, -7.7, -5.2)     # passage to the stair down to the river
+YARD_DOORS = [(-62.8, -9.5, 'x'), (-62.8, -2.3, 'x'), (-62.8, 4.2, 'x'), (-62.8, 13.8, 'x'), (-61.6, -11.2, 'y'), (-57.7, -11.2, 'y'), (-53.2, -11.2, 'y')]
+DOVECOTE, CISTERN_STAIR, YARD_WELL = (-55.4, 5.5), (-50.4, -2.1), (-50.0, 6.2)
+COMPASS = (-47.2, -14.8, 2.2)                  # compass rose of small stones laid in the ground; the label is hard to read
 
 # The way in: outer bridge, outer gate in the dividing wall, inner bridge, inner gate
 DIVIDING_Y, OUTER_Y, CURTAIN_Y = -20.6, -30.4, -11.0
