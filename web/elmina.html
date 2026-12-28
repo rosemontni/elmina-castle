@@ -22,7 +22,7 @@ button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff
 button:hover,select:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--ox);outline-offset:2px}
 #hint{flex:1 1 14rem;margin:0;color:#5b5b63}
-@media(max-width:40rem){#top p.more{display:none}#top{max-width:none;right:0}}
+@media(max-width:40rem){#top p{display:none}h1{font-size:1rem;margin:0}.panel{padding:.5rem .7rem}#top{max-width:none;right:0}#bar{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}#bar button,#bar select{padding:.3rem .5rem;font-size:.86rem;min-width:0}#hint{grid-column:1/-1;font-size:.86rem}}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 </head>
@@ -213,7 +213,7 @@ new GLTFLoader().load('elmina.glb', async g => {
   if (ask) { wanted = ask[1] || wanted; showPeople(true); }
   window.castle = { leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
   if (location.hash === '#walk') go('Outside the entrance');
-}, undefined, () => hint('The castle could not be loaded. Reload the page to try again.'));
+}, e => hint(`Loading the castle… ${(e.loaded / 1e6).toFixed(1)} MB`), () => hint('The castle could not be loaded. Reload the page to try again.'));
 
 let crowd = null, stand = null, wanted = '301,stand,small';                       // how many in this room, their position, and the reading of the room
 const HOW = { stand: 'standing', sit: 'sitting', lie: 'lying on the side', lie_back: 'lying on the back' };
@@ -242,7 +242,7 @@ async function showPeople(on) {
   dirty = true;
   $('people').setAttribute('aria-pressed', on);
   $('people').textContent = on ? 'Hide the people' : 'Show people at life size';
-  if (on) { go('Beneath the soldiers’ quarters'); if (stand) { cam.position.x = stand.x; cam.position.z = stand.z; } hint(`${crowd.count} people ${HOW[wanted.split(',')[1]]} in the room beneath the soldiers’ quarters.`); }
+  if (on) { go('Beneath the soldiers’ quarters'); if (stand) { cam.position.x = stand.x; cam.position.z = stand.z; } hint(`${crowd.count} people ${HOW[wanted.split(',')[1]]} in the room beneath the soldiers’ quarters.${wanted.endsWith('longer') || wanted.endsWith('large') ? ' The 3D model shows 18.4 metres of its length.' : ''}`); }
 }
 
 const ray = new T.Raycaster(), keys = new Set();

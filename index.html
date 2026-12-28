@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237d1a17' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M6 26V8h4v4h4V8h4v4h4V8h4v18h-7v-6a3 3 0 0 0-6 0v6z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
 :root{color-scheme:light;--white:#fff;--wall:#f3f3f1;--ink:#17171b;--soft:#5b5b63;--line:#d9d9d5;--ox:#7d1a17;--dark:#0a0a0c;
 --sans:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:"Source Serif 4",Charter,"Iowan Old Style",Georgia,serif;
@@ -75,7 +75,7 @@ header a,.finding a,footer a{text-decoration-color:#a9a9b0}
 figure{margin:0}
 #rooms{background:var(--wall)}
 #rooms h2{margin-bottom:.35em}
-.set{display:grid;gap:1.6rem 3rem;margin:clamp(1.6rem,3vw,3rem) 0;align-items:end}
+.set{display:grid;gap:1.6rem 3rem;margin:clamp(1.6rem,3vw,3rem) 0;align-items:start}
 @media(min-width:62rem){.set{grid-template-columns:auto 1fr}.set>div:first-child{grid-column:1/-1}}
 .set fieldset{border:0;margin:0;padding:0;min-width:0}
 .set legend,.set label.n{padding:0;margin:0 0 .55rem;font-weight:600;display:block}
@@ -204,11 +204,11 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 </form>
 <p id="fit" role="status"></p>
 <div class="floor" tabindex="0" role="region" aria-label="Plan of the two rooms"><svg id="floor" role="img" aria-labelledby="floort"><title id="floort">The two rooms from above, with the people drawn to scale</title></svg></div>
-<button class="see" type="button" id="see">Stand in the larger room in 3D</button>
+<button class="see" type="button" id="see">See the larger room in 3D</button>
 <p>Heights come from African-born adults recorded in Trinidad in 1813, and body widths from surveys in Ghana and Nigeria. The floor is taken as flat and free. The geometric limit counts bodies only. It leaves out the space a person needs to move and breathe. The larger room is 18.4 metres long at the smallest size and 45 metres long at the largest. <a href="#paper-2-sources-and-method">How the simulation works</a> and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a></p>
 <h3>Space for one person, beside the slave ship <cite>Brookes</cite></h3>
 <p>Opponents of the slave trade published the plan of the <cite>Brookes</cite> in 1788 to show its cruelty. It gave each man 0.74 square metres. At Elmina, 400 people would have had 0.25 square metres each at the smallest room size and 0.58 at the largest. The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.</p>
-<figure class="chart brookes"><img loading="lazy" width="740" height="651" src="paper/figure-brookes.svg" alt="Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people."></figure>
+<figure class="chart brookes" tabindex="0" role="group" aria-label="Space for one person, drawn to one scale"><img loading="lazy" width="740" height="651" src="paper/figure-brookes.svg" alt="Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people."></figure>
 </div></section>
 <section id="sculpture">
 <div class="split"><div class="say">
@@ -221,7 +221,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <div class="pair"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-photograph.jpg" alt="Photograph of Paa Joe’s white wooden castle with dark red roofs on a gallery floor, seen from the front right with the courtyard open"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-model.jpg" alt="Our digital model of the same sculpture from the same place"><b>Photograph</b><b>Our model</b><i></i><input type="range" min="0" max="100" value="50" aria-label="Move the line between the photograph and our model" aria-valuetext="Half photograph, half model"></div>
 <figcaption>Left: Paa Joe’s sculpture at the North Carolina Museum of Art. Right: our 3D model from the same camera position. Drag the line to compare them.</figcaption>
 </figure>
-<figure class="film"><video controls playsinline muted preload="none" width="1920" height="1080" poster="site/sculpture-film.jpg" src="site/sculpture-film.mp4" aria-label="Film of the 3D model of Paa Joe’s sculpture"></video><figcaption>Film of our 3D model of the sculpture, showing the entrance, the courtyard and the Gate of No Return. 26 seconds, no sound.</figcaption></figure>
+<figure class="film"><video controls playsinline muted preload="none" width="1920" height="1080" data-poster="site/sculpture-film.jpg" src="site/sculpture-film.mp4" aria-label="Film of the 3D model of Paa Joe’s sculpture"></video><figcaption>Film of our 3D model of the sculpture, showing the entrance, the courtyard and the Gate of No Return. 26 seconds, no sound.</figcaption></figure>
 <div class="pics">
 <figure><img loading="lazy" width="1800" height="1126" src="site/5-entrance.jpg" alt="Entrance side with the ornamental gate and red lettering"><figcaption>The entrance side</figcaption></figure>
 <figure><img loading="lazy" width="1800" height="1126" src="site/3-courtyard.jpg" alt="Courtyard with double stair and painted paving"><figcaption>The courtyard</figcaption></figure>
@@ -519,11 +519,11 @@ function close(s) {
   s.nextElementSibling.remove();
   for (const e of s.children) e.hidden = false;
 }
-function open(s) {                                               // one 3D view at a time, loaded only when asked for
+function open(s, src = s.dataset.src, title = s.dataset.title) {                                               // one 3D view at a time, loaded only when asked for
   stages.forEach(close);
   for (const e of s.children) e.hidden = true;
   const f = document.createElement('iframe'), b = document.createElement('button');
-  f.src = s.dataset.src; f.title = s.dataset.title; f.allow = 'fullscreen';
+  f.src = src; f.title = title; f.allow = 'fullscreen';
   b.className = 'away'; b.type = 'button'; b.textContent = 'Close the 3D view';
   b.onclick = () => { close(s); s.querySelector('button').focus(); };
   s.append(f); s.after(b); f.focus();
@@ -532,6 +532,9 @@ stages.forEach(s => s.querySelector('button').onclick = () => open(s));
 function arrive() { const s = stages.find(q => '#' + q.id === location.hash); if (s) { open(s); s.scrollIntoView(); } }
 addEventListener('hashchange', arrive);
 arrive();
+const near = (el, act) => { const w = new IntersectionObserver(e => { if (e.some(q => q.isIntersecting)) { w.disconnect(); act(); } }, { rootMargin: '1200px' }); w.observe(el); };
+near(document.getElementById('paper'), () => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap'; document.head.append(l); });
+document.querySelectorAll('video[data-poster]').forEach(q => near(q, () => q.poster = q.dataset.poster));
 const links = [...document.querySelectorAll('nav a:not(.home)')], parts = links.map(a => document.querySelector(a.hash));
 const mark = () => { let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) k = i; }); links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
 addEventListener('scroll', mark, { passive: true });
@@ -589,12 +592,12 @@ function draw() {
   add('text', { x: bx, y: by - .4, 'font-size': fs * .85 }, '5 metres');
   $('manyout').textContent = n.toLocaleString('en');
   const each = `With ${n.toLocaleString('en')} people, there are ${(area / n).toFixed(2)} square metres for each. `;
-  $('fit').textContent = each + (fit ? `They are drawn ${DO[pose]}, spread over the floor.` : `${DO[pose][0].toUpperCase() + DO[pose].slice(1)}, there would be too little free floor to spread them out, so we do not draw them.`) + ` The geometric limit ${DO[pose]} is ${max.toLocaleString('en')}: bodies touching on all sides, with no room to move or breathe freely.`;
+  $('fit').textContent = each + (fit ? `They are drawn ${DO[pose]}, spread over the floor.` : `${DO[pose][0].toUpperCase() + DO[pose].slice(1)}, there would be too little free floor to spread them out. The drawing and the 3D room stop at half the geometric limit.`) + ` The geometric limit ${DO[pose]} is ${max.toLocaleString('en')}: bodies touching on all sides, with no room to move or breathe freely.`;
   $('see').hidden = !fit;
   $('see').dataset.view = `web/elmina.html#people=${ask.men},${pose},${read}`;
 }
 form.oninput = draw; addEventListener('resize', draw); draw();
-$('see').onclick = () => { const s = document.getElementById('people-3d'); s.dataset.src = $('see').dataset.view; open(s); s.scrollIntoView({ block: 'center' }); };
+$('see').onclick = () => { const s = document.getElementById('people-3d'); open(s, $('see').dataset.view, 'The larger room with the people from the simulation'); s.scrollIntoView({ block: 'center' }); };
 });
 </script>
 </body>
