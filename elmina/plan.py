@@ -60,6 +60,10 @@ for _k in ('6', '8', '14', '16'):              # the present range is deeper tha
 # The small court has the same size on T and U, but lies 1.2 m further from the hall on U; T draws room 53 only 2.0 m wide.
 ROOMS.update({'53': (-8.7, -5.5, .6, 11.7), '54': (-8.7, -6.2, 12.5, 19.5), '55': (-19.6, -9.2, .6, 11.7),
               '64': (-24.7, -20.2, .6, 11.7), '63': (-24.5, -9.7, 12.5, 19.5)})          # x M U, y M T
+# Rooms 31 and 33/34, measured again on a larger scan of T by two independent readings: 31 is 19.2 by 4.6 m (M). The holding room beneath takes the
+# middle size of the simulation, 25.6 by 4.7 m: from the wall of 29 to the far foot of stair 32 (R). On the upper floor the wall between 31 and 33 stays.
+UPPER_ROOMS = {'31': (21.15, 40.35, 22.7, 27.3), '34': (-4.58, 20.68, 22.7, 27.4)}
+ROOMS.update({'31': (14.75, 40.35, 22.7, 27.4), '34': (-4.58, 14.3, 22.7, 27.4)})
 VAULTED = ('8', '14', '16', '17', '18', '19', '20', '21', '34', '31', '29', '28', '53')   # barrel vaults: one measured (U, about 4 m wide), the others after photographs (R, which room is I)
 RANGE_ROOMS = ('6', '8', '14', '16', '17', '18', '19', '20', '21', '37', '34', '31', '29', '28', '27')
 HALL_ROOMS = ('69', '64', '63', '53', '54', '52', '49', '51')
@@ -78,11 +82,11 @@ DOORS = [
     (52.5, 2.6, 'x', 1.2, 2.2), (52.5, 17.5, 'x', 1.2, 2.2),                     # court to the sea range
     (55.2, 1.05, 'y', 1.1, 2.1), (55.2, 4.05, 'y', 1.1, 2.1), (55.2, 8.7, 'y', 1.1, 2.1), (55.2, 21.1, 'y', 1.1, 2.1),
     (20.2, 22.4, 'y', 1.3, 2.2), (32.6, 22.4, 'y', 1.3, 2.2), (3.0, 22.4, 'y', 1.3, 2.2), (47.2, 22.4, 'y', 1.1, 2.1),
-    (21.4, 25.2, 'x', 1.3, 2.2), (40.5, 25.2, 'x', 1.1, 2.1), (45.2, 25.2, 'x', 1.1, 2.1),
+    (14.5, 25.2, 'x', 1.3, 2.2), (40.5, 25.2, 'x', 1.1, 2.1), (45.2, 25.2, 'x', 1.1, 2.1),
     (50.5, 25.2, 'x', 1.0, 2.0), (-5.0, 25.2, 'x', 1.2, 2.1),
     (38.0, 27.7, 'y', .9, 2.1)]                                                  # towards the Gate of No Return
 # Upper floor of the ranges: doors between rooms (I) and to court stairs, ledge and terrace
-UPPER_DOORS = [d for d in DOORS if d[2] == 'x' and d[0] != 52.5 or d[0] == 55.2] + [
+UPPER_DOORS = [(20.9, 25.2, 'x', 1.3, 2.2)] + [d for d in DOORS if d[2] == 'x' and d[0] not in (52.5, 14.5) or d[0] == 55.2] + [
     (10.9, -3.5, 'x', 1.1, 2.1), (45.75, -3.5, 'x', 1.1, 2.1), (52.3, -3.0, 'x', 1.1, 2.1), (52.4, 24.5, 'x', 1.0, 2.1),
     (20.7, -.35, 'y', 1.2, 2.2), (31.8, -.35, 'y', 1.2, 2.2), (20.2, 22.4, 'y', 1.2, 2.2), (32.6, 22.4, 'y', 1.2, 2.2),
     (24.0, -5.3, 'y', 1.1, 2.2), (42.0, -5.3, 'y', 1.6, 2.7), (58.35, 12.6, 'x', 1.1, 2.1)]

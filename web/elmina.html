@@ -39,7 +39,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <select id="place" aria-label="Go to a place"></select>
 <button id="all">Open all shutters</button>
 <button id="lift">Raise the drawbridges</button>
-<button id="people" aria-pressed="false" hidden>Show people at life size</button>
+<button id="people" aria-pressed="false">Show people at life size</button>
 <p id="hint" role="status">Loading the castle…</p>
 </div>
 <script type="module">
@@ -51,7 +51,7 @@ const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
   'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 6, -1, 0], 'Small court': [-12, 8, 0, -1, 0],
-  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [22.6, 25, 0, 1, 0], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
+  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [32.75, 24.35, 0, -1, .12], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
 const v = (x, y, z) => new T.Vector3(x * K, z * K, -y * K);
 const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -209,40 +209,36 @@ new GLTFLoader().load('elmina.glb', async g => {
   $('lift').onclick = () => { const on = !bridges.some(g => g.want); for (const g of bridges) lift(g, on); };
   $('people').onclick = () => showPeople(!crowd || !crowd.visible);
   setMode(false);
-  const ask = /^#people(?:=(\d+,(?:stand|sit|lie|lie_back),(?:small|scan|longer|large)))?$/.exec(location.hash);
-  if (ask) go('Beneath the soldiers’ quarters');
+  const ask = /^#people(?:=(300|400|500))?/.exec(location.hash);
+  if (ask) { wanted = ask[1] || wanted; showPeople(true); }
   window.castle = { leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
   if (location.hash === '#walk') go('Outside the entrance');
 }, e => hint(`Loading the castle… ${(e.loaded / 1e6).toFixed(1)} MB`), () => hint('The castle could not be loaded. Reload the page to try again.'));
 
-let crowd = null, stand = null, wanted = '301,stand,small';                       // how many in this room, their position, and the reading of the room
-const HOW = { stand: 'standing', sit: 'sitting', lie: 'lying on the side', lie_back: 'lying on the back' };
+let crowd = null, wanted = '400';                                  // how many people in the two rooms together
 const figures = new Promise((ok, no) => new GLTFLoader().load('people.glb', g => ok(name => g.scene.getObjectByName(name).geometry), undefined, no));  // one unit wide, deep and high, facing -z
-async function showPeople(on) {
+async function showPeople(on) {                                    // web/room.json: the simulation's people in this room, from its corner
   if (on && crowd?.name !== wanted) {
-    const [n, pose, read] = wanted.split(','), sim = await (await fetch('../simulation/simulation-site.json')).json(), { spread } = await import('../simulation/spread.js');
-    const all = spread(sim.people[read][pose].men.slice(0, +n), ...sim.rooms[read].men, pose === 'stand', 60);
-    const here = all.filter(p => p[0] < 18.4), m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0);
+    const here = (await (await fetch('room.json')).json()).people[wanted], shape = await figures;
+    const m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), skin = new T.MeshStandardMaterial({ color: 0x8f8a82, roughness: .95 });
     if (crowd) scene.remove(crowd);
-    crowd = new T.InstancedMesh((await figures)(pose), new T.MeshStandardMaterial({ color: 0x8f8a82, roughness: .95 }), here.length);
-    here.forEach(([x, y, deg, w, d, h], i) => crowd.setMatrixAt(i, m.compose(v(21.8 + x, 22.78 + y, .02), q.setFromAxisAngle(up, deg / 57.2958), new T.Vector3(w, h, d).multiplyScalar(K))));
-    stand = null;
-    if (pose === 'stand' && here.length) {                                     // the viewer takes the place of one person
-      const room = (p, i) => p[0] > 2.6 || Math.abs(p[1] - 2.15) > 1.2 ? 0 : Math.min(...here.map((q, j) => i === j ? 9 : Math.hypot(p[0] - q[0], p[1] - q[1])));
-      const free = here.map(room), k = free.indexOf(Math.max(...free));
-      stand = v(21.8 + here[k][0], 22.78 + here[k][1], 0);
-      crowd.setMatrixAt(k, new T.Matrix4().makeScale(0, 0, 0));
+    crowd = new T.Group();
+    for (const pose of new Set(here.map(p => p[6]))) {
+      const some = here.filter(p => p[6] === pose), mesh = new T.InstancedMesh(shape(pose), skin, some.length);
+      some.forEach(([x, y, deg, w, d, h], i) => mesh.setMatrixAt(i, m.compose(v(14.75 + x, 22.7 + y, .02), q.setFromAxisAngle(up, deg / 57.2958), new T.Vector3(w, h, d).multiplyScalar(K))));
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+      crowd.add(mesh);
     }
     crowd.name = wanted;
-    crowd.castShadow = crowd.receiveShadow = true;
-    crowd.frustumCulled = false;
+    crowd.count = here.length;
     scene.add(crowd);
   }
   if (crowd) crowd.visible = on;
   dirty = true;
   $('people').setAttribute('aria-pressed', on);
   $('people').textContent = on ? 'Hide the people' : 'Show people at life size';
-  if (on) { go('Beneath the soldiers’ quarters'); if (stand) { cam.position.x = stand.x; cam.position.z = stand.z; } hint(`${crowd.count} people ${HOW[wanted.split(',')[1]]} in the room beneath the soldiers’ quarters.${wanted.endsWith('longer') || wanted.endsWith('large') ? ' The 3D model shows 18.4 metres of its length.' : ''}`); }
+  if (on) { go('Beneath the soldiers’ quarters'); hint(`${wanted} people in the two rooms, at the middle room size. ${crowd.count} of them are in this room.`); }
 }
 
 const ray = new T.Raycaster(), keys = new Set();

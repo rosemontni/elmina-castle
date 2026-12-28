@@ -21,7 +21,7 @@ SW, SA, PW, PD, AD = 'shutter_window', 'arch_shutter', 'panel_window', 'panel_do
 
 
 def rooms(keys, z0, z1):
-    return [box('r', *ROOMS[k], z0, z1) for k in keys]
+    return [box('r', *UPPER_ROOMS.get(k, ROOMS[k]), z0, z1) for k in keys]
 
 
 def vault(k):

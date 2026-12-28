@@ -1,10 +1,11 @@
 """Plain human figures for the simulation, in the four positions it uses. Writes web/people.glb and outlines seen from above.
 
-blender -b --factory-startup -P elmina/people.py -- web/people.glb OUTLINES.json
+blender -b --factory-startup -P elmina/people.py -- web/people.glb OUTLINES.json [triangles per figure]
 Mean man of the simulation: 1.633 m tall, shoulders .46, chest .235, buttock to knee .537. Every figure is fitted to its
 box and stored one unit wide, deep and high, so the page scales it to each person: x across, y to the front (feet when lying), z up.
 """
 import json
+import os
 import sys
 
 import bpy
@@ -15,7 +16,7 @@ GLB, OUTLINES = sys.argv[sys.argv.index('--') + 1:][:2]
 V = Vector
 
 
-def blob(parts, name, tris=1300):
+def blob(parts, name, tris=int(sys.argv[sys.argv.index('--') + 3]) if len(sys.argv) > sys.argv.index('--') + 3 else 1300):
     """parts: (a, b, radius a, radius b, flatten) rounded limbs, joined into one soft skin."""
     bpy.ops.object.select_all(action='DESELECT')
     obs = []
@@ -81,6 +82,33 @@ def sitting():
     return p
 
 
+def inside(co, pieces, size):
+    """Moves every point that lies outside the outline the simulation packs to the nearest place inside it."""
+    moved = []
+    pieces = [np.array(q, float) for q in pieces]
+    for p in co:
+        best = None
+        for q in pieces:
+            a, e = q, np.roll(q, -1, 0) - q
+            turn = np.sign(np.sum(q[:, 0] * np.roll(q[:, 1], -1) - q[:, 1] * np.roll(q[:, 0], -1)))
+            if np.all(turn * (e[:, 0] * (p[1] - a[:, 1]) - e[:, 1] * (p[0] - a[:, 0])) >= -1e-7):
+                best = None
+                break
+            mid = q.mean(0)
+            t = np.clip(np.sum((p[:2] - a) * e, 1) / np.sum(e * e, 1), 0, 1)
+            near = a + e * t[:, None]
+            near += (mid - near) * .004
+            d = np.hypot(*((near - p[:2]) * size).T)
+            k = d.argmin()
+            if best is None or d[k] < best[0]:
+                best = d[k], near[k]
+        if best:
+            p[:2] = best[1]
+            moved.append(best[0])
+    return moved
+
+
+PACKED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'simulation', 'simulation-site.json'), encoding='utf8'))['packed_outlines']
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete()
 SIZE = {'stand': (.46, .235, 1.633), 'sit': (.46, .537, .797), 'lie': (.235, 1.633, .46), 'lie_back': (.46, 1.633, .235)}
@@ -100,6 +128,12 @@ for name in SIZE:
     co[:, 2] += .5
     if name == 'stand':                                             # packed as an ellipse, so the figure stays inside it
         co[:, :2] /= max(1, 2 * np.hypot(co[:, 0], co[:, 1]).max())
+    else:
+        if name == 'lie':                                           # the feet lie on the side the outline gives them
+            co[:, 0] *= -1
+            o.data.flip_normals()
+        moved = inside(co, PACKED[name], np.array(SIZE[name][:2]))
+        print(name, 'moved into the outline', len(moved), 'points, at most', round(float(max(moved, default=0)), 3), 'm')
     o.data.vertices.foreach_set('co', co.ravel())
     o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
     o.data.update()

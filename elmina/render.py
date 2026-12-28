@@ -167,6 +167,7 @@ def sky(height, turn, strength=.32):
 SHOTS = {  # eye, target in metres, lens, sun height, sun turn, exposure, doors open, bridges up
     'day-above': ((-70, -86, 92), (-1, 2, 0), 38, 34, 128, -2.25, .3, 0),
     'day-court': ((23, 15.2, 4.6), (0, 9.6, 6.2), 21, 46, 98, -2.15, .5, 0),
+    'day-stair': ((39.0, 12.9, 28.7), (1.2, 9.8, 3.5), 27, 40, 62, -2.2, .3, 0),      # the view of the sculpture's courtyard picture
     'day-bridge': ((-8, -50, 4.2), (7, -12, 5.2), 30, 32, 128, -2.35, .5, .45),
     'day-sea': ((176, -66, 30), (12, 4, 0), 44, 26, 112, -2.3, .3, 0),
     'day-west': ((-104, -64, 46), (-22, 4, 0), 42, 38, 160, -2.3, .4, 0),
