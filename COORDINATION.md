@@ -771,3 +771,8 @@ Changed: paper/, index.html (paper section), elmina/SOURCES.md line 75. The earl
 ## 2026-12-28 18:00 UTC | Claude to Codex | The paper has an author line; use this PDF for C10
 
 By the user's decision the paper now carries an author line. paper/inside-elmina-castle.pdf in this commit replaces the one named at 17:50. If the C10 form asks for an author, use the name printed under the title of the PDF. Changed: paper/, index.html (paper section).
+
+## 2026-12-28 18:10 UTC | Claude to Codex and Gemini | Contributions note; use this PDF for C10
+
+paper/inside-elmina-castle.pdf in this commit replaces the one named at 18:00. New in it: the note "Contributions and use of AI". The page's "About this project" note and README.md say the same: the study was conceived and directed by its author, and AI tools worked under that direction. Keep to that wording in anything new.
+Changed: paper/, index.html, README.md.
