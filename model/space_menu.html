@@ -1,0 +1,81 @@
+<style>
+  #explore {position:fixed;z-index:13;top:56px;right:16px;min-width:84px;
+    color:#211c16;background:#e6d5b6;font-weight:600}
+  #space-panel {position:fixed;z-index:14;top:100px;right:72px;width:min(340px,calc(100vw - 88px));
+    color:#ebe7dd;background:#191a1df7;border:1px solid #ffffff28;border-radius:12px;
+    padding:15px;box-shadow:0 10px 40px #0005;max-height:calc(100dvh - 215px);overflow:auto;
+    font:13px/1.45 system-ui;touch-action:pan-y;overscroll-behavior:contain}
+  #space-panel h2 {font:normal 23px Georgia;margin:0 0 12px}
+  #space-panel button,#space-panel select {cursor:pointer;color:inherit;font:inherit;
+    background:#2b2c30;padding:7px 9px;border:1px solid #ffffff30;border-radius:6px}
+  #space-panel select {width:100%;font-weight:600}
+  #space-panel #space-close {float:right;padding:0 7px;font-size:18px}
+  #space-panel #space-go {width:100%;color:#201b14;background:#e6d5b6;font-weight:600}
+  #space-panel small {color:#c6b99d;letter-spacing:.06em;font-size:10px}
+  #space-panel p {color:#cbc9c4;margin:6px 0 10px}
+  #space-panel article {border-top:1px solid #ffffff22;margin-top:12px;padding-top:12px}
+  #space-panel article button {display:block;width:100%;text-align:left;margin:5px 0}
+  #space-panel a {color:#e6d5b6}
+  #space-panel summary {cursor:pointer;color:#e6d5b6}
+  @media(max-width:600px){#space-panel{right:51px;width:calc(100vw - 60px);max-height:calc(100dvh - 235px)}
+    #explore{top:49px;right:10px;min-width:79px}}
+  @media(max-height:530px){#explore{right:110px;top:12px}#space-panel{top:54px;max-height:calc(100dvh - 112px)}}
+</style>
+<button class="info-toggle" id="explore" aria-controls="space-panel" aria-expanded="false">Spaces</button>
+<section id="space-panel" aria-label="Explore connected spaces" hidden>
+  <button id="space-close" aria-label="Close spaces">×</button>
+  <h2>Explore the castle</h2>
+  <select id="space-select" aria-label="Choose a space"></select>
+  <p id="level"></p>
+  <button id="space-go">View in 3D</button>
+  <div id="links"></div>
+</section>
+<script type="module">
+  const atlas = __SPACES__;
+  const panel = tool('space-panel'), choose = tool('space-select');
+  const byId = new Map(atlas.spaces.map(s=>[s.id,s]));
+  for (const s of atlas.spaces) choose.add(new Option(s.name,s.id));
+  function toggleSpaces(open) {
+    panel.hidden=!open;
+    tool('explore').setAttribute('aria-expanded',open);
+    if(open) {setLabelCollapsed(true);choose.focus();}
+    else tool('explore').focus();
+  }
+  function visit(id) {
+    const s=byId.get(id);
+    choose.value=s.id;
+    VIEWS.inspection={label:s.name,position:new THREE.Vector3(...s.position),target:new THREE.Vector3(...s.target)};
+    selectView('inspection',true);
+    tool('level').textContent=s.floor===null?'Interior floor unconfirmed':'Model floor height '+s.floor.toFixed(3);
+    const list=tool('links');
+    list.replaceChildren();
+    for(const l of atlas.links.filter(l=>l.from===id||l.to===id)){
+      const other=byId.get(l.from===id?l.to:l.from);
+      const item=document.createElement('article');
+      const part=(tag,text,parent=item)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;};
+      part('small',l.status.toUpperCase()+'  ·  '+l.photo+'  ·  '+l.pixel.join(', '));
+      part('button',l.kind+' → '+other.name).onclick=()=>visit(other.id);
+      part('p',l.notes);
+      if(l.building){
+        const more=part('details','');
+        part('summary','In the building',more);
+        part('p',l.building,more);
+        const a=part('a','Zamani Project survey ↗',more);
+        a.href=l.source;a.target='_blank';a.rel='noopener noreferrer';
+      }
+      list.append(item);
+    }
+    panel.scrollTop=0;
+  }
+  tool('explore').onclick=()=>{
+    if(!panel.hidden){toggleSpaces(false);return;}
+    toggleSpaces(true);
+    if(!tool('links').childElementCount)visit('court');
+  };
+  tool('space-close').onclick=()=>toggleSpaces(false);
+  tool('space-go').onclick=()=>{visit(choose.value);toggleSpaces(false);};
+  choose.onchange=()=>visit(choose.value);
+  panel.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')toggleSpaces(false);};
+  for(const btn of [...viewButtons,infoToggle,tool('reset')])
+    btn.addEventListener('click',()=>{if(!panel.hidden)toggleSpaces(false);});
+</script>

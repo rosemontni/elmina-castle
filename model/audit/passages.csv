@@ -1,0 +1,15 @@
+Probe,Start,End,First hit,Location
+Corner out to in,"(3.3, 5.93, 1.52)","(3.21, 4.92, 0.94)",clear,
+Corner in to out,"(3.21, 4.92, 0.94)","(3.3, 5.93, 1.52)",clear,
+Upper gate,"(0.032, 0.22, 1.5)","(0.032, 0.905, 1.5)",clear,
+Outer arch,"(-0.11, -0.25, 0.09)","(-0.11, 0.29, 0.09)",clear,
+Inner gate,"(-0.11, 0.29, 0.09)","(-0.11, 0.64, 0.09)",Inner gate arch/DARK,"(-0.11, 0.448, 0.09)"
+Under balcony,"(0.1, 3.49, 0.86)","(-1, 3.49, 0.86)",Great hall/DARK,"(-0.8078, 3.49, 0.86)"
+Hall balcony,"(0.1, 3.49, 1.44)","(-1, 3.49, 1.44)",HALL+x arch_trim/DARK,"(-0.8068, 3.49, 1.44)"
+Under stair,"(0.1, 3.49, 0.42)","(-1, 3.49, 0.42)",Great hall/DARK,"(-0.8178, 3.49, 0.42)"
+West stair to gallery,"(-4.28, 1.95, 1.82)","(-4.28, 2.38, 1.82)",clear,
+Rear side strip,"(4.13, 1.78, 1.41)","(4.13, 5.88, 1.41)",clear,
+Upper stair to walk,"(2.55, 0.84, 1.989)","(2.55, 1.35, 1.989)",clear,
+Front walk,"(1, 1.26, 1.95)","(3.1, 1.26, 1.95)",clear,
+Long walk,"(3.64, 1.74, 1.95)","(3.64, 4.95, 1.95)",clear,
+Rear walk,"(-0.74, 5.62, 1.95)","(3.4, 5.62, 1.95)",clear,

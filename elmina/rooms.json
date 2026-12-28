@@ -1,0 +1,811 @@
+[
+  {
+    "number": 1,
+    "name": "Steps from the General’s battery",
+    "use": "Government access",
+    "floor": "stairs",
+    "doors_to": [
+      "Government quarters"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 2,
+    "name": "Covered balcony",
+    "use": "Circulation",
+    "floor": "upper",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 3,
+    "name": "Government entrance",
+    "use": "Access",
+    "floor": "unread",
+    "doors_to": [
+      "Government quarters"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 4,
+    "name": "Small guardhouse",
+    "use": "Guard duty",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 5,
+    "name": "Four-sided tower",
+    "use": "Governor’s bedroom over passage, council chamber above",
+    "floor": "multiple",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 6,
+    "name": "Inner gates and main guard",
+    "use": "Entry, sergeants’ quarters, secretary and governor’s rooms above",
+    "floor": "multiple",
+    "doors_to": [
+      "castle interior",
+      "sergeants via a",
+      "secretary via b",
+      "passage via c"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 7,
+    "name": "Assistant’s quarters",
+    "use": "Beside guard, grouped 7–8",
+    "floor": "lower",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 8,
+    "name": "Assistant’s quarters",
+    "use": "Beside guard, grouped 7–8",
+    "floor": "lower",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 9,
+    "name": "Stair to the doctor’s quarters",
+    "use": "Grouped 9–10, store underneath",
+    "floor": "stairs",
+    "doors_to": [
+      "doctor’s quarters"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 10,
+    "name": "Entrance to the doctor’s quarters",
+    "use": "Second access from curtain wall",
+    "floor": "upper",
+    "doors_to": [
+      "curtain via d"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 11,
+    "name": "Small soldiers’ quarters access",
+    "use": "Stair, door and vestibule grouped 11–13",
+    "floor": "stairs",
+    "doors_to": [
+      "14"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 12,
+    "name": "Small soldiers’ quarters access",
+    "use": "Stair, door and vestibule grouped 11–13",
+    "floor": "unread",
+    "doors_to": [
+      "14"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 13,
+    "name": "Small soldiers’ quarters access",
+    "use": "Stair, door and vestibule grouped 11–13",
+    "floor": "unread",
+    "doors_to": [
+      "14"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 14,
+    "name": "Small soldiers’ quarters",
+    "use": "Lodging above store",
+    "floor": "upper",
+    "doors_to": [
+      "curtain via e"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 15,
+    "name": "Court stair",
+    "use": "Access to top of curtain",
+    "floor": "stairs",
+    "doors_to": [
+      "court",
+      "curtain"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 16,
+    "name": "Quarters",
+    "use": "Little room above stairs, store below",
+    "floor": "upper",
+    "doors_to": [
+      "curtain via f"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 17,
+    "name": "Pay bookkeeper’s quarters",
+    "use": "Paired with room 18, another lodging above",
+    "floor": "unread",
+    "doors_to": [
+      "battery via h"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 18,
+    "name": "Pay bookkeeper’s room",
+    "use": "Grouped 17–18",
+    "floor": "unread",
+    "doors_to": [
+      "battery via h"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 19,
+    "name": "Attendant’s quarters",
+    "use": "Care of the sick",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 20,
+    "name": "Sick quarters",
+    "use": "Store beneath 18–20 with gates l and m",
+    "floor": "upper",
+    "doors_to": [
+      "curtain via i and k"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 21,
+    "name": "Square watchtower",
+    "use": "Night watch, office above",
+    "floor": "multiple",
+    "doors_to": [
+      "battery via n"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 22,
+    "name": "House of trade",
+    "use": "Commerce",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 23,
+    "name": "Stair",
+    "use": "Access to quarters",
+    "floor": "stairs",
+    "doors_to": [
+      "quarters"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 24,
+    "name": "Cistern well",
+    "use": "Water access",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 25,
+    "name": "Common kitchen",
+    "use": "Cooking",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 26,
+    "name": "Stair",
+    "use": "Cistern access o below, grouped 26–27",
+    "floor": "stairs",
+    "doors_to": [
+      "battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 27,
+    "name": "Passage",
+    "use": "Grouped 26–27",
+    "floor": "unread",
+    "doors_to": [
+      "battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 28,
+    "name": "Bombardier’s quarters",
+    "use": "Two small stores underneath, p and q",
+    "floor": "upper",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 29,
+    "name": "Corporal and gunner’s quarters",
+    "use": "Lodging",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 30,
+    "name": "Stair to large soldiers’ quarters",
+    "use": "Access to confinement space below via foot of stair",
+    "floor": "stairs",
+    "doors_to": [
+      "31"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 31,
+    "name": "Large soldiers’ quarters",
+    "use": "Above a place of confinement for enslaved people beneath 31 and 33",
+    "floor": "upper",
+    "doors_to": [
+      "curtain via r",
+      "30"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 32,
+    "name": "Stair to chief bookkeeper’s quarters",
+    "use": "Access to confinement space below via foot of stair",
+    "floor": "stairs",
+    "doors_to": [
+      "33"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 33,
+    "name": "Chief bookkeeper’s quarters",
+    "use": "Same lower confinement area as 31",
+    "floor": "upper",
+    "doors_to": [
+      "curtain via s",
+      "32"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 34,
+    "name": "Door to quarters",
+    "use": "One of three, store below via t",
+    "floor": "upper",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 35,
+    "name": "Door to quarters",
+    "use": "One of three, store below via t",
+    "floor": "upper",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 36,
+    "name": "Door to quarters",
+    "use": "One of three, store below via t",
+    "floor": "upper",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 37,
+    "name": "Tower quarters",
+    "use": "Store below via u, office above",
+    "floor": "multiple",
+    "doors_to": [
+      "battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 38,
+    "name": "Battery steps and entrance",
+    "use": "Grouped 38–40, small bridge v above",
+    "floor": "stairs",
+    "doors_to": [
+      "battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 39,
+    "name": "Battery steps and entrance",
+    "use": "Grouped 38–40, small bridge v above",
+    "floor": "stairs",
+    "doors_to": [
+      "battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 40,
+    "name": "Battery steps and entrance",
+    "use": "Grouped 38–40, small bridge v above",
+    "floor": "stairs",
+    "doors_to": [
+      "battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 41,
+    "name": "Stair",
+    "use": "Upper passage and quarters",
+    "floor": "stairs",
+    "doors_to": [
+      "passage"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 42,
+    "name": "Raised masonry platform",
+    "use": "Raised area in court",
+    "floor": "court",
+    "doors_to": [
+      "43",
+      "44"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 43,
+    "name": "Platform stair",
+    "use": "Access from court",
+    "floor": "stairs",
+    "doors_to": [
+      "42",
+      "court"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 44,
+    "name": "Platform stair",
+    "use": "Access from court",
+    "floor": "stairs",
+    "doors_to": [
+      "42",
+      "court"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 45,
+    "name": "Stair to quarters",
+    "use": "Upper lodging access",
+    "floor": "stairs",
+    "doors_to": [
+      "quarters"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 46,
+    "name": "Stair to landing",
+    "use": "Grouped 46–48, detention space below and covered balcony above",
+    "floor": "stairs",
+    "doors_to": [
+      "49"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 47,
+    "name": "Stair to landing",
+    "use": "Grouped 46–48, detention space below and covered balcony above",
+    "floor": "stairs",
+    "doors_to": [
+      "49"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 48,
+    "name": "Stair to landing",
+    "use": "Grouped 46–48, detention space below and covered balcony above",
+    "floor": "stairs",
+    "doors_to": [
+      "49"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 49,
+    "name": "Landing",
+    "use": "Access to hall stair",
+    "floor": "intermediate",
+    "doors_to": [
+      "50"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 50,
+    "name": "Stair to hall",
+    "use": "Upper hall access",
+    "floor": "stairs",
+    "doors_to": [
+      "49",
+      "Great Hall"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 51,
+    "name": "Quarters below Great Hall",
+    "use": "Store below via w and powder magazine via x, grouped 51–52",
+    "floor": "intermediate",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 52,
+    "name": "Quarters below Great Hall",
+    "use": "Store below via w and powder magazine via x, grouped 51–52",
+    "floor": "intermediate",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 53,
+    "name": "Women’s place of confinement",
+    "use": "Enslaved women held here",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 54,
+    "name": "Quarters",
+    "use": "Store below via z, upper chamber adjoining Great Hall",
+    "floor": "multiple",
+    "doors_to": [
+      "door y"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 55,
+    "name": "Small court",
+    "use": "Access through vaulted passage",
+    "floor": "court",
+    "doors_to": [
+      "vaulted passage"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 56,
+    "name": "Cistern well",
+    "use": "Water access",
+    "floor": "unread",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 57,
+    "name": "Four gallery pillars",
+    "use": "Support passage from government quarters to church",
+    "floor": "multiple",
+    "doors_to": [
+      "government quarters",
+      "61"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 58,
+    "name": "Store gate",
+    "use": "One of three separate stores",
+    "floor": "lower",
+    "doors_to": [
+      "store"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 59,
+    "name": "Store gate",
+    "use": "One of three separate stores",
+    "floor": "lower",
+    "doors_to": [
+      "store"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 60,
+    "name": "Store gate",
+    "use": "One of three separate stores",
+    "floor": "lower",
+    "doors_to": [
+      "store"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": "Grouped entry. Exact individual assignment uncertain."
+  },
+  {
+    "number": 61,
+    "name": "Church",
+    "use": "Three rooms below, over store 60 and part of vaulted passage",
+    "floor": "upper",
+    "doors_to": [
+      "62",
+      "66",
+      "57"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 62,
+    "name": "Church stair",
+    "use": "From battery, also serves room below church",
+    "floor": "stairs",
+    "doors_to": [
+      "61",
+      "battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 63,
+    "name": "Round tower",
+    "use": "Lodging level with 65, fiscal officer’s chamber above and flagstaff on top",
+    "floor": "multiple",
+    "doors_to": [
+      "65"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 64,
+    "name": "Door and stair",
+    "use": "From curtain to long floor",
+    "floor": "stairs",
+    "doors_to": [
+      "curtain",
+      "65"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 65,
+    "name": "Long floor",
+    "use": "Circulation beside tower",
+    "floor": "unread",
+    "doors_to": [
+      "64",
+      "66",
+      "67"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 66,
+    "name": "Church door",
+    "use": "From long floor",
+    "floor": "unread",
+    "doors_to": [
+      "65",
+      "61"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 67,
+    "name": "Gate from General’s battery",
+    "use": "Fiscal officer’s residence above",
+    "floor": "unread",
+    "doors_to": [
+      "65",
+      "General’s battery"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 68,
+    "name": "Government kitchen and rooms",
+    "use": "Fiscal officer’s rooms above",
+    "floor": "multiple",
+    "doors_to": [],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  },
+  {
+    "number": 69,
+    "name": "Government vestibule",
+    "use": "Access to Great Hall",
+    "floor": "unread",
+    "doors_to": [
+      "Great Hall"
+    ],
+    "evidence": "read",
+    "source": "https://www.atlasofmutualheritage.nl/en/id/1227",
+    "note": ""
+  }
+]

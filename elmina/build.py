@@ -1,0 +1,497 @@
+"""Builds model B, the real Elmina Castle in the manner of the sculpture (owner: Claude).
+  blender -b --factory-startup --python-exit-code 1 -P elmina/build.py
+Sizes come from plan.py in metres; forms.py turns them into model units of 7 m.
+"""
+import os
+import sys
+from math import cos, hypot, pi, sin
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, 'lib')]
+sys.dont_write_bytecode = True
+import bpy
+from mathutils import Matrix, Vector
+
+import components as c
+from components import Parts
+from forms import *
+from plan import *
+
+SW, SA, PW, PD, AD = 'shutter_window', 'arch_shutter', 'panel_window', 'panel_door', 'arch_door'
+
+
+def rooms(keys, z0, z1):
+    return [box('r', *ROOMS[k], z0, z1) for k in keys]
+
+
+def range_cuts():
+    """Rooms and doors of the ranges on both floors; the upper floor repeats the lower (I)."""
+    return (rooms(RANGE_ROOMS, .02, 3.7) + [through(x, y, a, w, h, .02) for x, y, a, w, h in DOORS]
+            + rooms(RANGE_ROOMS, 4.75, 8.1) + [through(x, y, a, w, h, 4.75) for x, y, a, w, h in UPPER_DOORS])
+
+
+def court_stair(x, y, n, left, right, z=4.75, w=1.5):
+    """Masonry stair along a court wall up to an upper door, with an arch to the store door below."""
+    ya, yb = sorted((y, y + n * w))
+    o = box('Court stair landing', x - .95, x + .95, ya, yb, 0, z)
+    cut(o, [through(x, y, 'y', 1.3, 2.2, .02, 2.2)])
+    tag(cap(o, z - .1), 'floors')
+    trim(x, y + n * w, 0, (0, n), 1.3, 2.2, .16, .08, .3)
+    trim(x, y, z, (0, n), 1.2, 2.2, .16, .08, .3)
+    for foot, d in ((left, 1), (right, -1)):
+        if foot is not None:
+            steps('Court stair', foot, y + n * w / 2, 0, z, (d, 0), w, abs(x - d * .95 - foot), 22)
+
+
+def ranges():
+    """Three ranges round the Great Court: stores below, rooms above, the walk on top."""
+    x1, y0, y1 = EAST[1], FRONT[2], REAR_R[3]
+    ring = [(20.6, y0), (x1, y0), (x1, y1), (REAR_R[0], y1), (REAR_R[0], REAR_R[2]), (EAST[0], REAR_R[2]), (EAST[0], 0), (20.6, 0)]
+    o = solid('Ranges', ring, FOOT, WALK)
+    tag(cap(cut(o, range_cuts()), WALK - .1), 'walls')
+
+    for side in (0, 1):
+        doors = [s for s in COURT_STAIRS if s[1] == side]
+        free = lambda x, low=False: all(abs(x - s[0]) > 1.35 and not (low and s[2] - .6 < x < (s[3] or s[0] + 1) + .6) for s in doors)
+        y, n = (REAR_R[2], (0, -1)) if side else (0, (0, 1))
+        for i in range(14):                                       # window rows R, numbers I
+            x = 2.4 + i * 3.45 if side else 11.6 + i * 2.85
+            if free(x):
+                fit(SW, x, y, 5.6, n, 1.0, 1.55)
+        for x in (8.5, 13.0, 18.0, 27.0, 38.5, 43.5) if side else (13.6, 16.4, 24.4, 27.6, 38.0, 43.4, 47.6):
+            if free(x, True):
+                fit(SW, x, y, 1.5, n, .8, .9)
+        for x, _, left, right in doors:
+            court_stair(x, y, n[1], left, right)
+    for y in (4.2, 17.6):
+        fit(SW, EAST[0], y, 5.6, (-1, 0), 1.0, 1.55)
+    for x in (24.0, 30.0, 36.0, 42.0):
+        fit(PD, x, y0, LEDGE, (0, -1), 1.1, 2.2)
+    for y in (2.5, 9.0, 15.5, 20.0):
+        fit(SW, x1, y, BASTION + .9, (1, 0), 1.0, 1.4)
+    fit(PD, x1, 5.6, BASTION, (1, 0), 1.1, 2.1)
+
+    pave('Walk paving', rect(20.9, 54.2, y0 + .5, -.5), WALK, 11)
+    pave('Walk paving', rect(EAST[0] + .5, x1 - .5, -1.6, 22.4), WALK, 12)
+    pave('Walk paving', rect(.2, 53.3, REAR_R[2] + .5, y1 - .5), WALK, 13)
+    parapet('Walk wall outer', [(20.6, y0), (51.6, y0)], WALK)
+    parapet('Walk wall outer', [(x1, -1.6), (x1, 22.4)], WALK)
+    parapet('Walk wall outer', [(53.3, y1), (.2, y1)], WALK)
+    parapet('Walk wall inner', [(.2, REAR_R[2]), (49.6, REAR_R[2]), (EAST[0], 19.6), (EAST[0], 2.5), (49.8, 0), (20.6, 0)], WALK)
+    for q in ([(49.6, 22.1), (52.2, 22.1), (52.2, 19.6)], [(49.8, 0), (52.2, 2.5), (52.2, 0)]):
+        tag(cap(solid('Corner bracket', ccw(q), 6.2, WALK)), 'walk')
+
+
+def hall():
+    """The great house round the Inner Court. Ground floor M; the floors above repeat its walls (I)."""
+    x0, x1, y0, y1 = ROOMS['55']
+    fx, fy = HALL_FRONT
+    sx, sy, sr = SPIRAL
+
+    def cuts():
+        return ([box('c', x0, x1, y0, y1, .02, 30), solid('s', circle(sx, sy, sr, 40), .02, SECOND + 2.4)]
+                + rooms(HALL_ROOMS, .02, 3.8) + rooms(HALL_ROOMS, FIRST, SECOND - .5)
+                + [through(x, y, a, w, h, z) for z, ds in ((.02, HALL_DOORS), (FIRST, HALL_FIRST), (SECOND, HALL_SECOND)) for x, y, a, w, h in ds]
+                + [box('g', BASTION_STEPS - .75, BASTION_STEPS + .75, -7.6, -4.0, WEST + .02, WEST + 4.2),        # steps in the thick wall
+                   solid('t', circle(ROUND[0], ROUND[1], ROUND[2] - .7), SECOND, SECOND + 2.8), through(-23.2, 17.9, 'x', 1.1, 2.1, SECOND),
+                   box('o', .8, 2.0, -8.2, -5.2, 4.75, 6.95)]
+                + [through(*HALL_ARCADE, .02), through(fx, fy, 'x', 1.6, 2.0, STAGE), through(fx, fy, 'x', 1.5, 2.6, FIRST)])
+    for z0, z1 in ((0, FIRST), (FIRST, SECOND)):
+        spiral('Winding stair', sx, sy, sr - .05, z0, z1, 24, 0, 1.0)
+
+    steps('Government steps', BASTION_STEPS, -7.3, WEST, SECOND, (0, 1), 1.5, 3.1, 8)
+    ga, gb = COURT_GALLERY
+    tag(cap(box('Court gallery', ga, gb, y0, y1, FIRST - .4, FIRST)), 'floors')
+    parapet('Court gallery rail', [(gb, y0), (gb, y1)], FIRST, 1.0, .2, True, .9)
+    for i in range(4):
+        y = y0 + (y1 - y0) * (i + .5) / 4
+        tag(box('Court gallery pillar', gb - .55, gb - .05, y - .25, y + .25, 0, FIRST - .4), 'walls')
+
+    z = SECOND
+    wings = (('Hall', (x1, 0, y0, 20.4), HALL_EAVE, ('53', '54', '52', '49', '51')),
+             ('West wing', (-25.4, 0, -7.4, y0), WEST_EAVE, ('69',)),
+             ('North wing', (-25.4, x1, y1, 20.4), NORTH_EAVE, ('63',)),
+             ('Store wing', (-25.4, x0, y0, y1), 12.2, ('64',)))
+    for name, r, ze, keys in wings:
+        o = box(name, *r, FOOT, ze)
+        q = [ROOMS[k] for k in keys]
+        cut(o, cuts() + [box('r', max(a, r[0] + .6), min(b, r[1] - .6), max(d, r[2] + .6), min(e, r[3] - .6), z, ze - .4) for a, b, d, e in q])
+        tag(o, 'walls')
+    pave('Roof terrace paving', rect(-24.9, x0 - .4, y0 + .1, y1 - .1), 12.2, 22)
+    parapet('Roof terrace wall', [(x0, y0), (x0, y1)], 12.2, 1.0, .3)
+    o = box('Entrance wing', 0, 20.6, -7.4, 0, FOOT, WING_EAVE)
+    cut(o, range_cuts() + [b for zz in (WALK + .3, 12.6) for b in (box('r', .8, 9.8, -6.7, -.7, zz, zz + 2.9), box('r', 10.5, 19.9, -6.7, -.7, zz, zz + 2.9),
+                                                   through(10.15, -3.5, 'x', 1.1, 2.1, zz), through(1.4, -7.1, 'y', 1.0, 2.1, zz))]
+        + [through(20.2, -3.7, 'x', 1.2, 2.3, WALK + .02), solid('s', circle(18.5, -2.1, 1.2, 40), WALK + .3, 13.5),
+           box('o', .8, 2.0, -8.2, -5.2, 4.75, 6.95), box('o', .8, 4.2, -6.3, -5.2, 4.75, 6.95)])
+    spiral('Winding stair', 18.5, -2.1, 1.15, WALK + .3, 12.6, 18, 2.4, 1.0)
+    tag(o, 'walls')
+    pave('Inner court paving', rect(x0, x1, y0, y1), 0, 21)
+    hipped('Hall roof', -7.4, 0, -3.4, 20.4, HALL_EAVE, HALL_RIDGE, (0, 1), along='y')
+    hipped('Entrance wing roof', -1.2, 20.6, -7.4, 0, WING_EAVE, WING_RIDGE)
+    hipped('West wing roof', -25.4, -2.6, -7.4, .4, WEST_EAVE, WEST_RIDGE, (1, 0))
+    hipped('North wing roof', -25.4, -7.0, 12.2, 20.4, NORTH_EAVE, NORTH_RIDGE, (0, 0))
+    for x in (-25.4, -7.6):
+        wedge('North wing gable', [(12.2, NORTH_EAVE), (20.4, NORTH_EAVE), (16.3, NORTH_RIDGE - .25)], x, x + .3)
+
+    for y in (3.4, 6.4, 14.4, 17.4):                              # court front R
+        fit(SW, 0, y, SECOND + .5, (1, 0), 1.35, 1.75)
+        fit(SW, 0, y, FIRST + .9, (1, 0), 1.2, 1.4)
+    fit(SW, 0, 10.4, SECOND + .3, (1, 0), 1.35, 2.2)
+    for zz in (WALK + .9, 12.9):
+        for x in (6.6, 9.8, 13.0, 16.2, 19.0):
+            fit(SW, x, -7.4, zz, (0, -1), 1.15, 1.75)
+        for x in (3.0, 6.6, 10.2, 13.8, 17.4):
+            fit(SW, x, 0, zz, (0, 1), 1.15, 1.75)
+    for y in (-5.8, -1.7):
+        fit(SW, 20.6, y, 12.9, (1, 0), 1.15, 1.75)
+    fit(PD, 20.6, -3.7, WALK, (1, 0), 1.2, 2.3)
+    for x in (12.0, 15.0, 18.0):
+        fit(PW, x, -7.4, LEDGE + 1.6, (0, -1), 1.0, 1.2)
+    for zz in (FIRST + 1, SECOND + .9):                           # Inner Court, I
+        for y in (3.2, 6.1, 9.0):
+            fit(SW, x1, y, zz, (-1, 0), 1.0, 1.5)
+        for x in (-15.6, -12.4, -9.6):
+            fit(SW, x, y0, zz, (0, 1), 1.0, 1.5)
+            fit(SW, x, y1, zz, (0, -1), 1.0, 1.5)
+    for x in (-21.5, -17.0, -12.5):
+        fit(SW, x, 20.4, SECOND + .7, (0, 1), 1.1, 1.6)
+        fit(SW, x, 20.4, REAR + 1.0, (0, 1), 1.0, 1.4)
+    tag(cap(solid('Well', circle(-14.0, 1.8, .9, 40), 0, .9, holes=[circle(-14.0, 1.8, .6, 40)])), 'floors')
+
+    a = box('West arcade', -25.4, -3.0, -9.3, -7.4, WEST - .2, WEST_EAVE)      # seven arches, R
+    cut(a, [box('i', -24.9, -3.2, -8.8, -7.0, WEST + .02, WEST_EAVE - .4), hole(-25.4, -8.1, WEST + .02, (-1, 0), 1.0, 3.0, 1)]
+        + [hole(-23.7 + i * 2.95, -9.3, WEST + .02, (0, -1), 2.3, 4.7, 1) for i in range(7)])
+    tag(a, 'walls')
+    for i in range(7):
+        fit(AD, -23.7 + i * 2.95, -7.4, WEST + .05, (0, -1), 1.3, 2.5)
+    roof('Arcade roof', [[(-25.9, -9.75, WEST_EAVE - .15), (-2.9, -9.75, WEST_EAVE - .15), (-2.9, -7.6, WEST_EAVE + .72), (-25.9, -7.6, WEST_EAVE + .72)]], [])
+
+
+def court():
+    """Great Court: stage, double stair with porch, fan steps, free-standing block."""
+    w = REAR_R[2]
+    pave('Great Court paving', rect(0, EAST[0], 0, w), 0, 31)
+    for r in ((0, 7.2, 5.9, 16.2), (0, 3.5, 0, 5.9), (0, 3.5, 16.2, w)):
+        tag(box('Stage', *r, -.3, STAGE), 'floors')
+        pave('Stage paving', rect(.05, r[1] - .1, r[2] + .05, r[3] - .05), STAGE, 32 + int(r[2]))
+    for y in (2.95, w - 2.95):
+        steps('Stage flight', 7.1, y, 0, STAGE, (-1, 0), 5.8, 3.6, 10)
+    pod = box('Stair landing', 0, 2.9, 8.7, 12.1, STAGE, FIRST)
+    cut(pod, [hole(2.9, 10.4, STAGE + .02, (1, 0), 1.4, 2.0, 3.4)])
+    tag(cap(pod, FIRST - .1), 'floors')
+    steps('Porch stair', 1.45, 4.6, STAGE, FIRST, (0, 1), 2.8, 4.1, 16)
+    steps('Porch stair', 1.45, 16.2, STAGE, FIRST, (0, -1), 2.8, 4.1, 16)
+    porch = box('Porch', 0, 2.9, 8.8, 12.0, FIRST, 8.8)
+    cut(porch, [box('i', -.3, 2.4, 9.3, 11.5, FIRST + .01, 8.2), hole(2.9, 10.4, FIRST + .01, (1, 0), 1.9, 3.3, 1),
+                hole(1.4, 8.8, FIRST + .01, (0, -1), 1.5, 2.9, 1), hole(1.4, 12.0, FIRST + .01, (0, 1), 1.5, 2.9, 1)])
+    tag(porch, 'walls')
+    tag(cap(box('Porch cornice', 0, 3.15, 8.55, 12.25, 8.8, 9.1)), 'walls')
+    parapet('Porch balcony', [(0, 8.7), (3.0, 8.7), (3.0, 12.1), (0, 12.1)], 9.1, 1.0, .25, True, .8)
+    trim(0, 10.4, FIRST, (1, 0), 1.5, 2.6)
+    for y, a in ((.05, pi / 2), (w - .05, 0)):                    # fan steps in both corners, M T
+        o = tag(c.beehive_steps(3.3 * K, 2.4 * K, treads=9), 'floors')
+        o.matrix_world = Matrix.Translation((.05 * K, y * K, STAGE * K + .012)) @ Matrix.Rotation(a, 4, 'Z')
+        o.name = 'Fan steps'
+    trim(9.4, 0, 0, (0, 1), 2.0, 2.9)
+    for x, y, a, dw, dh in DOORS:
+        if abs(y + .35) < .01 and x != 9.4:
+            trim(x, 0, 0, (0, 1), dw, dh, .16, .08, .3)
+        if y == 22.4:
+            trim(x, w, 0, (0, -1), dw, dh, .16, .08, .3)
+        if x == 52.5:
+            trim(EAST[0], y, 0, (-1, 0), dw, dh, .16, .08, .3)
+    put(c.lettering('skull'), 31.8, 1.56, 2.85, (0, 1), .62, 'Lettering skull')
+
+    x0, x1, y0, y1, zt, zr = KEEP
+    k = box('Court block', x0, x1, y0, y1, -.3, zt)
+    cut(k, [box('i', x0 + .7, x1 - .6, y0 + .7, y1 - .7, z, z + 3.2) for z in (.02, 4.2)]
+        + [hole(x0, 10.0, .02, (-1, 0), 1.4, 2.4, 1), hole(x0 + 10, y1, 4.2, (0, 1), 1.2, 2.2, 1)])
+    tag(k, 'walls')
+    trim(x0, 10.0, 0, (-1, 0), 1.4, 2.4, .18)
+    for y in (y0 + .35, 8.6, 11.4, y1 - .35):
+        tag(box('Court block pilaster', x0 - .16, x0 + .1, y - .3, y + .3, 0, zt - .2, 'ROOF'), 'walls')
+    for z in (1.6, 5.2):
+        for y in (7.6, 12.4):
+            fit(SW, x0, y, z, (-1, 0), .9, 1.4)
+        for i in range(5):
+            for y, n in ((y0, -1), (y1, 1)):
+                if not (n > 0 and z > 4 and i == 2):
+                    fit(SA if z > 4 else SW, x0 + 2.8 + i * 3.6, y, z, (0, n), 1.05, 1.4)
+    fit(SW, x0, 10.0, 5.2, (-1, 0), 1.3, 1.4)
+    merlons('Court block battlement', [(x0, y1), (x0, y0), (x1, y0)], zt, 1.0, .4, 1.2, .8, .35)
+    merlons('Court block battlement', [(x1, y1), (x0, y1)], zt, 1.0, .4, 1.2, .8, .35)
+    hipped('Court block roof', x0 + .5, x1, y0 + .5, y1 - .5, zt - .05, zr, (0, 0), 0)
+    wedge('Court block gable', [(y0 + .5, zt), (y1 - .5, zt), ((y0 + y1) / 2, zr - .2)], x0 + .55, x0 + .8)
+    steps('Court block stair', x0 + 3.4, y1 + .75, 0, 4.2, (1, 0), 1.4, 5.8, 18)
+    tag(cap(box('Court block landing', x0 + 9.2, x0 + 10.8, y1, y1 + 1.45, 0, 4.2)), 'floors')
+
+
+def towers():
+    for name, (x0, x1, y0, y1, zt) in TOWERS.items():
+        right = 'right' in name
+        if not right:                                             # stands a hand proud of the range below
+            x0, x1, y0, y1 = x0 - .12, x1 + .12, y0 - .12, y1 + .12
+        o = box('Tower ' + name, x0, x1, y0, y1, BASTION - .4 if right else WALK - .1, zt)
+        ks = [box('i', x0 + .7, x1 - .7, y0 + .7, y1 - .7, WALK + .02, WALK + 3.3), box('i', x0 + .5, x1 - .5, y0 + .5, y1 - .5, zt - .9, zt + 1)]
+        dx, dy = (x0 + 2, y0 + .35) if name == 'rear right' else (x0 + 2, y1 - .35) if right else (x1 - .35, (y0 + y1) / 2)
+        cut(o, ks + [through(dx, dy, 'y' if right else 'x', 1.2, 2.3, WALK + .02, .8)])
+        if right:
+            cut(o, [box('i', 0, EAST[1] - .02, -20, 40, 0, WALK - .1)])
+        tag(cap(o, zt - 1), 'walls')
+        ring = rect(x0, x1, y0, y1)
+        merlons('Tower crown ' + name, ring + ring[:1], zt, 1.0, .5, 1.1, .75, .3)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        front = name == 'front right'
+        for s in (-1.4, 1.4):
+            if right:
+                fit(SW, x1, cy + s, WALK + 1, (1, 0), 1.1, 1.6)
+                fit(SW, x1, cy + s, BASTION + 1, (1, 0), 1.0, 1.4)
+            fit(SW, cx + s, y0 if front else y1, WALK + 1, (0, -1 if front else 1), 1.1, 1.6)
+        if right:
+            fit(PD, x0 + 2, y1 if front else y0, WALK, (0, 1 if front else -1), 1.2, 2.3)
+        else:
+            fit(PD, x1, cy, WALK, (1, 0), 1.2, 2.3)
+            fit(SW, x0, cy, WALK + 1, (-1, 0), 1.1, 1.6)
+
+    o = solid('Octagonal tower', offset(OCTAGON, -.9), FOOT, OCT_TOP, top=OCTAGON)
+    ins = [(x, min(y, -7.6)) for x, y in offset(OCTAGON, .8)]
+    cut(o, [solid('i', ins, z, z + h) for z, h in ((4.75, 3.4), (WALK + .3, 2.9), (12.6, 3.2), (OCT_TOP - 1.0, 2))]
+        + [through(1.4, -7.1, 'y', 1.0, 2.1, z) for z in (WALK + .3, 12.6)] + [box('o', .8, 2.0, -8.2, -5.2, 4.75, 6.95)])
+    tag(cap(o, OCT_TOP - 1.1), 'walls')
+    for a, b in zip(OCTAGON[1:4], OCTAGON[2:5]):
+        a, b = Vector(a), Vector(b)
+        d, m = (b - a).normalized(), (a + b) / 2
+        for z in (WALK + 1.2, 13.4):
+            p = m + Vector((d.y, -d.x)) * .9 * (OCT_TOP - z) / (OCT_TOP - FOOT)
+            fit(PW, p.x, p.y, z, (d.y, -d.x), 1.15, 1.6)
+
+    x, y, r, rb, zb = ROUND
+    b = solid('Round tower base', circle(x, y, rb + .5), FOOT, zb, top=circle(x, y, rb))
+    q = solid('Round tower', circle(x, y, r), zb - .1, ROUND_TOP)
+    ks = [solid('i', circle(x, y, r - .7), z, z + 3) for z in (SECOND, 12.6)] + [solid('i', circle(x, y, r - .45), ROUND_TOP - .8, ROUND_TOP + 1)]
+    for a in (95, 150, 205):
+        e = (cos(a * pi / 180), sin(a * pi / 180))
+        ks += [hole(x + e[0] * r, y + e[1] * r, z, e, w, h, .9) for z, w, h in ((13.4, 1.0, 1.9), (10.0, 1.1, 1.8))]
+    ks += [through(-23.2, 17.9, 'x', 1.1, 2.1, SECOND), solid('s', circle(x - .9, y + 1.1, .95, 32), SECOND, 13.5)]
+    cut(q, ks)
+    spiral('Winding stair', x - .9, y + 1.1, .9, SECOND, 12.6, 16, 0, 1.0)
+    for o in (b, q):
+        tag(cap(o, zb - .2), 'walls')
+
+
+def outworks():
+    back, side = REAR_R[3], FRONT[2]
+    foot = SEA_WALL + [(48.6, 31.9)]                              # sea front with its three points
+    m = solid('Sea bastions', offset(foot, -1.5), FOOT, BASTION, top=foot)
+    cut(m, [box('i', 40, EAST[1] - .02, side + .02, back - .02, -9, 20)])
+    tag(m, 'walls')
+    pave('Sea terrace paving', [(EAST[1] + .1, side - .1), (49.8, side - .1), (49.8, -11.7), (69.9, -13.4), (67.9, 1.2), (68.0, 22.6), (70.0, 37.0),
+                                (51.3, 35.4), (51.3, back + .1), (EAST[1] + .1, back + .1)], BASTION, 41)
+    merlons('Sea battlement', SEA_WALL, BASTION, 1.6, 1.0)
+
+    y1, lean = 31.8, 1.4                                          # rear wall with the Gate of No Return
+    wall_y = lambda z: y1 + lean * (REAR - z) / (REAR - FOOT)
+    well = lambda d: solid('i', circle(ROUND[0], ROUND[1], ROUND[3] + d), -9, 9)
+    w = solid('Rear wall', rect(-26.6, 50.4, 26, y1 + lean), FOOT, REAR, top=rect(-26.6, 50.4, 26, y1))
+    cut(w, [box('i', REAR_R[0] - .2, 60, 20, back - .02, -9, 9), through(NO_RETURN_X, 30.4, 'y', 1.5, 2.9, .02, 4)])
+    tag(w, 'walls')
+    pave('Rear ledge paving', rect(-11, 50.2, back + .1, y1 - .9), REAR, 42)
+    t_ = box('Rear terrace', -26.0, REAR_R[0] - .1, 20.42, back, FOOT, REAR)
+    cut(t_, [well(.4)])
+    tag(t_, 'walls')
+    tag(cap(box('Rear passage', REAR_R[0] - .1, -.02, 20.42, REAR_R[2] - .02, FOOT, REAR)), 'walls')
+    pave('Rear terrace paving', rect(-21.2, -11.4, 20.6, y1 - .9), REAR, 43)
+    pave('Rear terrace paving', rect(-25.6, -21.2, 23.0, y1 - .9), REAR, 48)
+    pave('Walk paving', rect(-10.8, -6.5, REAR_R[2] + .4, back - .4), WALK, 14)
+    parapet('Walk wall outer', [(-6.4, back), (REAR_R[0], back), (REAR_R[0], REAR_R[2])], WALK)
+    merlons('Rear battlement', [(50.2, y1), (-26.6, y1)], REAR, 1.4, .9)
+    for x in (12.0, 24.5):                                        # sloping buttresses, R
+        wedge('Buttress', [(31.6, FOOT), (37.6, FOOT), (32.4, 3.6), (31.6, 3.6)], x, x + 1.3)
+    trim(NO_RETURN_X, wall_y(.4), .02, (0, 1), 1.5, 2.9, .24, .1, .9)
+    put(c.lettering('gate'), NO_RETURN_X, wall_y(3.6) + .04, 3.85, (0, 1), .75, 'Lettering gate')
+    steps('Rear stair', -9.0, 21.2, REAR, FIRST + 2.4, (1, 0), 1.3, 4.0, 9)
+
+    top = LEDGE + .9                                              # entrance side
+    cu = curtain('Entrance curtain', [(4.4, CURTAIN_Y), (49.0, CURTAIN_Y)], FOOT, top, 1.0, .9)
+    le = box('Entrance ledge', 4.4, 49.2, CURTAIN_Y + .8, side - .01, FOOT, LEDGE)
+    gx, gy = INNER_GATE
+    cut(cu, [through(gx, gy, 'y', 2.0, 2.9, .02, 2.2)])
+    cut(le, [through(gx, -9, 'y', 2.0, 2.9, .02, 3.2)])
+    tag(le, 'walls')
+    pave('Entrance ledge paving', rect(9.6, 48.8, CURTAIN_Y + 1.1, side - .1), LEDGE, 44)
+    merlons('Entrance battlement', [(9.4, CURTAIN_Y), (48.8, CURTAIN_Y)], top, 1.1, .8, 1.5, .9, .35)
+    pave('Gate passage paving', rect(gx - 1, gx + 1, CURTAIN_Y - .2, side + .8), .0, 45, .9)
+    panel = box('Gate panel', 4.6, 9.4, CURTAIN_Y - 1.0, CURTAIN_Y + .8, FOOT, 8.2)
+    cut(panel, [through(gx, gy, 'y', 2.0, 2.9, .02, 2.2), box('i', 5.4, 6.2, -13, -9, 6.4, 7.2), hole(7.9, CURTAIN_Y - 1, 5.9, (0, -1), 1.0, 1.5, 2)])
+    tag(cap(panel, 8), 'walls')
+    trim(gx, CURTAIN_Y - 1, 0, (0, -1), 2.0, 2.9)
+    for kind, z in (('title', 3.7), ('dates', 2.5)):
+        put(c.lettering(kind), 21.5, CURTAIN_Y - .9 * (top - z + .5) / (top - FOOT) - .04, z, (0, -1), 1, 'Lettering ' + kind)
+    timber()
+
+    o = solid('West bastion', offset(ccw(WEST_BASTION), -1.9), FOOT, WEST, top=ccw(WEST_BASTION))
+    cut(o, [box('i', -25.42, 9, -7.42, 30, -9, 20), box('i', -17.4, 9, -11.6, 30, -9, 20)])
+    tag(o, 'walls')
+    pave('West bastion paving', offset(ccw(WEST_BASTION), .9), WEST, 46)
+    merlons('West battlement', WEST_PATH, WEST, 1.0, .9, 3.0, 1.0, .35)
+    tag(box('West ledge', -17.4, -2.95, -11.6, -7.42, FOOT, WEST), 'walls')
+    pave('West ledge paving', rect(-17.0, -3.0, -11.0, -9.4), WEST, 47)
+    parapet('West ledge wall', [(-17.0, -11.6), (-3.0, -11.6)], WEST, 1.0)
+
+
+def timber():
+    """Open timber stair from the front right bastion to the walk, R."""
+    m = Parts()
+    ya, yb, z0, z1, n = -11.6, -7.5, BASTION, WALK, 14
+
+    def bar(profile, x, w, color):
+        m.solid([profile], lambda y, z, k: ((x + w * k) * K, y * K, z * K), color)
+    for i in range(n):
+        y, z = ya + (yb - ya) * i / n, z0 + (z1 - z0) * (i + 1) / n
+        bar([(y, z - .08), (y + .36, z - .08), (y + .36, z), (y, z)], 52.0, 1.6, 'CAP')
+    for x in (51.9, 53.6):
+        bar([(ya, z0), (ya + .35, z0), (yb, z1 - .3), (yb, z1 + .02), (ya, z0 + .3)], x, .1, 'CAP')
+        bar([(ya, z0 + .95), (yb, z1 + .95), (yb, z1 + 1.05), (ya, z0 + 1.05)], x, .1, 'WALL')
+        for i in range(6):
+            y, z = ya + .05 + (yb - ya - .1) * i / 5, z0 + (z1 - z0) * i / 5
+            bar([(y - .07, z), (y + .07, z), (y + .07, z + 1.1), (y, z + 1.25), (y - .07, z + 1.1)], x, .1, 'WALL')
+    tag(m.finish('Timber stair', 0), 'floors')
+
+
+def west_side():
+    """Service Yard, French Battery, warehouse and covered gallery."""
+    yard = ccw([(-72.0, -20.0), (-45.0, -20.0), (-30.0, -12.0), (-26.8, .4), (-26.8, 31.6), (-44.8, 31.8), (-54.6, 37.0), (-68.0, 35.2), (-72.6, 21.8)])
+    tag(solid('Yard ground', yard, FOOT, YARD - .1, 'CAP'), 'ground')
+    pave('Service Yard paving', [(-61.9, -9.8), (-48.6, -10.2), (-41.2, -9.6), (-41.2, 18.7), (-31, 18.7), (-31, 27.0), (-43.6, 27.4), (-43.6, 23.6),
+                                 (-53.6, 14.8), (-57, 14.8), (-61.5, 19.6)], YARD, 51, 1.2)
+    curtain('Yard wall', YARD_WALL, FOOT - .4, BATTERY, 1.3, 1.0)
+    merlons('Battery battlement', YARD_WALL[:5], BATTERY, 1.4, 1.0)
+    bat = ccw([(-44.8, 31.0), (-54.4, 36.0), (-67.4, 34.3), (-71.6, 21.9), (-60.6, 21.4), (-51.4, 28.6), (-44.8, 28.6)])
+    tag(solid('French Battery', bat, FOOT, BATTERY - .02), 'walls')
+    pave('French Battery paving', offset(bat, .4), BATTERY, 52)
+
+    s = solid('Yard range', ccw(SHED), FOOT, 2.0)
+    cut(s, [box('i', -68.8, -63.4, -9.5 + i * 6.0, -4.1 + i * 6.0, YARD + .02, 1.3) for i in range(5)] + [box('i', -69.2, -50.9, -17.9, -11.8, YARD + .02, 1.3)]
+        + [through(-62.8, -6.8 + i * 6.0, 'x', 1.2, 2.2, YARD + .02, 1.2) for i in range(5)] + [through(-55, -11.2, 'y', 1.3, 2.2, YARD + .02)])
+    tag(cap(s, 1.9), 'walls')
+    ring = ccw(SHED)
+    parapet('Yard range parapet', ring + ring[:1], 2.0, .8, .4, False)
+    for i in range(5):
+        fit(SW, -62.3, -4.4 + i * 6.0, YARD + 1.1, (1, 0), 1.0, 1.1)
+    steps('Battery steps', -39.9, 29.8, YARD - .1, BATTERY, (-1, 0), 1.8, 4.9, 19)
+    base = ccw(YARD_HOUSE)
+    h = solid('Yard house', base, FOOT, 1.3)
+    cut(h, [solid('i', offset(base, .6), YARD + .02, .9)])
+    tag(h, 'walls')
+    ends = [(-55.2, 18.8, 3.6), (-47.6, 25.2, 3.6)]
+    near = lambda p: min(ends, key=lambda e: hypot(e[0] - p[0], e[1] - p[1]))
+    eave, sl = offset(base, -.5), []
+    for a, b in zip(eave, eave[1:] + eave[:1]):
+        A, B = near(a), near(b)
+        sl.append([(*a, 1.35), (*b, 1.35), B] + ([A] if A != B else []))
+    roof('Yard house roof', sl, [tuple(ends)])
+
+    x0, x1, y0, y1 = WAREHOUSE
+    m = Parts()
+    m.solid([[(x0 - .5, FOOT), (x1, FOOT), (x1, 8.6), (x0, 4.9)]], lambda x, z, i: (x * K, (y0, y1)[i] * K, z * K), 'WALL')
+    w = m.finish('Warehouse', 0)
+    lean = lambda z: x0 - .5 * (4.9 - z) / (4.9 - FOOT)
+    cut(w, [box('i', x0 + .8, x1 - .8, y0 + .8, y1 - .8, z, z + 2.9) for z in (YARD + .02, .5)]
+        + [through(x0, y, 'x', 1.5, 2.4, YARD + .02, 1.6) for y in (5.4, 13.8)]
+        + [through(x1, 5, 'x', 1.1, 2.1, .5), box('h', -39.4, -38.0, 7.0, 12.4, -.2, .7)])
+    tag(w, 'walls')
+    steps('Warehouse stair', -38.7, 12.4, YARD + .02, .5, (0, -1), 1.3, 5.3, 17)
+    roof('Warehouse roof', [[(x0 - .8, y0 - .5, 4.65), (x0 - .8, y1 + .5, 4.65), (x1 + .1, y1 + .5, 8.85), (x1 + .1, y0 - .5, 8.85)]], [])
+    for y in (3.6, 8.0, 11.4, 16.0):
+        fit(SA, lean(1.6), y, 1.6, (-1, 0), 1.2, 1.5)
+        fit(SA, lean(-1.8), y, -1.8, (-1, 0), 1.0, 1.2)
+
+    e = box('Gallery block', x1, -25.42, .42, 13.4, FOOT, 9.9)
+    cut(e, [box('i', x1 + .8, -26.0, 1.2, 12.6, z, z + h) for z, h in ((.02, 3.8), (4.9, 3.6))]
+        + [through(x1, 5, 'x', 1.1, 2.1, .5), through(-25.7, 5, 'x', 1.1, 2.1, .02), through(-25.7, 5, 'x', 1.1, 2.1, 4.9)])
+    tag(cap(e), 'walls')
+    pave('Gallery paving', rect(x1 + .3, -28.4, .8, 13.1), 9.9, 53)
+    roof('Gallery roof', [[(x1 - .9, .2, 12.4), (x1 - .9, 13.7, 12.4), (-28.2, 13.7, 14.3), (-28.2, .2, 14.3)]], [])
+    for i in range(6):
+        y = .75 + i * 2.42
+        tag(box('Gallery post', x1 + .05, x1 + .35, y, y + .3, 9.9, 12.5), 'walls')
+    parapet('Gallery rail', [(x1 + .05, 13.3), (x1 + .05, .5)], 9.9, .9, .2, True, .9)
+    o = box('Gallery back', -28.3, -25.42, .42, 13.4, 9.9, 14.2)
+    cut(o, [box('i', -27.7, -26.0, 1.0, 12.8, 9.92, 13.6), through(-25.6, 5, 'x', 1.1, 2.1, 9.92)] + [through(-28, y, 'x', 1.2, 2.2, 9.92, .7) for y in (3.0, 7.0, 11.0)])
+    tag(cap(o), 'walls')
+    for y in (3.0, 7.0, 11.0):
+        fit(PD, -28.3, y, 9.9, (-1, 0), 1.2, 2.2)
+    steps('West stair', -30.4, -5.6, WEST, 9.9, (0, 1), 2.2, 6.0, 14)
+
+
+def approach():
+    """Black ditches as on the sculpture, two bridges, ornamental outer gate, South Bastion."""
+    tag(solid('Plinth', rect(-76.5, 75.5, -38, 42.0), -8.0, FOOT + .02, 'BASE'), 'ground')
+    tag(box('Counterscarp', -76.1, 75.1, -37.6, OUTER_Y - 2.6, FOOT, GROUND, 'BASE'), 'ground')
+    tag(box('Counterscarp', -76.1, 45.0, OUTER_Y - 2.61, OUTER_Y, FOOT, GROUND, 'BASE'), 'ground')
+    pave('Approach paving', rect(-1.2, 6.2, -37.2, OUTER_Y - .1), GROUND, 71)
+    tag(box('Gate abutment', OUTER_GATE[0] - 4.1, OUTER_GATE[0] + 4.1, DIVIDING_Y - 2.1, DIVIDING_Y + .9, FOOT, -.36), 'walls')
+    d = curtain('Dividing wall', [(-46.0, -24.2), (-10, DIVIDING_Y - .8), (0, DIVIDING_Y), (47.4, DIVIDING_Y - .6)], FOOT, .8, 1.0, .5)
+    gx, gy = OUTER_GATE
+    steps('Wall steps', gx + .9, gy + .45, -.1, .8, (1, 0), .9, .9, 4)
+    cut(d, [box('i', gx - 1.7, gx + 1.7, gy - 2, gy + 2.5, -.1, 3)])
+    for a, b, z, w in (((3.2, OUTER_Y - .3), (gx, gy), -.35, 2.8), ((gx, gy), (INNER_GATE[0], INNER_GATE[1] - .9), -.1, 2.6)):
+        a, b = Vector(a), Vector(b)
+        u = (b - a).normalized()
+        s = Vector((-u.y, u.x))
+        a -= u * .8
+        quad = lambda p, q: [tuple(p - s * w / 2), tuple(q - s * w / 2), tuple(q + s * w / 2), tuple(p + s * w / 2)]
+        tag(solid('Bridge deck', quad(a, b), z - .3, z, 'CAP'), 'ground')
+        parapet('Bridge rail', [tuple(a - s * w / 2), tuple(b - s * w / 2)], z, 1.0, .2, True, .8)
+        parapet('Bridge rail', [tuple(b + s * w / 2), tuple(a + s * w / 2)], z, 1.0, .2, True, .8)
+        for f in (.32, .68):
+            p = a.lerp(b, f)
+            tag(solid('Bridge pier', quad(p - u * .5, p + u * .5), FOOT, z - .29), 'ground')
+    q = .6
+    put(c.gate_portal(), gx, gy - .9, -.35, (0, -1), q, 'Outer portal')
+    put(c.gate_relief(), gx, gy - .9, -.35 + 1.33 * 7 * q, (0, -1), q, 'Gate relief')
+    p = ccw(SOUTH)
+    tag(cap(solid('South Bastion', offset(p, -1.0), FOOT, .2, top=p), .1), 'walls')
+    pave('South Bastion paving', [(54, -30.6), (69.6, -31.2), (69.8, -16.8), (54.0, -16.2)], .2, 61)
+    merlons('South battlement', [(46.8, -31.6), (70.6, -32.4), (71.0, -15.4)], .2, 1.2, .9)
+    b = box('South rooms', 47.6, 53.6, -30.4, -15.2, .1, 3.2)
+    cut(b, [box('i', 48.3, 52.9, y, y + 4.2, .22, 2.8) for y in (-29.7, -24.9, -20.1)]
+        + [through(53.3, y, 'x', 1.1, 2.1, .22, .9) for y in (-27.6, -22.8, -18.0)]
+        + [through(47.9, -21.35, 'x', 1.0, 2.1, .22, .9)])
+    tag(cap(b, 3), 'walls')
+
+
+def build():
+    before = set(bpy.data.objects)
+    for part in (ranges, hall, court, towers, outworks, west_side, approach):
+        part()
+        print('built', part.__name__, len(bpy.data.objects), flush=True)
+    bpy.context.view_layer.update()
+    recess(set(bpy.data.objects) - before)
+    print('recessed', len(NICHES), flush=True)
+    main = bpy.data.collections.new('Elmina')
+    bpy.context.scene.collection.children.link(main)
+    cols = {}
+    for o in set(bpy.data.objects) - before:
+        lv = o.get('level', 'walls')
+        if lv not in cols:
+            cols[lv] = bpy.data.collections.new('Elmina ' + lv)
+            main.children.link(cols[lv])
+        for q in list(o.users_collection):
+            q.objects.unlink(o)
+        cols[lv].objects.link(o)
+        soften(o)
+    return main
+
+
+if __name__ == '__main__':
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    build()
+    if os.path.exists(os.path.join(HERE, 'finishes.py')):
+        import finishes
+        finishes.apply()
+    dg = bpy.context.evaluated_depsgraph_get()
+    print('objects', len(bpy.data.objects), 'triangles',
+          sum(len(o.evaluated_get(dg).data.loop_triangles) for o in bpy.data.objects if o.type == 'MESH'))
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'elmina.blend'))

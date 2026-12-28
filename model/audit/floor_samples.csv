@@ -1,0 +1,973 @@
+Run,X,Y,First surface,Z
+West,-4.285,1.04,Terrace paving 0/STREAK_RED,1.2851
+West,-4.285,1.0564,Terrace paving 0/STONE_PINK,1.285
+West,-4.285,1.0727,Terrace paving 0/GROUT,1.281
+West,-4.285,1.0891,Terrace paving 0/GROUT,1.281
+West,-4.285,1.1055,Terrace paving 0/GROUT,1.281
+West,-4.285,1.1219,Terrace paving 0/GROUT,1.281
+West,-4.285,1.1382,West step.005/CAP,1.355
+West,-4.285,1.1546,West step.005/CAP,1.355
+West,-4.285,1.171,West step.005/CAP,1.355
+West,-4.285,1.1874,West step.005/CAP,1.355
+West,-4.285,1.2037,West step.005/CAP,1.355
+West,-4.285,1.2201,West step.005/CAP,1.355
+West,-4.285,1.2365,West step.005/CAP,1.355
+West,-4.285,1.2529,West step.005/CAP,1.355
+West,-4.285,1.2693,West step.005/CAP,1.355
+West,-4.285,1.2856,West step.004/CAP,1.432
+West,-4.285,1.302,West step.004/CAP,1.432
+West,-4.285,1.3184,West step.004/CAP,1.432
+West,-4.285,1.3347,West step.004/CAP,1.432
+West,-4.285,1.3511,West step.004/CAP,1.432
+West,-4.285,1.3675,West step.004/CAP,1.432
+West,-4.285,1.3839,West step.004/CAP,1.432
+West,-4.285,1.4002,West step.004/CAP,1.432
+West,-4.285,1.4166,West step.003/CAP,1.5076
+West,-4.285,1.433,West step.003/CAP,1.509
+West,-4.285,1.4494,West step.003/CAP,1.509
+West,-4.285,1.4657,West step.003/CAP,1.509
+West,-4.285,1.4821,West step.003/CAP,1.509
+West,-4.285,1.4985,West step.003/CAP,1.509
+West,-4.285,1.5149,West step.003/CAP,1.509
+West,-4.285,1.5312,West step.003/CAP,1.509
+West,-4.285,1.5476,West step.003/CAP,1.509
+West,-4.285,1.564,West step.002/CAP,1.586
+West,-4.285,1.5804,West step.002/CAP,1.586
+West,-4.285,1.5968,West step.002/CAP,1.586
+West,-4.285,1.6131,West step.002/CAP,1.586
+West,-4.285,1.6295,West step.002/CAP,1.586
+West,-4.285,1.6459,West step.002/CAP,1.586
+West,-4.285,1.6623,West step.002/CAP,1.586
+West,-4.285,1.6786,West step.002/CAP,1.586
+West,-4.285,1.695,West step.002/CAP,1.586
+West,-4.285,1.7114,West step.001/CAP,1.663
+West,-4.285,1.7277,West step.001/CAP,1.663
+West,-4.285,1.7441,West step.001/CAP,1.663
+West,-4.285,1.7605,West step.001/CAP,1.663
+West,-4.285,1.7769,West step.001/CAP,1.663
+West,-4.285,1.7932,West step.001/CAP,1.663
+West,-4.285,1.8096,West step.001/CAP,1.663
+West,-4.285,1.826,West step.001/CAP,1.663
+West,-4.285,1.8424,West step/CAP,1.7385
+West,-4.285,1.8587,West step/CAP,1.74
+West,-4.285,1.8751,West step/CAP,1.74
+West,-4.285,1.8915,West step/CAP,1.74
+West,-4.285,1.9079,West step/CAP,1.74
+West,-4.285,1.9242,West step/CAP,1.74
+West,-4.285,1.9406,West step/CAP,1.74
+West,-4.285,1.957,West step/CAP,1.74
+West,-4.285,1.9734,West step/CAP,1.74
+West,-4.285,1.9897,West step/WALL,1.7326
+West,-4.285,2.0061,West link/WALL,1.72
+West,-4.285,2.0225,West link/WALL,1.72
+West,-4.285,2.0389,West link/WALL,1.72
+West,-4.285,2.0552,West link/WALL,1.72
+West,-4.285,2.0716,West link/WALL,1.72
+West,-4.285,2.088,West link/WALL,1.72
+West,-4.285,2.1044,West link/WALL,1.72
+West,-4.285,2.1207,West link/WALL,1.72
+West,-4.285,2.1371,West link/WALL,1.72
+West,-4.285,2.1535,West link/WALL,1.72
+West,-4.285,2.1699,West link/WALL,1.72
+West,-4.285,2.1862,West link/WALL,1.72
+West,-4.285,2.2026,Gallery floor/CAP,1.7328
+West,-4.285,2.219,Gallery floor/CAP,1.7328
+West,-4.285,2.2354,Gallery floor/CAP,1.7328
+West,-4.285,2.2517,Gallery floor/CAP,1.7328
+West,-4.285,2.2681,Gallery floor/CAP,1.7328
+West,-4.285,2.2845,Gallery floor/CAP,1.7328
+West,-4.285,2.3009,Gallery floor/CAP,1.7328
+West,-4.285,2.3173,Gallery floor/CAP,1.7328
+West,-4.285,2.3336,Gallery floor/CAP,1.7328
+West,-4.285,2.35,Gallery floor/CAP,1.7328
+Front lower,3.72,0.28,Terrace paving 3/STREAK_RED,1.2851
+Front lower,3.7131,0.2815,Terrace paving 3/STREAK_RED,1.2851
+Front lower,3.7062,0.283,Terrace paving 3/STREAK_RED,1.2851
+Front lower,3.6994,0.2845,Terrace paving 3/STONE_PINK,1.285
+Front lower,3.6925,0.286,Terrace paving 3/STONE_PINK,1.285
+Front lower,3.6856,0.2875,Terrace paving 3/STONE_PINK,1.285
+Front lower,3.6788,0.289,Terrace paving 3/STONE_PINK,1.285
+Front lower,3.6719,0.2905,Terrace paving 3/STONE_PINK,1.285
+Front lower,3.665,0.292,Terrace paving 3/GROUT,1.281
+Front lower,3.6581,0.2935,Terrace paving 3/GROUT,1.281
+Front lower,3.6513,0.295,Terrace paving 3/GROUT,1.281
+Front lower,3.6444,0.2965,Terrace paving 3/GROUT,1.281
+Front lower,3.6375,0.298,Terrace paving 3/GROUT,1.281
+Front lower,3.6306,0.2995,Terrace paving 3/GROUT,1.281
+Front lower,3.6237,0.301,Front stair lower/CAP,1.3259
+Front lower,3.6169,0.3025,Front stair lower/CAP,1.3259
+Front lower,3.61,0.304,Front stair lower/CAP,1.3259
+Front lower,3.6031,0.3055,Front stair lower/CAP,1.3259
+Front lower,3.5963,0.307,Front stair lower/CAP,1.3259
+Front lower,3.5894,0.3085,Front stair lower/CAP,1.3259
+Front lower,3.5825,0.31,Front stair lower/CAP,1.3259
+Front lower,3.5756,0.3115,Front stair lower/CAP,1.3259
+Front lower,3.5687,0.313,Front stair lower/CAP,1.3259
+Front lower,3.5619,0.3145,Terrace paving 3/GROUT,1.281
+Front lower,3.555,0.316,Terrace paving 3/GROUT,1.281
+Front lower,3.5481,0.3175,Terrace paving 3/GROUT,1.281
+Front lower,3.5413,0.319,Front stair lower/CAP,1.3589
+Front lower,3.5344,0.3205,Front stair lower/CAP,1.3609
+Front lower,3.5275,0.322,Front stair lower/CAP,1.3609
+Front lower,3.5206,0.3235,Front stair lower/CAP,1.3609
+Front lower,3.5138,0.325,Front stair lower/CAP,1.3609
+Front lower,3.5069,0.3265,Front stair lower/CAP,1.3609
+Front lower,3.5,0.328,Front stair lower/CAP,1.3609
+Front lower,3.4931,0.3295,Front stair lower/CAP,1.3609
+Front lower,3.4862,0.331,Front stair lower/CAP,1.3609
+Front lower,3.4794,0.3325,Front stair lower/CAP,1.3609
+Front lower,3.4725,0.334,Terrace paving 3/GROUT,1.281
+Front lower,3.4656,0.3355,Terrace paving 3/GROUT,1.281
+Front lower,3.4588,0.337,Terrace paving 3/GROUT,1.281
+Front lower,3.4519,0.3385,Front stair lower/CAP,1.3959
+Front lower,3.445,0.34,Front stair lower/CAP,1.3959
+Front lower,3.4381,0.3415,Front stair lower/CAP,1.3959
+Front lower,3.4313,0.343,Front stair lower/CAP,1.3959
+Front lower,3.4244,0.3445,Front stair lower/CAP,1.3959
+Front lower,3.4175,0.346,Front stair lower/CAP,1.3959
+Front lower,3.4106,0.3475,Front stair lower/CAP,1.3959
+Front lower,3.4037,0.349,Front stair lower/CAP,1.3959
+Front lower,3.3969,0.3505,Front stair lower/CAP,1.3959
+Front lower,3.39,0.352,Front stair lower/CAP,1.3959
+Front lower,3.3831,0.3535,Terrace paving 3/GROUT,1.281
+Front lower,3.3763,0.355,Terrace paving 3/GROUT,1.281
+Front lower,3.3694,0.3565,Terrace paving 3/GROUT,1.281
+Front lower,3.3625,0.358,Front stair lower/CAP,1.4309
+Front lower,3.3556,0.3595,Front stair lower/CAP,1.4309
+Front lower,3.3488,0.361,Front stair lower/CAP,1.4309
+Front lower,3.3419,0.3625,Front stair lower/CAP,1.4309
+Front lower,3.335,0.364,Front stair lower/CAP,1.4309
+Front lower,3.3281,0.3655,Front stair lower/CAP,1.4309
+Front lower,3.3212,0.367,Front stair lower/CAP,1.4309
+Front lower,3.3144,0.3685,Front stair lower/CAP,1.4309
+Front lower,3.3075,0.37,Front stair lower/CAP,1.4309
+Front lower,3.3006,0.3715,Front stair lower/CAP,1.4309
+Front lower,3.2938,0.373,Terrace paving 3/GROUT,1.281
+Front lower,3.2869,0.3745,Terrace paving 3/GROUT,1.281
+Front lower,3.28,0.376,Terrace paving 3/GROUT,1.281
+Front lower,3.2731,0.3775,Front stair lower/CAP,1.4639
+Front lower,3.2663,0.379,Front stair lower/CAP,1.4659
+Front lower,3.2594,0.3805,Front stair lower/CAP,1.4659
+Front lower,3.2525,0.382,Front stair lower/CAP,1.4659
+Front lower,3.2456,0.3835,Front stair lower/CAP,1.4659
+Front lower,3.2387,0.385,Front stair lower/CAP,1.4659
+Front lower,3.2319,0.3865,Front stair lower/CAP,1.4659
+Front lower,3.225,0.388,Front stair lower/CAP,1.4659
+Front lower,3.2181,0.3895,Front stair lower/CAP,1.4659
+Front lower,3.2113,0.391,Front stair lower/CAP,1.4659
+Front lower,3.2044,0.3925,Front stair lower/CAP,1.4639
+Front lower,3.1975,0.394,Terrace paving 3/STONE_MAROON,1.285
+Front lower,3.1906,0.3955,Front stair/CAP,1.4969
+Front lower,3.1838,0.397,Front stair/CAP,1.5009
+Front lower,3.1769,0.3985,Front stair/CAP,1.5009
+Front lower,3.17,0.4,Front stair/CAP,1.5009
+Front upper,3.1,0.44,Front stair/CAP,1.5009
+Front upper,3.0931,0.4486,Front stair/CAP,1.5009
+Front upper,3.0863,0.4571,Front stair/CAP,1.5009
+Front upper,3.0794,0.4657,Front stair/CAP,1.5009
+Front upper,3.0725,0.4742,Front stair/CAP,1.5009
+Front upper,3.0656,0.4828,Front stair/CAP,1.5009
+Front upper,3.0588,0.4914,Front stair/CAP,1.5009
+Front upper,3.0519,0.4999,Front stair/CAP,1.5009
+Front upper,3.045,0.5085,Front stair/CAP,1.5384
+Front upper,3.0381,0.5171,Front stair/CAP,1.5384
+Front upper,3.0312,0.5256,Front stair/CAP,1.5384
+Front upper,3.0244,0.5342,Front stair/CAP,1.5384
+Front upper,3.0175,0.5428,Front stair/CAP,1.5384
+Front upper,3.0106,0.5513,Front stair/CAP,1.5344
+Front upper,3.0037,0.5599,Terrace paving 3/Wash_ORANGE,1.2851
+Front upper,2.9969,0.5684,Terrace paving 3/Wash_ORANGE,1.2851
+Front upper,2.99,0.577,Terrace paving 3/STONE_YELLOW,1.285
+Front upper,2.9831,0.5856,Front stair/CAP,1.6009
+Front upper,2.9762,0.5941,Front stair/CAP,1.6009
+Front upper,2.9694,0.6027,Front stair/CAP,1.6009
+Front upper,2.9625,0.6112,Front stair/CAP,1.6009
+Front upper,2.9556,0.6198,Front stair/CAP,1.6009
+Front upper,2.9487,0.6284,Terrace paving 3/STONE_YELLOW,1.285
+Front upper,2.9419,0.6369,Terrace paving 3/GROUT,1.281
+Front upper,2.935,0.6455,Terrace paving 3/GROUT,1.281
+Front upper,2.9281,0.6541,Front stair/CAP,1.6634
+Front upper,2.9212,0.6626,Front stair/CAP,1.6634
+Front upper,2.9144,0.6712,Front stair/CAP,1.6634
+Front upper,2.9075,0.6797,Front stair/CAP,1.6634
+Front upper,2.9006,0.6883,Front stair/CAP,1.6634
+Front upper,2.8937,0.6969,Terrace paving 3/GROUT,1.281
+Front upper,2.8869,0.7054,Terrace paving 3/GROUT,1.281
+Front upper,2.88,0.714,Terrace paving 3/GROUT,1.281
+Front upper,2.8731,0.7226,Front stair/CAP,1.7219
+Front upper,2.8663,0.7311,Front stair/CAP,1.7259
+Front upper,2.8594,0.7397,Front stair/CAP,1.7259
+Front upper,2.8525,0.7482,Front stair/CAP,1.7259
+Front upper,2.8456,0.7568,Front stair/CAP,1.7259
+Front upper,2.8387,0.7654,Front stair/CAP,1.7219
+Front upper,2.8319,0.7739,Terrace paving 3/GROUT,1.281
+Front upper,2.825,0.7825,Terrace paving 3/GROUT,1.281
+Front upper,2.8181,0.7911,Front stair/CAP,1.7844
+Front upper,2.8112,0.7996,Front stair/CAP,1.7884
+Front upper,2.8044,0.8082,Front stair/CAP,1.8123
+Front upper,2.7975,0.8168,Front stair/CAP,1.8244
+Front upper,2.7906,0.8253,Front stair/CAP,1.8319
+Front upper,2.7838,0.8339,Front stair/CAP,1.8393
+Front upper,2.7769,0.8424,Front stair/CAP,1.8467
+Front upper,2.77,0.851,Front stair/CAP,1.8541
+Front upper,2.7631,0.8596,Front stair/CAP,1.8615
+Front upper,2.7562,0.8681,Front stair/WALL,1.7709
+Front upper,2.7494,0.8767,Front stair/CAP,1.8509
+Front upper,2.7425,0.8852,Front stair/CAP,1.8509
+Front upper,2.7356,0.8938,Front stair/CAP,1.8509
+Front upper,2.7287,0.9024,Front stair/CAP,1.8509
+Front upper,2.7219,0.9109,Front stair/CAP,1.8509
+Front upper,2.715,0.9195,Front stair/CAP,1.8509
+Front upper,2.7081,0.9281,Front stair/CAP,1.8509
+Front upper,2.7012,0.9366,Front stair/CAP,1.8509
+Front upper,2.6944,0.9452,Front stair/CAP,1.8509
+Front upper,2.6875,0.9538,Front stair/CAP,1.8509
+Front upper,2.6806,0.9623,Front stair/CAP,1.8509
+Front upper,2.6737,0.9709,Front stair/CAP,1.8509
+Front upper,2.6669,0.9794,Front stair/CAP,1.8509
+Front upper,2.66,0.988,Outer arcade front/WALL,1.8
+Front upper,2.6531,0.9966,Outer arcade front/WALL,1.8
+Front upper,2.6463,1.0051,Outer arcade front/WALL,1.8
+Front upper,2.6394,1.0137,Walk front/WALL,1.8
+Front upper,2.6325,1.0223,Walk front/WALL,1.8
+Front upper,2.6256,1.0308,Walk front/WALL,1.8
+Front upper,2.6188,1.0394,Outer arcade front/WALL,1.8
+Front upper,2.6119,1.0479,Walk front/WALL,1.8
+Front upper,2.605,1.0565,Walk paving/GROUT,1.801
+Front upper,2.5981,1.0651,Walk paving/GROUT,1.801
+Front upper,2.5912,1.0736,Walk paving/GROUT,1.801
+Front upper,2.5844,1.0822,Walk paving/GROUT,1.801
+Front upper,2.5775,1.0907,Walk paving/GROUT,1.801
+Front upper,2.5706,1.0993,Walk paving/GROUT,1.801
+Front upper,2.5637,1.1079,Walk paving/GROUT,1.801
+Front upper,2.5569,1.1164,Walk paving/GROUT,1.801
+Front upper,2.55,1.125,Walk paving/GROUT,1.801
+Court front,0.23,2.27,Courtyard paving/STONE_PINK,-0.326
+Court front,0.2228,2.27,Courtyard paving/STONE_PINK,-0.326
+Court front,0.2155,2.27,Courtyard paving/STONE_PINK,-0.326
+Court front,0.2083,2.27,Courtyard paving/STONE_PINK,-0.326
+Court front,0.201,2.27,Courtyard paving/STREAK_RED,-0.3259
+Court front,0.1938,2.27,Courtyard paving/STREAK_RED,-0.3259
+Court front,0.1865,2.27,Courtyard paving/STREAK_RED,-0.3259
+Court front,0.1793,2.27,Courtyard paving/STREAK_RED,-0.3259
+Court front,0.172,2.27,Courtyard paving/STONE_PINK,-0.326
+Court front,0.1647,2.27,Courtyard paving/STONE_PINK,-0.326
+Court front,0.1575,2.27,Courtyard paving/STONE_PINK,-0.326
+Court front,0.1503,2.27,Courtyard paving/GROUT,-0.33
+Court front,0.143,2.27,Court step.004/CAP,-0.2223
+Court front,0.1357,2.27,Court step.004/CAP,-0.2192
+Court front,0.1285,2.27,Court step.004/CAP,-0.2192
+Court front,0.1213,2.27,Court step.004/CAP,-0.2192
+Court front,0.114,2.27,Court step.004/CAP,-0.2192
+Court front,0.1068,2.27,Court step.004/CAP,-0.2192
+Court front,0.0995,2.27,Court step.004/CAP,-0.2192
+Court front,0.0922,2.27,Court step.004/CAP,-0.2192
+Court front,0.085,2.27,Court step.004/CAP,-0.2192
+Court front,0.0778,2.27,Court step.004/CAP,-0.2192
+Court front,0.0705,2.27,Court step.004/CAP,-0.2192
+Court front,0.0632,2.27,Court step.004/CAP,-0.2192
+Court front,0.056,2.27,Court step.003/CAP,-0.1115
+Court front,0.0487,2.27,Court step.003/CAP,-0.1083
+Court front,0.0415,2.27,Court step.003/CAP,-0.1083
+Court front,0.0343,2.27,Court step.003/CAP,-0.1083
+Court front,0.027,2.27,Court step.003/CAP,-0.1083
+Court front,0.0197,2.27,Court step.003/CAP,-0.1083
+Court front,0.0125,2.27,Court step.003/CAP,-0.1083
+Court front,0.0053,2.27,Court step.003/CAP,-0.1083
+Court front,-0.002,2.27,Court step.003/CAP,-0.1083
+Court front,-0.0093,2.27,Court step.003/CAP,-0.1083
+Court front,-0.0165,2.27,Court step.003/CAP,-0.1083
+Court front,-0.0238,2.27,Court step.003/CAP,-0.1083
+Court front,-0.031,2.27,Court step.002/CAP,-0.0007
+Court front,-0.0382,2.27,Court step.002/CAP,0.0025
+Court front,-0.0455,2.27,Court step.002/CAP,0.0025
+Court front,-0.0527,2.27,Court step.002/CAP,0.0025
+Court front,-0.06,2.27,Court step.002/CAP,0.0025
+Court front,-0.0672,2.27,Court step.002/CAP,0.0025
+Court front,-0.0745,2.27,Court step.002/CAP,0.0025
+Court front,-0.0818,2.27,Court step.002/CAP,0.0025
+Court front,-0.089,2.27,Court step.002/CAP,0.0025
+Court front,-0.0962,2.27,Court step.002/CAP,0.0025
+Court front,-0.1035,2.27,Court step.002/CAP,0.0025
+Court front,-0.1107,2.27,Court step.002/CAP,0.0025
+Court front,-0.118,2.27,Court step.001/CAP,0.1102
+Court front,-0.1253,2.27,Court step.001/CAP,0.1133
+Court front,-0.1325,2.27,Court step.001/CAP,0.1133
+Court front,-0.1397,2.27,Court step.001/CAP,0.1133
+Court front,-0.147,2.27,Court step.001/CAP,0.1133
+Court front,-0.1542,2.27,Court step.001/CAP,0.1133
+Court front,-0.1615,2.27,Court step.001/CAP,0.1133
+Court front,-0.1687,2.27,Court step.001/CAP,0.1133
+Court front,-0.176,2.27,Court step.001/CAP,0.1133
+Court front,-0.1832,2.27,Court step.001/CAP,0.1133
+Court front,-0.1905,2.27,Court step.001/CAP,0.1133
+Court front,-0.1978,2.27,Court step.001/CAP,0.1133
+Court front,-0.205,2.27,Court step/CAP,0.221
+Court front,-0.2122,2.27,Court step/CAP,0.2242
+Court front,-0.2195,2.27,Court step/CAP,0.2242
+Court front,-0.2267,2.27,Court step/CAP,0.2242
+Court front,-0.234,2.27,Court step/CAP,0.2242
+Court front,-0.2412,2.27,Court step/CAP,0.2242
+Court front,-0.2485,2.27,Court step/CAP,0.2242
+Court front,-0.2557,2.27,Court step/CAP,0.2242
+Court front,-0.263,2.27,Court step/CAP,0.2242
+Court front,-0.2702,2.27,Court step/CAP,0.2242
+Court front,-0.2775,2.27,Court step/CAP,0.2242
+Court front,-0.2847,2.27,Stage paving/GROUT,0.335
+Court front,-0.292,2.27,Stage paving/GROUT,0.335
+Court front,-0.2993,2.27,Stage paving/GROUT,0.335
+Court front,-0.3065,2.27,Stage paving/GROUT,0.335
+Court front,-0.3137,2.27,Stage paving/GROUT,0.335
+Court front,-0.321,2.27,Stage paving/GROUT,0.335
+Court front,-0.3282,2.27,Stage paving/GROUT,0.335
+Court front,-0.3355,2.27,Stage paving/GROUT,0.335
+Court front,-0.3428,2.27,Stage paving/GROUT,0.335
+Court front,-0.35,2.27,Stage paving/GROUT,0.335
+Court rear,0.23,4.35,Courtyard paving/STONE_YELLOW,-0.326
+Court rear,0.2228,4.35,Courtyard paving/STONE_YELLOW,-0.326
+Court rear,0.2155,4.35,Courtyard paving/STONE_YELLOW,-0.326
+Court rear,0.2083,4.35,Courtyard paving/STONE_YELLOW,-0.326
+Court rear,0.201,4.35,Courtyard paving/STONE_YELLOW,-0.326
+Court rear,0.1938,4.35,Courtyard paving/STONE_YELLOW,-0.326
+Court rear,0.1865,4.35,Courtyard paving/GROUT,-0.33
+Court rear,0.1793,4.35,Courtyard paving/GROUT,-0.33
+Court rear,0.172,4.35,Courtyard paving/GROUT,-0.33
+Court rear,0.1647,4.35,Courtyard paving/GROUT,-0.33
+Court rear,0.1575,4.35,Courtyard paving/GROUT,-0.33
+Court rear,0.1503,4.35,Courtyard paving/GROUT,-0.33
+Court rear,0.143,4.35,Court step.009/CAP,-0.2223
+Court rear,0.1357,4.35,Court step.009/CAP,-0.2192
+Court rear,0.1285,4.35,Court step.009/CAP,-0.2192
+Court rear,0.1213,4.35,Court step.009/CAP,-0.2192
+Court rear,0.114,4.35,Court step.009/CAP,-0.2192
+Court rear,0.1068,4.35,Court step.009/CAP,-0.2192
+Court rear,0.0995,4.35,Court step.009/CAP,-0.2192
+Court rear,0.0922,4.35,Court step.009/CAP,-0.2192
+Court rear,0.085,4.35,Court step.009/CAP,-0.2192
+Court rear,0.0778,4.35,Court step.009/CAP,-0.2192
+Court rear,0.0705,4.35,Court step.009/CAP,-0.2192
+Court rear,0.0632,4.35,Court step.009/CAP,-0.2192
+Court rear,0.056,4.35,Court step.008/CAP,-0.1115
+Court rear,0.0487,4.35,Court step.008/CAP,-0.1083
+Court rear,0.0415,4.35,Court step.008/CAP,-0.1083
+Court rear,0.0343,4.35,Court step.008/CAP,-0.1083
+Court rear,0.027,4.35,Court step.008/CAP,-0.1083
+Court rear,0.0197,4.35,Court step.008/CAP,-0.1083
+Court rear,0.0125,4.35,Court step.008/CAP,-0.1083
+Court rear,0.0053,4.35,Court step.008/CAP,-0.1083
+Court rear,-0.002,4.35,Court step.008/CAP,-0.1083
+Court rear,-0.0093,4.35,Court step.008/CAP,-0.1083
+Court rear,-0.0165,4.35,Court step.008/CAP,-0.1083
+Court rear,-0.0238,4.35,Court step.008/CAP,-0.1083
+Court rear,-0.031,4.35,Court step.007/CAP,-0.0007
+Court rear,-0.0382,4.35,Court step.007/CAP,0.0025
+Court rear,-0.0455,4.35,Court step.007/CAP,0.0025
+Court rear,-0.0527,4.35,Court step.007/CAP,0.0025
+Court rear,-0.06,4.35,Court step.007/CAP,0.0025
+Court rear,-0.0672,4.35,Court step.007/CAP,0.0025
+Court rear,-0.0745,4.35,Court step.007/CAP,0.0025
+Court rear,-0.0818,4.35,Court step.007/CAP,0.0025
+Court rear,-0.089,4.35,Court step.007/CAP,0.0025
+Court rear,-0.0962,4.35,Court step.007/CAP,0.0025
+Court rear,-0.1035,4.35,Court step.007/CAP,0.0025
+Court rear,-0.1107,4.35,Court step.007/CAP,0.0025
+Court rear,-0.118,4.35,Court step.006/CAP,0.1102
+Court rear,-0.1253,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1325,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1397,4.35,Court step.006/CAP,0.1133
+Court rear,-0.147,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1542,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1615,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1687,4.35,Court step.006/CAP,0.1133
+Court rear,-0.176,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1832,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1905,4.35,Court step.006/CAP,0.1133
+Court rear,-0.1978,4.35,Court step.006/CAP,0.1133
+Court rear,-0.205,4.35,Court step.005/CAP,0.221
+Court rear,-0.2122,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2195,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2267,4.35,Court step.005/CAP,0.2242
+Court rear,-0.234,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2412,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2485,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2557,4.35,Court step.005/CAP,0.2242
+Court rear,-0.263,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2702,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2775,4.35,Court step.005/CAP,0.2242
+Court rear,-0.2847,4.35,Stage paving/GROUT,0.335
+Court rear,-0.292,4.35,Stage paving/GROUT,0.335
+Court rear,-0.2993,4.35,Stage paving/GROUT,0.335
+Court rear,-0.3065,4.35,Stage paving/GROUT,0.335
+Court rear,-0.3137,4.35,Stage paving/GROUT,0.335
+Court rear,-0.321,4.35,Stage paving/GROUT,0.335
+Court rear,-0.3282,4.35,Stage paving/GROUT,0.335
+Court rear,-0.3355,4.35,Stage paving/GROUT,0.335
+Court rear,-0.3428,4.35,Stage paving/GROUT,0.335
+Court rear,-0.35,4.35,Stage paving/GROUT,0.335
+Balcony left,-0.32,2.82,Stage paving/STONE_YELLOW,0.339
+Balcony left,-0.32,2.8282,Stage paving/STONE_YELLOW,0.339
+Balcony left,-0.32,2.8365,Stage paving/STONE_YELLOW,0.339
+Balcony left,-0.32,2.8447,Stage paving/STONE_YELLOW,0.339
+Balcony left,-0.32,2.853,Stage paving/STONE_YELLOW,0.339
+Balcony left,-0.32,2.8612,Stage paving/STONE_YELLOW,0.339
+Balcony left,-0.32,2.8695,Stage paving/STONE_YELLOW,0.339
+Balcony left,-0.32,2.8777,Stage paving/GROUT,0.335
+Balcony left,-0.32,2.886,Balcony/CAP,0.4036
+Balcony left,-0.32,2.8942,Balcony/CAP,0.4036
+Balcony left,-0.32,2.9025,Balcony/CAP,0.4036
+Balcony left,-0.32,2.9107,Balcony/CAP,0.4036
+Balcony left,-0.32,2.919,Balcony/CAP,0.4036
+Balcony left,-0.32,2.9272,Balcony/CAP,0.4036
+Balcony left,-0.32,2.9355,Balcony/CAP,0.4036
+Balcony left,-0.32,2.9437,Balcony/CAP,0.4036
+Balcony left,-0.32,2.952,Balcony/CAP,0.4036
+Balcony left,-0.32,2.9602,Balcony/WALL,0.3996
+Balcony left,-0.32,2.9685,Balcony/CAP,0.4648
+Balcony left,-0.32,2.9767,Balcony/CAP,0.4648
+Balcony left,-0.32,2.985,Balcony/CAP,0.4648
+Balcony left,-0.32,2.9932,Balcony/CAP,0.4648
+Balcony left,-0.32,3.0015,Balcony/CAP,0.4648
+Balcony left,-0.32,3.0097,Balcony/CAP,0.4648
+Balcony left,-0.32,3.018,Balcony/CAP,0.4648
+Balcony left,-0.32,3.0262,Balcony/CAP,0.4648
+Balcony left,-0.32,3.0345,Balcony/CAP,0.4648
+Balcony left,-0.32,3.0427,Balcony/WALL,0.522
+Balcony left,-0.32,3.051,Balcony/CAP,0.5259
+Balcony left,-0.32,3.0592,Balcony/CAP,0.5259
+Balcony left,-0.32,3.0675,Balcony/CAP,0.5259
+Balcony left,-0.32,3.0757,Balcony/CAP,0.5259
+Balcony left,-0.32,3.084,Balcony/CAP,0.5259
+Balcony left,-0.32,3.0922,Balcony/CAP,0.5259
+Balcony left,-0.32,3.1005,Balcony/CAP,0.5259
+Balcony left,-0.32,3.1087,Balcony/CAP,0.5259
+Balcony left,-0.32,3.117,Balcony/WALL,0.522
+Balcony left,-0.32,3.1252,Balcony/CAP,0.5871
+Balcony left,-0.32,3.1335,Balcony/CAP,0.5871
+Balcony left,-0.32,3.1417,Balcony/CAP,0.5871
+Balcony left,-0.32,3.15,Balcony/CAP,0.5871
+Balcony left,-0.32,3.1582,Balcony/CAP,0.5871
+Balcony left,-0.32,3.1665,Balcony/CAP,0.5871
+Balcony left,-0.32,3.1747,Balcony/CAP,0.5871
+Balcony left,-0.32,3.183,Balcony/CAP,0.5871
+Balcony left,-0.32,3.1912,Balcony/CAP,0.5871
+Balcony left,-0.32,3.1995,Balcony/WALL,0.6443
+Balcony left,-0.32,3.2077,Balcony/CAP,0.6483
+Balcony left,-0.32,3.216,Balcony/CAP,0.6483
+Balcony left,-0.32,3.2242,Balcony/CAP,0.6483
+Balcony left,-0.32,3.2325,Balcony/CAP,0.6483
+Balcony left,-0.32,3.2407,Balcony/CAP,0.6483
+Balcony left,-0.32,3.249,Balcony/CAP,0.6483
+Balcony left,-0.32,3.2572,Balcony/CAP,0.6483
+Balcony left,-0.32,3.2655,Balcony/CAP,0.6483
+Balcony left,-0.32,3.2737,Balcony/WALL,0.6443
+Balcony left,-0.32,3.282,Balcony/WALL,0.7135
+Balcony left,-0.32,3.2902,Balcony/WALL,0.7095
+Balcony left,-0.32,3.2985,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3067,Balcony/CAP,0.7095
+Balcony left,-0.32,3.315,Balcony/WALL,0.7095
+Balcony left,-0.32,3.3233,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3315,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3398,Balcony/CAP,0.7095
+Balcony left,-0.32,3.348,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3563,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3645,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3728,Balcony/CAP,0.7095
+Balcony left,-0.32,3.381,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3893,Balcony/CAP,0.7095
+Balcony left,-0.32,3.3975,Balcony/CAP,0.7095
+Balcony left,-0.32,3.4058,Balcony/CAP,0.7095
+Balcony left,-0.32,3.414,Balcony/CAP,0.7095
+Balcony left,-0.32,3.4223,Balcony/CAP,0.7095
+Balcony left,-0.32,3.4305,Balcony/CAP,0.7095
+Balcony left,-0.32,3.4388,Balcony/CAP,0.7095
+Balcony left,-0.32,3.447,Balcony/CAP,0.7095
+Balcony left,-0.32,3.4553,Balcony/CAP,0.7095
+Balcony left,-0.32,3.4635,Balcony/CAP,0.7095
+Balcony left,-0.32,3.4718,Balcony/CAP,0.7095
+Balcony left,-0.32,3.48,Balcony/CAP,0.7095
+Balcony right,-0.32,4.17,Stage paving/STONE_YELLOW,0.339
+Balcony right,-0.32,4.1615,Stage paving/STONE_YELLOW,0.339
+Balcony right,-0.32,4.153,Stage paving/STONE_YELLOW,0.339
+Balcony right,-0.32,4.1445,Stage paving/STONE_YELLOW,0.339
+Balcony right,-0.32,4.136,Stage paving/STONE_YELLOW,0.339
+Balcony right,-0.32,4.1275,Stage paving/STONE_YELLOW,0.339
+Balcony right,-0.32,4.119,Stage paving/STONE_YELLOW,0.339
+Balcony right,-0.32,4.1105,Balcony/WALL,0.3996
+Balcony right,-0.32,4.102,Balcony/CAP,0.4036
+Balcony right,-0.32,4.0935,Balcony/CAP,0.4036
+Balcony right,-0.32,4.085,Balcony/CAP,0.4036
+Balcony right,-0.32,4.0765,Balcony/CAP,0.4036
+Balcony right,-0.32,4.068,Balcony/CAP,0.4036
+Balcony right,-0.32,4.0595,Balcony/CAP,0.4036
+Balcony right,-0.32,4.051,Balcony/CAP,0.4036
+Balcony right,-0.32,4.0425,Balcony/CAP,0.4036
+Balcony right,-0.32,4.034,Balcony/WALL,0.3996
+Balcony right,-0.32,4.0255,Balcony/CAP,0.4648
+Balcony right,-0.32,4.017,Balcony/CAP,0.4648
+Balcony right,-0.32,4.0085,Balcony/CAP,0.4648
+Balcony right,-0.32,4.0,Balcony/CAP,0.4648
+Balcony right,-0.32,3.9915,Balcony/CAP,0.4648
+Balcony right,-0.32,3.983,Balcony/CAP,0.4648
+Balcony right,-0.32,3.9745,Balcony/CAP,0.4648
+Balcony right,-0.32,3.966,Balcony/CAP,0.4648
+Balcony right,-0.32,3.9575,Balcony/CAP,0.4648
+Balcony right,-0.32,3.949,Balcony/CAP,0.5259
+Balcony right,-0.32,3.9405,Balcony/CAP,0.5259
+Balcony right,-0.32,3.932,Balcony/CAP,0.5259
+Balcony right,-0.32,3.9235,Balcony/CAP,0.5259
+Balcony right,-0.32,3.915,Balcony/CAP,0.5259
+Balcony right,-0.32,3.9065,Balcony/CAP,0.5259
+Balcony right,-0.32,3.898,Balcony/CAP,0.5259
+Balcony right,-0.32,3.8895,Balcony/CAP,0.5259
+Balcony right,-0.32,3.881,Balcony/CAP,0.5259
+Balcony right,-0.32,3.8725,Balcony/WALL,0.5831
+Balcony right,-0.32,3.864,Balcony/CAP,0.5871
+Balcony right,-0.32,3.8555,Balcony/CAP,0.5871
+Balcony right,-0.32,3.847,Balcony/CAP,0.5871
+Balcony right,-0.32,3.8385,Balcony/CAP,0.5871
+Balcony right,-0.32,3.83,Balcony/CAP,0.5871
+Balcony right,-0.32,3.8215,Balcony/CAP,0.5871
+Balcony right,-0.32,3.813,Balcony/CAP,0.5871
+Balcony right,-0.32,3.8045,Balcony/CAP,0.5871
+Balcony right,-0.32,3.796,Balcony/WALL,0.5831
+Balcony right,-0.32,3.7875,Balcony/CAP,0.6483
+Balcony right,-0.32,3.779,Balcony/CAP,0.6483
+Balcony right,-0.32,3.7705,Balcony/CAP,0.6483
+Balcony right,-0.32,3.762,Balcony/CAP,0.6483
+Balcony right,-0.32,3.7535,Balcony/CAP,0.6483
+Balcony right,-0.32,3.745,Balcony/CAP,0.6483
+Balcony right,-0.32,3.7365,Balcony/CAP,0.6483
+Balcony right,-0.32,3.728,Balcony/CAP,0.6483
+Balcony right,-0.32,3.7195,Balcony/WALL,0.6443
+Balcony right,-0.32,3.711,Balcony/WALL,0.7135
+Balcony right,-0.32,3.7025,Balcony/CAP,0.7095
+Balcony right,-0.32,3.694,Balcony/WALL,0.7095
+Balcony right,-0.32,3.6855,Balcony/CAP,0.7095
+Balcony right,-0.32,3.677,Balcony/CAP,0.7095
+Balcony right,-0.32,3.6685,Balcony/CAP,0.7095
+Balcony right,-0.32,3.66,Balcony/CAP,0.7095
+Balcony right,-0.32,3.6515,Balcony/CAP,0.7095
+Balcony right,-0.32,3.643,Balcony/WALL,0.7135
+Balcony right,-0.32,3.6345,Balcony/CAP,0.7095
+Balcony right,-0.32,3.626,Balcony/CAP,0.7095
+Balcony right,-0.32,3.6175,Balcony/CAP,0.7095
+Balcony right,-0.32,3.609,Balcony/CAP,0.7095
+Balcony right,-0.32,3.6005,Balcony/CAP,0.7095
+Balcony right,-0.32,3.592,Balcony/CAP,0.7095
+Balcony right,-0.32,3.5835,Balcony/CAP,0.7095
+Balcony right,-0.32,3.575,Balcony/CAP,0.7095
+Balcony right,-0.32,3.5665,Balcony/CAP,0.7095
+Balcony right,-0.32,3.558,Balcony/CAP,0.7095
+Balcony right,-0.32,3.5495,Balcony/CAP,0.7095
+Balcony right,-0.32,3.541,Balcony/CAP,0.7095
+Balcony right,-0.32,3.5325,Balcony/CAP,0.7095
+Balcony right,-0.32,3.524,Balcony/CAP,0.7095
+Balcony right,-0.32,3.5155,Balcony/CAP,0.7095
+Balcony right,-0.32,3.507,Balcony/CAP,0.7095
+Balcony right,-0.32,3.4985,Balcony/CAP,0.7095
+Balcony right,-0.32,3.49,Balcony/CAP,0.7095
+Fan front,-0.39,1.91,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.393,1.9074,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.3961,1.9047,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.3991,1.9021,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.4021,1.8995,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.4051,1.8969,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.4081,1.8942,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.4112,1.8916,Stage paving/STREAK_ORANGE,0.3391
+Fan front,-0.4142,1.889,Stage paving/STREAK_ORANGE,0.3391
+Fan front,-0.4172,1.8864,Stage paving/STREAK_ORANGE,0.3391
+Fan front,-0.4202,1.8837,Stage paving/STONE_YELLOW,0.339
+Fan front,-0.4233,1.8811,Stage paving/GROUT,0.335
+Fan front,-0.4263,1.8785,Stage paving/GROUT,0.335
+Fan front,-0.4293,1.8759,Quarter steps/WALL,0.3373
+Fan front,-0.4323,1.8733,Quarter steps/WALL,0.3458
+Fan front,-0.4354,1.8706,Quarter steps/WALL,0.3542
+Fan front,-0.4384,1.868,Quarter steps/WALL,0.3627
+Fan front,-0.4414,1.8654,Quarter steps/WALL,0.3712
+Fan front,-0.4444,1.8627,Quarter steps/WALL,0.3797
+Fan front,-0.4475,1.8601,Quarter steps/WALL,0.3881
+Fan front,-0.4505,1.8575,Quarter steps/WALL,0.3966
+Fan front,-0.4535,1.8549,Quarter steps/WALL,0.4051
+Fan front,-0.4566,1.8522,Quarter steps/WALL,0.4255
+Fan front,-0.4596,1.8496,Quarter steps/CAP,0.4275
+Fan front,-0.4626,1.847,Quarter steps/CAP,0.4275
+Fan front,-0.4656,1.8444,Quarter steps/CAP,0.4275
+Fan front,-0.4686,1.8418,Quarter steps/CAP,0.4275
+Fan front,-0.4717,1.8391,Quarter steps/CAP,0.4275
+Fan front,-0.4747,1.8365,Quarter steps/CAP,0.4275
+Fan front,-0.4777,1.8339,Quarter steps/WALL,0.4311
+Fan front,-0.4808,1.8313,Quarter steps/WALL,0.4395
+Fan front,-0.4838,1.8286,Quarter steps/WALL,0.448
+Fan front,-0.4868,1.826,Quarter steps/WALL,0.4565
+Fan front,-0.4898,1.8234,Quarter steps/WALL,0.465
+Fan front,-0.4929,1.8207,Quarter steps/WALL,0.4734
+Fan front,-0.4959,1.8181,Quarter steps/WALL,0.4819
+Fan front,-0.4989,1.8155,Quarter steps/WALL,0.4904
+Fan front,-0.5019,1.8129,Quarter steps/WALL,0.4988
+Fan front,-0.5049,1.8103,Quarter steps/WALL,0.518
+Fan front,-0.508,1.8076,Quarter steps/CAP,0.52
+Fan front,-0.511,1.805,Quarter steps/CAP,0.52
+Fan front,-0.514,1.8024,Quarter steps/CAP,0.52
+Fan front,-0.5171,1.7998,Quarter steps/CAP,0.52
+Fan front,-0.5201,1.7971,Quarter steps/CAP,0.52
+Fan front,-0.5231,1.7945,Quarter steps/CAP,0.52
+Fan front,-0.5261,1.7919,Quarter steps/WALL,0.5248
+Fan front,-0.5292,1.7893,Quarter steps/WALL,0.5333
+Fan front,-0.5322,1.7866,Quarter steps/WALL,0.5418
+Fan front,-0.5352,1.784,Quarter steps/WALL,0.5503
+Fan front,-0.5382,1.7814,Quarter steps/WALL,0.5587
+Fan front,-0.5412,1.7787,Quarter steps/WALL,0.5672
+Fan front,-0.5443,1.7761,Quarter steps/WALL,0.5757
+Fan front,-0.5473,1.7735,Quarter steps/WALL,0.5841
+Fan front,-0.5503,1.7709,Quarter steps/WALL,0.5926
+Fan front,-0.5534,1.7682,Quarter steps/WALL,0.6105
+Fan front,-0.5564,1.7656,Quarter steps/CAP,0.6125
+Fan front,-0.5594,1.763,Quarter steps/CAP,0.6125
+Fan front,-0.5624,1.7604,Quarter steps/CAP,0.6125
+Fan front,-0.5655,1.7578,Quarter steps/CAP,0.6125
+Fan front,-0.5685,1.7551,Quarter steps/CAP,0.6125
+Fan front,-0.5715,1.7525,Quarter steps/CAP,0.6125
+Fan front,-0.5745,1.7499,Quarter steps/WALL,0.6186
+Fan front,-0.5775,1.7473,Quarter steps/WALL,0.6271
+Fan front,-0.5806,1.7446,Quarter steps/WALL,0.6356
+Fan front,-0.5836,1.742,Quarter steps/WALL,0.644
+Fan front,-0.5866,1.7394,Quarter steps/WALL,0.6525
+Fan front,-0.5897,1.7368,Quarter steps/WALL,0.661
+Fan front,-0.5927,1.7341,Quarter steps/WALL,0.6694
+Fan front,-0.5957,1.7315,Quarter steps/WALL,0.6779
+Fan front,-0.5987,1.7289,Quarter steps/WALL,0.6864
+Fan front,-0.6018,1.7263,Quarter steps/CAP,0.705
+Fan front,-0.6048,1.7236,Quarter steps/CAP,0.705
+Fan front,-0.6078,1.721,Quarter steps/CAP,0.705
+Fan front,-0.6108,1.7184,Quarter steps/CAP,0.705
+Fan front,-0.6138,1.7158,Quarter steps/CAP,0.705
+Fan front,-0.6169,1.7131,Quarter steps/CAP,0.705
+Fan front,-0.6199,1.7105,Quarter steps/CAP,0.705
+Fan front,-0.6229,1.7079,Quarter steps/CAP,0.705
+Fan front,-0.626,1.7053,Quarter steps/CAP,0.705
+Fan front,-0.629,1.7026,Quarter steps/CAP,0.705
+Fan front,-0.632,1.7,Quarter steps/CAP,0.705
+Fan rear,-0.4,4.52,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4029,4.525,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4058,4.53,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4086,4.535,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4115,4.54,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4144,4.545,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4173,4.55,Stage paving/GROUT,0.335
+Fan rear,-0.4201,4.555,Stage paving/GROUT,0.335
+Fan rear,-0.423,4.56,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4259,4.565,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4287,4.57,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4316,4.575,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4345,4.58,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4374,4.585,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4403,4.59,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4431,4.595,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.446,4.6,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4489,4.605,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4518,4.61,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4546,4.615,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4575,4.62,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4604,4.625,Stage paving/STONE_YELLOW,0.339
+Fan rear,-0.4633,4.63,Stage paving/GROUT,0.335
+Fan rear,-0.4661,4.635,Stage paving/GROUT,0.335
+Fan rear,-0.469,4.64,Stage paving/GROUT,0.335
+Fan rear,-0.4719,4.645,Stage paving/GROUT,0.335
+Fan rear,-0.4747,4.65,Stage paving/GROUT,0.335
+Fan rear,-0.4776,4.655,Stage paving/GROUT,0.335
+Fan rear,-0.4805,4.66,Stage paving/GROUT,0.335
+Fan rear,-0.4834,4.665,Stage paving/GROUT,0.335
+Fan rear,-0.4862,4.67,Stage paving/GROUT,0.335
+Fan rear,-0.4891,4.675,Stage paving/GROUT,0.335
+Fan rear,-0.492,4.68,Quarter steps.001/WALL,0.3507
+Fan rear,-0.4949,4.685,Quarter steps.001/WALL,0.3674
+Fan rear,-0.4977,4.69,Quarter steps.001/WALL,0.384
+Fan rear,-0.5006,4.695,Quarter steps.001/WALL,0.4007
+Fan rear,-0.5035,4.7,Quarter steps.001/CAP,0.4193
+Fan rear,-0.5064,4.705,Quarter steps.001/CAP,0.4193
+Fan rear,-0.5092,4.71,Quarter steps.001/WALL,0.4248
+Fan rear,-0.5121,4.715,Quarter steps.001/WALL,0.4414
+Fan rear,-0.515,4.72,Quarter steps.001/WALL,0.4581
+Fan rear,-0.5179,4.725,Quarter steps.001/WALL,0.4748
+Fan rear,-0.5207,4.73,Quarter steps.001/WALL,0.5017
+Fan rear,-0.5236,4.735,Quarter steps.001/CAP,0.5037
+Fan rear,-0.5265,4.74,Quarter steps.001/CAP,0.5037
+Fan rear,-0.5294,4.745,Quarter steps.001/WALL,0.5155
+Fan rear,-0.5322,4.75,Quarter steps.001/WALL,0.5322
+Fan rear,-0.5351,4.755,Quarter steps.001/WALL,0.5488
+Fan rear,-0.538,4.76,Quarter steps.001/WALL,0.5655
+Fan rear,-0.5409,4.765,Quarter steps.001/CAP,0.588
+Fan rear,-0.5438,4.77,Quarter steps.001/CAP,0.588
+Fan rear,-0.5466,4.775,Quarter steps.001/CAP,0.588
+Fan rear,-0.5495,4.78,Quarter steps.001/WALL,0.6062
+Fan rear,-0.5524,4.785,Quarter steps.001/WALL,0.6228
+Fan rear,-0.5552,4.79,Quarter steps.001/WALL,0.6393
+Fan rear,-0.5581,4.795,Quarter steps.001/WALL,0.6558
+Fan rear,-0.561,4.8,Quarter steps.001/CAP,0.6723
+Fan rear,-0.5639,4.805,Quarter steps.001/CAP,0.6723
+Fan rear,-0.5667,4.81,Quarter steps.001/WALL,0.6795
+Fan rear,-0.5696,4.815,Quarter steps.001/WALL,0.696
+Fan rear,-0.5725,4.82,Quarter steps.001/WALL,0.7125
+Fan rear,-0.5754,4.825,Quarter steps.001/WALL,0.729
+Fan rear,-0.5782,4.83,Quarter steps.001/WALL,0.7547
+Fan rear,-0.5811,4.835,Quarter steps.001/CAP,0.7567
+Fan rear,-0.584,4.84,Quarter steps.001/CAP,0.7567
+Fan rear,-0.5869,4.845,Quarter steps.001/WALL,0.7693
+Fan rear,-0.5897,4.85,Quarter steps.001/WALL,0.7856
+Fan rear,-0.5926,4.855,Quarter steps.001/WALL,0.8018
+Fan rear,-0.5955,4.86,Quarter steps.001/WALL,0.8181
+Fan rear,-0.5984,4.865,Quarter steps.001/CAP,0.841
+Fan rear,-0.6012,4.87,Quarter steps.001/CAP,0.841
+Fan rear,-0.6041,4.875,Quarter steps.001/CAP,0.841
+Fan rear,-0.607,4.88,Quarter steps.001/CAP,0.841
+Fan rear,-0.6099,4.885,Quarter steps.001/CAP,0.841
+Fan rear,-0.6127,4.89,Quarter steps.001/CAP,0.841
+Fan rear,-0.6156,4.895,Quarter steps.001/CAP,0.841
+Fan rear,-0.6185,4.9,Quarter steps.001/CAP,0.841
+Fan rear,-0.6214,4.905,Corner landing/WALL,0.8445
+Fan rear,-0.6242,4.91,Corner landing/CAP,0.8483
+Fan rear,-0.6271,4.915,Corner landing/CAP,0.849
+Fan rear,-0.63,4.92,Corner landing/CAP,0.849
+Threshold,-0.11,-0.125,Threshold/CAP,-0.255
+Threshold,-0.11,-0.1188,Threshold/CAP,-0.255
+Threshold,-0.11,-0.1126,Threshold/CAP,-0.255
+Threshold,-0.11,-0.1064,Threshold/CAP,-0.255
+Threshold,-0.11,-0.1002,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0941,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0879,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0817,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0755,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0693,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0631,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0569,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0508,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0446,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0384,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0322,Threshold/CAP,-0.255
+Threshold,-0.11,-0.026,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0198,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0136,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0074,Threshold/CAP,-0.255
+Threshold,-0.11,-0.0012,Threshold/CAP,-0.255
+Threshold,-0.11,0.0049,Threshold/CAP,-0.255
+Threshold,-0.11,0.0111,Threshold/CAP,-0.255
+Threshold,-0.11,0.0173,Threshold/CAP,-0.255
+Threshold,-0.11,0.0235,Threshold/CAP,-0.255
+Threshold,-0.11,0.0297,Threshold/CAP,-0.255
+Threshold,-0.11,0.0359,Threshold/CAP,-0.255
+Threshold,-0.11,0.0421,Threshold/CAP,-0.255
+Threshold,-0.11,0.0483,Threshold/CAP,-0.255
+Threshold,-0.11,0.0544,Threshold/CAP,-0.255
+Threshold,-0.11,0.0606,Threshold/CAP,-0.255
+Threshold,-0.11,0.0668,Threshold/CAP,-0.255
+Threshold,-0.11,0.073,Threshold/CAP,-0.255
+Threshold,-0.11,0.0792,Threshold/CAP,-0.255
+Threshold,-0.11,0.0854,Threshold/CAP,-0.255
+Threshold,-0.11,0.0916,Threshold/CAP,-0.255
+Threshold,-0.11,0.0978,Threshold/CAP,-0.255
+Threshold,-0.11,0.1039,Threshold/CAP,-0.255
+Threshold,-0.11,0.1101,Threshold/CAP,-0.255
+Threshold,-0.11,0.1163,Threshold/CAP,-0.255
+Threshold,-0.11,0.1225,Threshold/CAP,-0.255
+Threshold,-0.11,0.1287,Threshold/CAP,-0.255
+Threshold,-0.11,0.1349,Threshold/CAP,-0.255
+Threshold,-0.11,0.1411,Threshold/CAP,-0.255
+Threshold,-0.11,0.1472,Threshold/CAP,-0.255
+Threshold,-0.11,0.1534,Threshold/CAP,-0.255
+Threshold,-0.11,0.1596,Threshold/CAP,-0.255
+Threshold,-0.11,0.1658,Threshold/CAP,-0.255
+Threshold,-0.11,0.172,Threshold/CAP,-0.255
+Threshold,-0.11,0.1782,Threshold/CAP,-0.255
+Threshold,-0.11,0.1844,Threshold/CAP,-0.255
+Threshold,-0.11,0.1906,Threshold/CAP,-0.255
+Threshold,-0.11,0.1967,Threshold/CAP,-0.255
+Threshold,-0.11,0.2029,Threshold/CAP,-0.255
+Threshold,-0.11,0.2091,Threshold/CAP,-0.255
+Threshold,-0.11,0.2153,Threshold/CAP,-0.255
+Threshold,-0.11,0.2215,Threshold/CAP,-0.255
+Threshold,-0.11,0.2277,Threshold/CAP,-0.255
+Threshold,-0.11,0.2339,Threshold/CAP,-0.255
+Threshold,-0.11,0.2401,Threshold/CAP,-0.255
+Threshold,-0.11,0.2463,Threshold/CAP,-0.255
+Threshold,-0.11,0.2524,Threshold/CAP,-0.255
+Threshold,-0.11,0.2586,Threshold/CAP,-0.255
+Threshold,-0.11,0.2648,Threshold/CAP,-0.255
+Threshold,-0.11,0.271,Threshold/CAP,-0.255
+Threshold,-0.11,0.2772,Threshold/CAP,-0.255
+Threshold,-0.11,0.2834,Threshold/CAP,-0.255
+Threshold,-0.11,0.2896,Threshold/CAP,-0.255
+Threshold,-0.11,0.2958,Threshold/CAP,-0.255
+Threshold,-0.11,0.3019,Threshold/CAP,-0.255
+Threshold,-0.11,0.3081,Threshold/CAP,-0.255
+Threshold,-0.11,0.3143,Threshold/CAP,-0.255
+Threshold,-0.11,0.3205,Threshold/CAP,-0.255
+Threshold,-0.11,0.3267,Threshold/CAP,-0.255
+Threshold,-0.11,0.3329,Threshold/CAP,-0.255
+Threshold,-0.11,0.3391,Threshold/CAP,-0.255
+Threshold,-0.11,0.3453,Threshold/CAP,-0.255
+Threshold,-0.11,0.3514,Threshold/CAP,-0.255
+Threshold,-0.11,0.3576,Threshold/CAP,-0.255
+Threshold,-0.11,0.3638,Threshold/CAP,-0.255
+Threshold,-0.11,0.37,Threshold/CAP,-0.255
+Corner stair,3.23,5.06,Corner stair/CAP,0.72
+Corner stair,3.2309,5.0703,Corner stair/CAP,0.72
+Corner stair,3.2318,5.0805,Corner stair/CAP,0.72
+Corner stair,3.2326,5.0907,Corner stair/CAP,0.72
+Corner stair,3.2335,5.101,Corner stair/CAP,0.72
+Corner stair,3.2344,5.1112,Corner stair/CAP,0.72
+Corner stair,3.2352,5.1215,Corner stair/CAP,0.72
+Corner stair,3.2361,5.1317,Corner stair/CAP,0.72
+Corner stair,3.237,5.142,Corner stair/CAP,0.72
+Corner stair,3.2379,5.1522,Corner stair/CAP,0.72
+Corner stair,3.2387,5.1625,Corner stair.001/CAP,0.79
+Corner stair,3.2396,5.1727,Corner stair.001/CAP,0.79
+Corner stair,3.2405,5.183,Corner stair.001/CAP,0.79
+Corner stair,3.2414,5.1933,Corner stair.001/CAP,0.79
+Corner stair,3.2422,5.2035,Corner stair.001/CAP,0.79
+Corner stair,3.2431,5.2137,Corner stair.001/CAP,0.79
+Corner stair,3.244,5.224,Corner stair.001/CAP,0.79
+Corner stair,3.2449,5.2343,Corner stair.001/CAP,0.79
+Corner stair,3.2457,5.2445,Corner stair.001/CAP,0.79
+Corner stair,3.2466,5.2548,Corner stair.002/CAP,0.86
+Corner stair,3.2475,5.265,Corner stair.002/CAP,0.86
+Corner stair,3.2484,5.2752,Corner stair.002/CAP,0.86
+Corner stair,3.2492,5.2855,Corner stair.002/CAP,0.86
+Corner stair,3.2501,5.2958,Corner stair.002/CAP,0.86
+Corner stair,3.251,5.306,Corner stair.002/CAP,0.86
+Corner stair,3.2519,5.3162,Corner stair.002/CAP,0.86
+Corner stair,3.2528,5.3265,Corner stair.002/CAP,0.86
+Corner stair,3.2536,5.3368,Corner stair.002/CAP,0.86
+Corner stair,3.2545,5.347,Corner stair.002/CAP,0.86
+Corner stair,3.2554,5.3573,Corner stair.003/CAP,0.93
+Corner stair,3.2562,5.3675,Corner stair.003/CAP,0.93
+Corner stair,3.2571,5.3778,Corner stair.003/CAP,0.93
+Corner stair,3.258,5.388,Corner stair.003/CAP,0.93
+Corner stair,3.2589,5.3983,Corner stair.003/CAP,0.93
+Corner stair,3.2597,5.4085,Corner stair.003/CAP,0.93
+Corner stair,3.2606,5.4187,Corner stair.003/CAP,0.93
+Corner stair,3.2615,5.429,Corner stair.003/CAP,0.93
+Corner stair,3.2624,5.4392,Corner stair.003/CAP,0.93
+Corner stair,3.2632,5.4495,Corner stair.004/CAP,1.0
+Corner stair,3.2641,5.4598,Corner stair.004/CAP,1.0
+Corner stair,3.265,5.47,Corner stair.004/CAP,1.0
+Corner stair,3.2659,5.4803,Corner stair.004/CAP,1.0
+Corner stair,3.2667,5.4905,Corner stair.004/CAP,1.0
+Corner stair,3.2676,5.5008,Corner stair.004/CAP,1.0
+Corner stair,3.2685,5.511,Corner stair.004/CAP,1.0
+Corner stair,3.2694,5.5212,Corner stair.004/CAP,1.0
+Corner stair,3.2702,5.5315,Corner stair.004/CAP,1.0
+Corner stair,3.2711,5.5417,Corner stair.005/CAP,1.07
+Corner stair,3.272,5.552,Corner stair.005/CAP,1.07
+Corner stair,3.2729,5.5623,Corner stair.005/CAP,1.07
+Corner stair,3.2738,5.5725,Corner stair.005/CAP,1.07
+Corner stair,3.2746,5.5828,Corner stair.005/CAP,1.07
+Corner stair,3.2755,5.593,Corner stair.005/CAP,1.07
+Corner stair,3.2764,5.6033,Corner stair.005/CAP,1.07
+Corner stair,3.2772,5.6135,Corner stair.005/CAP,1.07
+Corner stair,3.2781,5.6237,Corner stair.005/CAP,1.07
+Corner stair,3.279,5.634,Corner stair.005/CAP,1.07
+Corner stair,3.2799,5.6442,Corner stair.006/CAP,1.14
+Corner stair,3.2808,5.6545,Corner stair.006/CAP,1.14
+Corner stair,3.2816,5.6648,Corner stair.006/CAP,1.14
+Corner stair,3.2825,5.675,Corner stair.006/CAP,1.14
+Corner stair,3.2834,5.6853,Corner stair.006/CAP,1.14
+Corner stair,3.2843,5.6955,Corner stair.006/CAP,1.14
+Corner stair,3.2851,5.7058,Corner stair.006/CAP,1.14
+Corner stair,3.286,5.716,Corner stair.006/CAP,1.14
+Corner stair,3.2869,5.7263,Corner stair.006/CAP,1.14
+Corner stair,3.2877,5.7365,Corner stair.007/CAP,1.21
+Corner stair,3.2886,5.7467,Corner stair.007/CAP,1.21
+Corner stair,3.2895,5.757,Corner stair.007/CAP,1.21
+Corner stair,3.2904,5.7673,Corner stair.007/CAP,1.21
+Corner stair,3.2912,5.7775,Corner stair.007/CAP,1.21
+Corner stair,3.2921,5.7878,Corner stair.007/CAP,1.21
+Corner stair,3.293,5.798,Corner stair.007/CAP,1.21
+Corner stair,3.2939,5.8083,Corner stair.007/CAP,1.21
+Corner stair,3.2947,5.8185,Corner stair.007/CAP,1.21
+Corner stair,3.2956,5.8288,Terrace paving 5/GROUT,1.281
+Corner stair,3.2965,5.839,Terrace paving 5/GROUT,1.281
+Corner stair,3.2974,5.8493,Terrace paving 5/GROUT,1.281
+Corner stair,3.2982,5.8595,Terrace paving 5/GROUT,1.281
+Corner stair,3.2991,5.8698,Terrace paving 5/GROUT,1.281
+Corner stair,3.3,5.88,Terrace paving 5/GROUT,1.281
+Gallery turn,-4.29,2.3,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.3344,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.3687,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.4031,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.4375,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.4719,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.5062,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.5406,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.575,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.6094,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.6438,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.6781,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.7125,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.7469,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.7812,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.8156,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.85,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.8844,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.9188,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.9531,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,2.9875,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.0219,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.0563,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.0906,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.125,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.1594,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.1937,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.2281,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.2625,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.2969,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.3313,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.3656,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.4,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.4344,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.4688,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.5031,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.5375,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.5719,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.6063,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.6406,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.675,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.7094,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.7438,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.7781,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.8125,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.8469,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.8812,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.9156,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.95,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,3.9844,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.0188,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.0531,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.0875,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.1219,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.1562,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.1906,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.225,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.2594,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.2938,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.3281,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.3625,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.3969,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.4313,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.4656,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.5,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.5344,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.5688,Curved wall/CAP,1.7834
+Gallery turn,-4.29,4.6031,Curved wall/CAP,1.7839
+Gallery turn,-4.29,4.6375,Curved wall/CAP,1.7839
+Gallery turn,-4.29,4.6719,Curved wall/WALL,1.7762
+Gallery turn,-4.29,4.7063,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.7406,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.775,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.8094,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.8438,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.8781,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.9125,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.9469,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,4.9813,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,5.0156,Gallery floor/CAP,1.7328
+Gallery turn,-4.29,5.05,Gallery floor/CAP,1.7328

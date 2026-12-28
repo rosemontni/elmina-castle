@@ -1,0 +1,1311 @@
+{
+  "spaces": [
+    {
+      "id": "outside",
+      "name": "Front approach",
+      "floor": null,
+      "position": [
+        0,
+        1.3,
+        4
+      ],
+      "target": [
+        0,
+        0.3,
+        0
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Entrance threshold",
+      "floor": -0.255,
+      "position": [
+        0.45,
+        0.59,
+        1.8
+      ],
+      "target": [
+        -0.11,
+        0.02,
+        -0.16
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Inner gate",
+      "floor": -0.24,
+      "position": [
+        -0.1,
+        0.12,
+        0.8
+      ],
+      "target": [
+        -0.11,
+        0.1,
+        -0.41
+      ]
+    },
+    {
+      "id": "court",
+      "name": "Lower courtyard",
+      "floor": -0.33,
+      "position": [
+        3,
+        4,
+        -3.3
+      ],
+      "target": [
+        1,
+        0.2,
+        -3.3
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Raised stage",
+      "floor": 0.335,
+      "position": [
+        1.6,
+        1.65,
+        -3.5
+      ],
+      "target": [
+        -0.3,
+        0.47,
+        -3.5
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Great hall",
+      "floor": null,
+      "position": [
+        3,
+        2.65,
+        -3.45
+      ],
+      "target": [
+        -0.55,
+        1.37,
+        -3.45
+      ]
+    },
+    {
+      "id": "balcony",
+      "name": "Hall balcony",
+      "floor": 1.287,
+      "position": [
+        1.47,
+        1.91,
+        -3.58
+      ],
+      "target": [
+        -0.33,
+        1.25,
+        -3.5
+      ]
+    },
+    {
+      "id": "landing",
+      "name": "Corner landing",
+      "floor": 0.849,
+      "position": [
+        0.95,
+        1.38,
+        -4.17
+      ],
+      "target": [
+        -0.38,
+        0.65,
+        -5
+      ]
+    },
+    {
+      "id": "small",
+      "name": "Small roof court",
+      "floor": 1.3,
+      "position": [
+        -2.36,
+        5,
+        -2.74
+      ],
+      "target": [
+        -2.36,
+        1.4,
+        -2.84
+      ]
+    },
+    {
+      "id": "keep",
+      "name": "Keep",
+      "floor": null,
+      "position": [
+        0.41,
+        1.25,
+        -3.36
+      ],
+      "target": [
+        2.24,
+        0.63,
+        -3.36
+      ]
+    },
+    {
+      "id": "walk",
+      "name": "Arcaded walk",
+      "floor": 1.8,
+      "position": [
+        5.25,
+        6.6,
+        -3.1
+      ],
+      "target": [
+        2.5,
+        1.6,
+        -3.3
+      ]
+    },
+    {
+      "id": "fl",
+      "name": "Front left bastion",
+      "floor": 1.28,
+      "position": [
+        -5.3,
+        4.25,
+        1.85
+      ],
+      "target": [
+        -3.79,
+        1.45,
+        -1
+      ]
+    },
+    {
+      "id": "fw",
+      "name": "West front ledge",
+      "floor": 1.28,
+      "position": [
+        -2.16,
+        2.43,
+        0.8
+      ],
+      "target": [
+        -2.04,
+        1.51,
+        -0.86
+      ]
+    },
+    {
+      "id": "fe",
+      "name": "East front ledge",
+      "floor": 1.28,
+      "position": [
+        1.7,
+        2.5,
+        1.8
+      ],
+      "target": [
+        1.64,
+        1.38,
+        -0.81
+      ]
+    },
+    {
+      "id": "fr",
+      "name": "Front right bastion",
+      "floor": 1.28,
+      "position": [
+        5.2,
+        4.42,
+        1.9
+      ],
+      "target": [
+        3.87,
+        1.31,
+        -0.88
+      ]
+    },
+    {
+      "id": "east",
+      "name": "East perimeter strip",
+      "floor": 1.28,
+      "position": [
+        6.43,
+        5,
+        -3.32
+      ],
+      "target": [
+        4.1,
+        1.46,
+        -3.32
+      ]
+    },
+    {
+      "id": "br",
+      "name": "Rear right bastion",
+      "floor": 1.28,
+      "position": [
+        5.91,
+        4.17,
+        -7.36
+      ],
+      "target": [
+        4.08,
+        1.44,
+        -5.74
+      ]
+    },
+    {
+      "id": "bl",
+      "name": "Rear terrace",
+      "floor": 1.28,
+      "position": [
+        -1.71,
+        4.81,
+        -8.65
+      ],
+      "target": [
+        -0.78,
+        1.54,
+        -6
+      ]
+    },
+    {
+      "id": "round",
+      "name": "Round tower",
+      "floor": null,
+      "position": [
+        -5.72,
+        4,
+        -7.39
+      ],
+      "target": [
+        -3.2,
+        2.36,
+        -4.65
+      ]
+    },
+    {
+      "id": "oct",
+      "name": "Octagonal tower",
+      "floor": null,
+      "position": [
+        -2.54,
+        3,
+        0.98
+      ],
+      "target": [
+        -1.13,
+        2.2,
+        -0.7
+      ]
+    },
+    {
+      "id": "tfr",
+      "name": "Front right tower",
+      "floor": null,
+      "position": [
+        5.74,
+        2.62,
+        -0.67
+      ],
+      "target": [
+        3.59,
+        1.91,
+        -1.28
+      ]
+    },
+    {
+      "id": "tbr",
+      "name": "Rear right tower",
+      "floor": null,
+      "position": [
+        4.34,
+        3.52,
+        -3.18
+      ],
+      "target": [
+        3.69,
+        2.16,
+        -5.3
+      ]
+    },
+    {
+      "id": "tbl",
+      "name": "Rear left tower",
+      "floor": null,
+      "position": [
+        0.54,
+        2.81,
+        -5.27
+      ],
+      "target": [
+        -1.16,
+        2.25,
+        -5.62
+      ]
+    },
+    {
+      "id": "front",
+      "name": "Front wing",
+      "floor": null,
+      "position": [
+        1.75,
+        3.69,
+        2.89
+      ],
+      "target": [
+        0,
+        2.27,
+        -1.43
+      ]
+    },
+    {
+      "id": "west",
+      "name": "West wing",
+      "floor": null,
+      "position": [
+        -3.68,
+        2.66,
+        2.16
+      ],
+      "target": [
+        -2.36,
+        2.12,
+        -1.14
+      ]
+    },
+    {
+      "id": "north",
+      "name": "North wing",
+      "floor": null,
+      "position": [
+        -2.28,
+        2.21,
+        -2.14
+      ],
+      "target": [
+        -2.27,
+        1.9,
+        -4
+      ]
+    },
+    {
+      "id": "lean",
+      "name": "Lean-to block",
+      "floor": null,
+      "position": [
+        -3.83,
+        1.98,
+        -0.46
+      ],
+      "target": [
+        -3.58,
+        1.65,
+        -2.1
+      ]
+    },
+    {
+      "id": "gallery",
+      "name": "West gallery",
+      "floor": 1.733,
+      "position": [
+        -6.3,
+        2.41,
+        -2.01
+      ],
+      "target": [
+        -4.32,
+        1.98,
+        -3.24
+      ]
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "floor": null,
+      "position": [
+        -8.15,
+        1.83,
+        -3.97
+      ],
+      "target": [
+        -4.96,
+        0.87,
+        -3.97
+      ]
+    },
+    {
+      "id": "rear",
+      "name": "Gate of No Return",
+      "floor": null,
+      "position": [
+        0,
+        1.1,
+        -9.28
+      ],
+      "target": [
+        0,
+        0.71,
+        -6.45
+      ]
+    },
+    {
+      "id": "arc",
+      "name": "Curved tower enclosure",
+      "floor": 0.9,
+      "position": [
+        -5.5,
+        4.42,
+        -7.4
+      ],
+      "target": [
+        -3.73,
+        1.53,
+        -5.02
+      ]
+    },
+    {
+      "id": "lower",
+      "name": "Beneath the walk",
+      "floor": null,
+      "position": [
+        2.4,
+        0.8,
+        -2.84
+      ],
+      "target": [
+        1.04,
+        0.22,
+        -1.65
+      ]
+    },
+    {
+      "id": "middle",
+      "name": "Front stair turn",
+      "floor": 1.49,
+      "position": [
+        3.64,
+        2.56,
+        0.84
+      ],
+      "target": [
+        3.1,
+        1.49,
+        -0.44
+      ]
+    },
+    {
+      "id": "fan",
+      "name": "Front fan landing",
+      "floor": 0.705,
+      "position": [
+        0.32,
+        1.26,
+        -2.67
+      ],
+      "target": [
+        -0.58,
+        0.61,
+        -1.87
+      ]
+    },
+    {
+      "id": "midHall",
+      "name": "Hall stair landing",
+      "floor": 0.71,
+      "position": [
+        0.73,
+        1.08,
+        -3.49
+      ],
+      "target": [
+        -0.47,
+        0.72,
+        -3.49
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "outside",
+      "to": "bridge",
+      "kind": "Outer portal",
+      "status": "seen",
+      "photo": "164640614",
+      "pixel": [
+        527,
+        747
+      ],
+      "notes": "The arch frames the threshold.",
+      "building": "Two ditch crossings lead to the entrance. The sculpture compresses the approach.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-5-1655x951.jpg"
+    },
+    {
+      "from": "bridge",
+      "to": "gate",
+      "kind": "Entrance crossing",
+      "status": "seen",
+      "photo": "164640614",
+      "pixel": [
+        527,
+        710
+      ],
+      "notes": "A short passage is visible up to the inner arch.",
+      "building": "Two ditch crossings lead to the entrance. The sculpture compresses the approach.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-5-1655x951.jpg"
+    },
+    {
+      "from": "gate",
+      "to": "lower",
+      "kind": "Inner arch",
+      "status": "unknown",
+      "photo": "164640614",
+      "pixel": [
+        525,
+        711
+      ],
+      "notes": "Dark beyond the threshold. No view into the court.",
+      "building": "Section B2 shows the entrance approach crossing the ditch to a vaulted opening. The cut does not establish a path to each recess.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "court",
+      "to": "lower",
+      "kind": "Memorial arch",
+      "status": "unknown",
+      "photo": "163601473",
+      "pixel": [
+        620,
+        453
+      ],
+      "notes": "Small opening below the skull.",
+      "building": "Vaults occur along the entrance side of the court. Individual openings cannot be matched to a specific room here.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "court",
+      "to": "lower",
+      "kind": "Front court arch",
+      "status": "unknown",
+      "photo": "163601473",
+      "pixel": [
+        718,
+        419
+      ],
+      "notes": "Recess beside the memorial.",
+      "building": "Vaults occur along the entrance side of the court. Individual openings cannot be matched to a specific room here.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "court",
+      "to": "lower",
+      "kind": "Rear court arch",
+      "status": "unknown",
+      "photo": "163636244",
+      "pixel": [
+        477,
+        421
+      ],
+      "notes": "A dark recess beside the closed door.",
+      "building": "The opposite wall contains an arched space below the upper walk. The section alone cannot connect this particular doorway to it.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "court",
+      "to": "lower",
+      "kind": "Rear court door",
+      "status": "implied",
+      "photo": "163636244",
+      "pixel": [
+        558,
+        436
+      ],
+      "notes": "Closed leaf."
+    },
+    {
+      "from": "lower",
+      "to": "rear",
+      "kind": "Gate of No Return",
+      "status": "unknown",
+      "photo": "163425388",
+      "pixel": [
+        669,
+        640
+      ],
+      "notes": "Painted on the outside. No through connection established.",
+      "building": "The opposite wall contains an arched space below the upper walk. The section alone cannot connect this particular doorway to it.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "court",
+      "to": "keep",
+      "kind": "Keep door",
+      "status": "implied",
+      "photo": "163601473",
+      "pixel": [
+        499,
+        633
+      ],
+      "notes": "Closed leaf between the vertical strips.",
+      "building": "A separate rectangular building occupies the longer Great Court. Its door is not resolved here.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-5-1655x951.jpg"
+    },
+    {
+      "from": "court",
+      "to": "stage",
+      "kind": "Front flight",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        440,
+        578
+      ],
+      "notes": "Five exposed treads and a final rise.",
+      "building": "Paired stairs, a porch and curved corner stairs flank the raised platform.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"
+    },
+    {
+      "from": "court",
+      "to": "stage",
+      "kind": "Rear flight",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        762,
+        575
+      ],
+      "notes": "Five exposed treads and a final rise.",
+      "building": "Paired stairs, a porch and curved corner stairs flank the raised platform.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"
+    },
+    {
+      "from": "stage",
+      "to": "hall",
+      "kind": "Front stage door",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        498,
+        477
+      ],
+      "notes": "Closed leaf."
+    },
+    {
+      "from": "stage",
+      "to": "hall",
+      "kind": "Rear stage door",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        731,
+        472
+      ],
+      "notes": "Closed leaf partly behind the fan."
+    },
+    {
+      "from": "stage",
+      "to": "fan",
+      "kind": "Four fan steps",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        398,
+        498
+      ],
+      "notes": "Climb to the high front door.",
+      "building": "Paired stairs, a porch and curved corner stairs flank the raised platform.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"
+    },
+    {
+      "from": "fan",
+      "to": "hall",
+      "kind": "Raised doorway",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        407,
+        438
+      ],
+      "notes": "Closed leaf."
+    },
+    {
+      "from": "stage",
+      "to": "landing",
+      "kind": "Six fan steps",
+      "status": "implied",
+      "photo": "163636244",
+      "pixel": [
+        321,
+        447
+      ],
+      "notes": "Top meets a short raised landing.",
+      "building": "Paired stairs, a porch and curved corner stairs flank the raised platform.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"
+    },
+    {
+      "from": "landing",
+      "to": "lower",
+      "kind": "Landing arch",
+      "status": "unknown",
+      "photo": "163636244",
+      "pixel": [
+        360,
+        407
+      ],
+      "notes": "Shadow below landing. No visible exit.",
+      "building": "The court elevation has several distinct levels. The view does not resolve the stair behind this opening.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "stage",
+      "to": "hall",
+      "kind": "Low arch under stair",
+      "status": "unknown",
+      "photo": "163622155",
+      "pixel": [
+        611,
+        518
+      ],
+      "notes": "Shallow opening. Back of the recess unseen.",
+      "building": "The court elevation has several distinct levels. The view does not resolve the stair behind this opening.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "stage",
+      "to": "midHall",
+      "kind": "Left balcony stair",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        554,
+        500
+      ],
+      "notes": "Ends at the intermediate landing below the balcony.",
+      "building": "Paired stairs, a porch and curved corner stairs flank the raised platform.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"
+    },
+    {
+      "from": "stage",
+      "to": "midHall",
+      "kind": "Right balcony stair",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        661,
+        500
+      ],
+      "notes": "Same intermediate landing. No exterior steps to upper deck.",
+      "building": "Paired stairs, a porch and curved corner stairs flank the raised platform.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"
+    },
+    {
+      "from": "balcony",
+      "to": "hall",
+      "kind": "High balcony arch",
+      "status": "unknown",
+      "photo": "163622155",
+      "pixel": [
+        616,
+        347
+      ],
+      "notes": "Threshold visible. Interior not established.",
+      "building": "Paired stairs, a porch and curved corner stairs flank the raised platform.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"
+    },
+    {
+      "from": "small",
+      "to": "hall",
+      "kind": "Hall side arch",
+      "status": "unknown",
+      "photo": "163514130",
+      "pixel": [
+        690,
+        540
+      ],
+      "notes": "Partly obscured.",
+      "building": "The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.",
+      "source": "https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"
+    },
+    {
+      "from": "walk",
+      "to": "hall",
+      "kind": "Rear hall arch",
+      "status": "unknown",
+      "photo": "163425388",
+      "pixel": [
+        764,
+        410
+      ],
+      "notes": "Dark recess beside the end tower.",
+      "building": "The top view places a round projection beside the rear court buildings. The floor beneath this junction is concealed.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "small",
+      "to": "north",
+      "kind": "Left arch",
+      "status": "unknown",
+      "photo": "163514130",
+      "pixel": [
+        483,
+        563
+      ],
+      "notes": "One of three dark recesses.",
+      "building": "The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.",
+      "source": "https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"
+    },
+    {
+      "from": "small",
+      "to": "north",
+      "kind": "Center arch",
+      "status": "unknown",
+      "photo": "163514130",
+      "pixel": [
+        567,
+        550
+      ],
+      "notes": "No view to the far side.",
+      "building": "The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.",
+      "source": "https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"
+    },
+    {
+      "from": "small",
+      "to": "north",
+      "kind": "Right arch",
+      "status": "unknown",
+      "photo": "163514130",
+      "pixel": [
+        646,
+        533
+      ],
+      "notes": "No view to the far side.",
+      "building": "The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.",
+      "source": "https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"
+    },
+    {
+      "from": "small",
+      "to": "hall",
+      "kind": "Incised panels beside west wing",
+      "status": "unknown",
+      "photo": "163526673",
+      "pixel": [
+        835,
+        616
+      ],
+      "notes": "Surface detail beside the west wing. No confirmed door.",
+      "building": "The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.",
+      "source": "https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"
+    },
+    {
+      "from": "fl",
+      "to": "lean",
+      "kind": "Wide arch",
+      "status": "unknown",
+      "photo": "163338295",
+      "pixel": [
+        440,
+        412
+      ],
+      "notes": "Painted stones continue inside. No visible exit.",
+      "building": "The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "fl",
+      "to": "lean",
+      "kind": "Narrow arch",
+      "status": "unknown",
+      "photo": "163338295",
+      "pixel": [
+        388,
+        419
+      ],
+      "notes": "Beside gallery stair. Far end unknown.",
+      "building": "The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "fl",
+      "to": "gallery",
+      "kind": "Six west steps",
+      "status": "implied",
+      "photo": "163338295",
+      "pixel": [
+        370,
+        477
+      ],
+      "notes": "Pale stair leading to covered gallery.",
+      "building": "A stair at the west bastion rises to the gallery level.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-7-1848x994.jpg"
+    },
+    {
+      "from": "gallery",
+      "to": "arc",
+      "kind": "Gallery return",
+      "status": "unknown",
+      "photo": "163320833",
+      "pixel": [
+        983,
+        510
+      ],
+      "notes": "A crossed rail separates the return from the low curved court.",
+      "building": "The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "arc",
+      "to": "round",
+      "kind": "Tower arch",
+      "status": "unknown",
+      "photo": "163320833",
+      "pixel": [
+        795,
+        468
+      ],
+      "notes": "High recess above the curved wall. No visible steps.",
+      "building": "The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "arc",
+      "to": "round",
+      "kind": "West tower arch",
+      "status": "unknown",
+      "photo": "163320833",
+      "pixel": [
+        875,
+        486
+      ],
+      "notes": "High opening. No visible steps.",
+      "building": "The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "warehouse",
+      "to": "outside",
+      "kind": "North warehouse door",
+      "status": "implied",
+      "photo": "163437662",
+      "pixel": [
+        440,
+        797
+      ],
+      "notes": "Closed against the skirt. No exterior platform visible."
+    },
+    {
+      "from": "warehouse",
+      "to": "outside",
+      "kind": "South warehouse door",
+      "status": "implied",
+      "photo": "163437662",
+      "pixel": [
+        576,
+        799
+      ],
+      "notes": "Closed against the skirt. No exterior platform visible."
+    },
+    {
+      "from": "fl",
+      "to": "fw",
+      "kind": "Terrace turn",
+      "status": "implied",
+      "photo": "163338295",
+      "pixel": [
+        551,
+        468
+      ],
+      "notes": "Narrow ledge behind front crenels."
+    },
+    {
+      "from": "fw",
+      "to": "west",
+      "kind": "West wing door",
+      "status": "implied",
+      "photo": "163338295",
+      "pixel": [
+        603,
+        447
+      ],
+      "notes": "Closed between two shutters.",
+      "building": "An open arcade occupies this part of the building. The sculpture shows shutters and a door.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-4-1849x962.jpg"
+    },
+    {
+      "from": "fw",
+      "to": "oct",
+      "kind": "West tower arch",
+      "status": "unknown",
+      "photo": "163338295",
+      "pixel": [
+        679,
+        424
+      ],
+      "notes": "No sightline across the tower.",
+      "building": "The bridge approaches the long wall off centre. The roof outlines do not show whether the side arches communicate.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "fe",
+      "to": "oct",
+      "kind": "East tower arch",
+      "status": "unknown",
+      "photo": "163454132",
+      "pixel": [
+        556,
+        403
+      ],
+      "notes": "Offset from opposite opening.",
+      "building": "The bridge approaches the long wall off centre. The roof outlines do not show whether the side arches communicate.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "fe",
+      "to": "fr",
+      "kind": "Ledge beside stair",
+      "status": "unknown",
+      "photo": "163454132",
+      "pixel": [
+        871,
+        409
+      ],
+      "notes": "Partially occluded by the front parapet.",
+      "building": "The bridge approaches the long wall off centre. The roof outlines do not show whether the side arches communicate.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "fr",
+      "to": "middle",
+      "kind": "Lower timber flight",
+      "status": "implied",
+      "photo": "163408316",
+      "pixel": [
+        221,
+        513
+      ],
+      "notes": "Five boards to the turning platform.",
+      "building": "A stair links the projecting bastion with the raised perimeter walk.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-6-1742x991.jpg"
+    },
+    {
+      "from": "middle",
+      "to": "walk",
+      "kind": "Upper timber flight",
+      "status": "implied",
+      "photo": "163355556",
+      "pixel": [
+        695,
+        493
+      ],
+      "notes": "Five boards to the arcade threshold.",
+      "building": "A stair links the projecting bastion with the raised perimeter walk.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-6-1742x991.jpg"
+    },
+    {
+      "from": "fe",
+      "to": "lower",
+      "kind": "Door beneath upper stair",
+      "status": "unknown",
+      "photo": "164640614",
+      "pixel": [
+        1040,
+        400
+      ],
+      "notes": "Shadowed recess below the top landing.",
+      "building": "Vaults occur along the entrance side of the court. Individual openings cannot be matched to a specific room here.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "walk",
+      "to": "front",
+      "kind": "Front wing door",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        254,
+        407
+      ],
+      "notes": "At the end of the walk."
+    },
+    {
+      "from": "fr",
+      "to": "tfr",
+      "kind": "Outer tower door",
+      "status": "implied",
+      "photo": "163408316",
+      "pixel": [
+        342,
+        542
+      ],
+      "notes": "Closed on the terrace side."
+    },
+    {
+      "from": "walk",
+      "to": "tfr",
+      "kind": "Inner tower door",
+      "status": "implied",
+      "photo": "163408316",
+      "pixel": [
+        382,
+        446
+      ],
+      "notes": "Closed on the walk side."
+    },
+    {
+      "from": "fr",
+      "to": "east",
+      "kind": "Front perimeter gap",
+      "status": "implied",
+      "photo": "163355556",
+      "pixel": [
+        937,
+        456
+      ],
+      "notes": "Narrow paved strip outside the walk."
+    },
+    {
+      "from": "east",
+      "to": "br",
+      "kind": "Rear perimeter gap",
+      "status": "implied",
+      "photo": "163355556",
+      "pixel": [
+        1030,
+        348
+      ],
+      "notes": "Beyond the long side wall."
+    },
+    {
+      "from": "walk",
+      "to": "tbr",
+      "kind": "Rear tower door",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        986,
+        257
+      ],
+      "notes": "Faces the elevated walk."
+    },
+    {
+      "from": "br",
+      "to": "bl",
+      "kind": "Rear corner turn",
+      "status": "unknown",
+      "photo": "163425388",
+      "pixel": [
+        314,
+        510
+      ],
+      "notes": "The continuity behind the tower is unclear.",
+      "building": "The far corner projects beyond the court perimeter. The stair inside the wall is not resolved in plan.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "walk",
+      "to": "tbl",
+      "kind": "Rear left tower door",
+      "status": "implied",
+      "photo": "163622155",
+      "pixel": [
+        907,
+        278
+      ],
+      "notes": "Faces the elevated walk."
+    },
+    {
+      "from": "bl",
+      "to": "tbl",
+      "kind": "Lower tower door",
+      "status": "implied",
+      "photo": "163320833",
+      "pixel": [
+        607,
+        500
+      ],
+      "notes": "Faces the rear terrace."
+    },
+    {
+      "from": "bl",
+      "to": "north",
+      "kind": "Arch behind bridge",
+      "status": "unknown",
+      "photo": "163320833",
+      "pixel": [
+        688,
+        449
+      ],
+      "notes": "A raised paved sill is visible behind the nine-hole parapet. No tread count is established.",
+      "building": "An arched stair leads to a raised entrance. The photographs do not resolve separate treads behind the sculpture’s parapet.",
+      "source": "https://www.zamaniproject.org/assets/images/elmina-castle-2019-3-1853x959.jpg"
+    },
+    {
+      "from": "bl",
+      "to": "arc",
+      "kind": "Scrolled arch",
+      "status": "unknown",
+      "photo": "163320833",
+      "pixel": [
+        650,
+        472
+      ],
+      "notes": "A curved rail separates levels. No confirmed step.",
+      "building": "The top view places a round projection beside the rear court buildings. The floor beneath this junction is concealed.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "court",
+      "to": "br",
+      "kind": "Rear tower stair",
+      "status": "seen",
+      "photo": "163611393",
+      "pixel": [
+        645,
+        478
+      ],
+      "notes": "Opposite face in 163636244 at (878,357). The number of hidden treads is estimated.",
+      "building": "The far corner projects beyond the court perimeter. The stair inside the wall is not resolved in plan.",
+      "source": "https://www.zamaniproject.org/assets/images/topview-640x437.jpg"
+    },
+    {
+      "from": "midHall",
+      "to": "hall",
+      "kind": "Under-balcony opening",
+      "status": "unknown",
+      "photo": "163622155",
+      "pixel": [
+        611,
+        478
+      ],
+      "notes": "Shadow at the rear of the shared landing.",
+      "building": "The court elevation has several distinct levels. The view does not resolve the stair behind this opening.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "midHall",
+      "to": "balcony",
+      "kind": "Change of level",
+      "status": "unknown",
+      "photo": "163622155",
+      "pixel": [
+        610,
+        433
+      ],
+      "notes": "No visible flight between the two levels.",
+      "building": "The court elevation has several distinct levels. The view does not resolve the stair behind this opening.",
+      "source": "https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"
+    },
+    {
+      "from": "court",
+      "to": "lower",
+      "kind": "Four steps and niche behind keep",
+      "status": "implied",
+      "photo": "163553859",
+      "pixel": [
+        112,
+        549
+      ],
+      "notes": "A short flight rises to a doorway. The interior beyond it is concealed."
+    }
+  ]
+}

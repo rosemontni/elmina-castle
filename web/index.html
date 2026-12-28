@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elmina Castle—Elmina | Paa Joe (2004–2005)</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #151618;
+      --panel: rgba(24, 25, 28, 0.86);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.30);
+      --text: #eceae4;
+      --muted: #b8b4ab;
+      --subtle: #8d8980;
+      --accent: #d8d3c8;
+      --active-bg: rgba(236, 234, 228, 0.15);
+      --focus: #e6dfd1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    #stage canvas:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--focus);
+    }
+
+    .hud-header {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top, 14px));
+      left: max(14px, env(safe-area-inset-left, 14px));
+      right: max(14px, env(safe-area-inset-right, 14px));
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .placard {
+      pointer-events: auto;
+      max-width: 440px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 15px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
+      user-select: text;
+    }
+
+    .artist {
+      margin: 0;
+      font-size: 0.77rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .artist strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .work-title {
+      margin: 3px 0 2px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.02rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .work-title em {
+      font-style: italic;
+    }
+
+    .work-meta {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--subtle);
+      line-height: 1.38;
+    }
+
+    .placard-details {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .placard-details p {
+      margin: 0 0 7px;
+    }
+
+    .placard-details p:last-child {
+      margin-bottom: 0;
+    }
+
+    .placard-credit {
+      font-size: 0.72rem;
+      color: var(--subtle);
+    }
+
+    .placard-disclaimer {
+      font-size: 0.71rem;
+      color: var(--subtle);
+    }
+
+    .placard[data-collapsed="true"] .placard-details {
+      display: none;
+    }
+
+    .info-toggle {
+      pointer-events: auto;
+      appearance: none;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.77rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .info-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .info-toggle:focus-visible,
+    .view-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .hud-footer {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom, 14px));
+      left: max(14px, env(safe-area-inset-left, 14px));
+      right: max(14px, env(safe-area-inset-right, 14px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .view-bar {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      max-width: 100%;
+    }
+
+    .view-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 8px 13px;
+      font-size: 0.81rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .view-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .view-btn[aria-pressed="true"] {
+      color: var(--text);
+      background: var(--active-bg);
+      border-color: var(--border-strong);
+    }
+
+    .controls-hint {
+      margin: 0;
+      font-size: 0.71rem;
+      color: var(--subtle);
+      text-align: center;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .status-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      z-index: 20;
+      transition: opacity 0.3s ease;
+    }
+
+    .status-overlay[data-hidden="true"] {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .progress-track {
+      width: 180px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .progress-fill {
+      width: 12%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.15s linear;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 680px) {
+      .hud-header {
+        top: max(10px, env(safe-area-inset-top, 10px));
+        left: max(10px, env(safe-area-inset-left, 10px));
+        right: max(10px, env(safe-area-inset-right, 10px));
+        gap: 8px;
+      }
+
+      .placard {
+        padding: 9px 11px;
+        max-width: calc(100vw - 104px);
+      }
+
+      .work-title {
+        font-size: 0.90rem;
+      }
+
+      .artist, .work-meta {
+        font-size: 0.70rem;
+      }
+
+      .hud-footer {
+        bottom: max(10px, env(safe-area-inset-bottom, 10px));
+        left: max(10px, env(safe-area-inset-left, 10px));
+        right: max(10px, env(safe-area-inset-right, 10px));
+        gap: 5px;
+      }
+
+      .view-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-width: 380px;
+        gap: 5px;
+        padding: 5px;
+      }
+
+      .view-btn {
+        padding: 8px 8px;
+        font-size: 0.76rem;
+        text-align: center;
+      }
+
+      .controls-hint {
+        font-size: 0.66rem;
+      }
+    }
+
+    .placard[data-collapsed="true"] .work-meta,
+    .placard[data-collapsed="true"] .artist {display:none}
+    .placard[data-collapsed="true"] .work-title {margin:0;font-size:1rem}
+    .placard[data-collapsed="true"] .work-title {font-size:0}
+    .placard[data-collapsed="true"] .work-title em {font-size:1.15rem}
+    .placard[data-collapsed="true"] .work-title::after {
+      content:"PAA JOE   /   3D STUDY";display:block;font:500 10px/1.4 system-ui;letter-spacing:.15em;color:#cfb78c;margin-top:5px
+    }
+    .tools {position:fixed;right:16px;top:50%;transform:translateY(-50%);display:grid;
+      padding:4px;gap:2px;border-radius:12px;border:1px solid var(--border);background:var(--panel);
+      backdrop-filter:blur(12px);box-shadow:0 4px 20px #0003;z-index:9}
+    .tools button {position:relative;display:grid;place-items:center;width:41px;height:41px;
+      border:0;border-radius:8px;color:var(--text);background:transparent;cursor:pointer}
+    .tools button:hover {background:#ffffff19}
+    .tools button[aria-pressed=true],.view-btn[aria-pressed=true] {background:#e6d5b6;color:#241d15}
+    .tools svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .tools button[hidden] {display:none}
+    .tools button:focus-visible {outline:2px solid var(--focus)}
+    @media(hover:hover){
+      .tools button:hover::before {content:attr(aria-label);position:absolute;right:calc(100% + 14px);
+        padding:7px 11px;background:#242529;color:#fff;border-radius:5px;white-space:nowrap;font:13px system-ui}
+    }
+    .controls-hint {color:#ccc8be;text-shadow:0 1px 4px #000}
+    .tools button+button {margin:0}
+    #stage canvas {cursor:grab}
+    #stage canvas:active {cursor:grabbing}
+    body.aim #stage canvas {cursor:crosshair}
+    .view-btn {min-width:0;padding:9px 14px}
+    @media(max-width:760px){
+      .tools {right:7px;padding:2px;gap:0}
+      .tools button {width:36px;height:38px}
+      .view-bar {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,450px);gap:3px}
+      .view-btn {padding:9px 2px;font-size:clamp(10px,3vw,13px);text-align:center}
+      .controls-hint {font-size:11px;max-width:90vw;line-height:1.45}
+      .placard {max-height:45vh;overflow:auto;touch-action:pan-y}
+    }
+    @media(max-height:530px){
+      .tools {top:55%;right:6px;padding:2px;gap:0}
+      .tools button {height:31px;width:33px}
+      .hud-footer {right:52px;bottom:6px}
+      .view-bar {display:flex;flex-wrap:nowrap;width:auto;max-width:100%;padding:3px;gap:2px}
+      .view-btn {font-size:11px;padding:7px 5px}
+      .controls-hint {display:none}
+      .placard {padding:6px 10px;max-height:45vh;overflow:auto}
+      .placard[data-collapsed=true] .work-title::after {display:none}
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+    .spaces-toggle {
+      pointer-events: auto;
+      appearance: none;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+    .spaces-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #e6d5b6;
+    }
+    .spaces-toggle[aria-pressed="true"] {
+      background: #e6d5b6;
+      color: #241d15;
+      border-color: #e6d5b6;
+    }
+    .spaces-toggle:focus-visible,
+    .spaces-panel button:focus-visible,
+    .spaces-panel select:focus-visible,
+    .spaces-panel a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .spaces-panel {
+      position: fixed;
+      top: max(88px, calc(env(safe-area-inset-top, 14px) + 74px));
+      left: max(14px, env(safe-area-inset-left, 14px));
+      width: min(384px, calc(100vw - 88px));
+      max-height: calc(100vh - 186px);
+      display: flex;
+      flex-direction: column;
+      background: rgba(22, 23, 26, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      z-index: 11;
+      overflow: hidden;
+      user-select: text;
+    }
+    .spaces-panel[hidden] {
+      display: none;
+    }
+    .spaces-head {
+      padding: 11px 13px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .spaces-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .spaces-heading {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cfb78c;
+    }
+    .spaces-close {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 4px;
+      width: 26px;
+      height: 26px;
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .spaces-close:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .spaces-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .space-step-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      width: 30px;
+      height: 32px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .space-step-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
+    }
+    .space-select {
+      flex: 1;
+      min-width: 0;
+      height: 32px;
+      background: #141518;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 0 8px;
+      font-size: 0.81rem;
+      font-family: inherit;
+    }
+    .space-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .space-floor {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .spaces-body {
+      padding: 9px 12px 11px;
+      overflow-y: auto;
+      touch-action: pan-y;
+      flex: 1;
+    }
+    .space-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .space-link-item {
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .link-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .space-jump {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #ebd9b9;
+      font-size: 0.80rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(235, 217, 185, 0.35);
+      text-underline-offset: 2px;
+    }
+    .space-jump:hover {
+      color: #fff;
+      text-decoration-color: #fff;
+    }
+    .status-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .status-badge[data-status="seen"] {
+      color: #cde3c8;
+      background: rgba(92, 148, 86, 0.22);
+      border-color: rgba(155, 206, 148, 0.35);
+    }
+    .status-badge[data-status="implied"] {
+      color: #e6d7b8;
+      background: rgba(178, 146, 84, 0.20);
+      border-color: rgba(224, 194, 132, 0.34);
+    }
+    .status-badge[data-status="unknown"] {
+      color: #c5c2ba;
+      background: rgba(140, 138, 132, 0.18);
+      border-color: rgba(185, 182, 174, 0.28);
+    }
+    .link-sculpture {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+    .link-sculpture strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .link-ref {
+      color: var(--subtle);
+      font-size: 0.71rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .link-building {
+      margin: 2px 0 0;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.10);
+      font-size: 0.73rem;
+      line-height: 1.42;
+      color: #c9c3b6;
+    }
+    .link-building strong {
+      color: #dfd3bc;
+      font-weight: 600;
+    }
+    .spaces-foot {
+      padding: 7px 12px 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.69rem;
+      line-height: 1.38;
+      color: var(--subtle);
+      flex-shrink: 0;
+    }
+    .spaces-foot a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+    .spaces-foot a:hover {
+      color: var(--text);
+    }
+    @media (max-width: 760px) {
+      .header-actions {
+        gap: 5px;
+      }
+      .spaces-toggle, .info-toggle {
+        padding: 7px 9px;
+        font-size: 0.73rem;
+      }
+      .spaces-panel {
+        top: auto;
+        bottom: max(124px, calc(env(safe-area-inset-bottom, 10px) + 114px));
+        left: max(10px, env(safe-area-inset-left, 10px));
+        right: 50px;
+        width: auto;
+        max-height: 35vh;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <header class="hud-header" id="hud-header">
+    <section class="placard" id="placard" aria-label="Sculpture label">
+      <p class="artist"><strong>Joseph Tetteh-Ashong (aka Paa Joe)</strong> · Ghanaian, born 1947</p>
+      <h1 class="work-title"><em>Elmina Castle—Elmina</em> (1482 Portugal – 1637 Netherlands – 1872 Britain), 2004–2005</h1>
+      <p class="work-meta">2004–2005; 2014 · Wood, enamel, and nails</p>
+      <div class="placard-details" id="placard-details">
+        <p>
+          Carved and painted wooden architectural memorial of Elmina Castle in Ghana, honouring
+          the enslaved people held within its walls and forced through its sea gate.
+        </p>
+        <p class="placard-credit">
+          North Carolina Museum of Art · Gift of Jack Shainman in memory of Claude Simard (1956–2014), 2021 (2021.13)
+        </p>
+        <p class="placard-disclaimer">
+          Digital study made from photographs. Not made or endorsed by the artist or the museum.
+        </p>
+      </div>
+    </section>
+
+    <div class="header-actions">
+      <button type="button" class="spaces-toggle" id="spaces-toggle" aria-pressed="false" aria-expanded="false" aria-controls="spaces-panel">
+        Spaces
+      </button>
+      <button type="button" class="info-toggle" id="info-toggle" aria-expanded="false" aria-controls="placard-details">
+        About work
+      </button>
+    </div>
+  </header>
+
+  <section class="spaces-panel" id="spaces-panel" aria-label="Spaces and connections" hidden>
+    <div class="spaces-head">
+      <div class="spaces-title-row">
+        <h2 class="spaces-heading">Spaces &amp; Connections</h2>
+        <button type="button" class="spaces-close" id="spaces-close" aria-label="Close Spaces mode">×</button>
+      </div>
+      <div class="spaces-picker-row">
+        <button type="button" class="space-step-btn" id="space-prev" aria-label="Previous space">‹</button>
+        <label for="space-select" class="sr-only">Choose a space</label>
+        <select id="space-select" class="space-select"></select>
+        <button type="button" class="space-step-btn" id="space-next" aria-label="Next space">›</button>
+      </div>
+      <div class="space-meta" id="space-meta"></div>
+    </div>
+    <div class="spaces-body">
+      <ul class="space-links" id="space-links"></ul>
+    </div>
+    <div class="spaces-foot">
+      Building notes from <a href="https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html" target="_blank" rel="noopener noreferrer">Zamani Project survey of Elmina Castle (2006)</a>.
+    </div>
+  </section>
+
+  <aside class="tools" aria-label="Inspection tools">
+    <button id="closer" aria-label="Zoom in (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="further" aria-label="Zoom out (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button id="focus" aria-label="Focus on a point" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></svg></button>
+    <button id="pan" aria-label="Pan instead of orbit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
+    <button id="roofs" aria-label="Hide roofs (R)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-8 10 8M5 11v9h14v-9M2 15h20"/></svg></button>
+    <button id="reset" aria-label="Reset view (Home)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+    <button id="fullscreen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+  </aside>
+
+  <footer class="hud-footer" id="hud-footer">
+    <nav class="view-bar" aria-label="Camera views">
+      <button type="button" class="view-btn" data-view="whole" aria-pressed="true">Whole castle</button>
+      <button type="button" class="view-btn" data-view="entrance" aria-pressed="false">Entrance</button>
+      <button type="button" class="view-btn" data-view="courtyard" aria-pressed="false">Courtyard</button>
+      <button type="button" class="view-btn" data-view="gate" aria-pressed="false">Gate of No Return</button>
+      <button class="view-btn" data-view="above" aria-pressed="false">From above</button>
+      <button class="view-btn" data-view="panels" aria-pressed="false">Hall detail</button>
+    </nav>
+    <p class="controls-hint" id="controls-hint">
+      Drag to orbit · Scroll or pinch to zoom · Double-tap a detail to focus · 1–6 for views
+    </p>
+  </footer>
+
+  <div class="status-overlay" id="status-overlay" role="status" aria-live="polite">
+    <span id="status-text">Loading sculpture…</span>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="sr-only" id="live-announcer" aria-live="polite"></div>
+
+  <script type="module">
+    import * as THREE from './three.module.min.js';
+    import { OrbitControls } from './OrbitControls.js';
+    import { GLTFLoader } from './GLTFLoader.js';
+
+    const stage = document.getElementById('stage');
+    const placard = document.getElementById('placard');
+    const infoToggle = document.getElementById('info-toggle');
+    const hudFooter = document.getElementById('hud-footer');
+    const statusOverlay = document.getElementById('status-overlay');
+    const statusText = document.getElementById('status-text');
+    const progressFill = document.getElementById('progress-fill');
+    const announcer = document.getElementById('live-announcer');
+    const viewButtons = Array.from(document.querySelectorAll('.view-btn'));
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Fold extended label text by default at widths under 1100 px
+    function setLabelCollapsed(collapsed) {
+      placard.dataset.collapsed = collapsed ? 'true' : 'false';
+      infoToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      infoToggle.textContent = collapsed ? 'About work' : 'Hide label';
+    }
+
+    setLabelCollapsed(true);
+
+    // Full sculpture bounds (updated from exact loaded GLB Box3 upon load)
+    const wholeBox = new THREE.Box3(
+      new THREE.Vector3(-5.16, -0.80, -6.89),
+      new THREE.Vector3(5.25, 3.47, 0.16)
+    );
+
+    // Preset views in Y-up glTF coordinates: (X_blender, Z_blender, -Y_blender).
+    // Each view defines a camera direction and an exact 3D subject bounding box whose 8 corners
+    // are fitted inside the unobstructed viewport region between the top label and bottom controls.
+    const VIEWS = {
+      above: {label:'From above', direction:new THREE.Vector3(0,1,.0001).normalize(), box:wholeBox},
+      panels: {label:'Four incised panels beside the hall shutters',
+        position:new THREE.Vector3(-2.55,2.02,-2.22),
+        target:new THREE.Vector3(-1.548,1.755,-2.065)},
+      whole: {
+        label: 'Whole castle',
+        direction: new THREE.Vector3(-7.30, 5.05, 11.15).normalize(),
+        box: wholeBox,
+        pad: 0.93,
+      },
+      entrance: {
+        label: 'Entrance and inscription',
+        direction: new THREE.Vector3(0.06, 0.68, 4.70).normalize(),
+        box: new THREE.Box3(
+          new THREE.Vector3(-1.05, -0.45, -0.62),
+          new THREE.Vector3(2.52, 1.88, 0.16)
+        ),
+        pad: 0.92,
+      },
+      courtyard: {
+        label: 'Central courtyard',
+        direction: new THREE.Vector3(6.30, 8.40, -0.35).normalize(),
+        box: new THREE.Box3(
+          new THREE.Vector3(-1.45, -0.35, -5.25),
+          new THREE.Vector3(3.60, 3.05, -1.50)
+        ),
+        pad: 0.93,
+      },
+      gate: {
+        label: 'The Gate of No Return',
+        direction: new THREE.Vector3(0.84, 0.92, -5.00).normalize(),
+        box: new THREE.Box3(
+          new THREE.Vector3(-1.85, -0.76, -6.88),
+          new THREE.Vector3(1.85, 1.82, -6.10)
+        ),
+        pad: 0.92,
+      },
+    };
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x18191c);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    renderer.shadowMap.enabled = true;
+    // The lights and geometry are stationary during orbit.
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stage.appendChild(renderer.domElement);
+
+    renderer.domElement.setAttribute('tabindex', '0');
+    renderer.domElement.setAttribute(
+      'aria-label',
+      '3D model of Elmina Castle—Elmina by Paa Joe. Use arrow keys to rotate, plus and minus to zoom, or 1 through 6 for preset views.'
+    );
+
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / Math.max(1, window.innerHeight), 0.003, 180);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.72;
+    controls.zoomSpeed = 0.85;
+    controls.panSpeed = 0.65;
+    controls.minDistance = .025;
+    controls.maxDistance = 85.0;
+    controls.maxPolarAngle = Math.PI;
+
+    // Subtle neutral gallery reflections for gloss enamel on carved wood (blur <= 0.03: zero PMREM clipping)
+    function buildGalleryEnvironment() {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x1d1e20);
+
+      const ceiling = new THREE.Mesh(
+        new THREE.PlaneGeometry(34, 34),
+        new THREE.MeshBasicMaterial({ color: 0x565552 })
+      );
+      ceiling.position.set(0, 13, -3);
+      ceiling.rotation.x = Math.PI / 2;
+      envScene.add(ceiling);
+
+      const curtainWall = new THREE.Mesh(
+        new THREE.PlaneGeometry(28, 16),
+        new THREE.MeshBasicMaterial({ color: 0xa8a59e })
+      );
+      curtainWall.position.set(14, 5, -3);
+      curtainWall.rotation.y = -Math.PI / 2;
+      envScene.add(curtainWall);
+
+      const floorBounce = new THREE.Mesh(
+        new THREE.PlaneGeometry(36, 36),
+        new THREE.MeshBasicMaterial({ color: 0x18181a })
+      );
+      floorBounce.position.set(0, -2, -3);
+      floorBounce.rotation.x = -Math.PI / 2;
+      envScene.add(floorBounce);
+
+      const rt = pmrem.fromScene(envScene, 0.03);
+      pmrem.dispose();
+      return rt.texture;
+    }
+
+    scene.environment = buildGalleryEnvironment();
+    scene.environmentIntensity = 0.30;
+
+    // Warm-neutral museum lighting: soft shadows without acne, no blue cast in the courtyard
+    const hemiLight = new THREE.HemisphereLight(0xebe7df, 0x2c2a27, 0.62);
+    hemiLight.position.set(0, 14, -3.2);
+    scene.add(hemiLight);
+
+    const desktopShadows = window.innerWidth >= 768;
+    const keyLight = new THREE.DirectionalLight(0xfff3e4, 2.05);
+    keyLight.position.set(-7.8, 12.6, 4.4);
+    keyLight.target.position.set(0.0, 0.5, -3.3);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = desktopShadows ? 4096 : 2048;
+    keyLight.shadow.mapSize.height = desktopShadows ? 4096 : 2048;
+    keyLight.shadow.camera.near = 3.0;
+    keyLight.shadow.camera.far = 25.0;
+    keyLight.shadow.camera.left = -6.4;
+    keyLight.shadow.camera.right = 6.4;
+    keyLight.shadow.camera.top = 5.6;
+    keyLight.shadow.camera.bottom = -5.8;
+    keyLight.shadow.bias = -0.00045;
+    keyLight.shadow.normalBias = 0.034;
+    keyLight.shadow.radius = 2.0;
+    scene.add(keyLight);
+    scene.add(keyLight.target);
+
+    // Warm-neutral gallery curtain fill (no cool blue tint on white courtyard masonry)
+    const curtainFill = new THREE.DirectionalLight(0xf6f3eb, 0.88);
+    curtainFill.position.set(11.0, 7.6, -2.5);
+    curtainFill.target.position.set(-0.4, 0.6, -3.3);
+    scene.add(curtainFill);
+    scene.add(curtainFill.target);
+
+    // Dedicated rear gallery light so the Gate of No Return is evenly illuminated
+    const rearFill = new THREE.DirectionalLight(0xf5eadc, 0.96);
+    rearFill.position.set(3.0, 6.2, -12.5);
+    rearFill.target.position.set(0.0, 0.7, -5.8);
+    scene.add(rearFill);
+    scene.add(rearFill.target);
+
+    // Seamless shadow-catching ground plane at gallery floor (y = -0.80) with no horizon seam
+    const floorGeo = new THREE.PlaneGeometry(80, 80);
+    const floorMat = new THREE.ShadowMaterial({
+      color: 0x000000,
+      opacity: 0.46,
+    });
+    const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.set(0, -0.802, -3.35);
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
+
+    // Compute exact 8-corner bounding-box fit inside the unobstructed viewport between label and buttons
+    const fitCam = new THREE.PerspectiveCamera(camera.fov, 1, camera.near, camera.far);
+
+    function getBoxCorners(box) {
+      const { min, max } = box;
+      return [
+        new THREE.Vector3(min.x, min.y, min.z),
+        new THREE.Vector3(min.x, min.y, max.z),
+        new THREE.Vector3(min.x, max.y, min.z),
+        new THREE.Vector3(min.x, max.y, max.z),
+        new THREE.Vector3(max.x, min.y, min.z),
+        new THREE.Vector3(max.x, min.y, max.z),
+        new THREE.Vector3(max.x, max.y, min.z),
+        new THREE.Vector3(max.x, max.y, max.z),
+      ];
+    }
+
+    function getFreeNdcBounds(padFactor = 0.93) {
+      const W = Math.max(1, window.innerWidth);
+      const H = Math.max(1, window.innerHeight);
+      const placardRect = placard.getBoundingClientRect();
+      const toggleRect = infoToggle.getBoundingClientRect();
+      const footerRect = hudFooter.getBoundingClientRect();
+
+      let topPx = Math.max(placardRect.bottom, toggleRect.bottom) + 12;
+      let bottomPx = footerRect.top - 12;
+      if (bottomPx - topPx < H * 0.34) {
+        topPx = H * 0.20;
+        bottomPx = H * 0.80;
+      }
+      const sidePx = Math.max(14, Math.round(W * 0.03));
+      const leftPx = sidePx;
+      const rightPx = Math.max(leftPx + 40, W - Math.max(sidePx, W < 760 ? 48 : 74));
+
+      const ndcLeft = (leftPx / W) * 2 - 1;
+      const ndcRight = (rightPx / W) * 2 - 1;
+      const ndcTop = 1 - (topPx / H) * 2;
+      const ndcBottom = 1 - (bottomPx / H) * 2;
+
+      const cx = 0.5 * (ndcLeft + ndcRight);
+      const cy = 0.5 * (ndcTop + ndcBottom);
+      const hx = Math.max(0.15, 0.5 * (ndcRight - ndcLeft) * padFactor);
+      const hy = Math.max(0.15, 0.5 * (ndcTop - ndcBottom) * padFactor);
+
+      return { cx, cy, hx, hy, W, H };
+    }
+
+    function computeFittedPose(view) {
+      const { cx, cy, hx, hy, W, H } = getFreeNdcBounds(view.pad || 0.93);
+      const aspect = W / H;
+      fitCam.fov = camera.fov;
+      fitCam.aspect = aspect;
+      fitCam.updateProjectionMatrix();
+
+      const corners = getBoxCorners(view.box);
+      const target = view.box.getCenter(new THREE.Vector3());
+      const dir = view.direction;
+
+      // Determine camera basis vectors (right, up) along view direction
+      fitCam.position.copy(target).addScaledVector(dir, 10);
+      fitCam.up.set(0, 1, 0);
+      fitCam.lookAt(target);
+      fitCam.updateMatrixWorld(true);
+      const e = fitCam.matrixWorld.elements;
+      const camRight = new THREE.Vector3(e[0], e[1], e[2]).normalize();
+      const camUp = new THREE.Vector3(e[4], e[5], e[6]).normalize();
+
+      const tanHalfFovY = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+      const tanHalfFovX = tanHalfFovY * aspect;
+
+      function measureBoundsAt(dist, tgt) {
+        fitCam.position.copy(tgt).addScaledVector(dir, dist);
+        fitCam.lookAt(tgt);
+        fitCam.updateMatrixWorld(true);
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        let behind = false;
+        const p = new THREE.Vector3();
+        for (let i = 0; i < corners.length; i++) {
+          p.copy(corners[i]).project(fitCam);
+          if (p.z >= 1.0 || p.z <= -1.0) behind = true;
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        }
+        return { minX, maxX, minY, maxY, behind };
+      }
+
+      let bestDist = 12;
+      for (let pass = 0; pass < 4; pass++) {
+        let lo = controls.minDistance;
+        let hi = controls.maxDistance - 1;
+        for (let it = 0; it < 24; it++) {
+          const mid = 0.5 * (lo + hi);
+          const b = measureBoundsAt(mid, target);
+          const spanFits = !b.behind && (b.maxX - b.minX <= 2 * hx) && (b.maxY - b.minY <= 2 * hy);
+          if (spanFits) {
+            hi = mid;
+          } else {
+            lo = mid;
+          }
+        }
+        bestDist = hi;
+        const b = measureBoundsAt(bestDist, target);
+        const midX = 0.5 * (b.minX + b.maxX);
+        const midY = 0.5 * (b.minY + b.maxY);
+        const errX = midX - cx;
+        const errY = midY - cy;
+        target.addScaledVector(camRight, errX * bestDist * tanHalfFovX);
+        target.addScaledVector(camUp, errY * bestDist * tanHalfFovY);
+      }
+
+      // Final verification pass so all 8 corners sit strictly inside [cx-hx..cx+hx] x [cy-hy..cy+hy]
+      let lo = bestDist * 0.96;
+      let hi = controls.maxDistance - 1;
+      for (let it = 0; it < 18; it++) {
+        const mid = 0.5 * (lo + hi);
+        const b = measureBoundsAt(mid, target);
+        const inside =
+          !b.behind &&
+          b.minX >= cx - hx &&
+          b.maxX <= cx + hx &&
+          b.minY >= cy - hy &&
+          b.maxY <= cy + hy;
+        if (inside) {
+          hi = mid;
+        } else {
+          lo = mid;
+        }
+      }
+
+      const finalPos = target.clone().addScaledVector(dir, hi);
+      return { position: finalPos, target };
+    }
+
+    const tool = id => document.getElementById(id);
+    const canvas = renderer.domElement, picker = new THREE.Raycaster();
+    const hint = tool('controls-hint'), defaultHint = hint.textContent;
+    const surfaces = [];
+    let aiming = false, panning = false, roofsOff = false;
+    function setMode(mode) {
+      aiming = mode === 'focus';
+      panning = mode === 'pan';
+      document.body.classList.toggle('aim', aiming);
+      tool('focus').setAttribute('aria-pressed', aiming);
+      tool('pan').setAttribute('aria-pressed', panning);
+      controls.mouseButtons.LEFT = panning ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+      controls.touches.ONE = panning ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+      hint.textContent = aiming ? 'Tap a surface to focus on it · Esc to cancel' :
+        panning ? 'Drag to pan · Select Pan again to orbit' : defaultHint;
+    }
+    function setRoofs(off) {
+      roofsOff = off;
+      renderer.shadowMap.needsUpdate = true;
+      for (const mesh of surfaces) if (mesh.material.name === 'ROOF') mesh.visible = !off;
+      tool('roofs').setAttribute('aria-pressed', off);
+      tool('roofs').setAttribute('aria-label', off ? 'Show roofs (R)' : 'Hide roofs (R)');
+      announcer.textContent = off ? 'Roofs hidden' : 'Roofs restored';
+    }
+    function resetPortal() {
+      setMode('orbit');
+      setRoofs(false);
+      selectView('whole');
+    }
+    tool('closer').onclick = () => dollyBy(.72);
+    tool('further').onclick = () => dollyBy(1/.72);
+    tool('pan').onclick = () => setMode(panning ? 'orbit' : 'pan');
+    tool('focus').onclick = () => setMode(aiming ? 'orbit' : 'focus');
+    tool('reset').onclick = resetPortal;
+    tool('roofs').onclick = () => setRoofs(!roofsOff);
+    tool('fullscreen').hidden = !document.fullscreenEnabled;
+    tool('fullscreen').onclick = () => document.fullscreenElement ?
+      document.exitFullscreen() : document.documentElement.requestFullscreen();
+    document.addEventListener('fullscreenchange', () =>
+      tool('fullscreen').setAttribute('aria-label',document.fullscreenElement ? 'Exit full screen' : 'Full screen'));
+    function focusAt(x,y) {
+      const rect = canvas.getBoundingClientRect();
+      const ndc = new THREE.Vector2(2*(x-rect.left)/rect.width-1, 1-2*(y-rect.top)/rect.height);
+      picker.setFromCamera(ndc,camera);
+      const hit = picker.intersectObjects(surfaces.filter(m => m.visible),false)[0];
+      if (!hit) {
+        hint.textContent = 'Choose a point on the castle · Esc to cancel';
+        return;
+      }
+      setMode('orbit');
+      userMovedCamera = true;
+      viewButtons.forEach(b => b.setAttribute('aria-pressed','false'));
+      // Approach along the actual picked ray to avoid crossing another wall.
+      const endPos = hit.point.clone().lerp(camera.position,.34);
+      transition = { startPos:camera.position.clone(), startTarget:controls.target.clone(),
+        endPos, endTarget:hit.point.clone(), startTime:performance.now(),
+        duration:prefersReducedMotion.matches ? 1 : 540 };
+      announcer.textContent = 'Detail selected. Drag to orbit this point.';
+    }
+    let down, lastTap;
+    canvas.addEventListener('pointerdown', e => {
+      down = e.isPrimary && e.button === 0 ? {x:e.clientX,y:e.clientY} : null;
+    });
+    canvas.addEventListener('pointercancel', () => {down = lastTap = null;});
+    canvas.addEventListener('pointerup', e => {
+      const x=e.clientX, y=e.clientY, time=performance.now();
+      if (!down || Math.hypot(x-down.x,y-down.y)>6) {lastTap=null;return;}
+      down=null;
+      if (aiming || (lastTap && time-lastTap.time<420 && Math.hypot(x-lastTap.x,y-lastTap.y)<24)) {
+        lastTap=null;
+        focusAt(x,y);
+      } else lastTap={x,y,time};
+    });
+
+    let activeViewKey = 'whole';
+    let userMovedCamera = false;
+    let transition = null;
+    let spaceMarker = null;
+
+    function selectView(key, instant = false) {
+      const view = VIEWS[key];
+      if (!view) return;
+      setMode('orbit');
+      activeViewKey = key;
+      if (spaceMarker) spaceMarker.visible = false;
+      userMovedCamera = false;
+
+      for (const btn of viewButtons) {
+        const isCurrent = btn.dataset.view === key;
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      }
+
+      const { position: destPos, target: destTarget } = key === 'panels' && camera.aspect < .82 ?
+        {position:new THREE.Vector3(-2.80,2.11,-2.22), target:new THREE.Vector3(-1.548,1.69,-1.942)} :
+        view.position ? view : computeFittedPose(view);
+
+      if (instant || prefersReducedMotion.matches) {
+        transition = null;
+        camera.position.copy(destPos);
+        controls.target.copy(destTarget);
+        controls.update();
+      } else {
+        transition = {
+          startPos: camera.position.clone(),
+          startTarget: controls.target.clone(),
+          endPos: destPos,
+          endTarget: destTarget,
+          startTime: performance.now(),
+          duration: 740,
+        };
+      }
+
+      announcer.textContent = `View: ${view.label}`;
+    }
+
+    infoToggle.addEventListener('click', () => {
+      const next = placard.dataset.collapsed !== 'true';
+      setLabelCollapsed(next);
+      if (!userMovedCamera) {
+        selectView(activeViewKey, false);
+      }
+    });
+
+    controls.addEventListener('start', () => {
+      transition = null;
+      userMovedCamera = true;
+    });
+
+    for (const btn of viewButtons) {
+      btn.addEventListener('click', () => {
+        selectView(btn.dataset.view, false);
+      });
+    }
+
+    selectView('whole', true);
+
+    // Load castle.glb
+    const loader = new GLTFLoader();
+    loader.load(
+      './castle.glb',
+      (gltf) => {
+        const root = gltf.scene;
+        root.traverse((node) => {
+          if (node.isMesh) {
+            surfaces.push(node);
+            const mName = node.material ? node.material.name : '';
+            const isFlatInk =
+              mName.startsWith('LETTER_') ||
+              mName.startsWith('STREAK_') ||
+              mName.startsWith('Wash_');
+            node.castShadow = !isFlatInk;
+            node.receiveShadow = true;
+            if (node.material) {
+              if (mName === 'DARK') {
+                node.material.envMapIntensity = 0.05;
+                node.material.roughness = Math.max(node.material.roughness, 0.85);
+              } else if (mName === 'BASE') {
+                // Keep black enamel plinth and horizontal moat floor deep black without grey/brown glare
+                const baseMat = new THREE.MeshPhysicalMaterial({
+                  name: 'BASE',
+                  color: node.material.color.clone(),
+                  roughness: node.material.roughness,
+                  metalness: 0.0,
+                  specularIntensity: 0.16,
+                  envMapIntensity: 0.12,
+                });
+                node.material = baseMat;
+              } else {
+                node.material.envMapIntensity = 0.55;
+              }
+            }
+          }
+        });
+
+        scene.add(root);
+        renderer.shadowMap.needsUpdate = true;
+        wholeBox.setFromObject(root);
+        if (!userMovedCamera) {
+          selectView(activeViewKey, true);
+        }
+
+        progressFill.style.width = '100%';
+        statusOverlay.dataset.hidden = 'true';
+        announcer.textContent = '3D sculpture loaded.';
+      },
+      (xhr) => {
+        if (xhr.total > 0) {
+          const pct = Math.min(100, Math.max(12, Math.round((xhr.loaded / xhr.total) * 100)));
+          progressFill.style.width = `${pct}%`;
+        }
+      },
+      (err) => {
+        console.error('Failed to load castle.glb:', err);
+        statusText.textContent = 'Unable to load 3D model (castle.glb).';
+      }
+    );
+
+
+    // ---------------- Spaces Mode (35 spaces & 57 links + "In the building" architectural line) ----------------
+    const INLINE_SPACES_DATA = {"spaces":[{"id":"outside","name":"Front approach","floor":null,"position":[0,1.3,4],"target":[0,0.3,0]},{"id":"bridge","name":"Entrance threshold","floor":-0.255,"position":[0.45,0.59,1.8],"target":[-0.11,0.02,-0.16]},{"id":"gate","name":"Inner gate","floor":-0.24,"position":[-0.1,0.12,0.8],"target":[-0.11,0.1,-0.41]},{"id":"court","name":"Lower courtyard","floor":-0.33,"position":[3,4,-3.3],"target":[1,0.2,-3.3]},{"id":"stage","name":"Raised stage","floor":0.335,"position":[1.6,1.65,-3.5],"target":[-0.3,0.47,-3.5]},{"id":"hall","name":"Great hall","floor":null,"position":[3,2.65,-3.45],"target":[-0.55,1.37,-3.45]},{"id":"balcony","name":"Hall balcony","floor":1.287,"position":[1.47,1.91,-3.58],"target":[-0.33,1.25,-3.5]},{"id":"landing","name":"Corner landing","floor":0.849,"position":[0.95,1.38,-4.17],"target":[-0.38,0.65,-5]},{"id":"small","name":"Small roof court","floor":1.3,"position":[-2.36,5,-2.74],"target":[-2.36,1.4,-2.84]},{"id":"keep","name":"Keep","floor":null,"position":[0.41,1.25,-3.36],"target":[2.24,0.63,-3.36]},{"id":"walk","name":"Arcaded walk","floor":1.8,"position":[5.25,6.6,-3.1],"target":[2.5,1.6,-3.3]},{"id":"fl","name":"Front left bastion","floor":1.28,"position":[-5.3,4.25,1.85],"target":[-3.79,1.45,-1]},{"id":"fw","name":"West front ledge","floor":1.28,"position":[-2.16,2.43,0.8],"target":[-2.04,1.51,-0.86]},{"id":"fe","name":"East front ledge","floor":1.28,"position":[1.7,2.5,1.8],"target":[1.64,1.38,-0.81]},{"id":"fr","name":"Front right bastion","floor":1.28,"position":[5.2,4.42,1.9],"target":[3.87,1.31,-0.88]},{"id":"east","name":"East perimeter strip","floor":1.28,"position":[6.43,5,-3.32],"target":[4.1,1.46,-3.32]},{"id":"br","name":"Rear right bastion","floor":1.28,"position":[5.91,4.17,-7.36],"target":[4.08,1.44,-5.74]},{"id":"bl","name":"Rear terrace","floor":1.28,"position":[-1.71,4.81,-8.65],"target":[-0.78,1.54,-6]},{"id":"round","name":"Round tower","floor":null,"position":[-5.72,4,-7.39],"target":[-3.2,2.36,-4.65]},{"id":"oct","name":"Octagonal tower","floor":null,"position":[-2.54,3,0.98],"target":[-1.13,2.2,-0.7]},{"id":"tfr","name":"Front right tower","floor":null,"position":[5.74,2.62,-0.67],"target":[3.59,1.91,-1.28]},{"id":"tbr","name":"Rear right tower","floor":null,"position":[4.34,3.52,-3.18],"target":[3.69,2.16,-5.3]},{"id":"tbl","name":"Rear left tower","floor":null,"position":[0.54,2.81,-5.27],"target":[-1.16,2.25,-5.62]},{"id":"front","name":"Front wing","floor":null,"position":[1.75,3.69,2.89],"target":[0,2.27,-1.43]},{"id":"west","name":"West wing","floor":null,"position":[-3.68,2.66,2.16],"target":[-2.36,2.12,-1.14]},{"id":"north","name":"North wing","floor":null,"position":[-2.28,2.21,-2.14],"target":[-2.27,1.9,-4]},{"id":"lean","name":"Lean-to block","floor":null,"position":[-3.83,1.98,-0.46],"target":[-3.58,1.65,-2.1]},{"id":"gallery","name":"West gallery","floor":1.733,"position":[-6.3,2.41,-2.01],"target":[-4.32,1.98,-3.24]},{"id":"warehouse","name":"Warehouse","floor":null,"position":[-8.15,1.83,-3.97],"target":[-4.96,0.87,-3.97]},{"id":"rear","name":"Gate of No Return","floor":null,"position":[0,1.1,-9.28],"target":[0,0.71,-6.45]},{"id":"arc","name":"Curved tower enclosure","floor":0.9,"position":[-5.5,4.42,-7.4],"target":[-3.73,1.53,-5.02]},{"id":"lower","name":"Beneath the walk","floor":null,"position":[2.4,0.8,-2.84],"target":[1.04,0.22,-1.65]},{"id":"middle","name":"Front stair turn","floor":1.49,"position":[3.64,2.56,0.84],"target":[3.1,1.49,-0.44]},{"id":"fan","name":"Front fan landing","floor":0.705,"position":[0.32,1.26,-2.67],"target":[-0.58,0.61,-1.87]},{"id":"midHall","name":"Hall stair landing","floor":0.71,"position":[0.73,1.08,-3.49],"target":[-0.47,0.72,-3.49]}],"links":[{"from":"outside","to":"bridge","kind":"Outer portal","status":"seen","photo":"164640614","pixel":[527,747],"notes":"The arch frames the threshold.","building":"Two ditch crossings lead to the entrance. The sculpture compresses the approach.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-5-1655x951.jpg"},{"from":"bridge","to":"gate","kind":"Entrance crossing","status":"seen","photo":"164640614","pixel":[527,710],"notes":"A short passage is visible up to the inner arch.","building":"Two ditch crossings lead to the entrance. The sculpture compresses the approach.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-5-1655x951.jpg"},{"from":"gate","to":"lower","kind":"Inner arch","status":"unknown","photo":"164640614","pixel":[525,711],"notes":"Dark beyond the threshold. No view into the court.","building":"Section B2 shows the entrance approach crossing the ditch to a vaulted opening. The cut does not establish a path to each recess.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"court","to":"lower","kind":"Memorial arch","status":"unknown","photo":"163601473","pixel":[620,453],"notes":"Small opening below the skull.","building":"Vaults occur along the entrance side of the court. Individual openings cannot be matched to a specific room here.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"court","to":"lower","kind":"Front court arch","status":"unknown","photo":"163601473","pixel":[718,419],"notes":"Recess beside the memorial.","building":"Vaults occur along the entrance side of the court. Individual openings cannot be matched to a specific room here.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"court","to":"lower","kind":"Rear court arch","status":"unknown","photo":"163636244","pixel":[477,421],"notes":"A dark recess beside the closed door.","building":"The opposite wall contains an arched space below the upper walk. The section alone cannot connect this particular doorway to it.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"court","to":"lower","kind":"Rear court door","status":"implied","photo":"163636244","pixel":[558,436],"notes":"Closed leaf."},{"from":"lower","to":"rear","kind":"Gate of No Return","status":"unknown","photo":"163425388","pixel":[669,640],"notes":"Painted on the outside. No through connection established.","building":"The opposite wall contains an arched space below the upper walk. The section alone cannot connect this particular doorway to it.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"court","to":"keep","kind":"Keep door","status":"implied","photo":"163601473","pixel":[499,633],"notes":"Closed leaf between the vertical strips.","building":"A separate rectangular building occupies the longer Great Court. Its door is not resolved here.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-5-1655x951.jpg"},{"from":"court","to":"stage","kind":"Front flight","status":"implied","photo":"163622155","pixel":[440,578],"notes":"Five exposed treads and a final rise.","building":"Paired stairs, a porch and curved corner stairs flank the raised platform.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"},{"from":"court","to":"stage","kind":"Rear flight","status":"implied","photo":"163622155","pixel":[762,575],"notes":"Five exposed treads and a final rise.","building":"Paired stairs, a porch and curved corner stairs flank the raised platform.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"},{"from":"stage","to":"hall","kind":"Front stage door","status":"implied","photo":"163622155","pixel":[498,477],"notes":"Closed leaf."},{"from":"stage","to":"hall","kind":"Rear stage door","status":"implied","photo":"163622155","pixel":[731,472],"notes":"Closed leaf partly behind the fan."},{"from":"stage","to":"fan","kind":"Four fan steps","status":"implied","photo":"163622155","pixel":[398,498],"notes":"Climb to the high front door.","building":"Paired stairs, a porch and curved corner stairs flank the raised platform.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"},{"from":"fan","to":"hall","kind":"Raised doorway","status":"implied","photo":"163622155","pixel":[407,438],"notes":"Closed leaf."},{"from":"stage","to":"landing","kind":"Six fan steps","status":"implied","photo":"163636244","pixel":[321,447],"notes":"Top meets a short raised landing.","building":"Paired stairs, a porch and curved corner stairs flank the raised platform.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"},{"from":"landing","to":"lower","kind":"Landing arch","status":"unknown","photo":"163636244","pixel":[360,407],"notes":"Shadow below landing. No visible exit.","building":"The court elevation has several distinct levels. The view does not resolve the stair behind this opening.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"stage","to":"hall","kind":"Low arch under stair","status":"unknown","photo":"163622155","pixel":[611,518],"notes":"Shallow opening. Back of the recess unseen.","building":"The court elevation has several distinct levels. The view does not resolve the stair behind this opening.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"stage","to":"midHall","kind":"Left balcony stair","status":"implied","photo":"163622155","pixel":[554,500],"notes":"Ends at the intermediate landing below the balcony.","building":"Paired stairs, a porch and curved corner stairs flank the raised platform.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"},{"from":"stage","to":"midHall","kind":"Right balcony stair","status":"implied","photo":"163622155","pixel":[661,500],"notes":"Same intermediate landing. No exterior steps to upper deck.","building":"Paired stairs, a porch and curved corner stairs flank the raised platform.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"},{"from":"balcony","to":"hall","kind":"High balcony arch","status":"unknown","photo":"163622155","pixel":[616,347],"notes":"Threshold visible. Interior not established.","building":"Paired stairs, a porch and curved corner stairs flank the raised platform.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-8-1840x963.jpg"},{"from":"small","to":"hall","kind":"Hall side arch","status":"unknown","photo":"163514130","pixel":[690,540],"notes":"Partly obscured.","building":"The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.","source":"https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"},{"from":"walk","to":"hall","kind":"Rear hall arch","status":"unknown","photo":"163425388","pixel":[764,410],"notes":"Dark recess beside the end tower.","building":"The top view places a round projection beside the rear court buildings. The floor beneath this junction is concealed.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"small","to":"north","kind":"Left arch","status":"unknown","photo":"163514130","pixel":[483,563],"notes":"One of three dark recesses.","building":"The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.","source":"https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"},{"from":"small","to":"north","kind":"Center arch","status":"unknown","photo":"163514130","pixel":[567,550],"notes":"No view to the far side.","building":"The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.","source":"https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"},{"from":"small","to":"north","kind":"Right arch","status":"unknown","photo":"163514130","pixel":[646,533],"notes":"No view to the far side.","building":"The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.","source":"https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"},{"from":"small","to":"hall","kind":"Incised panels beside west wing","status":"unknown","photo":"163526673","pixel":[835,616],"notes":"Surface detail beside the west wing. No confirmed door.","building":"The Inner Court is distinct from the Great Court. The site diagram does not identify individual doors or incisions.","source":"https://www.zamaniproject.org/assets/images/elminagis-layout-1-ns-medium-1086x768.png"},{"from":"fl","to":"lean","kind":"Wide arch","status":"unknown","photo":"163338295","pixel":[440,412],"notes":"Painted stones continue inside. No visible exit.","building":"The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"fl","to":"lean","kind":"Narrow arch","status":"unknown","photo":"163338295","pixel":[388,419],"notes":"Beside gallery stair. Far end unknown.","building":"The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"fl","to":"gallery","kind":"Six west steps","status":"implied","photo":"163338295","pixel":[370,477],"notes":"Pale stair leading to covered gallery.","building":"A stair at the west bastion rises to the gallery level.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-7-1848x994.jpg"},{"from":"gallery","to":"arc","kind":"Gallery return","status":"unknown","photo":"163320833","pixel":[983,510],"notes":"A crossed rail separates the return from the low curved court.","building":"The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"arc","to":"round","kind":"Tower arch","status":"unknown","photo":"163320833","pixel":[795,468],"notes":"High recess above the curved wall. No visible steps.","building":"The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"arc","to":"round","kind":"West tower arch","status":"unknown","photo":"163320833","pixel":[875,486],"notes":"High opening. No visible steps.","building":"The real complex extends into a separate yard beyond this block. The small openings cannot be matched individually.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"warehouse","to":"outside","kind":"North warehouse door","status":"implied","photo":"163437662","pixel":[440,797],"notes":"Closed against the skirt. No exterior platform visible."},{"from":"warehouse","to":"outside","kind":"South warehouse door","status":"implied","photo":"163437662","pixel":[576,799],"notes":"Closed against the skirt. No exterior platform visible."},{"from":"fl","to":"fw","kind":"Terrace turn","status":"implied","photo":"163338295","pixel":[551,468],"notes":"Narrow ledge behind front crenels."},{"from":"fw","to":"west","kind":"West wing door","status":"implied","photo":"163338295","pixel":[603,447],"notes":"Closed between two shutters.","building":"An open arcade occupies this part of the building. The sculpture shows shutters and a door.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-4-1849x962.jpg"},{"from":"fw","to":"oct","kind":"West tower arch","status":"unknown","photo":"163338295","pixel":[679,424],"notes":"No sightline across the tower.","building":"The bridge approaches the long wall off centre. The roof outlines do not show whether the side arches communicate.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"fe","to":"oct","kind":"East tower arch","status":"unknown","photo":"163454132","pixel":[556,403],"notes":"Offset from opposite opening.","building":"The bridge approaches the long wall off centre. The roof outlines do not show whether the side arches communicate.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"fe","to":"fr","kind":"Ledge beside stair","status":"unknown","photo":"163454132","pixel":[871,409],"notes":"Partially occluded by the front parapet.","building":"The bridge approaches the long wall off centre. The roof outlines do not show whether the side arches communicate.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"fr","to":"middle","kind":"Lower timber flight","status":"implied","photo":"163408316","pixel":[221,513],"notes":"Five boards to the turning platform.","building":"A stair links the projecting bastion with the raised perimeter walk.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-6-1742x991.jpg"},{"from":"middle","to":"walk","kind":"Upper timber flight","status":"implied","photo":"163355556","pixel":[695,493],"notes":"Five boards to the arcade threshold.","building":"A stair links the projecting bastion with the raised perimeter walk.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-6-1742x991.jpg"},{"from":"fe","to":"lower","kind":"Door beneath upper stair","status":"unknown","photo":"164640614","pixel":[1040,400],"notes":"Shadowed recess below the top landing.","building":"Vaults occur along the entrance side of the court. Individual openings cannot be matched to a specific room here.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"walk","to":"front","kind":"Front wing door","status":"implied","photo":"163622155","pixel":[254,407],"notes":"At the end of the walk."},{"from":"fr","to":"tfr","kind":"Outer tower door","status":"implied","photo":"163408316","pixel":[342,542],"notes":"Closed on the terrace side."},{"from":"walk","to":"tfr","kind":"Inner tower door","status":"implied","photo":"163408316","pixel":[382,446],"notes":"Closed on the walk side."},{"from":"fr","to":"east","kind":"Front perimeter gap","status":"implied","photo":"163355556","pixel":[937,456],"notes":"Narrow paved strip outside the walk."},{"from":"east","to":"br","kind":"Rear perimeter gap","status":"implied","photo":"163355556","pixel":[1030,348],"notes":"Beyond the long side wall."},{"from":"walk","to":"tbr","kind":"Rear tower door","status":"implied","photo":"163622155","pixel":[986,257],"notes":"Faces the elevated walk."},{"from":"br","to":"bl","kind":"Rear corner turn","status":"unknown","photo":"163425388","pixel":[314,510],"notes":"The continuity behind the tower is unclear.","building":"The far corner projects beyond the court perimeter. The stair inside the wall is not resolved in plan.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"walk","to":"tbl","kind":"Rear left tower door","status":"implied","photo":"163622155","pixel":[907,278],"notes":"Faces the elevated walk."},{"from":"bl","to":"tbl","kind":"Lower tower door","status":"implied","photo":"163320833","pixel":[607,500],"notes":"Faces the rear terrace."},{"from":"bl","to":"north","kind":"Arch behind bridge","status":"unknown","photo":"163320833","pixel":[688,449],"notes":"A raised paved sill is visible behind the nine-hole parapet. No tread count is established.","building":"An arched stair leads to a raised entrance. The photographs do not resolve separate treads behind the sculpture’s parapet.","source":"https://www.zamaniproject.org/assets/images/elmina-castle-2019-3-1853x959.jpg"},{"from":"bl","to":"arc","kind":"Scrolled arch","status":"unknown","photo":"163320833","pixel":[650,472],"notes":"A curved rail separates levels. No confirmed step.","building":"The top view places a round projection beside the rear court buildings. The floor beneath this junction is concealed.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"court","to":"br","kind":"Rear tower stair","status":"seen","photo":"163611393","pixel":[645,478],"notes":"Opposite face in 163636244 at (878,357). The number of hidden treads is estimated.","building":"The far corner projects beyond the court perimeter. The stair inside the wall is not resolved in plan.","source":"https://www.zamaniproject.org/assets/images/topview-640x437.jpg"},{"from":"midHall","to":"hall","kind":"Under-balcony opening","status":"unknown","photo":"163622155","pixel":[611,478],"notes":"Shadow at the rear of the shared landing.","building":"The court elevation has several distinct levels. The view does not resolve the stair behind this opening.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"midHall","to":"balcony","kind":"Change of level","status":"unknown","photo":"163622155","pixel":[610,433],"notes":"No visible flight between the two levels.","building":"The court elevation has several distinct levels. The view does not resolve the stair behind this opening.","source":"https://www.zamaniproject.org/assets/images/section-b2-640x437.jpg"},{"from":"court","to":"lower","kind":"Four steps and niche behind keep","status":"implied","photo":"163553859","pixel":[112,549],"notes":"A short flight rises to a doorway. The interior beyond it is concealed."}]};
+    const spacesToggle = document.getElementById('spaces-toggle');
+    const spacesPanel = document.getElementById('spaces-panel');
+    const spacesClose = document.getElementById('spaces-close');
+    const spaceSelect = document.getElementById('space-select');
+    const spacePrev = document.getElementById('space-prev');
+    const spaceNext = document.getElementById('space-next');
+    const spaceMeta = document.getElementById('space-meta');
+    const spaceLinksList = document.getElementById('space-links');
+
+    let spacesData = INLINE_SPACES_DATA;
+    let spacesById = new Map();
+    let spacesModeActive = false;
+    let currentSpaceId = null;
+
+    // Quiet 3D target pin ring shown at the selected space target while Spaces mode is active
+    spaceMarker = new THREE.Group();
+    const ringGeo = new THREE.RingGeometry(0.055, 0.088, 32);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xe6d5b6,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.85,
+      depthTest: false,
+    });
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.x = -Math.PI / 2;
+    const dotGeo = new THREE.SphereGeometry(0.028, 16, 12);
+    const dotMat = new THREE.MeshBasicMaterial({
+      color: 0xe6d5b6,
+      transparent: true,
+      opacity: 0.92,
+      depthTest: false,
+    });
+    spaceMarker.add(ringMesh, new THREE.Mesh(dotGeo, dotMat));
+    spaceMarker.visible = false;
+    spaceMarker.renderOrder = 10;
+    scene.add(spaceMarker);
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function indexSpacesData(data) {
+      if (!data || !Array.isArray(data.spaces) || !Array.isArray(data.links)) return;
+      spacesData = data;
+      spacesById = new Map(data.spaces.map((s) => [s.id, s]));
+      spaceSelect.innerHTML = '';
+      data.spaces.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `${idx + 1}. ${s.name}`;
+        spaceSelect.appendChild(opt);
+      });
+      if (!currentSpaceId || !spacesById.has(currentSpaceId)) {
+        currentSpaceId = data.spaces[0]?.id || null;
+      }
+      if (currentSpaceId) {
+        spaceSelect.value = currentSpaceId;
+      }
+    }
+
+    indexSpacesData(INLINE_SPACES_DATA);
+
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      fetch('./spaces.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((json) => {
+          if (json && Array.isArray(json.spaces)) {
+            indexSpacesData(json);
+            if (spacesModeActive && currentSpaceId) {
+              renderSpaceDetails(currentSpaceId);
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    const STATUS_LABELS = {
+      seen: 'seen through',
+      implied: 'implied',
+      unknown: 'unknown',
+    };
+
+    function renderSpaceDetails(spaceId) {
+      const sp = spacesById.get(spaceId);
+      if (!sp) return;
+
+      const related = spacesData.links.filter((l) => l.from === spaceId || l.to === spaceId);
+      const counts = { seen: 0, implied: 0, unknown: 0 };
+      for (const l of related) {
+        if (counts[l.status] !== undefined) counts[l.status]++;
+      }
+
+      const floorStr = sp.floor === null || sp.floor === undefined
+        ? 'Floor: unenclosed / unseen'
+        : `Floor: z = ${Number(sp.floor).toFixed(2)}`;
+      const summaryParts = [];
+      if (counts.seen) summaryParts.push(`${counts.seen} seen`);
+      if (counts.implied) summaryParts.push(`${counts.implied} implied`);
+      if (counts.unknown) summaryParts.push(`${counts.unknown} unknown`);
+
+      spaceMeta.innerHTML =
+        `<span class="space-floor">${escapeHtml(floorStr)}</span>` +
+        `<span>${related.length} ${related.length === 1 ? 'link' : 'links'}${summaryParts.length ? ' · ' + escapeHtml(summaryParts.join(', ')) : ''}</span>`;
+
+      spaceLinksList.innerHTML = '';
+      if (related.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'space-link-item';
+        li.innerHTML = '<p class="link-sculpture">No direct openings or stairs recorded in the photographs.</p>';
+        spaceLinksList.appendChild(li);
+        return;
+      }
+
+      for (const l of related) {
+        const otherId = l.from === spaceId ? l.to : l.from;
+        const other = spacesById.get(otherId);
+        const otherName = other ? other.name : otherId;
+        const status = l.status || 'unknown';
+        const badgeText = STATUS_LABELS[status] || status;
+        const refParts = [];
+        if (l.photo) {
+          refParts.push(`Photo ${l.photo}${Array.isArray(l.pixel) ? ` (${l.pixel[0]}, ${l.pixel[1]})` : ''}`);
+        }
+
+        const li = document.createElement('li');
+        li.className = 'space-link-item';
+        const buildingLine = l.building ? `<p class="link-building"><strong>In the building:</strong> ${escapeHtml(l.building)}</p>` : '';
+
+        li.innerHTML =
+          `<div class="link-top">` +
+            `<button type="button" class="space-jump" data-target-space="${escapeHtml(otherId)}">→ ${escapeHtml(otherName)}</button>` +
+            `<span class="status-badge" data-status="${escapeHtml(status)}">${escapeHtml(badgeText)}</span>` +
+          `</div>` +
+          `<p class="link-sculpture"><strong>${escapeHtml(l.kind || 'Connection')}</strong>${l.notes ? ' — ' + escapeHtml(l.notes) : ''}${refParts.length ? ` <span class="link-ref">[${escapeHtml(refParts.join(' '))}]</span>` : ''}</p>` +
+          buildingLine;
+
+        const jumpBtn = li.querySelector('.space-jump');
+        jumpBtn.addEventListener('click', () => {
+          selectSpace(otherId, false);
+        });
+        spaceLinksList.appendChild(li);
+      }
+    }
+
+    function selectSpace(spaceId, instant = false) {
+      const sp = spacesById.get(spaceId);
+      if (!sp) return;
+      currentSpaceId = spaceId;
+      spaceSelect.value = spaceId;
+      setMode('orbit');
+      userMovedCamera = true;
+      viewButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+
+      renderSpaceDetails(spaceId);
+
+      const destPos = new THREE.Vector3(sp.position[0], sp.position[1], sp.position[2]);
+      const destTarget = new THREE.Vector3(sp.target[0], sp.target[1], sp.target[2]);
+
+      spaceMarker.position.copy(destTarget);
+      spaceMarker.visible = spacesModeActive;
+
+      if (instant || prefersReducedMotion.matches) {
+        transition = null;
+        camera.position.copy(destPos);
+        controls.target.copy(destTarget);
+        controls.update();
+      } else {
+        transition = {
+          startPos: camera.position.clone(),
+          startTarget: controls.target.clone(),
+          endPos: destPos,
+          endTarget: destTarget,
+          startTime: performance.now(),
+          duration: 680,
+        };
+      }
+
+      announcer.textContent = `Space: ${sp.name}`;
+    }
+
+    function setSpacesMode(open) {
+      spacesModeActive = Boolean(open);
+      spacesPanel.hidden = !spacesModeActive;
+      spacesToggle.setAttribute('aria-pressed', spacesModeActive ? 'true' : 'false');
+      spacesToggle.setAttribute('aria-expanded', spacesModeActive ? 'true' : 'false');
+      spaceMarker.visible = spacesModeActive;
+
+      if (spacesModeActive) {
+        // Fold the top placard when Spaces drawer opens so panels never collide
+        setLabelCollapsed(true);
+        const idToShow = currentSpaceId || spacesData.spaces[0]?.id;
+        if (idToShow) {
+          selectSpace(idToShow, false);
+        }
+      }
+    }
+
+    function stepSpace(delta) {
+      if (!spacesData.spaces.length) return;
+      const idx = spacesData.spaces.findIndex((s) => s.id === currentSpaceId);
+      const nextIdx = ((idx < 0 ? 0 : idx) + delta + spacesData.spaces.length) % spacesData.spaces.length;
+      selectSpace(spacesData.spaces[nextIdx].id, false);
+    }
+
+    spacesToggle.addEventListener('click', () => {
+      setSpacesMode(!spacesModeActive);
+    });
+
+    spacesClose.addEventListener('click', () => {
+      setSpacesMode(false);
+    });
+
+    spaceSelect.addEventListener('change', () => {
+      selectSpace(spaceSelect.value, false);
+    });
+
+    spacePrev.addEventListener('click', () => stepSpace(-1));
+    spaceNext.addEventListener('click', () => stepSpace(1));
+
+    // Keyboard navigation
+    const spherical = new THREE.Spherical();
+    function orbitBy(deltaTheta, deltaPhi) {
+      transition = null;
+      userMovedCamera = true;
+      const offset = camera.position.clone().sub(controls.target);
+      spherical.setFromVector3(offset);
+      spherical.theta += deltaTheta;
+      spherical.phi = THREE.MathUtils.clamp(spherical.phi + deltaPhi, 0.0001, controls.maxPolarAngle);
+      offset.setFromSpherical(spherical);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    }
+
+    function dollyBy(scale) {
+      transition = null;
+      userMovedCamera = true;
+      const offset = camera.position.clone().sub(controls.target);
+      const len = THREE.MathUtils.clamp(offset.length() * scale, controls.minDistance, controls.maxDistance);
+      offset.setLength(len);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+      const step = e.shiftKey ? 0.16 : 0.08;
+      switch (e.key) {
+        case 'ArrowLeft':
+          e.preventDefault();
+          orbitBy(-step, 0);
+          break;
+        case 'ArrowRight':
+          e.preventDefault();
+          orbitBy(step, 0);
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          orbitBy(0, -step * 0.75);
+          break;
+        case 'ArrowDown':
+          e.preventDefault();
+          orbitBy(0, step * 0.75);
+          break;
+        case '+':
+        case '=':
+          e.preventDefault();
+          dollyBy(0.88);
+          break;
+        case '-':
+        case '_':
+          e.preventDefault();
+          dollyBy(1.14);
+          break;
+        case '1':
+          selectView('whole');
+          break;
+        case '2':
+          selectView('entrance');
+          break;
+        case '3':
+          selectView('courtyard');
+          break;
+        case '4':
+          selectView('gate');
+          break;
+        case '5': selectView('above'); break;
+        case '6': selectView('panels'); break;
+        case 'Escape': setMode('orbit'); break;
+        case 'r': case 'R': setRoofs(!roofsOff); break;
+        case 's': case 'S': setSpacesMode(!spacesModeActive); break;
+        case '[': if (spacesModeActive) { e.preventDefault(); stepSpace(-1); } break;
+        case ']': if (spacesModeActive) { e.preventDefault(); stepSpace(1); } break;
+        case '0':
+        case 'Home':
+          e.preventDefault();
+          resetPortal();
+          break;
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      if (!userMovedCamera) {
+        selectView(activeViewKey, true);
+      }
+    });
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      if (transition) {
+        const raw = (now - transition.startTime) / transition.duration;
+        if (raw >= 1) {
+          camera.position.copy(transition.endPos);
+          controls.target.copy(transition.endTarget);
+          transition = null;
+        } else {
+          const k = easeInOutCubic(Math.max(0, raw));
+          camera.position.lerpVectors(transition.startPos, transition.endPos, k);
+          controls.target.lerpVectors(transition.startTarget, transition.endTarget, k);
+        }
+      }
+
+      controls.update();
+      floorMesh.visible = camera.position.y > -.80;
+      camera.near = Math.max(.001, Math.min(.07, camera.position.distanceTo(controls.target)*.007));
+      camera.updateProjectionMatrix();
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

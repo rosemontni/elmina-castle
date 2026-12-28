@@ -1,0 +1,30 @@
+Opening,Bottom,Outside sample,Surface Z,Difference
+COURT+y arch_door,-0.33,Courtyard paving/GROUT,-0.33,-0.0
+COURT+y arch_trim,-0.33,Courtyard paving/STONE_YELLOW,-0.326,-0.004
+COURT-y arch_trim,-0.33,Courtyard paving/GROUT,-0.33,-0.0
+COURT-y arch_trim.001,-0.33,Courtyard paving/GROUT,-0.33,-0.0
+G+y arch_trim,1.5969,North wing inner sill/GROUT,1.5989,-0.002
+Gate of No Return,0.1,clear,,
+HALL+x arch_door,0.7151,Quarter steps/WALL,0.3548,0.3603
+HALL+x arch_door.001,0.3381,Stage paving/STONE_MAROON,0.339,-0.0009
+HALL+x arch_door.002,0.3381,Stage paving/GROUT,0.335,0.0031
+HALL+x arch_trim,1.2871,Balcony/CAP,1.2867,0.0004
+HALL+y arch_trim,1.8181,Hall threshold/CAP,1.81,0.0081
+HALL-x arch_trim,1.3081,Inner court paving/STONE_MAROON,1.304,0.0041
+I-y arch_trim,1.2953,Lean-to inner sill/GROUT,1.2973,-0.002
+I-y arch_trim.001,1.2953,Terrace paving 0/STREAK_RED,1.2851,0.0102
+KEEP-x arch_door,-0.2924,Courtyard paving/GROUT,-0.33,0.0376
+TBL+x panel_door,1.8871,Walk paving/GROUT,1.801,0.0861
+TBL-x panel_door,1.3571,Terrace paving 6/STREAK_RED,1.2852,0.0719
+TBR-y panel_door,1.8515,Walk paving/STONE_YELLOW,1.805,0.0465
+TFR+x panel_door,1.3339,Terrace paving 3/STONE_YELLOW,1.285,0.0489
+TFR+y panel_door,1.8539,Walk paving/GROUT,1.801,0.0529
+Tower side passage,1.3645,Terrace paving 2/GROUT,1.281,0.0835
+Tower side passage.001,1.4045,Plinth/BASE,-0.05,1.4545
+V-y panel_door,1.3075,Terrace paving 2/STONE_MAROON,1.285,0.0225
+W+x panel_door,1.8362,Walk paving/GROUT,1.801,0.0352
+WARE-x arch_door,-0.1578,clear,,
+WARE-x arch_door.001,-0.1578,clear,,
+WARE-x arch_trim,0.8022,clear,,
+WARE-x arch_trim.001,0.8022,clear,,
+WARE-x arch_trim.002,0.8022,clear,,

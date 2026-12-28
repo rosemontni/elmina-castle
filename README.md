@@ -1,0 +1,34 @@
+# Elmina Castle, after Paa Joe
+
+Two digital models of Elmina Castle in Ghana.
+
+1. **The sculpture** (`model/`): a study of *Elmina Castle—Elmina* (2004–2005, 2014) by **Paa Joe (Joseph Tetteh-Ashong)**, a memorial to the enslaved people who were held in the castle and forced through it. It was modelled from visitor photographs.
+2. **The real castle** (`elmina/`, work in progress): the building itself in metres, in the manner of the sculpture..
+
+Open `index.html` for the showcase or `Castle.html` for the offline 3D viewer of the sculpture.
+
+## What the new castle rests on
+
+Every size is in `elmina/plan.py`.
+
+- **Measured:** the outline, the main levels (to about half a metre) and the ground-floor rooms, which follow a plan of 1774.
+- **Read from images:** the number and size of most windows and doors.
+- **Imagined:** most upper-floor rooms, several inner doors and stairs, and the exact line of the passage to the Gate of No Return.
+
+## Build
+
+Needs Blender 5.3.
+
+    blender -b --factory-startup -P model/build.py
+    blender -b --factory-startup -P elmina/build.py
+
+## Credits
+
+- Sculpture: Paa Joe (Joseph Tetteh-Ashong). This is an independent study, not made or endorsed by the artist.
+- Survey of the castle: [Zamani Project, Elmina Castle](https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html), used as a reference. All rights reserved by the project; none of its images or models are included here.
+- Plan of 1774 by J. F. Trenks: Nationaal Archief, VEL0779A, seen at the [Atlas of Mutual Heritage](https://www.atlasofmutualheritage.nl/en/id/1227). Not included here.
+- Footprint: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
+- Viewer: three.js, MIT.
+- Made by rosemontni with Claude, Codex and Antigravity.
+
+`photos-public/` holds resized photographs without location data. Photographs with visitors in view were left out. No license has been chosen for this repository.

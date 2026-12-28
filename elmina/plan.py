@@ -1,0 +1,107 @@
+"""Elmina Castle, coordinates in metres (owner: Claude). The single source for every size in model B.
+
+Frame: X runs from the hall to the sea, Y away from the entrance side, Z up.
+Origin: hall's court face, on the inner face of the entrance range, at the floor of the Great Court.
+
+Sources
+  T  J. F. Trenks, ground plan 1774, Nationaal Archief VEL0779A (its scale bar gives .0995 m per reading unit)
+  O  OpenStreetMap footprint, ODbL, turned to the long axis (its y + 2.0)
+  Z  Zamani Project: plan, sections and views of the present building, read against their scale bars
+Evidence: M measured on a scaled drawing, R read from an image, I imagined.
+"""
+S = .0995
+
+
+def t(u, v):
+    """Reading on the 1774 plan to metres."""
+    return round((v - 320) * S, 2), round((u - 325) * S, 2)
+
+
+def room(u0, u1, v0, v1):
+    (x0, y0), (x1, y1) = t(u0, v0), t(u1, v1)
+    return x0, x1, y0, y1
+
+
+# Floor levels: Z, section B2 and the outside views, to about .5 m (M)
+COURT, STAGE, BASTION, WALK, WEST = 0, 1.7, 5.3, 8.9, 7.6
+YARD, BATTERY, LEDGE, REAR = -3.0, .9, 4.4, 4.6
+GROUND, FOOT = -.6, -5.2
+FIRST, SECOND = 4.7, 9.3                       # hall floors, R from the window rows
+HALL_EAVE, HALL_RIDGE = 13.6, 16.2             # M Z
+WING_EAVE, WING_RIDGE = 16.2, 18.0             # entrance wing, M Z
+WEST_EAVE, WEST_RIDGE = 13.8, 16.0             # arcaded west wing, M Z
+NORTH_EAVE, NORTH_RIDGE = 13.4, 16.6           # north wing, M Z
+OCT_TOP, ROUND_TOP = 17.8, 18.1                # M Z
+
+# The three ranges round the Great Court: x0, x1, y0, y1 (M: O and Z outside, T inside)
+FRONT = (0, 58.8, -7.4, 0)
+REAR_R = (-11.2, 58.8, 22.1, 28.7)
+EAST = (52.2, 58.8, -7.4, 28.7)
+
+# Ground-floor rooms by their 1774 number: x0, x1, y0, y1 (M T)
+ROOMS = {
+    '6': room(283, 318, 357, 427), '8': room(283, 318, 433, 648), '14': room(283, 318, 666, 768),
+    '16': room(283, 318, 791, 840), '17': room(281, 333, 852, 902), '18': room(338, 363, 852, 902),
+    '19': room(368, 410, 852, 902), '20': room(414, 533, 852, 902), '21': room(541, 592, 852, 902),
+    '37': room(554, 605, 216, 266), '34': room(554, 602, 274, 531), '31': room(554, 597, 539, 724),
+    '29': room(556, 595, 730, 771), '28': room(557, 594, 778, 824), '27': room(556, 593, 830, 842),
+    '69': room(283, 322, 78, 312), '64': room(321, 443, 78, 132), '63': room(451, 523, 90, 237),
+    '53': room(331, 443, 246, 266), '54': room(451, 521, 246, 266), '52': room(331, 416, 274, 312),
+    '49': room(421, 437, 274, 312), '51': room(442, 521, 274, 312), '55': room(331, 443, 138, 238)}
+for _k in ('6', '8', '14', '16'):              # the present range is deeper than in 1774 (O, Z)
+    _x0, _x1, _, _y1 = ROOMS[_k]
+    ROOMS[_k] = _x0, _x1, -6.4, _y1
+RANGE_ROOMS = ('6', '8', '14', '16', '17', '18', '19', '20', '21', '37', '34', '31', '29', '28', '27')
+HALL_ROOMS = ('69', '64', '63', '53', '54', '52', '49', '51')
+
+# Doors: x, y, axis of passage, width, height (places M T, heights R)
+DOORS = [
+    (6.9, -7.0, 'y', 2.0, 2.9), (9.4, -.35, 'y', 2.0, 2.9),                      # inner gate, room 6, Great Court
+    (20.7, -.35, 'y', 1.3, 2.2), (31.8, -.35, 'y', 1.3, 2.2), (51.0, -.35, 'y', 1.1, 2.0),
+    (33.5, -3.5, 'x', 1.3, 2.2),
+    (52.5, 2.6, 'x', 1.2, 2.2), (52.5, 17.5, 'x', 1.2, 2.2),                     # court to the sea range
+    (55.2, 1.05, 'y', 1.1, 2.1), (55.2, 4.05, 'y', 1.1, 2.1), (55.2, 8.7, 'y', 1.1, 2.1), (55.2, 21.1, 'y', 1.1, 2.1),
+    (20.2, 22.4, 'y', 1.3, 2.2), (32.6, 22.4, 'y', 1.3, 2.2), (3.0, 22.4, 'y', 1.3, 2.2), (47.2, 22.4, 'y', 1.1, 2.1),
+    (21.4, 25.2, 'x', 1.3, 2.2), (40.5, 25.2, 'x', 1.1, 2.1), (45.2, 25.2, 'x', 1.1, 2.1),
+    (50.5, 25.2, 'x', 1.0, 2.0), (-5.0, 25.2, 'x', 1.2, 2.1),
+    (38.0, 27.7, 'y', .9, 2.1)]                                                  # towards the Gate of No Return
+# Upper floor of the ranges: doors between rooms (I) and to court stairs, ledge and terrace
+UPPER_DOORS = [d for d in DOORS if d[2] == 'x' and d[0] != 52.5 or d[0] == 55.2] + [
+    (10.9, -3.5, 'x', 1.1, 2.1), (45.75, -3.5, 'x', 1.1, 2.1), (52.3, -3.0, 'x', 1.1, 2.1), (52.4, 24.5, 'x', 1.0, 2.1),
+    (20.7, -.35, 'y', 1.2, 2.2), (31.8, -.35, 'y', 1.2, 2.2), (20.2, 22.4, 'y', 1.2, 2.2), (32.6, 22.4, 'y', 1.2, 2.2),
+    (24.0, -6.9, 'y', 1.1, 2.2), (42.0, -6.9, 'y', 1.1, 2.2), (58.35, 5.6, 'x', 1.1, 2.1)]
+# Court stairs to the upper rooms, 1774 key 9, 11, 30, 32: door x, side of the court, foot x on the left, foot x on the right (None: no flight)
+COURT_STAIRS = [(20.7, 0, 15.4, None), (31.8, 0, 27.2, 36.4), (20.2, 1, 15.0, None), (32.6, 1, 28.0, 37.2)]
+HALL_DOORS = [                                  # ground floor
+    (-7.8, 6.2, 'x', 1.4, 2.4), (-5.0, 3.0, 'x', 1.1, 2.1), (-5.0, 16.0, 'x', 1.1, 2.1), (-6.4, 12.1, 'y', 1.0, 2.1),
+    (-2.7, 9.35, 'y', 1.0, 2.1), (-2.7, 11.35, 'y', 1.0, 2.1), (-14.5, .15, 'y', 1.1, 2.1), (-14.5, 12.1, 'y', 1.1, 2.1),
+    (-7.8, 16, 'x', 1.2, 2.1), (-20.5, 12.1, 'y', 1.2, 2.1), (-24.8, 5, 'x', 1.1, 2.1), (-6.4, .15, 'y', 1.1, 2.1)]
+_BOTH = [HALL_DOORS[i] for i in (1, 2, 3, 4, 5, 8, 9, 10, 11)]
+HALL_FIRST = _BOTH + [(-6.4, 19.9, 'y', 1.1, 2.1), (-17.0, .15, 'y', 1.1, 2.1), (-17.0, 12.1, 'y', 1.1, 2.1), (-18.4, 5.5, 'x', 1.4, 2.2)]
+HALL_SECOND = _BOTH
+COURT_GALLERY = (-18.1, -15.7)                 # x of the gallery on four pillars across the small court, M T, key 57
+BASTION_STEPS = -14.85                         # x of the steps from the bastion to the government rooms, key 1 to 3, place I
+SPIRAL = (-5.7, 10.4, 1.55)                     # winding stair in its apse, M T
+HALL_ARCADE = (-18.4, 5.5, 'x', 6.4, 2.9)      # arcade of the Inner Court, M T
+HALL_FRONT = (-.4, 10.4)                       # doorway behind the double stair, M T
+
+KEEP = (32.7, 52.3, 6.2, 13.7, 7.9, 9.6)       # x0, x1, y0, y1 M T O; eave, ridge R
+ROUND = (-25.8, 17.9, 3.1, 4.3, 7.4)           # centre, radius, radius and top of the curved base: M T O Z
+OCTAGON = [(-2.9, -7.0), (-2.9, -9.6), (-1.1, -12.1), (2.4, -12.4), (4.5, -9.9), (4.5, -7.0)]  # M O
+TOWERS = {'rear left': (-6.2, 0, 22.1, 28.7, 14.0), 'rear right': (53.3, 59.6, 22.4, 29.0, 13.8),
+          'front right': (54.2, 60.4, -7.8, -1.6, 14.2)}                         # M Z
+
+# Outworks (M: O corrected with Z). Paths keep the castle on their left.
+SEA_WALL = [(48.6, -12.9), (71.0, -14.6), (68.9, 1.2), (69.0, 22.6), (71.2, 38.2), (50.2, 36.4), (50.2, 31.9)]
+WEST_PATH = [(-32.6, .4), (-35.2, -8.2), (-46.0, -20.2), (-27.2, -17.2), (-17.0, -15.6)]
+WEST_BASTION = WEST_PATH + [(-17.0, -7.4), (-25.4, -7.4), (-25.4, .4)]
+YARD_WALL = [(-26.6, 31.8), (-44.8, 32.0), (-54.6, 37.2), (-68.1, 35.4), (-72.8, 21.8), (-71.4, -20.2), (-72.6, -30.4)]
+SOUTH = [(46.8, -31.6), (70.6, -32.4), (71.0, -14.6), (52.0, -12.9)]
+SHED = [(-71.0, -18.4), (-49.8, -19.3), (-49.4, -10.7), (-62.6, -10.2), (-62.0, 21.3), (-69.4, 21.6)]
+YARD_HOUSE = [(-60.4, 19.8), (-56.4, 15.2), (-53.8, 15.8), (-44.3, 24.2), (-44.6, 27.6), (-51.2, 27.6)]
+WAREHOUSE = (-40.4, -32.4, 1.4, 18.4)
+
+# The way in: outer bridge, outer gate in the dividing wall, inner bridge, inner gate
+DIVIDING_Y, OUTER_Y, CURTAIN_Y = -20.6, -30.4, -11.0
+OUTER_GATE, INNER_GATE = (4.6, DIVIDING_Y), (6.9, CURTAIN_Y)
+NO_RETURN_X = 38.0                             # the door in range 31 is M T, its line through the outer wall is I

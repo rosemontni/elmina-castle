@@ -1,0 +1,244 @@
+object,triangles,boundary edges,other non-manifold edges,near zero faces,inconsistent edges,zero area triangles
+Balcony,2024,0,0,0,0,0
+Box balcony,220,0,0,0,0,0
+Bridge parapet,836,0,0,0,0,0
+COURT+x shutter_window,676,0,0,0,0,0
+COURT+x shutter_window.001,680,0,0,0,0,0
+COURT+x shutter_window.002,704,0,0,0,0,0
+COURT+x shutter_window.003,704,0,0,0,0,0
+COURT+y arch_door,1516,0,0,0,0,0
+COURT+y arch_trim,844,0,0,0,0,0
+COURT+y shutter_window,704,0,0,0,0,0
+COURT+y shutter_window.001,704,0,0,0,0,0
+COURT+y shutter_window.002,704,0,0,0,0,0
+COURT+y shutter_window.003,704,0,0,0,0,0
+COURT+y shutter_window.004,704,0,0,0,0,0
+COURT+y shutter_window.005,704,0,0,0,0,0
+COURT+y shutter_window.006,704,0,0,0,0,0
+COURT+y shutter_window.007,704,0,0,0,0,0
+COURT-y arch_trim,844,0,0,0,0,0
+COURT-y arch_trim.001,844,0,0,0,0,0
+COURT-y shutter_window,700,0,0,0,0,0
+COURT-y shutter_window.001,696,0,0,0,0,0
+COURT-y shutter_window.002,704,0,0,0,0,0
+COURT-y shutter_window.003,704,0,0,0,0,0
+COURT-y shutter_window.004,704,0,0,0,0,0
+COURT-y shutter_window.005,692,0,0,0,0,0
+COURT-y shutter_window.006,700,0,0,0,0,0
+Corner doorway,12,0,0,0,0,0
+Corner landing,416,0,0,0,0,0
+Corner squinch,8,0,0,0,0,0
+Corner squinch.001,8,0,0,0,0,0
+Court step,108,0,0,0,0,0
+Court step.001,108,0,0,0,0,0
+Court step.002,108,0,0,0,0,0
+Court step.003,108,0,0,0,0,0
+Court step.004,108,0,0,0,0,0
+Court step.005,108,0,0,0,0,0
+Court step.006,108,0,0,0,0,0
+Court step.007,108,0,0,0,0,0
+Court step.008,108,0,0,0,0,0
+Court step.009,108,0,0,0,0,0
+Courtyard floor,12,0,0,0,0,0
+Courtyard paving,50408,0,0,0,0,0
+Crossed rail,180,0,0,0,0,0
+Curved skirt,44,0,0,0,0,0
+Curved wall,444,0,0,0,0,0
+Doorway shade,12,0,0,0,0,0
+Floor joint,12,0,0,0,0,0
+Floor joint.001,12,0,0,0,0,0
+Foot,12,0,0,0,0,0
+Foot.001,12,0,0,0,0,0
+Foot.002,12,0,0,0,0,0
+Foot.003,12,0,0,0,0,0
+Foot.004,12,0,0,0,0,0
+Foot.005,12,0,0,0,0,0
+Front skirt,108,0,0,0,0,0
+Front stair,1312,0,0,0,0,0
+Front stair lower,468,0,0,0,0,0
+Front wing,108,0,0,0,0,0
+Front wing roof,3212,0,0,0,0,0
+G+y arch_shutter,1144,0,0,0,0,0
+G+y arch_shutter.001,1148,0,0,0,0,0
+G+y arch_trim,844,0,0,0,0,0
+G-y shutter_window,704,0,0,0,0,0
+G-y shutter_window.001,704,0,0,0,0,0
+Gallery end post,108,0,0,0,0,0
+Gallery floor,108,0,0,0,0,0
+Gallery parapet,108,0,0,0,0,0
+Gallery post,108,0,0,0,0,0
+Gallery post.001,108,0,0,0,0,0
+Gallery post.002,108,0,0,0,0,0
+Gallery post.003,108,0,0,0,0,0
+Gallery post.004,108,0,0,0,0,0
+Gate of No Return,88,0,0,0,0,0
+Gate relief,3768,0,0,0,0,0
+Gate wall,856,0,0,0,0,0
+Great hall,724,0,0,0,0,0
+HALL+x arch_door,1516,0,0,0,0,0
+HALL+x arch_door.001,1516,0,0,0,0,0
+HALL+x arch_door.002,1516,0,0,0,0,0
+HALL+x arch_trim,844,0,0,0,0,0
+HALL+x shutter_window,704,0,0,0,0,0
+HALL+x shutter_window.001,704,0,0,0,0,0
+HALL+x shutter_window.002,704,0,0,0,0,0
+HALL+x shutter_window.003,704,0,0,0,0,0
+HALL+x shutter_window.004,704,0,0,0,0,0
+HALL+x shutter_window.005,704,0,0,0,0,0
+HALL+x shutter_window.006,704,0,0,0,0,0
+HALL+x shutter_window.007,704,0,0,0,0,0
+HALL+y arch_trim,844,0,0,0,0,0
+HALL-x panel_window,300,0,0,0,0,0
+HALL-x panel_window.001,300,0,0,0,0,0
+HALL-x panel_window.002,300,0,0,0,0,0
+Hall roof,4276,0,0,0,0,0
+I-y arch_trim,844,0,0,0,0,0
+I-y arch_trim.001,844,0,0,0,0,0
+Inner arcade,5528,0,0,1,0,2
+Inner court paving,16100,0,0,0,0,0
+Inner gate arch,796,0,0,4,0,0
+KEEP+y arch_shutter,1152,0,0,0,0,0
+KEEP+y arch_shutter.001,1152,0,0,0,0,0
+KEEP+y arch_shutter.002,1136,0,0,0,0,0
+KEEP+y shutter_window,692,0,0,0,0,0
+KEEP+y shutter_window.001,700,0,0,0,0,0
+KEEP-x arch_door,1516,0,0,0,0,0
+KEEP-x shutter_window,704,0,0,0,0,0
+KEEP-x shutter_window.001,704,0,0,0,0,0
+KEEP-x shutter_window.002,704,0,0,0,0,0
+KEEP-x shutter_window.003,704,0,0,0,0,0
+KEEP-y arch_shutter,1112,0,0,0,0,0
+KEEP-y arch_shutter.001,1112,0,0,0,0,0
+KEEP-y arch_shutter.002,1112,0,0,0,0,0
+KEEP-y shutter_window,704,0,0,0,0,0
+Keep,1228,0,0,0,0,0
+Keep step,12,0,0,0,0,0
+Keep step.001,12,0,0,0,0,0
+Keep strip,12,0,0,0,0,0
+Keep strip.001,12,0,0,0,0,0
+Keep strip.002,12,0,0,0,0,0
+Keep strip.003,12,0,0,0,0,0
+Keep strip.004,12,0,0,0,0,0
+Keep strip.005,12,0,0,0,0,0
+Keep strip.006,12,0,0,0,0,0
+Keep strip.007,12,0,0,0,0,0
+Keep strip.008,12,0,0,0,0,0
+Keep strip.009,12,0,0,0,0,0
+Keep strip.010,12,0,0,0,0,0
+Keep strip.011,12,0,0,0,0,0
+Lean-to block,416,0,0,0,0,0
+Lean-to block end,408,0,0,0,0,0
+Lean-to roof,1556,0,0,0,0,0
+Low front wall,68,0,0,0,0,0
+Lower shed roof,1488,0,0,0,0,0
+Moat floor,12,0,0,0,0,0
+North wing,1862,0,0,0,0,0
+North wing roof,1676,0,0,0,0,0
+Octagonal tower,948,0,0,0,0,0
+Octagonal window,300,0,0,0,0,0
+Octagonal window.001,300,0,0,0,0,0
+Octagonal window.002,300,0,0,0,0,0
+Octagonal window.003,300,0,0,0,0,0
+Octagonal window.004,300,0,0,0,0,0
+Octagonal window.005,300,0,0,0,0,0
+Outer arcade front,1724,0,0,6,0,16
+Outer arcade gate,2620,0,0,420,0,343
+Outer arcade right,1740,0,0,0,0,0
+Outer portal,1564,0,0,0,0,0
+Outer walls,16284,0,0,0,0,8
+Plinth,40,0,0,0,0,0
+Portal | carved keystone,348,0,0,0,0,0
+Portal | scalloped crown and capitals,2316,0,0,0,0,0
+Quarter steps,2176,0,0,0,0,0
+Quarter steps.001,3264,0,0,0,0,0
+Round tower,3136,0,0,0,0,1
+Round tower window,844,0,0,0,0,0
+Round tower window.001,844,0,0,0,0,0
+Round tower window.002,844,0,0,0,0,0
+Round tower window.003,844,0,0,0,0,0
+Round tower window.004,300,0,0,0,0,0
+Round tower window.005,300,0,0,0,0,0
+Scrolled wall,392,0,0,0,0,0
+Stage,108,0,0,0,0,0
+Stage back,108,0,0,0,0,0
+Stage paving,15180,0,0,0,0,0
+TBL+x panel_door,720,0,0,0,0,0
+TBL+y shutter_window,704,0,0,0,0,0
+TBL-x panel_door,720,0,0,0,0,0
+TBL-x shutter_window,704,0,0,0,0,0
+TBR+x shutter_window,704,0,0,0,0,0
+TBR+y shutter_window,704,0,0,0,0,0
+TBR-x shutter_window,704,0,0,0,0,0
+TBR-y panel_door,720,0,0,0,0,0
+TFR+x panel_door,720,0,0,0,0,0
+TFR+x shutter_window,704,0,0,0,0,0
+TFR+x shutter_window.001,692,0,0,0,0,0
+TFR+y panel_door,720,0,0,0,0,0
+TFR-x shutter_window,704,0,0,0,0,0
+TFR-y shutter_window,704,0,0,0,0,0
+TFR-y shutter_window.001,704,0,0,0,0,0
+Terrace paving 0,15420,0,0,0,0,0
+Terrace paving 1,3724,0,0,0,0,0
+Terrace paving 2,1392,0,0,0,0,0
+Terrace paving 3,11744,0,0,0,0,0
+Terrace paving 4,4832,0,0,0,0,0
+Terrace paving 5,10508,0,0,0,0,0
+Terrace paving 6,16156,0,0,0,0,0
+Threshold,12,0,0,0,0,0
+Tower TBL,1116,0,0,0,0,0
+Tower TBR,1116,0,0,0,0,0
+Tower TFR,1116,0,0,0,0,0
+Tower fin,108,0,0,0,0,0
+Tower fin right,108,0,0,0,0,0
+Tower side passage,844,0,0,0,0,0
+Tower side passage.001,844,0,0,0,0,0
+Upper shed roof,1912,0,0,0,0,0
+V-y panel_door,720,0,0,0,0,0
+V-y shutter_window,680,0,0,0,0,0
+V-y shutter_window.001,696,0,0,0,0,0
+VW+y shutter_window,704,0,0,0,0,0
+W+x panel_door,720,0,0,0,0,0
+W+x panel_window,300,0,0,0,0,0
+W+x panel_window.001,300,0,0,0,0,0
+W+y shutter_window,704,0,0,0,0,0
+W+y shutter_window.001,704,0,0,0,0,0
+W+y shutter_window.002,704,0,0,0,0,0
+W+y shutter_window.003,704,0,0,0,0,0
+W+y shutter_window.004,704,0,0,0,0,0
+W+y shutter_window.005,704,0,0,0,0,0
+W-y shutter_window,704,0,0,0,0,0
+W-y shutter_window.001,704,0,0,0,0,0
+W-y shutter_window.002,704,0,0,0,0,0
+W-y shutter_window.003,704,0,0,0,0,0
+W-y shutter_window.004,704,0,0,0,0,0
+W-y shutter_window.005,704,0,0,0,0,0
+WARE-x arch_door,1516,0,0,0,0,0
+WARE-x arch_door.001,1516,0,0,0,0,0
+WARE-x arch_shutter,1112,0,0,0,0,0
+WARE-x arch_shutter.001,1112,0,0,0,0,0
+WARE-x arch_shutter.002,1112,0,0,0,0,0
+WARE-x arch_trim,844,0,0,0,0,0
+WARE-x arch_trim.001,844,0,0,0,0,0
+WARE-x arch_trim.002,844,0,0,0,0,0
+Walk front,842,0,0,0,0,0
+Walk front face,224,0,0,0,0,0
+Walk gate side,528,0,0,0,0,0
+Walk paving,33468,0,0,0,0,0
+Walk right,108,0,0,0,0,0
+Warehouse,1038,0,0,0,0,0
+Warehouse skirt,12,0,0,0,0,0
+West link,12,0,0,0,0,0
+West link skirt,12,0,0,0,0,0
+West step,108,0,0,0,0,0
+West step.001,108,0,0,0,0,0
+West step.002,108,0,0,0,0,0
+West step.003,108,0,0,0,0,0
+West step.004,108,0,0,0,0,0
+West step.005,108,0,0,0,0,0
+West wing,108,0,0,0,0,0
+West wing roof,2452,0,0,0,0,0
+dates,3240,0,0,0,0,0
+gate,1556,0,0,0,0,0
+signature,976,0,0,2,0,0
+skull,2000,0,0,0,0,0
+title,2208,0,0,0,0,0

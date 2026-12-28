@@ -1,0 +1,91 @@
+object,samples,dark or navy,other first surfaces
+COURT+x shutter_window,49,49,{}
+COURT+x shutter_window.001,49,49,{}
+COURT+x shutter_window.002,49,49,{}
+COURT+x shutter_window.003,49,49,{}
+COURT+y arch_trim,49,49,{}
+COURT+y shutter_window,49,49,{}
+COURT+y shutter_window.001,49,49,{}
+COURT+y shutter_window.002,49,49,{}
+COURT+y shutter_window.003,49,49,{}
+COURT+y shutter_window.004,49,49,{}
+COURT+y shutter_window.005,49,49,{}
+COURT+y shutter_window.006,49,49,{}
+COURT+y shutter_window.007,49,49,{}
+COURT-y arch_trim,49,47,"{('Walk front', 'WALL'): 2}"
+COURT-y arch_trim.001,49,49,{}
+COURT-y shutter_window,49,49,{}
+COURT-y shutter_window.001,49,49,{}
+COURT-y shutter_window.002,49,49,{}
+COURT-y shutter_window.003,49,49,{}
+COURT-y shutter_window.004,49,49,{}
+COURT-y shutter_window.005,49,49,{}
+COURT-y shutter_window.006,49,49,{}
+G+y arch_trim,49,49,{}
+G-y shutter_window,49,49,{}
+G-y shutter_window.001,49,49,{}
+HALL+x arch_trim,49,49,{}
+HALL+x shutter_window,49,49,{}
+HALL+x shutter_window.001,49,49,{}
+HALL+x shutter_window.002,49,49,{}
+HALL+x shutter_window.003,49,49,{}
+HALL+x shutter_window.004,49,49,{}
+HALL+x shutter_window.005,49,49,{}
+HALL+x shutter_window.006,49,49,{}
+HALL+x shutter_window.007,49,49,{}
+HALL+y arch_trim,49,35,"{('HALL+y arch_trim', 'WALL'): 14}"
+HALL-x arch_trim,49,47,"{('Great hall', 'WALL'): 2}"
+HALL-x shutter_window,49,49,{}
+HALL-x shutter_window.001,49,49,{}
+HALL-x shutter_window.002,49,49,{}
+HALL-x shutter_window.003,49,49,{}
+HALL-x shutter_window.004,49,49,{}
+HALL-x shutter_window.005,49,49,{}
+I-y arch_trim,49,49,{}
+I-y arch_trim.001,49,49,{}
+KEEP+y shutter_window,49,49,{}
+KEEP+y shutter_window.001,49,49,{}
+KEEP-x shutter_window,49,49,{}
+KEEP-x shutter_window.001,49,49,{}
+KEEP-x shutter_window.002,49,49,{}
+KEEP-x shutter_window.003,49,49,{}
+KEEP-y shutter_window,49,49,{}
+Round tower window,49,49,{}
+Round tower window.001,49,49,{}
+Round tower window.002,49,49,{}
+Round tower window.003,49,49,{}
+Round tower window.004,49,49,{}
+Round tower window.005,49,35,"{('Upper shed roof', 'ROOF'): 14}"
+TBL+y shutter_window,49,49,{}
+TBL-x shutter_window,49,49,{}
+TBR+x shutter_window,49,49,{}
+TBR+y shutter_window,49,49,{}
+TBR-x shutter_window,49,49,{}
+TFR+x shutter_window,49,49,{}
+TFR+x shutter_window.001,49,49,{}
+TFR-x shutter_window,49,49,{}
+TFR-y shutter_window,49,49,{}
+TFR-y shutter_window.001,49,49,{}
+Tower side passage,49,47,"{('Tower side passage', 'WALL'): 2}"
+Tower side passage.001,49,47,"{('Tower side passage.001', 'WALL'): 2}"
+V-y shutter_window,49,49,{}
+V-y shutter_window.001,49,49,{}
+VW+y shutter_window,49,49,{}
+W+x shutter_window,49,49,{}
+W+x shutter_window.001,49,49,{}
+W+y shutter_window,49,49,{}
+W+y shutter_window.001,49,49,{}
+W+y shutter_window.002,49,49,{}
+W+y shutter_window.003,49,49,{}
+W+y shutter_window.004,49,49,{}
+W+y shutter_window.005,49,49,{}
+W-y shutter_window,49,49,{}
+W-y shutter_window.001,49,49,{}
+W-y shutter_window.002,49,49,{}
+W-y shutter_window.003,49,49,{}
+W-y shutter_window.004,49,49,{}
+W-y shutter_window.005,49,49,{}
+WARE-x arch_trim,49,47,"{('Warehouse', 'WALL'): 2}"
+WARE-x arch_trim.001,49,47,"{('Warehouse', 'WALL'): 2}"
+WARE-x arch_trim.002,49,47,"{('Warehouse', 'WALL'): 2}"
+skull,49,12,"{('skull', 'WALL'): 16, ('Walk front', 'WALL'): 21}"

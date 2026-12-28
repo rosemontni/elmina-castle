@@ -1,0 +1,40 @@
+{
+  "bytes": 10320020,
+  "meshes": 24,
+  "primitives": 24,
+  "triangles": 213155,
+  "non_unit_normals": 0,
+  "collapsed": 0,
+  "bounds": [
+    [
+      -5.156000137329102,
+      -0.800000011920929,
+      -6.882411479949951
+    ],
+    [
+      5.242856025695801,
+      3.49180006980896,
+      0.1799633949995041
+    ]
+  ],
+  "materials": {
+    "BASE": 2618,
+    "CAP": 9324,
+    "DARK": 7317,
+    "GROUT": 461,
+    "LETTER_BLACK": 5660,
+    "LETTER_RED": 3764,
+    "NAVY": 91608,
+    "ROOF": 16220,
+    "STONE_MAROON": 4096,
+    "STONE_PINK": 4915,
+    "STONE_YELLOW": 8570,
+    "STREAK_ORANGE": 1080,
+    "STREAK_RED": 673,
+    "STREAK_ROSE": 476,
+    "WALL": 52976,
+    "Wash_ORANGE": 1592,
+    "Wash_RED": 988,
+    "Wash_ROSE": 817
+  }
+}

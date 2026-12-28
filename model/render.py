@@ -1,0 +1,223 @@
+"""Final images and film (owner: Claude). Needs castle.blend from build.py.
+
+  blender -b --factory-startup -P model/render.py -- stills [name ...] [--draft]
+  blender -b --factory-startup -P model/render.py -- film [--draft]
+"""
+import os, sys
+from math import cos, pi, radians, sin
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+import bpy
+from mathutils import Vector
+import environment
+
+args = sys.argv[sys.argv.index('--') + 1:]
+DRAFT = '--draft' in args
+args = [a for a in args if a != '--draft']
+OUT = os.path.join(os.path.dirname(HERE), 'renders', 'draft' if DRAFT else '')
+os.makedirs(OUT, exist_ok=True)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+with bpy.data.libraries.load(os.path.join(HERE, 'castle.blend')) as (src, dst):
+    dst.collections = ['Castle']
+sc.collection.children.link(dst.collections[0])
+ROOM = environment.build_gallery()
+
+sc.render.engine = 'CYCLES'
+pr = bpy.context.preferences.addons['cycles'].preferences
+pr.compute_device_type = 'OPTIX'
+pr.get_devices()
+for d in pr.devices:
+    d.use = d.type == 'OPTIX'
+sc.cycles.device = 'GPU'
+sc.cycles.use_denoising = True
+sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.use_adaptive_sampling = True
+sc.cycles.max_bounces = 8
+sc.cycles.sample_clamp_indirect = 6
+sc.render.use_persistent_data = True
+sc.view_settings.view_transform = 'AgX'
+sc.world = bpy.data.worlds.new('World')
+sc.world.use_nodes = True
+BG = sc.world.node_tree.nodes['Background'].inputs
+
+
+def light(kind, loc, target, power, size, color, angle=None):
+    d = bpy.data.lights.new('Light', kind)
+    d.energy, d.color = power, color
+    if kind == 'AREA':
+        d.shape, d.size = 'DISK', size
+    else:
+        d.shadow_soft_size, d.spot_size, d.spot_blend = size, radians(angle), .6
+    o = bpy.data.objects.new('Light', d)
+    o.location = loc
+    o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    sc.collection.objects.link(o)
+    return o
+
+
+WARM, DAY = (1, .88, .74), (.80, .89, 1)
+
+ramp = next(n for n in bpy.data.materials['Gallery oak'].node_tree.nodes if n.type == 'VALTORGB').color_ramp.elements
+ramp[0].color, ramp[1].color = (.27, .115, .040, 1), (.66, .37, .165, 1)  # closer to the photographed floor
+
+
+def gallery_day():
+    """Museum light as in the photos: warm ceiling spots, daylight through the curtain."""
+    BG[0].default_value, BG[1].default_value = (1, .90, .78, 1), .30
+    return [light('SPOT', (-6, -6, 13), (0, 3, .5), 6500, .35, WARM, 62), light('SPOT', (5, 11, 13), (0, 3.5, .5), 5200, .35, WARM, 62),
+            light('SPOT', (-9, 9, 13), (-2, 3, .5), 2600, .4, WARM, 60), light('AREA', (17.5, 3, 6), (0, 3, 1), 6500, 11, DAY),
+            light('AREA', (0, 3, 15), (0, 3, 0), 900, 9, (1, .88, .74))]
+
+
+def low_key():
+    """The gallery after hours: one cool raking light, a faint warm answer, everything else falls away."""
+    BG[0].default_value, BG[1].default_value = (.35, .5, 1, 1), .02
+    return [light('SPOT', (12.5, -2.6, 5.6), (-.6, 2.4, .7), 9000, .14, (.78, .88, 1), 46), light('SPOT', (-10, 8, 9), (-1, 3, 1.5), 1500, .4, (1, .62, .34), 40)]
+
+
+def entrance_light():
+    """The low light again, moved forward so no bastion shadow crosses the title."""
+    BG[0].default_value, BG[1].default_value = (.35, .5, 1, 1), .02
+    return [light('SPOT', (9.6, -4.9, 5.6), (.2, .5, .7), 6000, .12, (.86, .92, 1), 40), light('SPOT', (-10, 2, 8), (-1, 1, 1.5), 900, .4, (1, .62, .34), 40)]
+
+
+def gate_light():
+    """One pool of light on the Gate of No Return."""
+    BG[0].default_value, BG[1].default_value = (.35, .5, 1, 1), .02
+    return [light('SPOT', (5.5, 13.5, 6.0), (.1, 6.5, .62), 2600, .10, (1, .86, .70), 21), light('SPOT', (13, 9, 6.5), (0, 3, 1.2), 1500, .2, (.62, .78, 1), 50)]
+
+
+def side_light():
+    """Late sun through the window: long shadows across the courtyard."""
+    BG[0].default_value, BG[1].default_value = (.62, .76, 1, 1), .16
+    return [light('SPOT', (11.5, 6.6, 9.0), (0, 3, .3), 15000, .16, (1, .72, .45), 52), light('AREA', (-9, -3, 9), (0, 3, 1), 420, 7, DAY)]
+
+
+SHOTS = {  # name: (light, camera, target, lens, f-stop, exposure)
+    '1-gallery': (gallery_day, (7.6, -9.4, 6.6), (.1, 2.55, .45), 37, 8, .75),
+    '2-low-key': (low_key, (8.0, -8.9, 4.4), (.0, 2.6, .75), 38, 5.6, .45),
+    '3-courtyard': (side_light, (5.7, 3.9, 4.75), (-.5, 3.38, .62), 27, 5.6, .35),
+    '4-gate-of-no-return': (gate_light, (1.5, 12.6, 1.8), (-.05, 6.0, .72), 40, 4, .6),
+    '5-entrance': (entrance_light, (1.6, -5.3, 2.2), (.35, .6, .98), 38, 4, .35),
+    '6-rear-and-warehouse': (gallery_day, (-8.8, 11.9, 6.6), (-.5, 3.1, .5), 37, 8, .75),
+    '7-from-above': (side_light, (.05, 3.249, 17.0), (.05, 3.25, 0), 46, 11, .6),
+}
+
+
+def camera(name, loc, target, lens, stop):
+    d = bpy.data.cameras.new(name)
+    d.lens, d.clip_start = lens, .05
+    d.dof.use_dof = True
+    d.dof.aperture_fstop = stop / 4  # one unit is about 25 cm, so the blur is scaled to match
+    d.dof.focus_distance = (Vector(target) - Vector(loc)).length * .93
+    o = bpy.data.objects.new(name, d)
+    o.location = loc
+    o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    sc.collection.objects.link(o)
+    return o
+
+
+def posts(show):
+    for k in ('Steel posts', 'White rope'):
+        ROOM[k].hide_render = not show
+
+
+def stills(names):
+    sc.render.resolution_x, sc.render.resolution_y = (1200, 750) if DRAFT else (3200, 2000)
+    sc.cycles.samples = 64 if DRAFT else 512
+    sc.cycles.adaptive_threshold = .05 if DRAFT else .012
+    sc.render.image_settings.file_format = 'JPEG' if DRAFT else 'PNG'
+    for name, (lit, loc, target, lens, stop, exposure) in SHOTS.items():
+        if names and not any(name.startswith(n) for n in names):
+            continue
+        ls = lit()
+        sc.view_settings.exposure = exposure
+        sc.view_settings.look = 'AgX - Medium High Contrast'
+        posts(name[0] in '16')
+        sc.camera = camera(name, loc, target, lens, stop)
+        sc.render.filepath = os.path.join(OUT, name + ('.jpg' if DRAFT else '.png'))
+        bpy.ops.render.render(write_still=True)
+        for o in ls:
+            bpy.data.objects.remove(o)
+
+
+FPS, LENGTH = 24, 26
+PATH = [  # seconds, angle round (0, 3.2) in degrees with -90 in front, distance, height, target
+    (0, -56, 14.2, 6.4, (.1, 2.9, .85)), (7, -84, 8.3, 2.5, (.35, .55, 1.0)), (9, -82, 8.3, 2.7, (.35, .7, 1.0)),
+    (13.5, -34, 9.0, 6.4, (.1, 2.9, .6)), (17, 5, 6.7, 5.3, (-.5, 3.4, .95)), (19, 22, 7.1, 5.4, (-.4, 3.5, .9)),
+    (22.5, 68, 10.2, 4.0, (-.05, 5.2, .7)), (25, 88, 9.4, 2.0, (-.05, 5.9, .72)), (26, 88.5, 9.3, 1.95, (-.05, 5.9, .72))]
+CUES = [  # light, then (second, share of full power)
+    (low_key, (0, 1), (4, 1), (7, 0)), (entrance_light, (0, 0), (4, 0), (7, 1), (9.5, 1), (13, 0)),
+    (side_light, (0, 0), (9.5, 0), (13, 1), (19, 1), (22.5, 0)), (gate_light, (0, 0), (19, 0), (22.5, 1), (26, 1))]
+
+
+def smooth(keys, t):
+    """Monotone cubic through (time, value) keys: no overshoot, and it comes to rest at both ends."""
+    n = len(keys)
+    d = [(keys[i + 1][1] - keys[i][1]) / (keys[i + 1][0] - keys[i][0]) for i in range(n - 1)]
+    m = [0] + [2 * a * b / (a + b) if a * b > 0 else 0 for a, b in zip(d, d[1:])] + [0]
+    for i in range(n - 1):
+        (t0, a), (t1, b) = keys[i], keys[i + 1]
+        if t <= t1:
+            h = t1 - t0
+            u = max(0, (t - t0) / h)
+            return (2*u**3 - 3*u*u + 1) * a + (u**3 - 2*u*u + u) * h * m[i] + (3*u*u - 2*u**3) * b + (u**3 - u*u) * h * m[i + 1]
+    return keys[-1][1]
+
+
+def film():
+    """One slow move: the whole castle, the entrance, over the court, and round to the Gate of No Return."""
+    N = FPS * LENGTH
+    rigs, worlds = [], []
+    for make, *cue in CUES:
+        rigs.append([(o.data, o.data.energy, cue) for o in make()])
+        worlds.append((tuple(BG[0].default_value), BG[1].default_value, cue))
+    posts(False)
+    sc.view_settings.look = 'AgX - Medium High Contrast'
+    sc.view_settings.exposure = .45
+    sc.render.fps, sc.frame_start, sc.frame_end = FPS, 1, N
+    sc.render.resolution_x, sc.render.resolution_y = (640, 360) if DRAFT else (1920, 1080)
+    sc.cycles.samples = 24 if DRAFT else 128
+    sc.cycles.adaptive_threshold = .06 if DRAFT else .025
+    cam = sc.camera = camera('Move', (0, -11, 5), (0, 3.2, .6), 36, 8)
+    cam.rotation_mode = 'QUATERNION'
+    last = None
+    for f in range(1, N + 1):
+        t = (f - 1) / FPS
+        a, r, z, x1, y1, z1 = (smooth([(k[0], v(k)) for k in PATH], t) for v in (
+            lambda k: radians(k[1]), lambda k: k[2], lambda k: k[3], lambda k: k[4][0], lambda k: k[4][1], lambda k: k[4][2]))
+        loc, aim = Vector((r * cos(a), 3.2 + r * sin(a), z)), Vector((x1, y1, z1))
+        q = (aim - loc).to_track_quat('-Z', 'Y')
+        if last and last.dot(q) < 0:
+            q.negate()
+        last = q
+        cam.location, cam.rotation_quaternion = loc, q
+        cam.data.dof.focus_distance = (aim - loc).length * .95
+        cam.keyframe_insert('location', frame=f)
+        cam.keyframe_insert('rotation_quaternion', frame=f)
+        cam.data.dof.keyframe_insert('focus_distance', frame=f)
+        for rig in rigs:
+            for d, power, cue in rig:
+                d.energy = power * smooth(cue, t)
+                d.keyframe_insert('energy', frame=f)
+        share = [s * smooth(cue, t) for _, s, cue in worlds]
+        total = sum(share) or 1
+        BG[0].default_value = [sum(w[0][i] * s for w, s in zip(worlds, share)) / total for i in range(4)]
+        BG[1].default_value = sum(share)
+        BG[0].keyframe_insert('default_value', frame=f)
+        BG[1].keyframe_insert('default_value', frame=f)
+    if DRAFT:
+        sc.frame_step = 24
+    sc.render.image_settings.file_format = 'JPEG'
+    sc.render.image_settings.quality = 97
+    sc.render.filepath = os.path.join(args[1], 'f')
+    bpy.ops.render.render(animation=True)
+
+
+if args[0] == 'film':
+    film()
+else:
+    stills(args[1:])

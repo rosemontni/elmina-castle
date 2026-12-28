@@ -1,0 +1,26 @@
+# caches, logs, local tool output
+__pycache__/
+*.log
+.playwright-mcp/
+.claude/
+.env*
+*.pem
+*.key
+# original photos hold location data; cleaned copies are in photos-public/
+photos/
+/PXL_*.jpg
+# Blender files store local paths; build them with the scripts
+*.blend
+*.blend1
+elmina/versions/
+model/versions/
+elmina/progress/
+# working images, many cropped from the original photos
+model/audit/**/*.jpg
+model/audit/**/*.png
+model/audit/index.html
+model/previews/
+# full-size output; web copies are in site/
+renders/
+videos/
+*.mp4
