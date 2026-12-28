@@ -83,3 +83,17 @@ for name, p in places.items():
         bad.append(name + ('' if n else ' (no floor)'))
 print('REACHED', len(places) - len(bad), 'of', len(places))
 print('NOT REACHED:', '; '.join(bad))
+if '--walk' in sys.argv:                                          # reachable cells for the browser: x, y, z in cm, open sides
+    import struct
+    data = bytearray()
+    for (i, j), z in sorted(seen):
+        mask = 0
+        for bit, (a, b) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))):
+            for q in cells.get((i + a, j + b), ()):
+                if ((i + a, j + b), q) in seen and abs(q - z) <= STEP:
+                    p, d = Vector((X0 + i * C + .013, Y0 + j * C + .017, max(z, q) + .35)), Vector((a, b, 0))
+                    if tree.ray_cast(p, d, C)[0] is None and tree.ray_cast(p + UP, d, C)[0] is None:
+                        mask |= 1 << bit
+        data += struct.pack('<hhhh', i, j, round(z * 100), mask)
+    open(sys.argv[sys.argv.index('--walk') + 1], 'wb').write(data)
+    print('REACHED cells', len(seen))

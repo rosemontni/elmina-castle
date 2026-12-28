@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Elmina Castle, work in progress</title>
+<style>
+:root{--lime:#f1f0ec;--ink:#15172a;--ox:#7a1f1c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#aeb4b8;color:var(--ink);font:1rem/1.45 Palatino,"Palatino Linotype","Book Antiqua",serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;background:var(--lime);padding:.8rem 1rem}
+#top{left:0;top:0;max-width:21rem}
+h1{font-size:1.25rem;font-weight:500;margin:0 0 .25rem}
+p{margin:0 0 .4rem}
+a{color:var(--ox)}
+#bar{left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+button,select{font:inherit;color:var(--ink);background:#fff;border:1px solid #8d8f98;padding:.45rem .8rem;border-radius:0;min-height:2.6rem}
+button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
+button:hover,select:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ox);outline-offset:2px}
+#hint{flex:1 1 14rem;margin:0}
+@media(max-width:40rem){#top p.more{display:none}#top{max-width:none;right:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D model of Elmina Castle"></canvas>
+<div class="panel" id="top">
+<h1>Inside Elmina Castle</h1>
+<p>People were held captive in these rooms and forced from here onto ships.</p>
+<p class="more">Work in progress. The ground floor follows a plan of 1774. Most upper rooms and some inner doors and stairs are imagined.</p>
+<p><a href="../index.html">About the project</a></p>
+</div>
+<div class="panel" id="bar">
+<button id="orbit" aria-pressed="true">From outside</button>
+<button id="walk" aria-pressed="false">Walk inside</button>
+<select id="place" aria-label="Go to a place"></select>
+<button id="all">Open all shutters</button>
+<p id="hint" role="status">Loading the castle…</p>
+</div>
+<script type="module">
+import * as T from 'three';
+import { OrbitControls } from './OrbitControls.js';
+import { GLTFLoader } from './GLTFLoader.js';
+const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = .25, EYE = 1.6;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PLACES = {
+  'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 6, -1, 0], 'Small court': [-10, 8, 0, -1, 0],
+  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
+const v = (x, y, z) => new T.Vector3(x * K, z * K, -y * K);
+const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+const scene = new T.Scene();
+scene.background = new T.Color(0xaeb4b8);
+const cam = new T.PerspectiveCamera(50, 1, .02, 90);
+cam.rotation.order = 'YXZ';
+scene.add(new T.HemisphereLight(0xe6edf5, 0x8d7f70, 1.7));
+const sun = new T.DirectionalLight(0xfff0d8, 3.2);
+sun.position.set(-9, 13, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 11, bottom: -11, near: 1, far: 45 });
+sun.shadow.normalBias = .012;
+scene.add(sun);
+const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: 0x5b5a56, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -5.3 * K;
+scene.add(ground);
+const orbit = new OrbitControls(cam, renderer.domElement);
+orbit.enableDamping = !calm;
+orbit.maxPolarAngle = 1.5;
+orbit.minDistance = 1;
+orbit.maxDistance = 30;
+cam.position.set(-4, 7.5, 13);
+orbit.target.copy(v(8, 4, 3));
+
+let cells = new Map(), leaves = [], solid = [], walking = false, me = null, path = [], yaw = 0, pitch = 0, dirty = true, clock = new T.Clock();
+const key = (i, j) => i * 1000 + j;
+const DIR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const spot = c => v(X0 + (c.i + .5) * C, Y0 + (c.j + .5) * C, c.z);
+function step(c, k) {
+  if (!(c.m >> k & 1)) return null;
+  let best = null;
+  for (const q of cells.get(key(c.i + DIR[k][0], c.j + DIR[k][1])) || []) if (Math.abs(q.z - c.z) <= .61 && (!best || Math.abs(q.z - c.z) < Math.abs(best.z - c.z))) best = q;
+  return best;
+}
+function nearest(x, y, z, r = 5) {
+  const i = Math.floor((x - X0) / C), j = Math.floor((y - Y0) / C);
+  let best = null, d = 1e9;
+  for (let a = i - r; a <= i + r; a++) for (let b = j - r; b <= j + r; b++) for (const q of cells.get(key(a, b)) || []) {
+    const e = (a - i) ** 2 + (b - j) ** 2 + ((q.z - z) / C) ** 2;
+    if (Math.abs(q.z - z) < .8 && e < d) { d = e; best = q; }
+  }
+  return best;
+}
+function route(from, to) {
+  const back = new Map([[from, null]]), q = [from];
+  for (let h = 0; h < q.length; h++) {
+    const c = q[h];
+    if (c === to) break;
+    for (let k = 0; k < 4; k++) { const n = step(c, k); if (n && !back.has(n)) { back.set(n, c); q.push(n); } }
+  }
+  if (!back.has(to)) return null;
+  const out = [];
+  for (let c = to; c; c = back.get(c)) out.push(c);
+  return out.reverse();
+}
+function swing(o, on) { o.want = on ? o.sign * o.max : 0; dirty = true; }
+function pair(o) { return leaves.filter(l => l.at.distanceTo(o.at) < .001); }
+function hint(t) { $('hint').textContent = t; }
+function setMode(w) {
+  walking = w;
+  orbit.enabled = !w;
+  $('walk').setAttribute('aria-pressed', w);
+  $('orbit').setAttribute('aria-pressed', !w);
+  cam.fov = w ? 65 : 50;
+  cam.updateProjectionMatrix();
+  path = [];
+  hint(w ? 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door or shutter to open it.' : 'Drag to turn, scroll to come closer. Click a door or shutter to open it.');
+}
+function go(name) {
+  const [x, y, z, dx, dy] = PLACES[name];
+  me = nearest(x, y, z, 12);
+  setMode(true);
+  yaw = Math.atan2(-dx, dy);
+  pitch = 0;
+  cam.position.copy(spot(me));
+  cam.position.y += EYE * K;
+}
+new GLTFLoader().load('elmina.glb', async g => {
+  const buf = new Int16Array(await (await fetch('walk.bin')).arrayBuffer());
+  for (let n = 0; n < buf.length; n += 4) {
+    const c = { i: buf[n], j: buf[n + 1], z: buf[n + 2] / 100, m: buf[n + 3] }, k = key(c.i, c.j);
+    cells.has(k) ? cells.get(k).push(c) : cells.set(k, [c]);
+  }
+  scene.add(g.scene);
+  g.scene.updateMatrixWorld(true);
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = o.receiveShadow = true;
+    solid.push(o);
+    let p = o;
+    while (p && p.userData.hinge === undefined) p = p.parent;
+    if (!p) return;
+    let l = leaves.find(q => q.node === p);
+    if (!l) {
+      const u = p.userData, r = Math.PI / 180;
+      l = { node: p, base: p.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), -u.turn * r)), now: u.turn * r, want: u.turn * r, sign: u.open_sign, max: u.open_max * r, door: !!u.inward };
+      l.at = new T.Box3().setFromObject(p).getCenter(new T.Vector3());
+      leaves.push(l);
+    }
+    o.userData.leaf = l;
+  });
+  for (const l of leaves) {                                        // the two leaves of an opening share one centre
+    const w = new T.Vector3(-l.sign * (l.door ? -1 : 1), 0, 0);
+    l.hinge = l.node.getWorldPosition(new T.Vector3());
+  }
+  for (const l of leaves) {
+    let mate = null, d = 1e9;
+    for (const q of leaves) if (q !== l) { const e = q.hinge.distanceTo(l.hinge); if (e < d && q.sign !== l.sign && Math.abs(q.hinge.y - l.hinge.y) < .001) { d = e; mate = q; } }
+    l.mate = mate;
+  }
+  for (const l of leaves) l.at = l.mate ? l.hinge.clone().add(l.mate.hinge).multiplyScalar(.5) : l.hinge;
+  $('place').add(new Option('Go to a place', ''));
+  for (const n in PLACES) $('place').add(new Option(n));
+
+  $('place').onchange = e => e.target.value && go(e.target.value);
+  $('walk').onclick = () => me ? go($('place').value || 'Outside the entrance') : go('Outside the entrance');
+  $('orbit').onclick = () => { setMode(false); cam.position.set(-4, 7.5, 13); orbit.target.copy(v(8, 4, 3)); };
+  let open = false;
+  $('all').onclick = () => { open = !open; leaves.filter(l => !l.door).forEach(l => swing(l, open)); $('all').textContent = open ? 'Close all shutters' : 'Open all shutters'; };
+  setMode(false);
+  window.castle = { leaves, cells, go, route, nearest, get me() { return me; }, cam };
+  if (location.hash === '#walk') go('Outside the entrance');
+}, undefined, () => hint('The castle could not be loaded. Reload the page to try again.'));
+
+const ray = new T.Raycaster(), keys = new Set();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY }; renderer.domElement.setPointerCapture(e.pointerId); });
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!down || !walking) return;
+  yaw += (e.clientX - down.px) * .004;
+  pitch = T.MathUtils.clamp(pitch + (e.clientY - down.py) * .004, -1.3, 1.3);
+  down.px = e.clientX;
+  down.py = e.clientY;
+});
+renderer.domElement.addEventListener('pointerup', e => {
+  const d = down;
+  down = null;
+  if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || !leaves.length) return;
+  ray.setFromCamera(new T.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), cam);
+  const hit = ray.intersectObjects(solid, false)[0];
+  if (!hit) return;
+  const l = hit.object.userData.leaf;
+  if (l) { const on = Math.abs(l.want) < .1; for (const q of [l, l.mate]) if (q) swing(q, on); return; }
+  if (!walking) return;
+  const to = nearest(hit.point.x / K, -hit.point.z / K, hit.point.y / K), way = to && route(me, to);
+  if (way) path = way.slice(1); else hint('You can only walk on floors, stairs and wall walks.');
+});
+addEventListener('keydown', e => { if (/^Arrow|^Key[WASD]$/.test(e.code) && walking && e.target.tagName !== 'SELECT') { keys.add(e.code); e.preventDefault(); } });
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+function fit() { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+addEventListener('resize', fit);
+fit();
+let budget = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .05);
+  if (walking && me) {
+    if (keys.has('ArrowLeft') || keys.has('KeyA')) yaw += 1.7 * dt;
+    if (keys.has('ArrowRight') || keys.has('KeyD')) yaw -= 1.7 * dt;
+    const f = (keys.has('ArrowUp') || keys.has('KeyW') ? 1 : 0) - (keys.has('ArrowDown') || keys.has('KeyS') ? 1 : 0);
+    if (f && path.length < 2) {
+      const dx = -Math.sin(yaw) * f, dy = Math.cos(yaw) * f, last = path[path.length - 1] || me;
+      budget += dt * 9;
+      const order = Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 0 : 1, dy > 0 ? 2 : 3] : [dy > 0 ? 2 : 3, dx > 0 ? 0 : 1];
+      const mix = Math.min(Math.abs(dx), Math.abs(dy)) / Math.max(Math.abs(dx), Math.abs(dy));
+      drift += mix;
+      let n = null;
+      if (drift >= 1) { drift -= 1; n = step(last, order[1]); }
+      n = n || step(last, order[0]) || step(last, order[1]);
+      if (n) path.push(n);
+    }
+    let left = 2.6 * K * dt * (f ? 1 : 1.3), here = cam.position.clone();
+    here.y -= EYE * K;
+    while (path.length && left > 0) {
+      const p = spot(path[0]), flat = Math.hypot(p.x - here.x, p.z - here.z);
+      if (flat <= left) { left -= flat; here.copy(p); me = path.shift(); } else { here.lerp(p, left / flat); left = 0; }
+    }
+    cam.position.x = here.x;
+    cam.position.z = here.z;
+    cam.position.y += (here.y + EYE * K - cam.position.y) * Math.min(1, dt * 12);
+    cam.rotation.set(pitch, yaw, 0);
+    for (const l of leaves) if (l.door && Math.abs(l.want) < .1 && Math.abs(l.at.y - here.y) < 1.2 * K && Math.hypot(l.at.x - here.x, l.at.z - here.z) < 2 * K) swing(l, true);
+  } else orbit.update();
+  for (const l of leaves) if (l.now !== l.want) {
+    const s = calm ? 9 : dt * 2.2, d = l.want - l.now;
+    l.now = Math.abs(d) <= s ? l.want : l.now + Math.sign(d) * s;
+    l.node.quaternion.copy(l.base).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), l.now));
+    dirty = true;
+  }
+  if (dirty && leaves.length) { renderer.shadowMap.needsUpdate = true; dirty = false; }
+  renderer.render(scene, cam);
+});
+let drift = 0;
+</script>
+</body>
+</html>

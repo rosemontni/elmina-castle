@@ -197,6 +197,7 @@ def hinged(x, y, z, n, w, h, arched, louvred, inward, angle=0, name='Leaf'):
         o = _leaf(w - .03, h - .02, r and min(w / 2 - .015, r), side, louvred)
         sign = side * (-1 if inward else 1)
         o['hinge'], o['open_max'], o['open_sign'], o['inward'] = side, 88 if inward else 100, sign, int(inward)
+        o['turn'] = float(sign * angle)                           # angle in the saved pose, degrees
         o.matrix_world = frame(x, y, z, n) @ Matrix.Translation((side * (w / 2 - .015) * K, 0, .005 * K)) @ Matrix.Rotation(sign * angle * pi / 180, 4, 'Z')
         o.name = name + (' left' if side < 0 else ' right')
         tag(o, 'leaves')
