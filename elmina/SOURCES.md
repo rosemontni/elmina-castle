@@ -16,6 +16,7 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | F | J. W. van Overmeer Fisscher, 1786, VEL0776, [1226](https://www.atlasofmutualheritage.nl/en/id/1226) | whole castle with a short key | same |
 | O | [OpenStreetMap](https://www.openstreetmap.org/copyright) footprint | present outline | ODbL |
 | Z | [Zamani Project](https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html) | present building: views, plan, section | all rights reserved |
+| U | [Perucchio, Tezcan, Sun](https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf), University of Rochester | present building: plan from laser scans of 2017 and 2018 | measured only, not reproduced |
 | P | Photographs on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Elmina_Castle): [compass](https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg), [windows of the small court](https://commons.wikimedia.org/wiki/File:Governor's_windows_-_Elmina_Castle.jpg), [Great Court](https://commons.wikimedia.org/wiki/File:Elmina_Castle_Central_Courtyard_(3587903722).jpg), [buttress](https://commons.wikimedia.org/wiki/File:Buttress_Elmina_Castle.jpg), [stair inside](https://commons.wikimedia.org/wiki/File:Castle,_Elmina_(P1100199).jpg), [shutters from inside](https://commons.wikimedia.org/wiki/File:Castle,_Elmina_(P1100197).jpg), [cell door](https://commons.wikimedia.org/wiki/File:Elmina_Castle_doorway.jpg) | present building | see each file |
 | LF | Leonardo de Ferrari, atlas, 1655, Krigsarkivet Stockholm: [second](https://commons.wikimedia.org/wiki/File:Planta_do_segundo_piso_da_fortaleza_de_S%C3%A3o_Jorge_da_Mina,_Leonardo_de_Ferrari,_1655.jpg) and [third floor](https://commons.wikimedia.org/wiki/File:Planta_do_terceiro_piso_da_fortaleza_de_S%C3%A3o_Jorge_da_Mina,_Leonardo_de_Ferrari,_1655.jpg) | a regular, symmetrical fortress | public domain |
 
@@ -37,7 +38,9 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Rooms on the South Bastion | present building | R; 1774 shows an open yard with buildings on its outer side | Z, T-F |
 | Court stairs to the upper rooms, gallery on four pillars | 1774 | M in plan; heights I | T |
 | Room uses on the upper floors | 1774 | R | T |
-| Walls and doors of the upper floors of the ranges and hall | after the ground floor | I | none found |
+| Upper rooms of the hall | present building; one level scanned, used for both upper floors | M in plan; second floor I | U |
+| Round tower, octagon, two sea towers, entrance front, arcade and its steps | present building | M in plan | U, heights Z |
+| Walls and doors of the upper floors of the ranges | after the ground floor | I | none found |
 | Winding stairs in the towers | | I; a photograph shows a straight timber stair with a wooden rail inside the castle, place unknown | P |
 | Windows: number and size | present building | R | Z |
 | Shutters: two dark louvred leaves on side hinges, opening outward | present building | R | P |
@@ -57,7 +60,8 @@ No protected plan, survey image or photograph is copied into this repository; fo
 
 R. Perucchio, S. Tezcan, J. Sun, *The Structural Function of the Dutch Buttressing of the East Curtain Wall of Elmina Castle* (abstract with floor plan from FARO scans of 2017 and 2018 by M. Jarvis; University of Rochester and University of Ghana field school),
 https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf. Measured only, not reproduced. The plan has no scale bar in the copy seen: it was scaled on the Great Court, 52.2 m long in our model, and the court's width then agrees within .4 m.
-Differences found, measured on the enlarged plan: round tower 1.6 m further from the hall than first modelled, outer radius 2.6 m instead of 3.1; octagon 1.8 m nearer the court; upper rooms divided differently. The warehouse agrees within about 1 m.
+Differences found, measured on the enlarged plan: round tower 1.6 m further from the hall than first modelled, outer radius 2.6 m instead of 3.1; octagon 1.8 m nearer the court; upper rooms divided differently. The warehouse agrees within about 1 m. The entrance front above the ledge stood 1.7 m too far out, and the arcade one flight too low. All corrected in `plan.py`, where the scan is source U.
+The small court is 7.5 m deep on both plans but lies 1.2 m further from the hall in the scan, so the plan of 1774 may draw room 53 too narrow. The model now gives room 53 the scanned width (3.2 m); the figures for people keep the 2.0 m of 1774 and state the difference.
 
 ## People and floor area
 
@@ -67,4 +71,4 @@ The split of people by floor area is an assumption.
 
 ## Looked for and not read
 
-Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); a paper on the east wall whose text could not be extracted; reports held by UNESCO that refuse automated reading. These may settle the upper floors and the doors.
+Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); reports held by UNESCO that refuse automated reading. These may settle the upper floors and the doors.

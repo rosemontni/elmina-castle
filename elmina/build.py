@@ -79,9 +79,9 @@ def ranges():
     pave('Walk paving', rect(20.9, 54.2, y0 + .5, -.5), WALK, 11)
     pave('Walk paving', rect(EAST[0] + .5, x1 - .5, -1.6, 22.4), WALK, 12)
     pave('Walk paving', rect(.2, 53.3, REAR_R[2] + .5, y1 - .5), WALK, 13)
-    parapet('Walk wall outer', [(20.6, y0), (51.6, y0)], WALK)
-    parapet('Walk wall outer', [(x1, -1.6), (x1, 22.4)], WALK)
-    parapet('Walk wall outer', [(53.3, y1), (.2, y1)], WALK)
+    parapet('Walk wall outer', [(20.6, y0), (50.8, y0)], WALK)
+    parapet('Walk wall outer', [(x1, 1.2), (x1, 21.9)], WALK)
+    parapet('Walk wall outer', [(52.6, y1), (.2, y1)], WALK)
     parapet('Walk wall inner', [(.2, REAR_R[2]), (49.6, REAR_R[2]), (EAST[0], 19.6), (EAST[0], 2.5), (49.8, 0), (20.6, 0)], WALK)
     for q in ([(49.6, 22.1), (52.2, 22.1), (52.2, 19.6)], [(49.8, 0), (52.2, 2.5), (52.2, 0)]):
         tag(cap(solid('Corner bracket', ccw(q), 6.2, WALK)), 'walk')
@@ -95,16 +95,14 @@ def hall():
 
     def cuts():
         return ([box('c', x0, x1, y0, y1, .02, 30), solid('s', circle(sx, sy, sr, 40), .02, SECOND + 2.4)]
-                + rooms(HALL_ROOMS, .02, 3.8) + rooms(HALL_ROOMS, FIRST, SECOND - .5)
+                + rooms(HALL_ROOMS, .02, 3.8) + [box('r', *r, FIRST, SECOND - .5) for r in UP.values()]
                 + [through(x, y, a, w, h, z) for z, ds in ((.02, HALL_DOORS), (FIRST, HALL_FIRST), (SECOND, HALL_SECOND)) for x, y, a, w, h in ds]
-                + [box('g', BASTION_STEPS - .75, BASTION_STEPS + .75, -7.6, -4.0, WEST + .02, WEST + 4.2),        # steps in the thick wall
-                   solid('t', circle(ROUND[0], ROUND[1], ROUND[2] - .7), SECOND, SECOND + 2.8), through(-23.2, 17.9, 'x', 1.1, 2.1, SECOND),
-                   box('o', .8, 2.0, -8.2, -5.2, 4.75, 6.95)]
+                + [solid('t', circle(ROUND[0], ROUND[1], ROUND[2] - .7), SECOND, SECOND + 2.8), through(-25.0, 17.4, 'x', 1.1, 2.1, SECOND),
+                   box('o', .8, 2.0, -6.6, -3.6, 4.75, 6.95)]
                 + [through(*HALL_ARCADE, .02), through(fx, fy, 'x', 1.6, 2.0, STAGE), through(fx, fy, 'x', 1.5, 2.6, FIRST)])
     for z0, z1 in ((0, FIRST), (FIRST, SECOND)):
         spiral('Winding stair', sx, sy, sr - .05, z0, z1, 24, 0, 1.0)
 
-    steps('Government steps', BASTION_STEPS, -7.3, WEST, SECOND, (0, 1), 1.5, 3.1, 8)
     ga, gb = COURT_GALLERY
     tag(cap(box('Court gallery', ga, gb, y0, y1, FIRST - .4, FIRST)), 'floors')
     parapet('Court gallery rail', [(gb, y0), (gb, y1)], FIRST, 1.0, .2, True, .9)
@@ -113,30 +111,30 @@ def hall():
         tag(box('Court gallery pillar', gb - .55, gb - .05, y - .25, y + .25, 0, FIRST - .4), 'walls')
 
     z = SECOND
-    wings = (('Hall', (x1, 0, y0, 20.4), HALL_EAVE, ('53', '54', '52', '49', '51')),
-             ('West wing', (-25.4, 0, -7.4, y0), WEST_EAVE, ('69',)),
-             ('North wing', (-25.4, x1, y1, 20.4), NORTH_EAVE, ('63',)),
-             ('Store wing', (-25.4, x0, y0, y1), 12.2, ('64',)))
+    wings = (('Hall', (x1, 0, y0, 20.4), HALL_EAVE, ('front south', 'front middle', 'cabinet', 'front north', 'closet', 'back room', 'back north')),
+             ('West wing', (-25.4, 0, FRONT[2], y0), WEST_EAVE, ('long room', 'corner room')),
+             ('North wing', (-25.4, x1, y1, 20.4), NORTH_EAVE, ('north cross', 'north inner', 'north outer')),
+             ('Store wing', (-25.4, x0, y0, y1), 12.2, ('west south', 'west north')))
     for name, r, ze, keys in wings:
         o = box(name, *r, FOOT, ze)
-        q = [ROOMS[k] for k in keys]
+        q = [UP[k] for k in keys]
         cut(o, cuts() + [box('r', max(a, r[0] + .6), min(b, r[1] - .6), max(d, r[2] + .6), min(e, r[3] - .6), z, ze - .4) for a, b, d, e in q])
         tag(o, 'walls')
     pave('Roof terrace paving', rect(-24.9, x0 - .4, y0 + .1, y1 - .1), 12.2, 22)
     parapet('Roof terrace wall', [(x0, y0), (x0, y1)], 12.2, 1.0, .3)
-    o = box('Entrance wing', 0, 20.6, -7.4, 0, FOOT, WING_EAVE)
-    cut(o, range_cuts() + [b for zz in (WALK + .3, 12.6) for b in (box('r', .8, 9.8, -6.7, -.7, zz, zz + 2.9), box('r', 10.5, 19.9, -6.7, -.7, zz, zz + 2.9),
-                                                   through(10.15, -3.5, 'x', 1.1, 2.1, zz), through(1.4, -7.1, 'y', 1.0, 2.1, zz))]
+    o = box('Entrance wing', 0, 20.6, FRONT[2], 0, FOOT, WING_EAVE)
+    cut(o, range_cuts() + [b for zz in (WALK + .3, 12.6) for b in (box('r', .8, 9.8, -4.9, -.7, zz, zz + 2.9), box('r', 10.5, 19.9, -4.9, -.7, zz, zz + 2.9),
+                                                   through(10.15, -2.9, 'x', 1.1, 2.1, zz), through(1.4, -5.6, 'y', 1.0, 2.1, zz))]
         + [through(20.2, -3.7, 'x', 1.2, 2.3, WALK + .02), solid('s', circle(18.5, -2.1, 1.2, 40), WALK + .3, 13.5),
-           box('o', .8, 2.0, -8.2, -5.2, 4.75, 6.95), box('o', .8, 4.2, -6.3, -5.2, 4.75, 6.95)])
+           box('o', .8, 2.0, -6.6, -3.6, 4.75, 6.95), box('o', .8, 4.2, -4.7, -3.6, 4.75, 6.95)])
     spiral('Winding stair', 18.5, -2.1, 1.15, WALK + .3, 12.6, 18, 2.4, 1.0)
     tag(o, 'walls')
     pave('Inner court paving', rect(x0, x1, y0, y1), 0, 21)
-    hipped('Hall roof', -7.4, 0, -3.4, 20.4, HALL_EAVE, HALL_RIDGE, (0, 1), along='y')
-    hipped('Entrance wing roof', -1.2, 20.6, -7.4, 0, WING_EAVE, WING_RIDGE)
-    hipped('West wing roof', -25.4, -2.6, -7.4, .4, WEST_EAVE, WEST_RIDGE, (1, 0))
-    hipped('North wing roof', -25.4, -7.0, 12.2, 20.4, NORTH_EAVE, NORTH_RIDGE, (0, 0))
-    for x in (-25.4, -7.6):
+    hipped('Hall roof', -8.6, 0, -3.4, 20.4, HALL_EAVE, HALL_RIDGE, (0, 1), along='y')
+    hipped('Entrance wing roof', -1.2, 20.6, FRONT[2], 0, WING_EAVE, WING_RIDGE)
+    hipped('West wing roof', -25.4, -2.6, FRONT[2], .4, WEST_EAVE, WEST_RIDGE, (1, 0))
+    hipped('North wing roof', -25.4, -8.2, 12.2, 20.4, NORTH_EAVE, NORTH_RIDGE, (0, 0))
+    for x in (-25.4, -8.8):
         wedge('North wing gable', [(12.2, NORTH_EAVE), (20.4, NORTH_EAVE), (16.3, NORTH_RIDGE - .25)], x, x + .3)
 
     for y in (3.4, 6.4, 14.4, 17.4):                              # court front R
@@ -145,32 +143,33 @@ def hall():
     fit(SW, 0, 10.4, SECOND + .3, (1, 0), 1.35, 2.2)
     for zz in (WALK + .9, 12.9):
         for x in (6.6, 9.8, 13.0, 16.2, 19.0):
-            fit(SW, x, -7.4, zz, (0, -1), 1.15, 1.75)
+            fit(SW, x, FRONT[2], zz, (0, -1), 1.15, 1.75)
         for x in (3.0, 6.6, 10.2, 13.8, 17.4):
             fit(SW, x, 0, zz, (0, 1), 1.15, 1.75)
-    for y in (-5.8, -1.7):
+    for y in (-4.6, -1.5):
         fit(SW, 20.6, y, 12.9, (1, 0), 1.15, 1.75)
     fit(PD, 20.6, -3.7, WALK, (1, 0), 1.2, 2.3)
     for x in (12.0, 15.0, 18.0):
-        fit(PW, x, -7.4, LEDGE + 1.6, (0, -1), 1.0, 1.2)
+        fit(PW, x, FRONT[2], LEDGE + 1.6, (0, -1), 1.0, 1.2)
     for zz in (FIRST + 1, SECOND + .9):                           # Inner Court, I
         for y in (3.2, 6.1, 9.0):
             fit(SW, x1, y, zz, (-1, 0), 1.0, 1.5)
-        for x in (-15.6, -12.4, -9.6):
+        for x in (-15.9, -13.2, -10.6):
             fit(SW, x, y0, zz, (0, 1), 1.0, 1.5)
             fit(SW, x, y1, zz, (0, -1), 1.0, 1.5)
     for x in (-21.5, -17.0, -12.5):
         fit(SW, x, 20.4, SECOND + .7, (0, 1), 1.1, 1.6)
         fit(SW, x, 20.4, REAR + 1.0, (0, 1), 1.0, 1.4)
-    tag(cap(solid('Well', circle(-14.0, 1.8, .9, 40), 0, .9, holes=[circle(-14.0, 1.8, .6, 40)])), 'floors')
+    tag(cap(solid('Well', circle(-15.5, 1.9, .9, 40), 0, .9, holes=[circle(-15.5, 1.9, .6, 40)])), 'floors')
 
-    a = box('West arcade', -25.4, -3.0, -9.3, -7.4, WEST - .2, WEST_EAVE)      # seven arches, R
-    cut(a, [box('i', -24.9, -3.2, -8.8, -7.0, WEST + .02, WEST_EAVE - .4), hole(-25.4, -8.1, WEST + .02, (-1, 0), 1.0, 3.0, 1)]
-        + [hole(-23.7 + i * 2.95, -9.3, WEST + .02, (0, -1), 2.3, 4.7, 1) for i in range(7)])
+    a = box('West arcade', -25.4, -4.0, CURTAIN_Y, FRONT[2], SECOND - .2, WEST_EAVE)      # seven arches R, floor and place M U
+    cut(a, [box('i', -24.9, -4.2, CURTAIN_Y + .45, FRONT[2] + .4, SECOND + .02, WEST_EAVE - .4)]
+        + [hole(-23.8 + i * 3.0, CURTAIN_Y, SECOND + .02, (0, -1), 2.3, 3.6, 1) for i in range(7)])
     tag(a, 'walls')
-    for i in range(7):
-        fit(AD, -23.7 + i * 2.95, -7.4, WEST + .05, (0, -1), 1.3, 2.5)
-    roof('Arcade roof', [[(-25.9, -9.75, WEST_EAVE - .15), (-2.9, -9.75, WEST_EAVE - .15), (-2.9, -7.6, WEST_EAVE + .72), (-25.9, -7.6, WEST_EAVE + .72)]], [])
+    parapet('Arcade rail', [(-25.2, CURTAIN_Y), (-17.6, CURTAIN_Y)], SECOND, .95, .15, True, .8)
+    for i in (0, 1, 2, 4, 5, 6):
+        fit(AD, -23.8 + i * 3.0, FRONT[2], SECOND + .05, (0, -1), 1.3, 2.5)
+    roof('Arcade roof', [[(-25.9, -8.05, WEST_EAVE - .15), (-3.9, -8.05, WEST_EAVE - .15), (-3.9, -5.9, WEST_EAVE + .72), (-25.9, -5.9, WEST_EAVE + .72)]], [])
 
 
 def court():
@@ -260,9 +259,9 @@ def towers():
             fit(SW, x0, cy, WALK + 1, (-1, 0), 1.1, 1.6)
 
     o = solid('Octagonal tower', offset(OCTAGON, -.9), FOOT, OCT_TOP, top=OCTAGON)
-    ins = [(x, min(y, -7.6)) for x, y in offset(OCTAGON, .8)]
+    ins = [(x, min(y, -6.0)) for x, y in offset(OCTAGON, .8)]
     cut(o, [solid('i', ins, z, z + h) for z, h in ((4.75, 3.4), (WALK + .3, 2.9), (12.6, 3.2), (OCT_TOP - 1.0, 2))]
-        + [through(1.4, -7.1, 'y', 1.0, 2.1, z) for z in (WALK + .3, 12.6)] + [box('o', .8, 2.0, -8.2, -5.2, 4.75, 6.95)])
+        + [through(1.4, -5.6, 'y', 1.0, 2.1, z) for z in (WALK + .3, 12.6)] + [box('o', .8, 2.0, -6.6, -3.6, 4.75, 6.95)])
     tag(cap(o, OCT_TOP - 1.1), 'walls')
     for a, b in zip(OCTAGON[1:4], OCTAGON[2:5]):
         a, b = Vector(a), Vector(b)
@@ -278,9 +277,9 @@ def towers():
     for a in (95, 150, 205):
         e = (cos(a * pi / 180), sin(a * pi / 180))
         ks += [hole(x + e[0] * r, y + e[1] * r, z, e, w, h, .9) for z, w, h in ((13.4, 1.0, 1.9), (10.0, 1.1, 1.8))]
-    ks += [through(-23.2, 17.9, 'x', 1.1, 2.1, SECOND), solid('s', circle(x - .9, y + 1.1, .95, 32), SECOND, 13.5)]
+    ks += [through(-25.0, 17.4, 'x', 1.1, 2.1, SECOND), solid('s', circle(x - .5, y + .75, .95, 32), SECOND, 13.5)]
     cut(q, ks)
-    spiral('Winding stair', x - .9, y + 1.1, .9, SECOND, 12.6, 16, 0, 1.0)
+    spiral('Winding stair', x - .5, y + .75, .9, SECOND, 12.6, 16, 0, 1.0)
     for o in (b, q):
         tag(cap(o, zb - .2), 'walls')
 
@@ -293,7 +292,7 @@ def outworks():
     tag(m, 'walls')
     pave('Sea terrace paving', [(EAST[1] + .1, side - .1), (49.8, side - .1), (49.8, -11.7), (69.9, -13.4), (67.9, 1.2), (68.0, 22.6), (70.0, 37.0),
                                 (51.3, 35.4), (51.3, back + .1), (EAST[1] + .1, back + .1)], BASTION, 41)
-    merlons('Sea battlement', SEA_WALL, BASTION, 1.6, 1.0)
+    merlons('Sea battlement', [(48.6, -8.4)] + SEA_WALL, BASTION, 1.6, 1.0)
 
     y1, lean = 31.8, 1.4                                          # rear wall with the Gate of No Return
     wall_y = lambda z: y1 + lean * (REAR - z) / (REAR - FOOT)
@@ -318,17 +317,17 @@ def outworks():
     steps('Rear stair', -9.0, 21.2, REAR, FIRST + 2.4, (1, 0), 1.3, 4.0, 9)
 
     top = LEDGE + .9                                              # entrance side
-    cu = curtain('Entrance curtain', [(4.4, CURTAIN_Y), (49.0, CURTAIN_Y)], FOOT, top, 1.0, .9)
-    le = box('Entrance ledge', 4.4, 49.2, CURTAIN_Y + .8, side - .01, FOOT, LEDGE)
+    cu = curtain('Entrance curtain', [(4.4, CURTAIN_Y), (49.0, CURTAIN_Y)], FOOT, top, .5, .9)
+    le = box('Entrance ledge', 4.4, 49.2, CURTAIN_Y + .4, side - .01, FOOT, LEDGE)
     gx, gy = INNER_GATE
     cut(cu, [through(gx, gy, 'y', 2.0, 2.9, .02, 2.2)])
-    cut(le, [through(gx, -9, 'y', 2.0, 2.9, .02, 3.2)])
+    cut(le, [through(gx, -6.6, 'y', 2.0, 2.9, .02, 1.6)])
     tag(le, 'walls')
-    pave('Entrance ledge paving', rect(9.6, 48.8, CURTAIN_Y + 1.1, side - .1), LEDGE, 44)
-    merlons('Entrance battlement', [(9.4, CURTAIN_Y), (48.8, CURTAIN_Y)], top, 1.1, .8, 1.5, .9, .35)
+    pave('Entrance ledge paving', rect(9.6, 48.8, CURTAIN_Y + .6, side - .1), LEDGE, 44)
+    merlons('Entrance battlement', [(9.4, CURTAIN_Y), (48.8, CURTAIN_Y)], top, 1.1, .45, 1.5, .9, .35)
     pave('Gate passage paving', rect(gx - 1, gx + 1, CURTAIN_Y - .2, side + .8), .0, 45, .9)
-    panel = box('Gate panel', 4.6, 9.4, CURTAIN_Y - 1.0, CURTAIN_Y + .8, FOOT, 8.2)
-    cut(panel, [through(gx, gy, 'y', 2.0, 2.9, .02, 2.2), box('i', 5.4, 6.2, -13, -9, 6.4, 7.2), hole(7.9, CURTAIN_Y - 1, 5.9, (0, -1), 1.0, 1.5, 2)])
+    panel = box('Gate panel', 5.0, 9.4, CURTAIN_Y - 1.0, CURTAIN_Y + .8, FOOT, 8.2)
+    cut(panel, [through(gx, gy, 'y', 2.0, 2.9, .02, 2.2), box('i', 5.4, 6.2, CURTAIN_Y - 2, CURTAIN_Y + 2, 6.4, 7.2), hole(7.9, CURTAIN_Y - 1, 5.9, (0, -1), 1.0, 1.5, 2)])
     tag(cap(panel, 8), 'walls')
     trim(gx, CURTAIN_Y - 1, 0, (0, -1), 2.0, 2.9)
     for kind, z in (('title', 3.7), ('dates', 2.5)):
@@ -336,26 +335,30 @@ def outworks():
     timber()
 
     o = solid('West bastion', offset(ccw(WEST_BASTION), -1.9), FOOT, WEST, top=ccw(WEST_BASTION))
-    cut(o, [box('i', -25.42, 9, -7.42, 30, -9, 20), box('i', -17.4, 9, -11.6, 30, -9, 20)])
+    cut(o, [box('i', -25.42, 9, CURTAIN_Y - .02, 30, -9, 20), box('i', -17.4, 9, -9.72, 30, -9, 20)])
     tag(o, 'walls')
     pave('West bastion paving', offset(ccw(WEST_BASTION), .9), WEST, 46)
-    merlons('West battlement', WEST_PATH, WEST, 1.0, .9, 3.0, 1.0, .35)
-    tag(box('West ledge', -17.4, -2.95, -11.6, -7.42, FOOT, WEST), 'walls')
-    pave('West ledge paving', rect(-17.0, -3.0, -11.0, -9.4), WEST, 47)
-    parapet('West ledge wall', [(-17.0, -11.6), (-3.0, -11.6)], WEST, 1.0)
+    merlons('West battlement', WEST_PATH + [(-17.0, -9.9)], WEST, 1.0, .9, 3.0, 1.0, .35)
+    sa, sb = LEDGE_STEPS
+    tag(box('Arcade base', -25.4, -4.0, CURTAIN_Y, side - .02, FOOT, SECOND - .01), 'walls')
+    tag(box('West ledge', sa, sb, -9.7, CURTAIN_Y - .02, FOOT, WEST), 'walls')
+    tag(box('West ledge', sb, -4.0, -9.7, CURTAIN_Y - .02, FOOT, SECOND), 'walls')
+    steps('Ledge steps', sa, (CURTAIN_Y - 9.4) / 2, WEST, SECOND, (1, 0), 1.7, sb - sa, 10)
+    pave('West ledge paving', rect(sb + .1, -5.4, -9.1, CURTAIN_Y - .1), SECOND, 47)
+    parapet('West ledge wall', [(sb, -9.7), (-5.2, -9.7)], SECOND, 1.0)
 
 
 def timber():
     """Open timber stair from the front right bastion to the walk, R."""
     m = Parts()
-    ya, yb, z0, z1, n = -11.6, -7.5, BASTION, WALK, 14
+    ya, yb, z0, z1, n = -9.9, -5.8, BASTION, WALK, 14
 
     def bar(profile, x, w, color):
         m.solid([profile], lambda y, z, k: ((x + w * k) * K, y * K, z * K), color)
     for i in range(n):
         y, z = ya + (yb - ya) * i / n, z0 + (z1 - z0) * (i + 1) / n
-        bar([(y, z - .08), (y + .36, z - .08), (y + .36, z), (y, z)], 52.0, 1.6, 'CAP')
-    for x in (51.9, 53.6):
+        bar([(y, z - .08), (y + .36, z - .08), (y + .36, z), (y, z)], 51.0, 1.4, 'CAP')
+    for x in (50.9, 52.4):
         bar([(ya, z0), (ya + .35, z0), (yb, z1 - .3), (yb, z1 + .02), (ya, z0 + .3)], x, .1, 'CAP')
         bar([(ya, z0 + .95), (yb, z1 + .95), (yb, z1 + 1.05), (ya, z0 + 1.05)], x, .1, 'WALL')
         for i in range(6):
