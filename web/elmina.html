@@ -215,7 +215,7 @@ new GLTFLoader().load('elmina.glb', async g => {
 }, undefined, () => hint('The castle could not be loaded. Reload the page to try again.'));
 
 let crowd = null;
-function showPeople(on) {                                          // 312 plain figures: this room's share if 400 were held in the two rooms of 1774
+function showPeople(on) {                                          // 312 plain figures, an example: this room's share if 400 were held in the two rooms of 1774
   if (!crowd) {
     const pts = [[0, 0], [.13, 0], [.14, .5], [.16, .8], [.2, 1.0], [.215, 1.25], [.205, 1.36], [.15, 1.43], [.07, 1.47], [.058, 1.52], ...Array.from({ length: 11 }, (_, i) => { const t = -.95 + i * .2521; return [.092 * Math.cos(t), 1.665 + .135 * Math.sin(t)]; })];
     const body = new T.LatheGeometry(pts.map(p => new T.Vector2(p[0] * K, p[1] * K * .92)), 24);
@@ -238,7 +238,7 @@ function showPeople(on) {                                          // 312 plain 
   dirty = true;
   $('people').setAttribute('aria-pressed', on);
   $('people').textContent = on ? 'Hide the people' : 'Show people at life size';
-  if (on) { go('Beneath the soldiers’ quarters'); hint('A Dutch thesis says the castle could hold 300 to 400 captives when full. Shared by floor area between the two rooms the 1774 plan names, 312 of 400 would have been held in this one.'); }
+  if (on) { go('Beneath the soldiers’ quarters'); hint('An example, not a count. One thesis quotes a capacity of 300 to 400 captives, from a book we have not seen. If 400 were shared by floor area between the two rooms the 1774 plan names, 312 would have been in this one.'); }
 }
 
 const ray = new T.Raycaster(), keys = new Set();

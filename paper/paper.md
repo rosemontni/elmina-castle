@@ -2,9 +2,9 @@
 
 ## Abstract
 
-Popular accounts say that 1,000 enslaved people were held in Elmina Castle, Ghana, at one time. We tested this number against the floor area of the building. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. Together they cover about 101 to 117 m². At 1,000 people, each person would have had 0.10 to 0.12 m², which is less than the 0.135 m² we allow for one standing adult. The most generous reading of the plan and the scan gives 0.23 m².
+Popular accounts say that 1,000 enslaved people were held in Elmina Castle, Ghana, at one time. We tested this number against the floor area of the building. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. The smaller reading of the rooms gives 101 to 117 m². At 1,000 people, each person would have had 0.10 to 0.12 m², which is less than the 0.135 m² we allow for one standing adult. The largest reading gives 231 m², or 0.23 m² each, which is above that allowance. The result therefore depends on how far the larger room extended.
 
-We found no historical record behind the number. The best evidence we found is a 2004 study of the Dutch journals of 1715. It puts the capacity at 300 to 400 people and estimates that the castle held more than this at its peak. The slave overseer’s own counts are lost. The two rooms fit the lower figure much better than the claim of 1,000. Other rooms may have been used, so we cannot rule the claim out. A smaller number would not make the conditions humane: 400 people in the same rooms would have had less than 0.3 m² each.
+We found no historical record behind the number in the accounts we read. A 2004 study of the Dutch journals of 1715 gives a capacity of 300 to 400 people, taken from an earlier book that we have not seen. The ship departures in the same study do not show that this many people were held in 1715, and they do not rule it out. We therefore do not offer a new number. The claim of 1,000 remains unproven, not disproven. A smaller number would not make the conditions humane: 400 people in the smaller reading of the rooms would have had less than 0.3 m² each.
 
 The study began with a sculpture of the castle by the Ghanaian artist Paa Joe.
 
@@ -46,7 +46,7 @@ We used four sources for the shape of the building.
 | [Zamani Project survey](https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html) | 2006 | Heights and outside views |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) outline | Present day | Outline and scale |
 
-We laid the 1774 plan over the present outline. The two scales agree to about 1 percent. Our copy of the scanned plan has no scale bar, so we scaled it from the length of the Great Court, 52.2 m. The width of the court then agrees within 0.4 m.
+We laid the 1774 plan over the present outline. The two scales agree to about 1 percent. Our copy of the scanned plan has no scale bar, so we scaled it from the length of the Great Court. We used 52.2 m, the length in our own model, which is drawn on the present outline. The width of the court then agrees within 0.4 m. This checks the scale of the plan. It does not check the size of the two rooms, because we had no measured point inside them.
 
 ### 2.2 The two digital models
 
@@ -60,12 +60,16 @@ The first model is a study of the sculpture, made from photographs taken in the 
 
 The key of the 1774 plan names two places of confinement. We read them as follows.
 
-- **The larger room** lies beneath the soldiers’ quarters (number 31) and the chief bookkeeper’s quarters (number 33). The part under number 31 measures 18.4 by 4.3 m.
-- **The women’s room** (number 53) lies beside a small inner court. It measures 11.1 by 2.0 m on the plan. In the laser scan it is about 3.4 m wide.
+- **The larger room** lies beneath the soldiers’ quarters (number 31) and the chief bookkeeper’s quarters (number 33). Room 31 measures 18.4 by 4.3 m on the plan. We assume that the space beneath it had the same outline.
+- **The women’s room** (number 53) lies beside a small inner court. It measures 11.1 by 2.0 m on the plan. In the laser scan it is about 3.4 m wide, but the scan may show the floor above.
 
 A separate study supports the position of both rooms. [Delepeleire (2004)](https://www.ethesis.net/wic/wic_deel_2.htm) places the men’s cells under the large soldiers’ quarters, along the northeast wall. He places the women’s cells beside the small inner court of the governor’s quarters. He gives no dimensions.
 
 The key does not show where the space under number 33 ends. We therefore use a small and a large reading. The large reading takes the whole range up to the hall, 45.0 by 4.3 m. This is probably too much, because the plan also shows stores there. With the women’s room, the total is 216 m² at the width on the plan and 231 m² at the width in the scan. We use 231 m².
+
+![Three outlines drawn to one scale: the larger room at 18.4 by 4.3 m, its largest reading at 45.0 by 4.3 m, and the women’s room at 11.1 by 2.0 m or 3.4 m](figure-3-rooms.svg)
+
+*Figure 3. The outlines behind our areas, drawn to one scale. This is our own diagram. It shows sizes only, not positions or real wall lines.*
 
 ### 2.4 Space per person
 
@@ -76,23 +80,35 @@ We divided the total floor area by the number of people. For scale, we use two c
 
 ### 2.5 Written sources
 
-We searched online reference works, academic papers, news reports and travel pages for the number of people in the castle. We opened each page cited here. We did not read the archives of the Dutch West India Company.
+We searched online reference works, academic papers, news reports and travel pages for the number of people in the castle. We searched in December 2026, mostly in English and Dutch. This was not a systematic search, and we did not keep a full list of search terms. We opened each page cited here. We did not read the archives of the Dutch West India Company.
 
 ## 3. Results
 
-### 3.1 The best evidence points to several hundred people
+### 3.1 The best written evidence is an estimate of several hundred
 
 The strongest source we found is a thesis by [Delepeleire (2004)](https://www.ethesis.net/wic/wic_deel_4.htm) on the Dutch company at Elmina in 1715. It uses the castle’s journal and letters from the Dutch national archives. It makes three points.
 
-- **Capacity.** When full, the castle could hold 300 to 400 captives. The thesis takes this from Postma’s history of the Dutch slave trade.
+- **Capacity.** When full, the castle could hold 300 to 400 captives. The thesis takes this from Postma’s history of the Dutch slave trade. It does not say how the figure was reached.
 - **Lost counts.** The slave overseer was expected to record how many people were in the cells. These records are lost.
-- **Estimate for 1715.** In the first nine months, the other Dutch forts sent about 190 people to Elmina, and about 200 more came from the Ivory Coast. The author concludes that the cells held “more than 300 or 400” people at their peak.
+- **Estimate for 1715.** The author concludes that the cells held “more than 300 or 400” people at their peak. This rests on the people who arrived in the first nine months.
 
-The last point is an estimate, not a count. The two groups add up to about 390 arrivals, spread over nine months, and no departures are subtracted. If some people had already left, the true peak from these arrivals was lower. People bought at Elmina itself are not in the total, because those records are lost. The estimate also covers only one year.
+The last point is an estimate, not a count. It does not subtract the people who left. The thesis gives those departures in other sections, so we set them beside the arrivals.
+
+| 1715 | Arrivals on record | Departures by ship on record |
+| --- | --- | --- |
+| January to March | 9 from other Dutch forts | None |
+| April to June | 62 from other Dutch forts | 104 on 23 May |
+| July to September | 118 from other Dutch forts | 89 on 7 August, 48 later in August, 153 on 30 September |
+| Within these nine months, dates not given | About 200 from the Ivory Coast | |
+| **Total** | **About 390** | **394** |
+
+About as many people left as arrived. Suppose that everyone arrived as early as the record allows, and that nobody died. The highest point, just before 7 August, would then be about 285 people more than were in the castle on 1 January. That starting number is not known. Deaths and purchases at Elmina itself are also missing, although the author thinks that few people were bought there. The company counted a child as part of a unit, so the real numbers of arrivals were slightly higher.
+
+The surviving figures therefore do not show that 300 to 400 people were held in 1715. They do not rule it out either. This calculation is ours, not the author’s.
 
 ### 3.2 The claim of 1,000 has no record that we could find
 
-We found 1,000 in news reports, a travel blog and community websites. One report repeats a tour guide. None of them names a historical document. Other accounts give very different numbers.
+We found 1,000 in news reports, a travel blog and community websites. One report repeats a tour guide. None of them names a historical document. Some describe the space available and others the number of people held. Other accounts give very different numbers.
 
 | Account | Captives at one time | Source it gives |
 | --- | --- | --- |
@@ -111,13 +127,24 @@ Two accounts also describe single rooms. A [Dutch travel guide](https://www.afri
 
 ### 3.3 The named rooms are small
 
-![Bar chart of floor area per person at 400, 500 and 1,000 people for three readings of the rooms](figure-3-space-per-person.svg)
+![Bar chart of floor area per person at 400, 500 and 1,000 people for three readings of the rooms](figure-4-space-per-person.svg)
 
-*Figure 3. Floor area per person. Areas measured by this project on the 1774 plan and the 2017–2018 scan.*
+*Figure 4. Floor area per person. Areas measured by this project on the 1774 plan and the 2017–2018 scan.*
 
-In both small readings, 1,000 people would have had less floor than our allowance for one standing adult. By this measure they could not all have stood in the two rooms, even shoulder to shoulder. In the large reading they could have stood, but not lain down.
+In both small readings, 1,000 people would have had less floor than our allowance for one standing adult. In the large reading they would have had more. This does not show that 1,000 people could have stood there, because we do not know how much of the floor was free.
 
-The figure of 300 to 400 fits these rooms much better. In the small readings, 400 people would have had 0.25 to 0.29 m² each. They could have stood, but they could not all have lain down at once. This agreement between a written source and a measured plan is the main result of this paper.
+The next table shows each room alone. It gives the number of people who would fit at two allowances. These are comparisons, not estimates of how many people were held.
+
+| Room and reading | Area | At 0.135 m² each | At 0.135 m², if one fifth of the floor was not usable | At 0.74 m² each (*Brookes*) |
+| --- | --- | --- | --- | --- |
+| Larger room, small reading | 79 m² | 586 | 469 | 107 |
+| Larger room, large reading | 194 m² | 1,433 | 1,147 | 261 |
+| Women’s room, 1774 width | 22 m² | 164 | 132 | 30 |
+| Women’s room, scan width | 38 m² | 280 | 224 | 51 |
+
+The length of the larger room matters most. At 0.135 m² each, 1,000 people need 135 m². The larger room would then have to be about 23 to 26 m long, not 18.4 m. The plan does not rule this out.
+
+A figure of 300 to 400 is compatible with every reading. In the small readings, 400 people would have had 0.25 to 0.29 m² each. This does not confirm the figure. The rooms come from a plan of 1774, and the written estimate concerns other years.
 
 The conditions were severe at every number. In every reading, 400 people would have had less space each than the plan of the *Brookes* drew for one man.
 
@@ -140,11 +167,11 @@ The 1774 plan puts these lives very close together. The soldiers’ quarters wer
 
 The laser scan agrees with our model of the Great Court, the ranges around it, the hall and the warehouse to about 1 m. It also showed errors. The round tower was 1.6 m out of place and the eight-sided tower 1.8 m. Both are now corrected.
 
-We tested the model with a simulated walk from the entrance. The walk reaches 112 of 113 chosen places. This shows that the model is consistent. It does not prove that people used these routes, because many doors and stairs are our own guesses.
+We tested the model with a simulated walk from the entrance. The walk reaches 112 of 113 chosen places. This shows only that the rooms of the model connect. It does not prove that people used these routes, because many doors and stairs are our own guesses.
 
 ### 3.6 The model of the sculpture
 
-We compared the model of the sculpture with 11 photographs, divided into 934 regions. In 168 regions the model was more than 6 pixels off, in images 1,200 pixels wide. Another check found too little detail to judge 253 regions. The backs, undersides and dark interiors are estimates.
+We compared the model of the sculpture with 11 photographs, divided into 934 regions. In 168 regions the model was more than 6 pixels off, in images 1,200 pixels wide. Another check found too little detail to judge 253 regions. We chose the limit of 6 pixels ourselves. We also used these photographs to build and correct the model, so this is not an independent test. It does not measure depth. The backs, undersides and dark interiors are estimates.
 
 The sculpture and the building differ in many places. We do not treat these differences as mistakes. The sculpture is a work of art and a memorial.
 
@@ -152,7 +179,9 @@ The sculpture and the building differ in many places. We do not treat these diff
 
 ### 4.1 What the result means
 
-The two rooms that we could identify fit a figure of several hundred people. They do not fit 1,000, unless the larger room was much longer than the small reading. This is a result about two rooms. It is not a result about the whole castle.
+Our result is conditional. If the larger room was as short as the small reading, 1,000 people would have had less than our standing allowance in the two rooms. If it was a few metres longer, they would not. This is a result about two rooms. It is not a result about the whole castle.
+
+Three kinds of evidence should be kept apart: a capacity figure from a book we have not seen, an estimate for 1715 that the recorded departures weaken, and floor areas from a plan of 1774. None of them is a count of people.
 
 The footprint of the castle is [over 8,000 m²](https://par.nsf.gov/servlets/purl/10353774), and it had many stores. If some of these were also used to hold people, the total could have been higher. The plan also shows one year, 1774. Rooms may have been used differently before and after it.
 
@@ -170,28 +199,29 @@ Water was also limited. In 1715 the castle [rarely had enough in store](https://
 
 ### 4.4 Limits
 
+- **Dates.** The written evidence is from 1715, the plan from 1774 and the scan from 2017–2018. We have not shown that the rooms and their uses stayed the same.
 - **Archives.** We did not read the records of the Dutch West India Company. We rely on Delepeleire’s reading of them for 1715. The overseer’s counts are lost, but journals and letters for other years may allow similar estimates.
 - **Books.** We could not read three important works: Lawrence (1963), Postma (1990) and DeCorse (2001). The capacity of 300 to 400 rests on Postma, so his source should be checked.
 - **The 1774 key.** AI tools read and translated the Dutch key. Delepeleire (2004) supports the position of both rooms, but a specialist should still check the entries for numbers 31, 33 and 53.
 - **Room width.** The women’s room is 2.0 m wide on the plan and about 3.4 m in the scan. The plan may be wrong, the wall may have moved, or the scan may show the floor above.
-- **Upper floors.** The upper rooms around the Great Court are imagined. They do not affect the areas in Figure 3.
+- **Upper floors.** The upper rooms around the Great Court are imagined. They do not affect the areas in Figure 4.
 - **Review.** AI tools did most of the research, measurement and modelling, directed by one person. No historian, archaeologist or architect has reviewed the work.
 
 ### 4.5 Next steps
 
-Three steps would test the result best: a study of the castle’s journals for the busiest years, comparing arrivals with departures, an expert reading of the 1774 key, and a direct measurement of the two rooms.
+Four steps would test the result best: a check of Postma’s source, a study of the castle’s journals for the busiest years, an expert reading of the 1774 key, and a direct measurement of the two rooms. Ghanaian historians and the guides at the castle could also help to trace where the number 1,000 came from.
 
 ## 5. Conclusion
 
-We found no historical record for the claim that 1,000 enslaved people were held in Elmina Castle at one time. The best evidence points to 300 to 400 people, and perhaps somewhat more at the peak of 1715. The two places of confinement on the 1774 plan fit that figure. They are too small for 1,000, except in the most generous reading. Other rooms may have been used, so the claim remains unproven, not disproven.
+We found no historical record for the claim that 1,000 enslaved people were held in Elmina Castle at one time. The only capacity figure we could trace to a historical study is 300 to 400, and its own source still has to be checked. In the smaller reading of the rooms on the 1774 plan, 1,000 people would have had less floor than our allowance for one standing adult. In the largest reading they would have had more. Other rooms may also have been used. The claim remains unproven, not disproven, and we do not offer a number to replace it.
 
-The lower figure gives no comfort. For 400 people it means less than 0.3 m² of floor each in the small readings, in rooms where people were locked in and could not choose to leave. Behind every number in this paper are people whose names we do not know. Paa Joe’s sculpture remembers them. We hope that careful measurement can serve the same purpose.
+A lower number gives no comfort. For 400 people it means less than 0.3 m² of floor each in the small readings, in rooms where people were locked in and could not choose to leave. Behind every number in this paper are people whose names we do not know. Paa Joe’s sculpture remembers them. We hope that careful measurement can serve the same purpose.
 
 ## Data and credits
 
 The models, measurements and scripts are in the [project repository](https://github.com/rosemontni/elmina-castle) and can be explored on the [project site](https://rosemontni.github.io/elmina-castle/). It is an independent study and is not endorsed by Paa Joe or the museum. We measured the protected plans and surveys but do not reproduce them.
 
-**Use of AI.** One person directed the work. Claude did most of the research, measurement, modelling and writing. Codex and Antigravity helped to build and check the models. Gemini pointed us to the thesis by Delepeleire and to some of the other sources, and Claude checked them against the originals. No AI tool is an author.
+**Use of AI.** One person directed the work. Claude did most of the research, measurement, modelling and writing. Codex and Antigravity helped to build and check the models. Gemini pointed us to the thesis by Delepeleire and to some of the other sources, and Claude checked them against the originals. No AI tool is an author. A free AI review tool, the [Stanford Agentic Reviewer](https://paperreview.ai/), commented on an earlier draft, and we revised the paper after checking its comments. This was not peer review.
 
 **Licence.** Our own text, figures and code are under the Apache License 2.0. The licence does not cover the design of Paa Joe’s sculpture, or the plans, surveys and data of others.
 
