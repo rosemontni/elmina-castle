@@ -26,3 +26,5 @@ videos/
 *.mp4
 # outside reviews of the paper, kept private
 reviews/
+
+!site/*.mp4
