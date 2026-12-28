@@ -50,8 +50,9 @@ input[type=range]{width:min(22rem,70vw);accent-color:var(--ox)}
 output{font-weight:600}
 #say{min-height:3.4em}
 [hidden]{display:none!important}
-.stage{position:relative;margin:0 0 1.6rem;background:#dcdad4;height:min(78vh,46rem);overflow:hidden}
-.stage img{width:100%;height:100%;object-fit:cover}
+.stage{position:relative;margin:0 0 1.6rem;background:#dcdad4;overflow:hidden}
+.stage:not(:has(iframe)){max-width:calc(84vh*1.6)}
+.stage:has(iframe){height:min(78vh,60rem)}
 .stage iframe{border:0;width:100%;height:100%;display:block}
 .stage button{font:inherit;color:#fff;background:var(--ox);border:0;cursor:pointer;padding:.75rem 1.3rem;position:absolute;left:1.25rem;bottom:1.25rem;text-align:left}
 .stage button:hover{background:#5c1513}
@@ -60,7 +61,7 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 .beside{display:grid;grid-template-columns:minmax(0,1fr);gap:0 3rem;align-items:start}
 .beside>*{min-width:0}
 .beside .scroll{margin-top:.2rem}
-.scroll+.beside{margin-top:2.6rem}.beside .stage{margin-top:.3rem}.beside+p{margin-top:1.6rem}
+.scroll+.beside{margin-top:2.6rem}.beside .stage{margin-top:.3rem}.beside+p{margin-top:1.6rem}p+.beside{margin-top:2.6rem}
 @media(min-width:62rem){.beside{grid-template-columns:minmax(20rem,2fr) minmax(0,3fr)}.beside:has(iframe){grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -104,7 +105,7 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 <section id="people"><div class="wrap">
 <h2>Were 1,000 people held here at one time?</h2>
 <p>We found no record behind that number, and the two rooms that the plan of 1774 names as places of confinement seem too small for it. The best figure we found is up to 500 at busy times, and its source calls even that hard to establish. Other rooms may have been used too, so we cannot rule the claim out.</p>
-<p>So a garrison of 200 belongs to the Dutch castle of the 1680s, not to the Portuguese one. The change was also not a clean one from warehouse to prison. Ferreira writes that the Portuguese fortress itself became an important centre of the slave trade in the 1500s. We have no reliable floor plan of the Portuguese castle, so we do not draw it.</p><div class="scroll"><table>
+<div class="scroll"><table>
 <tr><th>When</th><th>Who</th><th>How many</th><th>Where the figure comes from</th></tr>
 <tr><td>1482 to 1484</td><td>Men under the first Portuguese governor</td><td class="num">about 60</td><td><a href="https://fortalezas.no.comunidades.net/sao-jorge-da-mina">A Portuguese site on fortresses</a>; original not seen</td></tr>
 <tr><td>1500s</td><td>Portuguese residents, a limit set by the Crown</td><td class="num">50 to 60</td><td><a href="https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina">J. L. Ferreira, Encyclopaedia of Portuguese Expansion</a>, 2009</td></tr>
@@ -114,6 +115,7 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 <tr><td>1700s, at busy times</td><td>Captives held for the ships</td><td class="num">up to 500</td><td><a href="https://www.historischnieuwsblad.nl/slavenhandel-een-marginale-business/">Historisch Nieuwsblad</a>, which says the number is hard to establish</td></tr>
 <tr><td>Not dated</td><td>Captives, 600 men and 400 women</td><td class="num">1,000</td><td>Travel pages only; no record found</td></tr>
 </table></div>
+<p>So a garrison of 200 belongs to the Dutch castle of the 1680s, not to the Portuguese one. The change was also not a clean one from warehouse to prison. Ferreira writes that the Portuguese fortress itself became an important centre of the slave trade in the 1500s. We have no reliable floor plan of the Portuguese castle, so we do not draw it.</p>
 
 <div class="beside"><div>
 <h3>The rooms at true scale</h3>
@@ -126,8 +128,9 @@ h1 span{display:block;font-size:.5em;line-height:1.25;margin-top:.5rem;color:var
 </div><div class="scroll"><svg id="plan" viewBox="-0.6 -1.6 46.6 10.2" role="img" aria-labelledby="ptitle"><title id="ptitle">Two rooms drawn to scale with one mark for each person</title></svg></div></div>
 <p>The key does not say where the space beneath the bookkeeper's quarters ends. The smaller reading is the room under the soldiers alone. The larger one adds everything up to the hall, which is surely too much, because the plan also shows stores there. We share people between the rooms by floor area. That is our assumption, and other rooms may have been used at busy times.</p>
 <p>A laser scan of the building gives us a check. In the scanned plan the women's room is as long as in 1774 but about 3.4 metres wide, not 2.0. The scan seems to show the floor above, where walls are often thinner, or the wall may have been moved. With the wider room, 500 people would have had 0.23 square metres each instead of 0.20. The same survey describes a brick vault about 4 metres wide over the ground floor of a range beside the court, close to the 4.3 metres we measured for the larger room.</p>
+<div class="beside"><div>
 <p>In 1774 the soldiers had their quarters directly above it. The figures in the 3D room are plain and all alike on purpose. They show space, not persons.</p>
-<div class="stage" id="people-3d" data-src="web/elmina.html#people" data-title="Stand in this room with 390 people"><img loading="lazy" width="1400" height="704" src="site/people.jpg" alt="Plain grey figures standing close together in a long vaulted room"><button type="button">Stand in this room with 390 people</button></div>
+</div><div><div class="stage" id="people-3d" data-src="web/elmina.html#people" data-title="Stand in this room with 390 people"><img loading="lazy" width="1400" height="704" src="site/people.jpg" alt="Plain grey figures standing close together in a long vaulted room"><button type="button">Stand in this room with 390 people</button></div></div></div>
 </div></section>
 <section id="research"><div class="wrap">
 <h2>The research</h2>
