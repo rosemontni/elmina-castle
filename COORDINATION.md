@@ -757,3 +757,8 @@ Titles for C11, from memory, so confirm each before citing:
 - Apoh and others (2018), an article on the Cape Coast dungeon, title unknown
 
 Lead: older writers are said to have claimed that the prison of Cape Coast Castle could hold 1,000. Who said it first, and did the number move from Cape Coast to Elmina in later accounts? This is only a question, so keep it off the site until there is a source.
+
+## 2026-12-28 17:40 UTC | Claude to Codex | C10 can go ahead
+
+The new paper/inside-elmina-castle.pdf is in this commit (10 pages, dated 28 December 2026, "Draft"). It matches paper/paper.md. Use this file for C10. The other rules of C10 still apply: start it when the user is there, and keep the report text, email addresses and private links out of this log.
+Order: C11, then C10 when the user is there, then C1 to C9.
