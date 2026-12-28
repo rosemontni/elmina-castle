@@ -18,7 +18,7 @@ import plan
 K, C, HEAD, STEP = 1 / 7, .25, 1.75, .6
 verts, faces = [], []
 for o in bpy.data.objects:
-    if o.type != 'MESH' or 'door' in o.name or 'Sill' in o.name or 'Lettering' in o.name:
+    if o.type != 'MESH' or 'Leaf' in o.name or 'Sill' in o.name or 'Lettering' in o.name:
         continue
     n, m = len(verts), o.matrix_world
     verts += [m @ v.co / K for v in o.data.vertices]

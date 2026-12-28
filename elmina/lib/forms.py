@@ -148,27 +148,82 @@ def through(x, y, axis, w, h, z, d=1.2, arched=True):
     return hole(x + n[0] * d, y + n[1] * d, z, n, w, h, 2 * d, arched)
 
 
-_seed = [0]
 NICHES = []
 
 
-def fit(kind, x, y, z, n, w, h, deep=.2):
-    """Shutter or door from the carved set, set back into the wall, windows on a grey sill."""
-    _seed[0] += 1
-    q = 1.7
-    NICHES.append((x, y, z, n, w, h, kind.startswith('arch')))
-    if 'window' in kind or kind == 'arch_shutter':
+def _leaf(w, h, r, side, louvred):
+    """One leaf in metres, hinge on the local Z axis, reaching towards the middle of the opening."""
+    m, t, d = Parts(), .09, .035                                   # border width, half thickness
+
+    def top(x):                                                   # x from the middle of the opening
+        x = min(abs(x), w / 2)
+        return h - r + (r * (1 - (x / (w / 2)) ** 2) ** .5 if r else 0)
+    X = lambda x: (x - side * w / 2) * K                          # middle-based x to hinge-based
+    n = 8 if r else 1
+    xs = [side * w / 2 * i / n for i in range(n + 1)]
+    line = [(x, top(x) - .012) for x in xs]
+    edge = side * .006
+    ring = [(X(edge), .012 * K)] + [(X(x if i else edge), z * K) for i, (x, z) in enumerate(line)] + [(X(side * w / 2), .012 * K)]
+    m.profile(ring, -.012 * K, .024 * K, 'NAVY')                  # board
+    lim = top(side * w / 2) if not r else h - r
+    for x0, x1, z1 in ((edge, edge + side * t, top(side * t)), (side * (w / 2 - t), side * w / 2, max(lim, .2))):
+        m.box((X(x0) + X(x1)) / 2, -d * K, .012 * K, abs(X(x1) - X(x0)), 2 * d * K, (z1 - .03) * K, 'NAVY')
+    wide = w / 2 - 2 * t
+    mid = side * (w / 4)
+    if louvred:
+        k = max(4, round(h / .16))
+        for i in range(k):
+            z = .1 + (h - .2) * i / k
+            reach = w / 2 - t
+            if r and z + .12 > h - r:
+                reach = min(reach, (w / 2 - .03) * max(0, 1 - ((z + .14 - h + r) / r) ** 2) ** .5)
+            if reach < t + .06:
+                continue
+            x0, x1 = side * t, side * reach
+            m.solid([[(-.05, z), (-.05, z + .03), (.045, z + .13), (.045, z + .10)]], lambda y, q, j: (X((x0, x1)[j]), y * K, q * K), 'NAVY')
+    else:
+        for z in (.12, h * .45, (h - r if r else h) - .22):
+            m.box(X(mid), -d * K, z * K, wide * K, 2 * d * K, .12 * K, 'NAVY')
+        for i in (1, 2):
+            x = side * (t + wide * i / 3)
+            m.box(X(x), -.016 * K, .02 * K, .012 * K, .032 * K, (top(x) - .06) * K, 'DARK')
+    return m.finish('leaf', 0)
+
+
+def hinged(x, y, z, n, w, h, arched, louvred, inward, angle=0, name='Leaf'):
+    """A pair of leaves turning on hinges. Properties for viewer and film: hinge side, largest angle, sign of opening."""
+    r = min(w / 2, h * .7) if arched else 0
+    for side in (-1, 1):
+        o = _leaf(w - .03, h - .02, r and min(w / 2 - .015, r), side, louvred)
+        sign = side * (-1 if inward else 1)
+        o['hinge'], o['open_max'], o['open_sign'], o['inward'] = side, 88 if inward else 100, sign, int(inward)
+        o.matrix_world = frame(x, y, z, n) @ Matrix.Translation((side * (w / 2 - .015) * K, 0, .005 * K)) @ Matrix.Rotation(sign * angle * pi / 180, 4, 'Z')
+        o.name = name + (' left' if side < 0 else ' right')
+        tag(o, 'leaves')
+
+
+def doors(items, z, angle=70):
+    """Leaves for passages listed as x, y, axis, width, height."""
+    for x, y, a, w, h in items:
+        hinged(x, y, z, {'x': (1, 0), 'y': (0, 1)}[a], w, h, True, False, True, angle, 'Leaf door')
+
+
+def fit(kind, x, y, z, n, w, h, deep=.09):
+    """Window or door in an outer wall: hole to the room behind, frame, sill and hinged leaves."""
+    arched, window = kind.startswith('arch'), 'window' in kind or kind == 'arch_shutter'
+    NICHES.append((x, y, z, n, w, h, arched))
+    if window:
         m = Parts()
         m.box(0, -.12 * K, -.13 * K, (w + .3) * K, .3 * K, .13 * K, 'CAP')
         put(m.finish('Sill', .002), x, y, z, n)
-    return put(getattr(c, kind)(w * K * q, h * K * q, seed=_seed[0]), x - n[0] * deep, y - n[1] * deep, z, n, 1 / q, 'Joinery ' + kind)
+    hinged(x - n[0] * deep, y - n[1] * deep, z, n, w, h, arched, kind in ('shutter_window', 'arch_shutter'), not window, 0, 'Leaf shutter' if window else 'Leaf door')
 
 
-def recess(objects, deep=.24):
+def recess(objects, deep=1.3):
     """Cut the niches of all fitted shutters into the walls that hold them."""
     walls = []
     for o in objects:
-        if o.get('level') in ('walls', 'floors') and not any(k in o.name for k in CRISP + ('Sill',)):
+        if o.get('level') == 'walls' and not any(k in o.name for k in CRISP + ('Sill',)):
             pts = [o.matrix_world @ Vector(p) for p in o.bound_box]
             walls.append((o, [min(p[i] for p in pts) / K for i in range(3)], [max(p[i] for p in pts) / K for i in range(3)]))
     for o, lo, hi in walls:
@@ -373,7 +428,7 @@ def spiral(name, x, y, r, z0, z1, count, a0=0, turns=1.0):
 
 
 SMOOTH = ('Round tower', 'Well')
-CRISP = ('Joinery', 'paving', 'roof', 'window', 'door', 'shutter', 'trim', 'Gate relief', 'Outer portal', 'Lettering', 'Fan steps', 'Plinth', 'Counterscarp', 'Yard ground')
+CRISP = ('Leaf', 'paving', 'roof', 'window', 'door', 'shutter', 'trim', 'Gate relief', 'Outer portal', 'Lettering', 'Fan steps', 'Plinth', 'Counterscarp', 'Yard ground')
 
 
 def soften(o):

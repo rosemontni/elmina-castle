@@ -467,6 +467,13 @@ def build():
     for part in (ranges, hall, court, towers, outworks, west_side, approach):
         part()
         print('built', part.__name__, len(bpy.data.objects), flush=True)
+    outer = [d for d in DOORS if d[1] == -.35 or d[1] == 22.4 or d[0] == 52.5]
+    doors([d for d in DOORS if d not in outer], .02)
+    doors(outer, .02, 80)
+    doors([d for d in UPPER_DOORS], 4.75)
+    for z, ds in ((.02, HALL_DOORS), (FIRST, HALL_FIRST), (SECOND, HALL_SECOND)):
+        doors(ds, z)
+    doors([(*INNER_GATE, 'y', 2.0, 2.9)], .02, 80)
     bpy.context.view_layer.update()
     recess(set(bpy.data.objects) - before)
     print('recessed', len(NICHES), flush=True)
