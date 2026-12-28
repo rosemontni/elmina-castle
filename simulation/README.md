@@ -17,7 +17,7 @@ Python 3 with `numpy`, `numba` and `shapely`. The seed is fixed at 1482. Run in 
 
 ## Which number is which
 
-- **All sit, all lie** (`holding.json`; `practical` in the site file): the number of people who can all sit, or all lie down, at the same time, with at least 5 cm between them. People cannot stay standing for days, so this is the main result. Above it, people can sit or lie only in turns.
+- **All sit, all lie** (`holding.json`; `practical` in the site file): the number of people who can all sit, or all lie down, at the same time, with at least 5 cm between them. People held for days or weeks need to sit and to sleep, and standing for days harms people severely, so this is the main result. Above it, people can sit or lie only in turns.
 - **Tightest packing** (`results.json`; `capacity` in the site file): bodies touching. It is used only to check the program and compare it with a second one.
 - **Scene limit**: nothing is drawn with less than 0.17 m² for each person, the least floor in the prisons we compared with (Rwanda, 1995).
 

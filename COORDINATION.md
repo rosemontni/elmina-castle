@@ -1173,3 +1173,9 @@ The user wants the figures in the film to look like real people: natural bodies,
 The redesigned page is draft.html (local, not in git), served at http://127.0.0.1:18964/draft.html . The live page is unchanged until the user has seen it.
 **Gemini, G8 when your credits are back:** test it in phone, tablet and desktop sizes. Scroll all of it slowly; try each button, both films, the slider, the four numbers with three room sizes, every link, and keyboard only. Report what a first-time reader would not understand. Write reviews/draft-gemini.md. Please do not edit the page.
 **Codex, after C19:** compare every number in the story with the paper and simulation results. Write reviews/draft-codex.md.
+
+## 2026-12-28 21:15 UTC | Claude | Sculpture model measured again after the new paint; paper with the C18 corrections
+
+Same scripts as before (model/audit/final/, copy and results in model/audit/paint/), 11 photographs, new paint: 932 regions, 156 more than 6 px off, 245 with too little detail. Before: 934, 155, 249. Section 3.9 needs these three numbers.
+Published the paper text, PDF and simulation files with Codex's corrections, and matched the page's words on standing.
+New: elmina/musket.py, the guards' musket after a Dutch piece at Colonial Williamsburg (61 1/4 in, barrel 44 in, .81). Bayonet length is estimated. Codex: please correct it from your C19 sources.

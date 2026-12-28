@@ -1,0 +1,933 @@
+view,object,x,y,matches of 9,median offset px,review
+R,Balcony,610,352,7,1.0,
+R,COURT+y arch_trim,754,432,8,3.8,
+R,COURT+y shutter_window,759,369,4,2.2,
+R,COURT+y shutter_window.001,764,390,6,2.8,
+R,COURT+y shutter_window.002,770,412,7,5.0,
+R,COURT+y shutter_window.003,777,428,7,5.0,
+R,COURT-y arch_trim.001,455,423,6,3.6,
+R,COURT-y shutter_window.003,441,406,6,4.2,
+R,COURT-y shutter_window.004,448,385,5,4.1,
+R,COURT-y shutter_window.005,455,359,6,4.2,
+R,Corner landing,741,390,3,3.2,
+R,Court step,499,415,4,2.2,
+R,Court step.001,484,424,6,3.2,
+R,Court step.005,713,423,5,3.2,
+R,Court step.006,699,431,7,2.8,
+R,Court step.008,699,459,9,2.0,
+R,Curved wall,758,227,7,2.8,
+R,Front skirt,130,838,5,2.2,
+R,Front stair,232,471,2,5.6,low coverage
+R,Front stair lower,221,513,0,,low coverage
+R,Front wing,430,288,9,2.8,
+R,Front wing roof,423,172,1,12.2,low coverage
+R,Gate wall,341,296,3,4.1,
+R,Great hall,597,327,9,1.4,
+R,HALL+x arch_door,480,340,8,2.0,
+R,HALL+x arch_door.001,536,374,8,1.2,
+R,HALL+x arch_door.002,691,380,7,2.2,
+R,HALL+x arch_trim,619,288,9,2.2,
+R,HALL+x shutter_window,515,268,9,1.0,
+R,HALL+x shutter_window.001,560,271,9,1.0,
+R,HALL+x shutter_window.002,674,276,9,1.0,
+R,HALL+x shutter_window.003,727,278,9,1.0,
+R,HALL+x shutter_window.004,518,346,9,1.0,
+R,HALL+x shutter_window.005,557,346,9,1.0,
+R,HALL+x shutter_window.006,666,351,9,1.4,
+R,HALL+x shutter_window.007,717,352,7,1.4,
+R,HALL+y arch_trim,757,242,7,3.6,
+R,Hall roof,629,182,2,11.4,low coverage
+R,Hall threshold,757,286,6,1.4,
+R,Inner arcade,613,413,1,2.2,low coverage
+R,Keep,619,410,1,2.2,low coverage
+R,Keep strip.001,558,392,4,1.8,
+R,Lean-to roof,587,135,2,20.3,low coverage
+R,North wing roof,707,143,3,5.7,
+R,Octagonal tower,355,130,9,5.1,
+R,Octagonal window.004,343,227,7,2.2,
+R,Octagonal window.005,337,177,7,2.2,
+R,Outer arcade front,370,312,2,7.4,low coverage
+R,Outer arcade gate,849,307,1,10.0,low coverage
+R,Outer arcade right,635,508,7,3.2,
+R,Outer walls,555,632,3,1.0,
+R,Quarter steps,472,380,4,3.5,
+R,Quarter steps.001,716,379,5,2.2,
+R,Round tower,707,91,5,5.1,
+R,Scrolled wall,760,210,3,4.2,
+R,Stage,632,429,4,2.0,
+R,Stage paving,555,401,4,1.8,
+R,TBL+x panel_door,801,256,8,2.5,
+R,TBR+x shutter_window,930,482,9,4.1,
+R,TBR-y panel_door,849,467,6,1.0,
+R,TFR+x panel_door,345,541,9,1.0,
+R,TFR+x shutter_window,300,440,9,1.0,
+R,TFR+x shutter_window.001,295,532,9,1.4,
+R,TFR+y panel_door,380,439,7,5.1,
+R,Terrace paving 3,277,580,2,1.4,low coverage
+R,Terrace paving 5,989,604,1,1.0,low coverage
+R,Tower TBL,810,183,4,2.1,
+R,Tower TBR,920,408,3,3.6,
+R,Tower TFR,317,362,2,2.1,low coverage
+R,Tower fin,446,120,4,1.7,
+R,Tower fin right,383,136,6,6.5,offset
+R,Tower side passage.001,365,269,7,2.2,
+R,Upper shed roof,625,133,3,13.0,offset
+R,W+x panel_door,413,289,8,2.1,
+R,W+x shutter_window,381,242,7,1.4,
+R,W+x shutter_window.001,421,245,6,2.1,
+R,W+y shutter_window,451,286,8,3.2,
+R,W+y shutter_window.001,449,243,9,3.2,
+R,W+y shutter_window.002,456,272,8,2.6,
+R,W+y shutter_window.003,454,229,7,4.5,
+R,W+y shutter_window.004,461,256,8,3.1,
+R,W+y shutter_window.005,459,220,6,4.0,
+R,Walk front,454,386,4,4.1,
+R,Walk gate side,783,411,5,2.2,
+R,Walk paving,741,379,4,2.2,
+R,Walk right,682,535,6,4.4,
+R,Walk right foot,539,557,6,4.7,
+R,West wing roof,455,113,5,1.4,
+B,Balcony,676,410,7,1.4,
+B,Bridge parapet,911,502,0,,low coverage
+B,Bridge paving.001,896,483,5,5.0,
+B,Bridge paving.002,890,486,5,8.1,offset
+B,Bridge sill,896,482,4,8.4,offset
+B,Bridge support,908,505,0,,low coverage
+B,COURT-y arch_trim,567,442,3,2.8,
+B,COURT-y arch_trim.001,620,415,7,2.0,
+B,COURT-y shutter_window.002,534,377,9,1.0,
+B,COURT-y shutter_window.003,579,379,9,0.0,
+B,COURT-y shutter_window.004,624,380,9,1.0,
+B,COURT-y shutter_window.005,666,382,8,1.5,
+B,COURT-y shutter_window.006,525,432,7,2.2,
+B,Corner squinch,411,326,2,5.9,low coverage
+B,Crossed rail,1120,466,2,6.7,low coverage
+B,Curved skirt,1024,652,9,1.4,
+B,Curved wall,1054,547,3,6.1,offset
+B,Front stair,472,260,2,4.0,low coverage
+B,Front wing,617,303,9,2.0,
+B,Front wing roof,690,221,3,6.0,
+B,G+y arch_trim,924,438,8,3.2,
+B,Gallery end post,1113,429,2,14.4,low coverage
+B,Gallery floor,1108,500,2,10.3,low coverage
+B,Gallery parapet,1115,447,1,12.0,low coverage
+B,Gallery post.002,1071,379,3,7.1,offset
+B,Gallery post.003,1104,409,3,14.6,offset
+B,Gallery post.004,1148,438,0,,low coverage
+B,Gate of No Return,669,640,9,2.2,
+B,Great hall,703,365,6,3.1,
+B,HALL+x arch_door,697,384,6,2.0,
+B,HALL+x arch_door.001,698,443,2,5.7,low coverage
+B,HALL+x arch_trim,715,383,6,5.2,
+B,HALL+x shutter_window,708,335,7,3.2,
+B,HALL+x shutter_window.001,712,353,5,2.2,
+B,HALL+x shutter_window.002,726,403,6,5.2,
+B,HALL+x shutter_window.003,735,419,3,11.3,offset
+B,HALL+x shutter_window.004,700,398,5,2.2,
+B,HALL+y arch_trim,764,410,6,6.1,offset
+B,Hall roof,759,299,3,5.4,
+B,Hall threshold,754,458,1,8.2,low coverage
+B,Inner arcade,463,365,0,,low coverage
+B,Keep,448,378,2,8.1,low coverage
+B,Keep strip,508,367,6,2.0,
+B,Keep strip.002,510,369,6,1.7,
+B,Keep strip.003,506,377,7,2.2,
+B,Keep strip.005,508,380,7,2.2,
+B,Keep strip.006,503,391,6,2.2,
+B,Keep strip.008,505,393,6,2.2,
+B,Keep strip.009,500,403,6,2.5,
+B,Keep strip.011,502,405,6,2.2,
+B,Lean-to roof,932,277,1,5.7,low coverage
+B,Lower shed roof,1142,443,0,,low coverage
+B,North wing,940,404,7,3.6,
+B,North wing inner sill,907,468,5,8.6,offset
+B,North wing painted sill,901,471,4,10.0,offset
+B,North wing roof,934,337,5,5.0,
+B,Octagonal tower,753,188,4,6.4,offset
+B,Outer arcade front,495,274,4,4.0,
+B,Outer arcade gate,561,480,0,,low coverage
+B,Outer arcade right,330,324,0,,low coverage
+B,Outer walls,472,483,4,7.0,offset
+B,Plinth,658,728,6,3.4,
+B,Quarter steps,689,403,5,2.2,
+B,Round tower,1044,321,7,5.7,
+B,Round tower window,1060,335,6,6.4,offset
+B,Round tower window.002,1031,416,6,5.8,
+B,Round tower window.004,1022,378,7,5.8,
+B,Scrolled wall,956,466,4,2.5,
+B,Stage paving,691,443,2,3.6,low coverage
+B,TBL+x panel_door,781,448,4,8.7,offset
+B,TBL+y shutter_window,846,447,9,10.8,offset
+B,TBR+y shutter_window,231,417,9,2.2,
+B,TBR-x shutter_window,290,399,9,1.0,
+B,TFR+y panel_door,378,279,8,2.2,
+B,TFR-x shutter_window,409,256,8,2.5,
+B,Terrace paving 5,188,517,2,4.5,low coverage
+B,Terrace paving 6,913,542,1,1.0,low coverage
+B,Tower TBL,845,385,5,11.7,offset
+B,Tower TBR,252,351,6,2.2,
+B,Tower TFR,377,222,3,3.0,
+B,Tower fin,792,212,1,7.8,low coverage
+B,Tower fin right,714,191,5,6.4,offset
+B,Upper shed roof,1102,382,4,13.4,offset
+B,VW+y shutter_window,833,313,3,2.2,
+B,W+x panel_door,601,287,6,1.5,
+B,W+x shutter_window,603,245,8,3.2,
+B,W+x shutter_window.001,603,255,6,2.5,
+B,W+y shutter_window,624,302,9,2.0,
+B,W+y shutter_window.001,628,268,9,2.2,
+B,W+y shutter_window.002,660,305,9,3.2,
+B,W+y shutter_window.003,663,269,9,2.2,
+B,W+y shutter_window.004,692,305,8,2.7,
+B,W+y shutter_window.005,694,270,6,2.7,
+B,Walk front,596,389,8,1.0,
+B,Walk gate side,388,502,4,4.5,
+B,Walk paving,394,402,1,7.6,low coverage
+B,Walk right,309,474,7,7.6,offset
+B,Warehouse,1119,587,0,,low coverage
+B,Warehouse skirt,1085,648,8,8.6,offset
+B,West wing,825,292,6,6.1,offset
+B,West wing roof,852,232,5,7.2,offset
+B,gate,670,612,9,2.2,
+B,gate seam,667,654,9,2.2,
+B,skull,560,424,4,1.8,
+L,Box balcony,974,317,2,11.7,low coverage
+L,Corner squinch,718,178,7,11.7,offset
+L,Corner squinch.001,497,179,6,3.4,
+L,Crossed rail,317,527,0,,low coverage
+L,Curved wall,341,521,0,,low coverage
+L,Front skirt,1071,845,6,5.3,
+L,Front wing roof,810,151,1,1.4,low coverage
+L,G-y shutter_window.001,535,322,2,5.9,low coverage
+L,Gallery parapet,665,549,1,11.0,low coverage
+L,Gallery post,810,539,2,2.5,low coverage
+L,Gallery post.001,673,535,0,,low coverage
+L,Gallery post.002,554,534,0,,low coverage
+L,Gallery post.003,425,532,0,,low coverage
+L,Gallery post.004,305,532,2,9.1,low coverage
+L,Great hall,676,299,6,1.0,
+L,HALL-x shutter_window.001,728,300,5,2.0,
+L,HALL-x shutter_window.003,670,299,7,1.0,
+L,HALL-x shutter_window.005,598,297,6,1.0,
+L,Hall roof,622,219,5,4.5,
+L,I-y arch_trim.001,780,533,1,2.2,low coverage
+L,Inner arcade,610,151,2,3.9,low coverage
+L,Keep,618,176,5,4.2,
+L,Lean-to roof,593,363,3,7.1,offset
+L,Lower shed roof,455,620,4,4.6,
+L,North wing,516,328,1,13.0,low coverage
+L,North wing roof,512,234,5,4.5,
+L,Octagonal tower,930,168,6,5.4,
+L,Octagonal window.001,964,237,6,2.5,
+L,Outer arcade gate,409,177,0,,low coverage
+L,Outer arcade right,597,129,3,9.5,offset
+L,Outer walls,833,563,0,,low coverage
+L,Round tower,395,261,3,15.8,offset
+L,Round tower window,319,289,4,3.7,
+L,Round tower window.001,357,323,1,10.8,low coverage
+L,Round tower window.005,375,369,2,9.4,low coverage
+L,Scrolled wall,307,384,0,,low coverage
+L,TBL-x shutter_window,308,274,3,5.7,
+L,TBR-x shutter_window,450,115,9,1.0,
+L,TBR-y panel_door,487,125,9,2.2,
+L,TFR+y panel_door,733,127,5,5.7,
+L,TFR-x shutter_window,763,113,6,2.6,
+L,Terrace paving 0,946,555,0,,low coverage
+L,Tower TBL,315,212,1,3.2,low coverage
+L,Tower TBR,460,73,6,1.0,
+L,Tower TFR,761,74,5,2.2,
+L,Tower fin,815,199,3,0.0,
+L,Tower fin right,883,151,4,8.2,offset
+L,Upper shed roof,547,478,0,,low coverage
+L,W+y shutter_window.001,763,180,4,13.7,offset
+L,WARE-x arch_door,443,799,8,0.5,
+L,WARE-x arch_door.001,574,797,9,2.2,
+L,WARE-x arch_shutter,380,792,9,2.2,
+L,WARE-x arch_shutter.001,512,792,9,2.0,
+L,WARE-x arch_shutter.002,637,794,9,2.0,
+L,WARE-x arch_trim,399,723,9,3.6,
+L,WARE-x arch_trim.001,494,727,9,1.4,
+L,WARE-x arch_trim.002,606,724,9,1.4,
+L,Walk paving,517,171,4,8.1,offset
+L,Walk right,571,166,2,4.6,low coverage
+L,Warehouse,511,733,9,1.4,
+L,Warehouse sill,408,741,9,3.6,
+L,Warehouse sill.001,505,742,9,1.4,
+L,Warehouse sill.002,601,743,9,1.4,
+L,Warehouse skirt,509,832,6,2.0,
+L,West link,742,678,4,4.0,
+L,West link skirt,729,764,8,2.6,
+L,West step,828,584,0,,low coverage
+L,West step.001,851,588,0,,low coverage
+L,West step.002,868,592,0,,low coverage
+L,West step.003,889,598,0,,low coverage
+L,West step.004,904,596,0,,low coverage
+L,West step.005,926,613,2,1.5,low coverage
+L,West wing,898,429,1,2.2,low coverage
+L,West wing roof,886,284,0,,low coverage
+F,Box balcony,342,308,5,7.2,offset
+F,COURT+y shutter_window.003,711,323,7,2.8,
+F,COURT+y shutter_window.004,744,322,9,3.6,
+F,Corner squinch.001,851,289,1,3.0,low coverage
+F,Front skirt,635,644,7,7.0,offset
+F,Front stair,922,406,1,2.0,low coverage
+F,Front wing,674,364,9,1.0,
+F,Front wing roof,625,259,5,12.6,offset
+F,Gallery floor,241,350,2,5.1,low coverage
+F,Gallery parapet,222,337,4,0.0,
+F,Gallery post,221,316,5,0.0,
+F,Gallery post.001,252,287,2,5.8,low coverage
+F,Gate relief,611,510,1,6.1,low coverage
+F,Gate wall,620,458,8,1.2,
+F,Hall roof,545,206,3,4.5,
+F,I-y arch_trim,292,354,6,3.2,
+F,I-y arch_trim.001,265,347,4,4.3,
+F,Inner arcade,851,295,1,3.0,low coverage
+F,Inner gate arch,603,579,9,2.0,
+F,Keep,810,315,1,17.0,low coverage
+F,Keep strip.003,765,329,5,3.6,
+F,Keep strip.006,761,319,6,3.6,
+F,Keep strip.007,760,321,6,3.4,
+F,Keep strip.009,758,311,6,3.6,
+F,Keep strip.010,756,313,6,3.6,
+F,Lean-to block end,265,329,6,4.3,
+F,Lean-to roof,339,224,0,,low coverage
+F,Low front wall,612,624,8,5.0,
+F,Lower shed roof,225,304,5,1.0,
+F,North wing,357,206,3,9.1,offset
+F,North wing roof,449,195,2,12.0,low coverage
+F,Octagonal tower,508,336,9,1.4,
+F,Octagonal window,459,377,9,1.4,
+F,Octagonal window.001,455,322,9,2.2,
+F,Octagonal window.002,502,385,9,1.4,
+F,Octagonal window.003,499,330,9,2.0,
+F,Octagonal window.004,541,378,9,2.2,
+F,Octagonal window.005,539,323,9,2.0,
+F,Outer arcade front,824,377,5,4.1,
+F,Outer arcade gate,730,235,2,10.1,low coverage
+F,Outer arcade right,924,279,3,3.2,
+F,Outer portal,607,590,8,2.0,
+F,Outer walls,600,462,6,1.2,
+F,Portal | carved keystone,614,574,6,2.0,
+F,Portal | scalloped crown and capitals,613,509,1,5.4,low coverage
+F,Round tower,365,152,8,7.1,offset
+F,TBR-x shutter_window,866,222,4,2.2,
+F,TBR-y panel_door,894,248,9,3.0,
+F,TFR-x shutter_window,950,330,5,1.4,
+F,TFR-y shutter_window,1000,345,9,1.4,
+F,TFR-y shutter_window.001,992,414,9,3.0,
+F,Terrace paving 0,254,425,0,,low coverage
+F,Terrace paving 3,1049,429,3,4.2,
+F,Threshold,612,623,8,4.5,
+F,Tower TBL,533,171,2,8.1,low coverage
+F,Tower TBR,900,194,9,2.0,
+F,Tower TFR,1003,294,4,1.4,
+F,Tower fin,460,234,3,4.0,
+F,Tower fin right,549,247,2,5.5,low coverage
+F,Tower side passage.001,556,403,6,1.7,
+F,Upper shed roof,261,259,4,5.0,
+F,V-y panel_door,389,399,8,2.0,
+F,V-y shutter_window,338,389,9,1.0,
+F,V-y shutter_window.001,430,387,9,1.4,
+F,W+x shutter_window,699,315,8,1.9,
+F,W-y shutter_window,579,361,9,1.4,
+F,W-y shutter_window.001,580,320,8,2.0,
+F,W-y shutter_window.002,620,362,9,1.4,
+F,W-y shutter_window.003,622,320,7,1.0,
+F,W-y shutter_window.004,664,362,9,1.0,
+F,W-y shutter_window.005,667,321,8,0.0,
+F,Walk front,880,424,4,4.6,
+F,Walk front face,786,404,9,3.2,
+F,Walk gate side,751,289,5,6.1,offset
+F,Walk paving,806,333,1,2.2,low coverage
+F,Walk right,873,293,2,3.0,low coverage
+F,West step,233,362,1,0.0,low coverage
+F,West step.001,230,375,2,1.0,low coverage
+F,West step.002,229,387,1,1.4,low coverage
+F,West step.003,225,399,2,1.6,low coverage
+F,West step.004,218,411,2,1.4,low coverage
+F,West step.005,214,424,1,1.0,low coverage
+F,West wing,326,370,8,1.2,
+F,West wing roof,362,274,3,6.4,offset
+F,dates,773,482,9,1.0,
+F,signature,1119,596,9,3.6,
+F,title,771,471,9,1.0,
+BL,Box balcony,986,276,6,7.1,offset
+BL,Bridge parapet,663,511,0,,low coverage
+BL,Bridge sill,705,508,0,,low coverage
+BL,COURT-y shutter_window,531,301,4,3.2,
+BL,Corner squinch,506,250,2,2.5,low coverage
+BL,Crossed rail,909,564,3,12.8,offset
+BL,Curved skirt,772,735,9,4.1,
+BL,Curved wall,782,622,0,,low coverage
+BL,Front skirt,1105,514,9,6.7,offset
+BL,Front stair,588,205,3,6.4,offset
+BL,Front wing,647,236,5,3.6,
+BL,Front wing roof,732,196,5,6.3,offset
+BL,G+y arch_shutter,659,436,6,4.0,
+BL,G+y arch_shutter.001,637,428,8,4.0,
+BL,G+y arch_trim,688,445,4,4.1,
+BL,Gallery end post,890,539,4,12.4,offset
+BL,Gallery floor,908,624,3,15.0,offset
+BL,Gallery parapet,928,587,5,16.6,offset
+BL,Gallery post.004,940,553,2,10.3,low coverage
+BL,Gate of No Return,413,544,9,3.2,
+BL,Hall roof,686,276,1,2.2,low coverage
+BL,Inner arcade,453,268,1,6.1,low coverage
+BL,Keep,459,292,3,5.1,
+BL,Keep strip,521,297,3,2.8,
+BL,Keep strip.002,520,299,3,2.8,
+BL,Keep strip.003,505,304,2,6.3,low coverage
+BL,Keep strip.005,504,306,1,4.2,low coverage
+BL,Keep strip.006,485,312,3,2.2,
+BL,Keep strip.008,484,315,5,2.2,
+BL,Keep strip.009,468,320,6,4.3,
+BL,Keep strip.010,472,320,5,2.2,
+BL,Keep strip.011,467,322,5,2.2,
+BL,Lean-to roof,953,346,2,9.2,low coverage
+BL,Lower shed roof,1025,539,2,12.8,low coverage
+BL,North wing,706,429,6,5.0,
+BL,North wing inner sill,676,485,0,,low coverage
+BL,North wing roof,718,348,5,15.8,offset
+BL,Octagonal tower,833,175,7,3.0,
+BL,Outer arcade front,590,218,2,7.0,low coverage
+BL,Outer arcade gate,376,379,2,3.2,low coverage
+BL,Outer arcade right,376,235,0,,low coverage
+BL,Outer walls,591,446,8,4.1,
+BL,Plinth,498,663,9,18.4,offset
+BL,Round tower,843,371,8,4.0,
+BL,Round tower window,823,372,8,3.4,
+BL,Round tower window.001,897,374,3,7.8,offset
+BL,Round tower window.002,798,463,9,4.0,
+BL,Round tower window.003,869,483,5,8.5,offset
+BL,Round tower window.004,787,413,8,5.5,
+BL,Round tower window.005,893,408,1,7.2,low coverage
+BL,Scrolled wall,703,505,0,,low coverage
+BL,TBL+y shutter_window,532,412,8,4.5,
+BL,TBL-x panel_door,606,501,5,5.0,
+BL,TBL-x shutter_window,602,410,9,2.2,
+BL,TBR+y shutter_window,210,260,8,1.0,
+BL,TBR-x shutter_window,262,260,9,1.0,
+BL,TFR+y panel_door,490,206,5,2.0,
+BL,TFR-x shutter_window,523,189,8,1.0,
+BL,Terrace paving 0,1074,412,1,3.2,low coverage
+BL,Terrace paving 5,206,334,6,3.4,
+BL,Terrace paving 6,631,532,0,,low coverage
+BL,Tower TBL,566,359,5,3.6,
+BL,Tower TBR,242,219,5,2.8,
+BL,Tower TFR,500,154,3,2.0,
+BL,Tower fin,823,215,2,2.9,low coverage
+BL,Tower fin right,786,171,5,4.5,
+BL,Upper shed roof,983,418,0,,low coverage
+BL,W+y shutter_window,656,257,4,1.0,
+BL,W+y shutter_window.001,667,234,6,4.7,
+BL,W+y shutter_window.003,695,235,6,5.4,
+BL,WARE-x arch_door,988,707,9,3.0,
+BL,WARE-x arch_door.001,1018,649,7,3.2,
+BL,WARE-x arch_shutter,970,742,9,7.2,offset
+BL,WARE-x arch_shutter.001,1001,682,7,2.0,
+BL,WARE-x arch_shutter.002,1029,628,5,8.6,offset
+BL,WARE-x arch_trim,1012,656,8,2.1,
+BL,WARE-x arch_trim.001,1031,620,6,6.3,offset
+BL,WARE-x arch_trim.002,1052,579,5,7.6,offset
+BL,Walk front,571,285,3,3.6,
+BL,Walk gate side,322,369,6,14.8,offset
+BL,Walk paving,395,355,1,1.4,low coverage
+BL,Walk right,328,302,0,,low coverage
+BL,Warehouse,964,708,6,3.0,
+BL,Warehouse skirt,924,755,4,6.7,offset
+BL,West step,1059,429,1,3.6,low coverage
+BL,West step.001,1062,427,1,6.0,low coverage
+BL,West step.002,1064,426,1,6.0,low coverage
+BL,West step.003,1064,428,1,3.6,low coverage
+BL,West step.004,1066,429,2,10.5,low coverage
+BL,West step.005,1066,431,1,3.6,low coverage
+BL,West wing roof,918,245,4,7.0,offset
+BL,gate,413,519,9,4.1,
+BL,gate seam,412,557,9,3.2,
+FL,Box balcony,604,347,3,8.9,offset
+FL,Front skirt,662,677,6,6.4,offset
+FL,Front stair,972,329,6,3.2,
+FL,Front wing,717,376,9,2.2,
+FL,Front wing roof,799,246,6,1.1,
+FL,G-y shutter_window.001,473,274,6,2.5,
+FL,Gallery floor,348,430,1,2.2,low coverage
+FL,Gallery parapet,311,395,4,4.0,
+FL,Gallery post,330,400,4,4.5,
+FL,Gallery post.001,288,367,0,,low coverage
+FL,Gallery post.002,259,335,0,,low coverage
+FL,Gallery post.003,232,305,1,12.5,low coverage
+FL,Gallery post.004,208,280,2,1.6,low coverage
+FL,Gate relief,814,484,5,4.5,
+FL,Gate wall,818,445,6,3.2,
+FL,HALL-x shutter_window.005,532,265,3,9.5,offset
+FL,Hall roof,547,223,4,8.0,offset
+FL,I-y arch_trim,439,410,7,4.1,
+FL,I-y arch_trim.001,387,420,3,5.4,
+FL,Inner arcade,791,239,5,0.0,
+FL,Inner gate arch,791,530,6,5.9,
+FL,Lean-to block,432,351,8,3.8,
+FL,Lean-to block end,390,393,7,5.1,
+FL,Lean-to inner sill,431,461,0,,low coverage
+FL,Lean-to painted sill,430,451,1,7.6,low coverage
+FL,Lean-to roof,358,251,3,7.1,offset
+FL,Low front wall,788,603,3,13.9,offset
+FL,Lower shed roof,190,345,6,6.4,offset
+FL,North wing,358,221,7,6.4,offset
+FL,North wing roof,446,199,7,8.2,offset
+FL,Octagonal tower,738,357,9,2.2,
+FL,Octagonal window,726,392,9,1.4,
+FL,Octagonal window.001,737,336,9,2.2,
+FL,Octagonal window.002,763,394,9,1.0,
+FL,Octagonal window.003,775,339,9,1.4,
+FL,Octagonal window.004,789,376,9,2.2,
+FL,Octagonal window.005,801,321,9,1.0,
+FL,Outer arcade front,912,320,0,,low coverage
+FL,Outer arcade gate,648,200,3,12.5,offset
+FL,Outer arcade right,865,236,5,8.5,offset
+FL,Outer portal,818,559,1,1.4,low coverage
+FL,Outer walls,722,494,0,,low coverage
+FL,Portal | carved keystone,833,541,2,0.7,low coverage
+FL,Portal | scalloped crown and capitals,819,486,5,5.4,
+FL,Round tower,328,150,6,7.2,offset
+FL,Round tower window.001,278,179,1,15.3,low coverage
+FL,TBR-x shutter_window,732,178,9,2.8,
+FL,TBR-y panel_door,763,199,6,2.4,
+FL,TFR-x shutter_window,957,266,9,1.0,
+FL,TFR-y shutter_window,1002,271,9,2.0,
+FL,TFR-y shutter_window.001,984,328,9,3.2,
+FL,Terrace paving 0,453,520,0,,low coverage
+FL,Terrace paving 3,1002,348,9,3.2,
+FL,Threshold,817,593,4,8.5,offset
+FL,Tower TBL,444,152,8,1.4,
+FL,Tower TBR,761,152,7,2.2,
+FL,Tower TFR,991,230,4,1.2,
+FL,Tower fin,666,246,8,6.5,offset
+FL,Tower fin right,769,246,4,1.8,
+FL,Tower side passage,679,424,5,3.0,
+FL,Upper shed roof,277,295,1,13.3,low coverage
+FL,V-y panel_door,601,443,9,1.0,
+FL,V-y shutter_window,560,443,9,1.0,
+FL,V-y shutter_window.001,643,414,8,2.5,
+FL,W-y shutter_window.002,798,349,9,1.0,
+FL,W-y shutter_window.003,809,300,9,0.0,
+FL,W-y shutter_window.004,820,337,9,0.0,
+FL,W-y shutter_window.005,830,297,9,0.0,
+FL,WARE-x arch_door,202,477,5,0.0,
+FL,WARE-x arch_door.001,229,519,8,3.2,
+FL,WARE-x arch_shutter,190,455,5,1.0,
+FL,WARE-x arch_shutter.001,215,496,6,3.1,
+FL,WARE-x arch_shutter.002,244,541,9,5.0,
+FL,WARE-x arch_trim,180,400,7,8.5,offset
+FL,WARE-x arch_trim.001,198,429,5,1.4,
+FL,WARE-x arch_trim.002,220,459,4,1.2,
+FL,Walk front face,893,354,3,0.0,
+FL,Walk paving,917,298,2,1.0,low coverage
+FL,Walk right,863,277,5,8.2,offset
+FL,Warehouse,213,448,5,1.4,
+FL,Warehouse sill,186,418,5,7.0,offset
+FL,Warehouse sill.001,204,445,3,1.4,
+FL,Warehouse sill.002,224,476,5,3.2,
+FL,Warehouse skirt,245,552,9,5.1,
+FL,West step,345,452,0,,low coverage
+FL,West step.001,356,469,3,11.7,offset
+FL,West step.002,367,485,5,7.1,offset
+FL,West step.003,373,500,3,11.4,offset
+FL,West step.004,376,519,4,9.2,offset
+FL,West step.005,389,533,2,7.4,low coverage
+FL,West wing,537,415,5,1.4,
+FL,West wing roof,582,303,2,6.8,low coverage
+FL,dates,895,419,9,1.4,
+FL,signature,1065,438,7,2.2,
+FL,title,895,410,9,1.0,
+FR,Balcony,576,319,6,2.8,
+FR,Box balcony,210,241,6,2.6,
+FR,COURT+y arch_trim,703,344,8,1.4,
+FR,COURT+y shutter_window,666,295,8,1.0,
+FR,COURT+y shutter_window.001,699,301,9,1.0,
+FR,COURT+y shutter_window.002,733,308,9,1.0,
+FR,Corner landing,652,323,7,2.2,
+FR,Front skirt,608,722,5,9.4,offset
+FR,Front stair,695,493,0,,low coverage
+FR,Front stair lower,746,561,2,6.2,low coverage
+FR,Front wing,503,324,9,2.2,
+FR,Front wing roof,447,237,3,9.1,offset
+FR,Gate relief,399,490,3,4.0,
+FR,Gate wall,408,448,7,1.4,
+FR,Great hall,570,258,8,2.1,
+FR,HALL+x arch_door.002,613,331,7,2.2,
+FR,HALL+x arch_trim,561,278,8,2.8,
+FR,HALL+x shutter_window.002,589,250,9,1.4,
+FR,HALL+x shutter_window.003,617,235,9,1.4,
+FR,HALL+x shutter_window.006,601,327,7,2.2,
+FR,HALL+x shutter_window.007,623,302,8,1.8,
+FR,Hall roof,545,176,4,3.6,
+FR,Hall threshold,630,234,9,1.4,
+FR,Inner arcade,794,279,3,4.1,
+FR,Inner gate arch,427,543,5,6.1,offset
+FR,Keep,748,327,6,1.0,
+FR,Keep strip,713,348,6,1.2,
+FR,Keep strip.001,709,351,9,2.0,
+FR,Keep strip.003,727,337,8,1.0,
+FR,Keep strip.007,740,326,7,1.0,
+FR,Keep strip.010,753,315,6,1.0,
+FR,Lean-to roof,379,167,5,11.2,offset
+FR,Low front wall,431,621,5,8.5,offset
+FR,North wing,407,148,0,,low coverage
+FR,North wing roof,481,143,1,11.0,low coverage
+FR,Octagonal tower,304,262,9,2.2,
+FR,Octagonal window,275,328,4,2.1,
+FR,Octagonal window.001,259,275,7,2.0,
+FR,Octagonal window.002,296,344,7,1.4,
+FR,Octagonal window.003,280,290,5,2.0,
+FR,Octagonal window.004,331,342,9,4.1,
+FR,Octagonal window.005,317,287,9,2.0,
+FR,Outer arcade front,625,412,4,1.0,
+FR,Outer arcade gate,801,212,2,1.0,low coverage
+FR,Outer arcade right,967,340,3,3.6,
+FR,Outer portal,391,569,1,4.5,low coverage
+FR,Outer walls,738,432,6,4.8,
+FR,Portal | carved keystone,383,554,2,11.3,low coverage
+FR,Portal | scalloped crown and capitals,396,494,1,8.5,low coverage
+FR,Quarter steps.001,630,324,7,2.2,
+FR,Round tower,433,95,2,4.6,low coverage
+FR,Stage paving,651,346,4,2.6,
+FR,TBL+x panel_door,637,191,9,2.8,
+FR,TBR+x shutter_window,1047,229,9,4.1,
+FR,TBR-y panel_door,991,261,8,1.0,
+FR,TFR+x panel_door,873,494,8,1.2,
+FR,TFR+x shutter_window,875,409,9,2.0,
+FR,TFR+x shutter_window.001,856,513,8,1.4,
+FR,TFR-y shutter_window,792,418,9,3.0,
+FR,TFR-y shutter_window.001,796,512,9,2.0,
+FR,Terrace paving 0,210,346,4,4.6,
+FR,Terrace paving 3,888,548,2,2.2,low coverage
+FR,Terrace paving 4,934,465,0,,low coverage
+FR,Terrace paving 5,1060,308,1,7.1,low coverage
+FR,Threshold,396,614,4,10.0,offset
+FR,Tower TBL,617,129,5,3.2,
+FR,Tower TBR,1025,187,4,4.3,
+FR,Tower TFR,828,345,4,2.2,
+FR,Tower fin,323,187,5,13.5,offset
+FR,Tower fin right,356,220,3,2.0,
+FR,Tower side passage.001,373,371,4,4.0,
+FR,V-y shutter_window,258,318,3,2.2,
+FR,W+x panel_door,527,339,9,2.8,
+FR,W+x shutter_window,498,304,8,2.2,
+FR,W+x shutter_window.001,525,290,8,2.8,
+FR,W-y shutter_window,402,334,8,2.2,
+FR,W-y shutter_window.001,393,292,6,2.0,
+FR,W-y shutter_window.002,432,343,9,2.0,
+FR,W-y shutter_window.003,425,300,7,2.0,
+FR,W-y shutter_window.004,466,352,9,1.4,
+FR,W-y shutter_window.005,460,309,7,1.4,
+FR,Walk front face,618,448,3,3.2,
+FR,Walk gate side,775,294,6,4.0,
+FR,Walk paving,918,295,0,,low coverage
+FR,Walk right,979,347,2,10.7,low coverage
+FR,Walk right foot,903,467,6,0.5,
+FR,West step.001,232,287,4,2.4,
+FR,West step.002,230,298,6,2.4,
+FR,West step.003,231,310,4,2.8,
+FR,West step.004,223,320,4,3.9,
+FR,West step.005,215,330,2,3.6,low coverage
+FR,West wing,243,318,2,3.2,low coverage
+FR,West wing roof,240,209,4,3.2,
+FR,dates,552,514,9,2.2,
+FR,signature,892,821,9,6.1,offset
+FR,title,548,501,9,1.0,
+C1,Balcony,604,483,9,3.6,
+C1,COURT+y arch_door,848,678,7,6.0,
+C1,COURT+y arch_trim,834,602,5,6.4,offset
+C1,COURT+y shutter_window,839,467,5,4.5,
+C1,COURT+y shutter_window.001,852,510,7,4.5,
+C1,COURT+y shutter_window.002,867,559,8,6.5,offset
+C1,COURT+y shutter_window.003,885,627,9,6.4,offset
+C1,COURT+y shutter_window.004,908,698,8,4.6,
+C1,COURT+y shutter_window.005,929,782,9,5.1,
+C1,COURT+y shutter_window.006,958,838,5,2.0,
+C1,COURT+y shutter_window.007,864,741,5,6.7,offset
+C1,COURT-y arch_trim,356,702,2,7.6,low coverage
+C1,COURT-y arch_trim.001,367,592,7,4.2,
+C1,COURT-y shutter_window,244,849,2,5.3,low coverage
+C1,COURT-y shutter_window.001,275,761,9,3.2,
+C1,COURT-y shutter_window.002,303,671,8,3.0,
+C1,COURT-y shutter_window.003,328,589,7,3.2,
+C1,COURT-y shutter_window.004,349,528,9,4.1,
+C1,COURT-y shutter_window.005,364,472,6,5.2,
+C1,COURT-y shutter_window.006,326,759,6,6.3,offset
+C1,Corner landing,809,490,0,,low coverage
+C1,Court side stair,369,843,3,1.4,
+C1,Court side stair.001,364,855,0,,low coverage
+C1,Court side stair.002,345,859,2,13.5,low coverage
+C1,Court step,442,543,3,14.8,offset
+C1,Court step.001,440,561,4,6.0,
+C1,Court step.002,445,580,5,9.0,offset
+C1,Court step.003,440,599,1,17.5,low coverage
+C1,Court step.004,443,618,0,,low coverage
+C1,Court step.005,767,539,0,,low coverage
+C1,Court step.006,763,557,0,,low coverage
+C1,Court step.007,767,576,0,,low coverage
+C1,Court step.008,762,595,0,,low coverage
+C1,Court step.009,762,614,0,,low coverage
+C1,Courtyard paving,592,726,0,,low coverage
+C1,Floor joint.001,457,792,0,,low coverage
+C1,Front stair,19,661,0,,low coverage
+C1,Front wing,299,402,8,6.7,offset
+C1,Front wing roof,267,202,0,,low coverage
+C1,Gate wall,127,416,2,10.5,low coverage
+C1,Great hall,584,405,8,2.2,
+C1,HALL+x arch_door,406,433,8,2.2,
+C1,HALL+x arch_door.001,496,474,9,4.0,
+C1,HALL+x arch_door.002,730,472,7,4.1,
+C1,HALL+x arch_trim,615,351,9,4.5,
+C1,HALL+x shutter_window,448,330,9,1.0,
+C1,HALL+x shutter_window.001,520,331,9,1.0,
+C1,HALL+x shutter_window.002,701,330,9,3.0,
+C1,HALL+x shutter_window.003,787,329,9,1.0,
+C1,HALL+x shutter_window.004,464,439,9,1.0,
+C1,HALL+x shutter_window.005,524,437,9,1.0,
+C1,HALL+x shutter_window.006,692,436,9,1.4,
+C1,HALL+x shutter_window.007,772,433,8,1.4,
+C1,HALL+y arch_trim,836,271,4,8.9,offset
+C1,Hall roof,607,188,3,5.7,
+C1,Hall threshold,833,335,4,1.7,
+C1,Inner arcade,670,675,7,6.7,offset
+C1,Keep,589,690,0,,low coverage
+C1,Lean-to block,551,122,8,10.8,offset
+C1,Lean-to roof,560,91,3,7.3,offset
+C1,Niche sill,286,839,0,,low coverage
+C1,North wing roof,730,105,5,9.4,offset
+C1,Octagonal tower,175,109,6,9.5,offset
+C1,Octagonal window.005,137,196,6,6.1,offset
+C1,Outer arcade front,113,567,0,,low coverage
+C1,Outer arcade gate,1049,477,0,,low coverage
+C1,Quarter steps,399,489,2,4.4,low coverage
+C1,Quarter steps.001,770,472,4,3.6,
+C1,Round tower,737,12,0,,low coverage
+C1,Stage,618,576,7,4.5,
+C1,Stage paving,562,525,3,4.5,
+C1,TBL+x panel_door,905,282,7,4.2,
+C1,TFR+y panel_door,63,891,0,,low coverage
+C1,Tower TBL,924,161,3,4.0,
+C1,Tower TFR,65,835,3,10.0,offset
+C1,Tower fin,325,90,1,2.2,low coverage
+C1,Tower fin right,200,132,4,13.7,offset
+C1,Upper shed roof,799,78,1,10.0,low coverage
+C1,W+x panel_door,253,408,7,4.1,
+C1,W+x shutter_window,182,339,9,2.2,
+C1,W+x shutter_window.001,252,341,9,3.6,
+C1,W+y shutter_window,326,390,9,8.1,offset
+C1,W+y shutter_window.001,312,327,5,5.1,
+C1,W+y shutter_window.002,344,356,7,7.8,offset
+C1,W+y shutter_window.003,330,292,4,7.8,offset
+C1,W+y shutter_window.004,356,320,6,7.2,offset
+C1,W+y shutter_window.005,344,262,5,7.8,offset
+C1,Walk front,339,670,3,2.8,
+C1,Walk gate side,887,683,9,6.3,offset
+C1,Walk paving,752,567,2,5.8,low coverage
+C1,West wing roof,355,79,2,15.2,low coverage
+C1,skull,341,679,3,3.6,
+C2,Balcony,894,593,2,1.8,low coverage
+C2,COURT+x shutter_window,265,361,9,13.2,offset
+C2,COURT-y arch_trim,620,453,9,4.1,
+C2,COURT-y arch_trim.001,718,419,8,8.0,offset
+C2,COURT-y shutter_window,369,341,9,2.2,
+C2,COURT-y shutter_window.001,457,341,9,1.4,
+C2,COURT-y shutter_window.002,547,343,9,2.2,
+C2,COURT-y shutter_window.003,640,344,8,1.4,
+C2,COURT-y shutter_window.004,732,344,9,1.0,
+C2,COURT-y shutter_window.005,819,346,9,1.4,
+C2,COURT-y shutter_window.006,542,428,9,2.0,
+C2,Corner squinch,277,257,1,13.6,low coverage
+C2,Court side stair,504,482,3,11.7,offset
+C2,Court step,808,475,5,11.4,offset
+C2,Court step.001,792,484,6,8.1,offset
+C2,Court step.002,775,499,4,9.7,offset
+C2,Court step.003,757,491,1,9.1,low coverage
+C2,Court step.004,746,518,0,,low coverage
+C2,Court step.005,875,786,2,12.2,low coverage
+C2,Courtyard paving,612,583,0,,low coverage
+C2,Floor joint,687,772,1,22.6,low coverage
+C2,Floor joint.001,539,584,0,,low coverage
+C2,Front stair,371,112,0,,low coverage
+C2,Front wing,713,183,6,1.8,
+C2,Front wing roof,955,18,0,,low coverage
+C2,Great hall,994,557,5,8.1,offset
+C2,HALL+x arch_door,890,360,9,3.6,
+C2,HALL+x arch_door.001,898,465,6,3.2,
+C2,HALL+x arch_door.002,986,782,8,12.1,offset
+C2,HALL+x arch_trim,998,462,8,9.6,offset
+C2,HALL+x shutter_window,947,281,9,5.1,
+C2,HALL+x shutter_window.001,973,345,9,4.1,
+C2,HALL+x shutter_window.002,1068,564,9,6.1,offset
+C2,HALL+x shutter_window.003,1138,716,6,8.4,offset
+C2,HALL+x shutter_window.004,903,414,9,1.4,
+C2,HALL+x shutter_window.005,923,459,8,3.2,
+C2,HALL+x shutter_window.006,990,690,9,2.2,
+C2,HALL+x shutter_window.007,1034,793,9,6.3,offset
+C2,Hall roof,1053,118,0,,low coverage
+C2,Inner arcade,349,429,3,16.0,offset
+C2,KEEP+y arch_shutter,213,638,9,1.0,
+C2,KEEP+y arch_shutter.001,335,640,9,1.0,
+C2,KEEP+y arch_shutter.002,405,639,9,2.2,
+C2,KEEP+y shutter_window,257,709,9,1.0,
+C2,KEEP+y shutter_window.001,380,709,9,1.4,
+C2,KEEP-x arch_door,496,625,0,,low coverage
+C2,KEEP-x shutter_window,503,580,0,,low coverage
+C2,KEEP-x shutter_window.001,489,676,3,14.9,offset
+C2,KEEP-x shutter_window.002,493,516,0,,low coverage
+C2,KEEP-x shutter_window.003,477,617,3,17.8,offset
+C2,Keep,321,474,0,,low coverage
+C2,Keep step,516,627,0,,low coverage
+C2,Keep step.001,505,719,2,15.5,low coverage
+C2,Keep strip,492,472,5,12.8,offset
+C2,Keep strip.002,495,477,4,12.2,offset
+C2,Keep strip.003,485,513,0,,low coverage
+C2,Keep strip.005,488,518,0,,low coverage
+C2,Keep strip.006,477,566,0,,low coverage
+C2,Keep strip.008,479,572,0,,low coverage
+C2,Keep strip.009,468,617,3,17.8,offset
+C2,Keep strip.011,471,623,3,15.0,offset
+C2,Outer arcade front,469,126,1,8.1,low coverage
+C2,Outer arcade right,69,272,0,,low coverage
+C2,Outer walls,28,224,0,,low coverage
+C2,Quarter steps,855,408,2,0.5,low coverage
+C2,Stage,794,713,2,2.1,low coverage
+C2,Stage paving,836,591,0,,low coverage
+C2,TFR+y panel_door,188,162,9,8.5,offset
+C2,TFR-x shutter_window,252,97,9,4.0,
+C2,Tower TFR,150,43,0,,low coverage
+C2,W+x panel_door,687,155,4,2.7,
+C2,W+x shutter_window,690,50,3,11.2,offset
+C2,W+x shutter_window.001,693,79,6,5.6,
+C2,W+y shutter_window,742,191,9,2.2,
+C2,W+y shutter_window.001,755,113,9,3.2,
+C2,W+y shutter_window.002,825,195,9,4.0,
+C2,W+y shutter_window.003,840,112,9,2.8,
+C2,W+y shutter_window.004,899,192,9,4.0,
+C2,W+y shutter_window.005,920,111,9,2.2,
+C2,Walk front,608,404,5,10.0,offset
+C2,Walk paving,425,539,1,9.1,low coverage
+C2,Walk right,75,584,0,,low coverage
+C2,skull,617,419,4,3.8,
+C3,Balcony,285,583,2,2.6,low coverage
+C3,COURT+x shutter_window,1025,782,7,1.4,
+C3,COURT+x shutter_window.001,905,381,7,2.2,
+C3,COURT+y arch_door,558,435,5,7.1,offset
+C3,COURT+y arch_trim,477,421,7,5.1,
+C3,COURT+y shutter_window,363,336,8,1.0,
+C3,COURT+y shutter_window.001,435,335,9,1.4,
+C3,COURT+y shutter_window.002,511,337,9,2.0,
+C3,COURT+y shutter_window.003,590,343,9,1.0,
+C3,COURT+y shutter_window.004,665,345,9,1.0,
+C3,COURT+y shutter_window.005,743,351,9,2.0,
+C3,COURT+y shutter_window.006,823,352,9,2.0,
+C3,COURT+y shutter_window.007,625,436,8,6.6,offset
+C3,Corner landing,353,386,1,0.0,low coverage
+C3,Corner squinch.001,904,285,0,,low coverage
+C3,Corner stair,871,373,9,2.2,
+C3,Corner stair.001,872,361,9,9.4,offset
+C3,Corner stair.002,873,345,9,10.0,offset
+C3,Court step,292,737,6,10.7,offset
+C3,Court step.001,312,746,5,13.0,offset
+C3,Court step.002,336,755,5,13.2,offset
+C3,Court step.003,356,764,4,13.1,offset
+C3,Court step.005,377,459,0,,low coverage
+C3,Court step.006,392,473,3,9.1,offset
+C3,Court step.007,409,480,3,7.1,offset
+C3,Court step.008,423,495,2,7.3,low coverage
+C3,Court step.009,439,502,2,6.9,low coverage
+C3,Courtyard paving,566,623,1,9.2,low coverage
+C3,Floor joint,537,593,0,,low coverage
+C3,Floor joint.001,626,700,0,,low coverage
+C3,Front wing,263,721,6,6.0,
+C3,Front wing roof,155,663,2,14.3,low coverage
+C3,Great hall,159,365,7,7.6,offset
+C3,HALL+x arch_door.002,294,450,2,5.5,low coverage
+C3,HALL+x arch_trim,169,424,8,9.2,offset
+C3,HALL+x shutter_window.001,85,512,8,4.4,
+C3,HALL+x shutter_window.002,198,329,9,1.4,
+C3,HALL+x shutter_window.003,237,262,9,2.0,
+C3,HALL+x shutter_window.006,259,436,6,2.1,
+C3,HALL+x shutter_window.007,288,377,8,2.2,
+C3,Hall roof,91,138,0,,low coverage
+C3,Hall threshold,258,240,6,1.2,
+C3,Inner arcade,855,415,9,11.0,offset
+C3,KEEP-y arch_shutter,726,647,8,3.2,
+C3,KEEP-y arch_shutter.001,795,648,7,4.2,
+C3,KEEP-y arch_shutter.002,927,651,9,1.0,
+C3,KEEP-y shutter_window,890,724,9,2.8,
+C3,Keep,811,482,0,,low coverage
+C3,Keep step,644,718,0,,low coverage
+C3,Keep strip,651,605,1,17.7,low coverage
+C3,Keep strip.001,646,629,3,13.2,offset
+C3,Keep strip.002,645,540,0,,low coverage
+C3,Keep strip.003,652,494,0,,low coverage
+C3,Keep strip.004,646,502,0,,low coverage
+C3,Keep strip.006,652,439,5,6.0,
+C3,Keep strip.007,647,447,5,7.0,offset
+C3,Keep strip.009,653,397,6,3.2,
+C3,Keep strip.010,648,404,7,5.0,
+C3,Outer arcade gate,562,139,5,2.2,
+C3,Outer arcade right,1108,336,0,,low coverage
+C3,Quarter steps.001,314,414,4,3.6,
+C3,Stage,380,638,5,10.8,offset
+C3,Stage paving,352,577,1,8.6,low coverage
+C3,TBL+x panel_door,230,147,2,11.1,low coverage
+C3,TBR-x shutter_window,956,105,8,9.0,offset
+C3,TBR-y panel_door,1022,187,9,2.2,
+C3,Tower TBL,107,45,0,,low coverage
+C3,Tower TBR,1067,50,0,,low coverage
+C3,W+x panel_door,265,861,3,8.2,offset
+C3,W+x shutter_window,170,881,0,,low coverage
+C3,W+x shutter_window.001,211,767,8,8.4,offset
+C3,Walk gate side,687,342,9,1.4,
+C3,Walk paving,863,597,2,4.6,low coverage
+C3,Walk right,976,469,5,16.0,offset
+F2,Box balcony,103,197,7,7.6,offset
+F2,Front skirt,633,858,1,12.0,low coverage
+F2,Front stair,1039,353,2,3.2,low coverage
+F2,Front wing,623,242,9,2.0,
+F2,Front wing roof,592,151,2,14.5,low coverage
+F2,Gate relief,521,534,5,3.6,
+F2,Gate wall,537,440,6,2.8,
+F2,I-y arch_trim.001,2,379,0,,low coverage
+F2,Inner gate arch,522,681,9,4.0,
+F2,Lean-to block end,4,372,0,,low coverage
+F2,Low front wall,545,773,0,,low coverage
+F2,Octagonal tower,353,291,9,5.1,
+F2,Octagonal window,253,281,9,3.2,
+F2,Octagonal window.001,250,179,5,4.2,
+F2,Octagonal window.002,324,286,9,5.8,
+F2,Octagonal window.003,321,183,9,4.2,
+F2,Octagonal window.004,395,278,9,7.0,offset
+F2,Octagonal window.005,394,176,9,3.2,
+F2,Outer arcade front,857,326,2,2.2,low coverage
+F2,Outer portal,511,692,8,8.6,offset
+F2,Outer walls,623,464,0,,low coverage
+F2,Portal | carved keystone,527,642,9,3.0,
+F2,Portal | scalloped crown and capitals,527,523,3,8.0,offset
+F2,TFR-x shutter_window,1049,275,6,3.7,
+F2,TFR-y shutter_window,1143,260,6,2.0,
+F2,TFR-y shutter_window.001,1155,380,1,5.4,low coverage
+F2,Threshold,527,778,0,,low coverage
+F2,Tower TBR,911,281,8,5.3,
+F2,Tower TFR,1118,213,8,3.5,
+F2,Tower fin right,432,146,5,4.0,
+F2,V-y panel_door,150,377,9,3.0,
+F2,V-y shutter_window,65,362,6,2.0,
+F2,V-y shutter_window.001,224,357,9,4.5,
+F2,W+x shutter_window,663,234,9,6.4,offset
+F2,W-y shutter_window,475,305,9,3.2,
+F2,W-y shutter_window.001,474,233,9,3.6,
+F2,W-y shutter_window.002,541,307,9,2.0,
+F2,W-y shutter_window.003,544,234,9,2.2,
+F2,W-y shutter_window.004,612,306,9,1.0,
+F2,W-y shutter_window.005,612,234,9,2.2,
+F2,Walk front,959,404,5,3.0,
+F2,Walk front face,816,373,0,,low coverage
+F2,West wing,72,331,6,2.1,
+F2,West wing roof,125,148,5,11.7,offset
+F2,dates,813,495,9,4.0,
+F2,title,808,473,9,0.0,

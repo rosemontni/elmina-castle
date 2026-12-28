@@ -25,11 +25,11 @@ for r, key in NAME.items():
         people={n: [[q[2], q[3], round((q[4] + (180 if q[1].startswith("lie") else 0)) % 360, 1), q[5], q[6], q[7], POST[q[1]]] for q in v["people"] if q[0] == i]
                 for i, n in enumerate(("men", "women"))}) for k, v in SL.items() if k.startswith(r + "/")}
 PS = ("The largest number of people who can all sit (any, sit), or all lie on the side (lie) or flat (lie_back), at the same time, with at least 5 cm "
-      "between them. The 5 cm is our assumption; by_gap gives 2 and 10 cm, and bodies 10 percent smaller. stand is empty, because people cannot stay standing for days.")
+      "between them. The 5 cm is our assumption; by_gap gives 2 and 10 cm, and bodies 10 percent smaller. stand is empty, because people held for days or weeks need to sit and to sleep.")
 CELLS = [dict(place="Rwanda, dormitory buildings", year=1995, m2_each=[0.17, 0.17], confinement="not stated; may have had bunks", url="https://www.hrw.org/report/1995/04/01/crisis-continues"),
          dict(place="Rwanda, open courtyards", year=1995, m2_each=[0.25, 0.25], confinement="not stated", url="https://www.hrw.org/report/1995/04/01/crisis-continues"),
          dict(place="Mukobeko prison, Zambia", year=2010, m2_each=[0.21, 0.23], confinement="4 p.m. to 6 a.m.", url="https://www.hrw.org/report/2010/04/27/unjust-and-unhealthy/hiv-tb-and-abuse-zambian-prisons"),
-         dict(place="Haiti, three places of detention", year=2021, m2_each=[0.23, 0.31], confinement="most of the day and night", url="https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf"),
+         dict(place="Haiti, three places of detention", year=2021, m2_each=[0.23, 0.31], confinement="more than 23 hours a day; bunks and hammocks in some cells", url="https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf"),
          dict(place="Maula prison, Malawi", year=2015, m2_each=[0.29, 0.29], confinement="fifteen hours a day", url="https://www.msf.org/malawi-detained-having-dream")]
 NOTE = ("Metres and degrees. Room sizes: small = beneath 31 only (a lower limit); middle = beneath 31 and on to stair 32; large = beneath 31 and 33; "
     "large_scan = the same, with the women's room at its scanned width. Postures: stand, sit, lie (on the side), lie_back (flat on the back). "
