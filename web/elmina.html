@@ -46,7 +46,6 @@ button:hover,select:hover{border-color:var(--ink)}
 import * as T from 'three';
 import { OrbitControls } from './OrbitControls.js';
 import { GLTFLoader } from './GLTFLoader.js';
-import { mergeGeometries } from './BufferGeometryUtils.js';
 import { addStone, CASTLE } from './relief.js';
 const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = .25, EYE = 1.6;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,7 +62,7 @@ renderer.shadowMap.autoUpdate = false;
 const scene = new T.Scene();
 scene.background = new T.Color(0xc3d0d8);
 scene.fog = new T.Fog(0xc3d0d8, 24, 70);
-const cam = new T.PerspectiveCamera(50, 1, .02, 90);
+const cam = new T.PerspectiveCamera(50, 1, .008, 90);
 cam.rotation.order = 'YXZ';
 scene.add(new T.HemisphereLight(0xe6edf5, 0x8d7f70, 1.7));
 const sun = new T.DirectionalLight(0xfff0d8, 3.2);
@@ -210,33 +209,27 @@ new GLTFLoader().load('elmina.glb', async g => {
   $('lift').onclick = () => { const on = !bridges.some(g => g.want); for (const g of bridges) lift(g, on); };
   $('people').onclick = () => showPeople(!crowd || !crowd.visible);
   setMode(false);
-  const ask = /^#people(?:=(\d+,(?:stand|sit|lie),(?:small|scan|longer|large)))?$/.exec(location.hash);
+  const ask = /^#people(?:=(\d+,(?:stand|sit|lie|lie_back),(?:small|scan|longer|large)))?$/.exec(location.hash);
   if (ask) { wanted = ask[1] || wanted; showPeople(true); }
   window.castle = { leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
   if (location.hash === '#walk') go('Outside the entrance');
 }, undefined, () => hint('The castle could not be loaded. Reload the page to try again.'));
 
 let crowd = null, stand = null, wanted = '301,stand,small';                       // how many in this room, their position, and the reading of the room
-const HOW = { stand: 'standing', sit: 'sitting', lie: 'lying on the side' };
-const figure = (() => {                                            // plain figures in metres, facing -z, one metre wide, deep and high until scaled
-  const pts = [[0, 0], [.13, 0], [.14, .5], [.16, .8], [.2, 1.0], [.215, 1.25], [.205, 1.36], [.15, 1.43], [.07, 1.47], [.058, 1.52], ...Array.from({ length: 11 }, (_, i) => { const t = -.95 + i * .2521; return [.092 * Math.cos(t), 1.665 + .135 * Math.sin(t)]; })];
-  const turned = from => new T.LatheGeometry(pts.filter(p => p[1] >= from || !p[1]).map(p => new T.Vector2(p[0], Math.max(0, p[1] - from))), 24);
-  const stand = turned(0).scale(1 / .43, 1 / 1.8, 1 / .43);
-  const lie = turned(0).scale(1 / .43, 1 / 1.8, .22 / .43).rotateX(Math.PI / 2).translate(0, .11, -.5);
-  const leg = x => new T.CapsuleGeometry(.17, .5, 6, 14).scale(1, 1, .19 / .34).rotateX(Math.PI / 2).translate(x, .1, -.08);
-  const torso = turned(.8).scale(1 / .43, .52, .28 / .43).translate(0, 0, .32);
-  return { stand, lie, sit: mergeGeometries([torso, leg(-.23), leg(.23)].map(g => g.toNonIndexed())) };
-})();
+const HOW = { stand: 'standing', sit: 'sitting', lie: 'lying on the side', lie_back: 'lying on the back' };
+const figures = new Promise((ok, no) => new GLTFLoader().load('people.glb', g => ok(name => g.scene.getObjectByName(name).geometry), undefined, no));  // one unit wide, deep and high, facing -z
 async function showPeople(on) {
   if (on && crowd?.name !== wanted) {
-    const [n, pose, read] = wanted.split(','), all = (await (await fetch('../simulation/simulation-site.json')).json()).people[read][pose].men;
-    const here = all.slice(0, +n).filter(p => p[0] < 18.4), m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0);
+    const [n, pose, read] = wanted.split(','), sim = await (await fetch('../simulation/simulation-site.json')).json(), { spread } = await import('../simulation/spread.js');
+    const all = spread(sim.people[read][pose].men.slice(0, +n), ...sim.rooms[read].men, pose === 'stand', 60);
+    const here = all.filter(p => p[0] < 18.4), m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0);
     if (crowd) scene.remove(crowd);
-    crowd = new T.InstancedMesh(figure[pose], new T.MeshStandardMaterial({ color: 0x8f8a82, roughness: .95 }), here.length);
-    here.forEach(([x, y, deg, w, d, h], i) => crowd.setMatrixAt(i, m.compose(v(21.8 + x, 22.78 + y, .02), q.setFromAxisAngle(up, deg / 57.2958), new T.Vector3(w, pose === 'lie' ? h / .22 : h, d).multiplyScalar(K))));
+    crowd = new T.InstancedMesh((await figures)(pose), new T.MeshStandardMaterial({ color: 0x8f8a82, roughness: .95 }), here.length);
+    here.forEach(([x, y, deg, w, d, h], i) => crowd.setMatrixAt(i, m.compose(v(21.8 + x, 22.78 + y, .02), q.setFromAxisAngle(up, deg / 57.2958), new T.Vector3(w, h, d).multiplyScalar(K))));
     stand = null;
-    if (pose === 'stand') {                                        // the viewer takes the place of one person
-      const far = p => Math.hypot(p[0] - 1.2, p[1] - 2.15), k = here.reduce((a, p, i) => far(p) < far(here[a]) ? i : a, 0);
+    if (pose === 'stand' && here.length) {                                     // the viewer takes the place of one person
+      const room = (p, i) => p[0] > 2.6 || Math.abs(p[1] - 2.15) > 1.2 ? 0 : Math.min(...here.map((q, j) => i === j ? 9 : Math.hypot(p[0] - q[0], p[1] - q[1])));
+      const free = here.map(room), k = free.indexOf(Math.max(...free));
       stand = v(21.8 + here[k][0], 22.78 + here[k][1], 0);
       crowd.setMatrixAt(k, new T.Matrix4().makeScale(0, 0, 0));
     }

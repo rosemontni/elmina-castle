@@ -199,13 +199,13 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <p>Choose the number of people, their position and the room size. The plan does not show where the larger room ended, so we tested several sizes.</p>
 <form class="set" onsubmit="return false">
 <div><label class="n" for="many">People held <output id="manyout" for="many">400</output></label><input type="range" id="many" min="50" max="1000" step="10" value="400"></div>
-<fieldset><legend>Position</legend><div class="pick"><label><input type="radio" name="pose" value="stand" checked><span>Standing</span></label><label><input type="radio" name="pose" value="sit"><span>Sitting</span></label><label><input type="radio" name="pose" value="lie"><span>Lying on the side</span></label></div></fieldset>
+<fieldset><legend>Position</legend><div class="pick"><label><input type="radio" name="pose" value="stand" checked><span>Standing</span></label><label><input type="radio" name="pose" value="sit"><span>Sitting</span></label><label><input type="radio" name="pose" value="lie"><span>Lying on the side</span></label><label><input type="radio" name="pose" value="lie_back"><span>Lying on the back</span></label></div></fieldset>
 <fieldset><legend>Room size, both rooms together</legend><div class="pick"><label><input type="radio" name="read" value="small" checked><span>Smallest, 101 m²</span></label><label><input type="radio" name="read" value="scan"><span>Middle, 117 m²</span></label><label><input type="radio" name="read" value="longer"><span>Middle, 145 m²</span></label><label><input type="radio" name="read" value="large"><span>Largest, 231 m²</span></label></div></fieldset>
 </form>
 <p id="fit" role="status"></p>
 <div class="floor" tabindex="0" role="region" aria-label="Plan of the two rooms"><svg id="floor" role="img" aria-labelledby="floort"><title id="floort">The two rooms from above, with the people drawn to scale</title></svg></div>
 <button class="see" type="button" id="see">Stand in the larger room in 3D</button>
-<p>Heights come from African-born adults recorded in Trinidad in 1813, and body widths from surveys in Ghana and Nigeria. The floor is taken as flat and free, so these are the largest numbers that fit. The larger room is 18.4 metres long at the smallest size and 45 metres long at the largest. <a href="#paper-2-sources-and-method">How the simulation works</a> and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a></p>
+<p>Heights come from African-born adults recorded in Trinidad in 1813, and body widths from surveys in Ghana and Nigeria. The floor is taken as flat and free. The geometric limit counts bodies only. It leaves out the space a person needs to move and breathe. The larger room is 18.4 metres long at the smallest size and 45 metres long at the largest. <a href="#paper-2-sources-and-method">How the simulation works</a> and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a></p>
 <h3>Space for one person, beside the slave ship <cite>Brookes</cite></h3>
 <p>Opponents of the slave trade published the plan of the <cite>Brookes</cite> in 1788 to show its cruelty. It gave each man 0.74 square metres. At Elmina, 400 people would have had 0.25 square metres each at the smallest room size and 0.58 at the largest. The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.</p>
 <figure class="chart brookes"><img loading="lazy" width="740" height="651" src="paper/figure-brookes.svg" alt="Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people."></figure>
@@ -315,7 +315,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <li>Could the known places of confinement have held that many people, and in what conditions?</li>
 </ol>
 <p>To answer the second question we built a simulation. It places people of measured body size in the two rooms that a plan of 1774 names as places of confinement, and it counts how many fit in each posture. Figure 1 shows the result for the smallest reading of the rooms. To our knowledge, no earlier study has set the number of captives against the measured floor of the castle.</p>
-<figure class="chart"><img loading="lazy" width="759" height="624" src="paper/figure-rooms-by-number.svg" alt="Floor plans of the two rooms with 300, 400, 500 and 1,000 people. At 300 all sit. At 400 most sit and some stand. At 500 more than half sit. At 1,000 all stand and touch."><figcaption>Figure 1. Simulated floor plans of the two rooms, seen from above, at the size they have on the plan of 1774. For each number of people, as many as possible sit and the others stand. One typical run is shown for each number.</figcaption></figure>
+<figure class="chart"><img loading="lazy" width="759" height="624" src="paper/figure-rooms-by-number.svg" alt="Floor plans of the two rooms with 300, 400, 500 and 1,000 people. At 300 all sit. At 400 most sit and some stand. At 500 more than half sit. At 1,000 all stand and touch."><figcaption>Geometric limit: bodies touching on all sides, with no room to move or breathe freely. Figure 1. Simulated floor plans of the two rooms, seen from above, at the size they have on the plan of 1774. For each number of people, as many as possible sit and the others stand. One typical run is shown for each number.</figcaption></figure>
 <p>An accurate number matters to the history of the people who were held there.</p>
 <h4>1.2 The sculpture</h4>
 <p>Paa Joe (Joseph Tetteh-Ashong, born 1947) is a Ghanaian artist known for figurative coffins. His sculpture <em>Elmina Castle – Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)</em> belongs to the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">North Carolina Museum of Art</a>. It is made of wood, enamel and nails, and is about 3.1 m long. The words “The Gate of No Return” are painted in red above its back doors.</p>
@@ -552,18 +552,20 @@ pair.addEventListener('pointerup', follow);                       // a tap; a sw
 pair.addEventListener('pointermove', e => { if (!pair.hasPointerCapture(e.pointerId) || from !== null && Math.abs(e.clientX - from) < 6) return; from = null; follow(e); });
 bar.addEventListener('input', () => show(+bar.value));
 }
-fetch('simulation/simulation-site.json').then(r => r.json()).then(data => {
+Promise.all([import('./simulation/spread.js'), ...['simulation-site', 'outlines'].map(f => fetch(`simulation/${f}.json`).then(r => r.json()))]).then(([{ spread }, data, outlines]) => {
+data.outlines ??= outlines;
 const $ = id => document.getElementById(id), svg = $('floor'), NS = 'http://www.w3.org/2000/svg', form = document.querySelector('.set');
-const DO = { stand: 'standing', sit: 'sitting', lie: 'lying on the side' }, NAME = { small: 'plan_1774', scan: 'scan_width', longer: 'longer_room', large: 'largest' };
+const DO = { stand: 'standing', sit: 'sitting', lie: 'lying on the side', lie_back: 'lying on the back' }, NAME = { small: 'plan_1774', scan: 'scan_width', longer: 'longer_room', large: 'largest' };
 const add = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; svg.append(e); };
-function oval(x, y, t, u, v, a, b) {                             // an ellipse a by b, u to the side and v forward of the person's centre
-  const c = Math.cos(t), s = Math.sin(t), X = x + u * c - v * s, Y = y + u * s + v * c, f = q => q.toFixed(3);
-  return `M${f(X - a * c)} ${f(Y - a * s)}a${f(a)} ${f(b)} ${f(t * 57.2958)} 1 0 ${f(2 * a * c)} ${f(2 * a * s)}a${f(a)} ${f(b)} ${f(t * 57.2958)} 1 0 ${f(-2 * a * c)} ${f(-2 * a * s)}`;
+function shape(points, x, y, t, w, d) {                             // an outline from above, fitted to one person: w across, d front to back
+  const c = Math.cos(t), s = Math.sin(t);
+  return 'M' + points.map(([u, v]) => `${(x + u * w * c + v * d * s).toFixed(3)} ${(y + u * w * s - v * d * c).toFixed(3)}`).join('L') + 'Z';
 }
+const OPEN = .5, done = new Map();                                // people are drawn up to this share of the geometric limit, where everyone still has free floor around them
+let late = 0;
 function draw() {
   const n = +$('many').value, pose = form.elements.pose.value, read = form.elements.read.value, size = data.rooms[read], all = data.people[read][pose];
-  const [W, H] = size.men, [w, h] = size.women, area = W * H + w * h, max = data.capacity[read][pose].median, fit = Math.min(n, max), men = all.men.length, ask = { men: Math.round(fit * men / (men + all.women.length)) }; ask.women = fit - ask.men;
-  const mixed = data.sitting_while_the_rest_stand.find(q => q.reading === NAME[read] && q.people === n);
+  const [W, H] = size.men, [w, h] = size.women, area = W * H + w * h, max = data.capacity[read][pose].median, fit = n <= max * OPEN ? n : 0, men = all.men.length, ask = { men: Math.round(fit * men / (men + all.women.length)) }; ask.women = fit - ask.men;
   const wide = W + .8, fs = Math.min(W > 30 ? 1.1 : .85, Math.max(14, Math.min(21, innerWidth / 70)) * wide / Math.max(svg.parentNode.clientWidth, W > 30 ? 660 : 0)), top = fs * 1.6 + .4, y2 = H + top + .9, bar = w + 1.4;
   svg.setAttribute('viewBox', `-.4 ${-top} ${wide} ${(y2 + h + .5 + top).toFixed(2)}`);
   svg.style.minWidth = W > 30 ? '660px' : '';
@@ -571,13 +573,14 @@ function draw() {
   for (const [who, name, Y, rw, rh] of [['men', 'Beneath the soldiers’ quarters', 0, W, H], ['women', 'Women’s room', y2, w, h]]) {
     add('text', { x: -.3, y: Y - .4 - fs * .25, 'font-size': fs }, `${name}, ${rw.toFixed(1)} × ${rh.toFixed(1)} m`);
     add('rect', { x: -.15, y: Y - .15, width: rw + .3, height: rh + .3, fill: '#fff', stroke: '#7d1a17', 'stroke-width': .3 });
-    const here = all[who].slice(0, ask[who]);
+    if (!fit) { add('text', { x: rw / 2, y: Y + rh / 2 + fs * .35, 'font-size': fs, 'text-anchor': 'middle' }, 'Not drawn'); continue; }
+    const key = [who, pose, read, ask[who]].join();
+    if (!done.has(key)) { clearTimeout(late); late = setTimeout(() => { for (const [q, a, b] of [['men', W, H], ['women', w, h]]) done.set([q, pose, read, ask[q]].join(), spread(all[q].slice(0, ask[q]), a, b, pose === 'stand', 60)); draw(); }, 90); }
+    const here = done.get(key) ?? [];
     let body = '', head = '';
     for (const [px, py, deg, bw, bd] of here) {
-      const x = px, y = Y + rh - py, t = -deg / 57.2958;
-      if (pose === 'stand') { body += oval(x, y, t, 0, 0, bw / 2, bd / 2); head += oval(x, y, t, 0, 0, .095, .115); }
-      if (pose === 'sit') { const k = bd / 2; body += oval(x, y, t, 0, -k + .14, bw / 2, .14) + oval(x, y, t, -.1, .1, .085, k - .1) + oval(x, y, t, .1, .1, .085, k - .1); head += oval(x, y, t, 0, -k + .15, .095, .115); }
-      if (pose === 'lie') { const k = bd / 2; body += oval(x, y, t, 0, -k * .42, bw / 2, k * .36) + oval(x, y, t, -bw * .2, k * .42, bw * .24, k * .56) + oval(x, y, t, bw * .2, k * .42, bw * .24, k * .56); head += oval(x, y, t, 0, -k + .12, .08, .12); }
+      const at = [px, Y + rh - py, -deg / 57.2958, bw, bd];
+      body += shape(data.outlines[pose].body, ...at); head += shape(data.outlines[pose].head, ...at);
     }
     add('path', { d: body, fill: '#77777d' }); add('path', { d: head, fill: '#3b3b41' });
   }
@@ -586,7 +589,8 @@ function draw() {
   add('text', { x: bx, y: by - .4, 'font-size': fs * .85 }, '5 metres');
   $('manyout').textContent = n.toLocaleString('en');
   const each = `With ${n.toLocaleString('en')} people, there are ${(area / n).toFixed(2)} square metres for each. `;
-  $('fit').textContent = each + (fit === n ? `All of them fit ${DO[pose]}.` : `The most that fit ${DO[pose]} is ${fit.toLocaleString('en')}.`) + (pose !== 'sit' || fit === n || !mixed ? '' : mixed.sitting_median ? ` If ${mixed.sitting_median} sit, the others have room to stand.` : ' All of them would have to stand.');
+  $('fit').textContent = each + (fit ? `They are drawn ${DO[pose]}, spread over the floor.` : `${DO[pose][0].toUpperCase() + DO[pose].slice(1)}, there would be too little free floor to spread them out, so we do not draw them.`) + ` The geometric limit ${DO[pose]} is ${max.toLocaleString('en')}: bodies touching on all sides, with no room to move or breathe freely.`;
+  $('see').hidden = !fit;
   $('see').dataset.view = `web/elmina.html#people=${ask.men},${pose},${read}`;
 }
 form.oninput = draw; addEventListener('resize', draw); draw();
