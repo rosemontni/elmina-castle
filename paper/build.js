@@ -31,7 +31,7 @@ const size = Math.round(fs.statSync('paper/inside-elmina-castle.pdf').size / 102
 const html = `<!-- paper: start -->
 <section id="paper"><div class="wrap">
 <h2>The paper</h2>
-<p class="note">Version 1.0, 28 December 2026. Not peer reviewed. <a href="paper/inside-elmina-castle.pdf" download>Download the paper as a PDF</a> (${size} KB).</p>
+<p class="note">Draft, 28 December 2026. Not peer reviewed. <a href="paper/inside-elmina-castle.pdf" download>Download the paper as a PDF</a> (${size} KB).</p>
 <p class="parts">${parts.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join(' ')}</p>
 ${out.join('\n')}
 </div></section>

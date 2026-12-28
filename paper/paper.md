@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Popular accounts say that 1,000 enslaved people were held in Elmina Castle, Ghana, at one time. We tested this number against the floor area of the building. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. Together they cover about 101 to 117 m². At 1,000 people, each person would have had 0.10 to 0.12 m², which is less than the 0.135 m² we allow for one standing adult. The most generous reading of the plan gives 0.23 m².
+Popular accounts say that 1,000 enslaved people were held in Elmina Castle, Ghana, at one time. We tested this number against the floor area of the building. We measured the two places of confinement that we could identify on a Dutch plan of 1774 and compared them with a modern laser scan. Together they cover about 101 to 117 m². At 1,000 people, each person would have had 0.10 to 0.12 m², which is less than the 0.135 m² we allow for one standing adult. The most generous reading of the plan and the scan gives 0.23 m².
 
 We found no historical record behind the number. The best evidence we found is a 2004 study of the Dutch journals of 1715. It puts the capacity at 300 to 400 people and estimates that the castle held more than this at its peak. The slave overseer’s own counts are lost. The two rooms fit the lower figure much better than the claim of 1,000. Other rooms may have been used, so we cannot rule the claim out. A smaller number would not make the conditions humane: 400 people in the same rooms would have had less than 0.3 m² each.
 
@@ -52,9 +52,9 @@ We laid the 1774 plan over the present outline. The two scales agree to about 1 
 
 The first model is a study of the sculpture, made from photographs taken in the museum. The second is a model of the real castle in metres. Each part of the second model is marked as measured, read from an image, or imagined.
 
-![Digital model of the real castle from the entrance side, with towers, courts and drawbridge](castle-model.jpg)
+![Digital model of the real castle seen from above the entrance, with towers, courts and drawbridge, and the sea behind it](castle-model.jpg)
 
-*Figure 2. Our model of the real castle, entrance side. The layout follows the plans and surveys. The colours, lettering, painted paving and ornamental gate follow the sculpture.*
+*Figure 2. Our model of the real castle, seen from above the entrance. The layout follows the plans and surveys. The colours, lettering, painted paving and ornamental gate follow the sculpture. The land and sea are a simple imagined setting.*
 
 ### 2.3 The rooms
 
@@ -65,7 +65,7 @@ The key of the 1774 plan names two places of confinement. We read them as follow
 
 A separate study supports the position of both rooms. [Delepeleire (2004)](https://www.ethesis.net/wic/wic_deel_2.htm) places the men’s cells under the large soldiers’ quarters, along the northeast wall. He places the women’s cells beside the small inner court of the governor’s quarters. He gives no dimensions.
 
-The key does not show where the space under number 33 ends. We therefore use a small and a large reading. The large reading takes the whole range up to the hall, 45.0 by 4.3 m. This is probably too much, because the plan also shows stores there.
+The key does not show where the space under number 33 ends. We therefore use a small and a large reading. The large reading takes the whole range up to the hall, 45.0 by 4.3 m. This is probably too much, because the plan also shows stores there. With the women’s room, the total is 216 m² at the width on the plan and 231 m² at the width in the scan. We use 231 m².
 
 ### 2.4 Space per person
 
