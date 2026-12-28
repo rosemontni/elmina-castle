@@ -169,7 +169,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <picture><source media="(max-width:52rem)" width="1200" height="904" srcset="site/opening-tall.jpg"><img width="2600" height="1056" src="site/opening-wide.jpg" alt="Digital model of Paa Joe’s white sculpture of Elmina Castle, lit alone in a dark gallery"></picture>
 </div><div class="wrap intro">
 <p class="lead">To our knowledge, this is the first computational study of how many captives Elmina Castle could have held. Many accounts say that 1,000 people were held there at one time. We measured the rooms on a Dutch plan of 1774 and a modern laser scan, built a 3D model of the castle, and calculated how much floor each person would have had.</p>
-<p>We found no historical record for the figure of 1,000. In the two rooms we identified, 1,000 people would have had between 0.10 and 0.23&nbsp;m² each, depending on how long the larger room was. A standing adult takes up about 0.135&nbsp;m². The plan of the slave ship <cite>Brookes</cite> allowed 0.74&nbsp;m² for each man. A more exact figure would need research in the archives of the Dutch West India Company and a survey of the building. <a href="#people">See the rooms and the numbers</a></p>
+<p>We found no historical record for the figure of 1,000. In the two rooms we identified, 1,000 people would have had between 0.10 and 0.23&nbsp;m² each, depending on how long the larger room was. We placed people of measured body size on the floors. In the smallest reading of the rooms, 1,000 people fit only if everyone stands, touching the people around them. In every reading 300 people can all sit. In none can 1,000 all sit. The plan of the slave ship <cite>Brookes</cite> allowed 0.74&nbsp;m² for each man. A more exact figure would need research in the archives of the Dutch West India Company and a survey of the building. <a href="#people">See the rooms and the numbers</a></p>
 <p>The project started with Paa Joe’s sculpture of the castle, in the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">People’s Collection of the North Carolina Museum of Art</a> (NCMA). We made a 3D model of the sculpture, and then studied the building and the people who were held in it.</p>
 </div></header>
 <main>
@@ -207,7 +207,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 </div></section>
 <section id="people"><div class="finding"><div class="wrap">
 <h2>Were 1,000 people held here at one time?</h2>
-<p class="lead">The figure of 1,000 appears in news reports and on travel pages. We found no historical record for it, and it remains unproven. The historian Johannes Postma describes a dungeon, which we take to be the one at Elmina. He gives its capacity as 300 people and says that up to 400 were often held there. The plan of 1774 shows two rooms where people were locked up. If 1,000 people had been held in these two rooms, each would have had between 0.10 and 0.23 square metres of floor. With 400 people, each would have had between 0.25 and 0.58 square metres.</p>
+<p class="lead">The figure of 1,000 appears in news reports and on travel pages. We found no historical record for it, and it remains unproven. The historian Johannes Postma describes a dungeon, which we take to be the one at Elmina. He gives its capacity as 300 people and says that up to 400 were often held there. The plan of 1774 shows two rooms where people were locked up. If 1,000 people had been held in these two rooms, each would have had between 0.10 and 0.23 square metres of floor. In our simulation of the smallest reading, 1,000 people fit only if everyone stands, touching the people around them. With 400 people, each would have had between 0.25 and 0.58 square metres.</p>
 <dl class="sums">
 <div><dt>People held at one time, according to news reports and travel pages</dt><dd>1,000</dd></div>
 <div><dt>Capacity of the dungeon, and the number often held there, according to Postma</dt><dd>300 to 400</dd></div>
@@ -237,7 +237,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 </div>
 <p id="say" role="status"></p>
 </div><div class="scroll"><svg id="plan" viewBox="-0.6 -1.6 46.6 10.2" role="img" aria-labelledby="ptitle"><title id="ptitle">Two rooms drawn to scale with one mark for each person</title></svg></div></div>
-<p>The plan shows the larger room as 18.4 metres long. It may have continued beneath the neighbouring rooms, to 45 metres at most. For 1,000 people to stand in the two rooms, it would have had to be about 25 metres long.</p>
+<p>The plan shows the larger room as 18.4 metres long. It may have continued beneath the neighbouring rooms, to 45 metres at most.</p>
 </div><div class="split left"><div class="say">
 <h3 style="margin-top:0">The larger room with 312 people</h3>
 <p>If 400 people were held in the two rooms, about 312 of them would have been in this one. The soldiers slept directly above. The brick vault follows <a href="https://commons.wikimedia.org/wiki/File:Castle%2C_Elmina_(P1100188).jpg">photographs of the cells</a>. Plain figures stand for the people.</p>
@@ -520,7 +520,7 @@ function draw() {
   const each = (a + b) / n;
   $('nout').textContent = n.toLocaleString('en');
   $('say').textContent = `${n.toLocaleString('en')} people in ${Math.round(a + b)} square metres: ${each.toFixed(2)} square metres each. ` +
-    (each < .135 ? 'A standing adult takes up about 0.135 square metres.' : each < .3 ? 'People could stand close together. They could not all sit or lie down.' : each < .8 ? 'Everyone could sit. They could not all lie down.' : 'Everyone could lie down.');
+    (each < .135 ? 'People could only stand, touching those around them.' : '');
 }
 $('n').oninput = $('big').onchange = draw;
 draw();
