@@ -1,41 +1,11 @@
 {
  "clearance_m": 0.05,
- "practical_m2_each": 0.23,
- "practical_limit": {
-  "under_31": 480,
-  "to_stair_32": 619,
-  "under_31_33": 1070,
-  "under_31_33_scan": 1137
- },
- "practical_by_posture": {
-  "under_31": {
-   "any": 480,
-   "stand": 480,
-   "sit": 369,
-   "lie_side": 216,
-   "lie_back": 128
-  },
-  "to_stair_32": {
-   "any": 619,
-   "stand": 619,
-   "sit": 473,
-   "lie_side": 278,
-   "lie_back": 165
-  },
-  "under_31_33": {
-   "any": 1070,
-   "stand": 1070,
-   "sit": 811,
-   "lie_side": 478,
-   "lie_back": 290
-  },
-  "under_31_33_scan": {
-   "any": 1137,
-   "stand": 1137,
-   "sit": 870,
-   "lie_side": 513,
-   "lie_back": 309
-  }
+ "scene_m2_each": 0.17,
+ "scene_limit": {
+  "under_31": 650,
+  "to_stair_32": 838,
+  "under_31_33": 1447,
+  "under_31_33_scan": 1539
  },
  "results": [
   {
@@ -43,7 +13,6 @@
    "floor_m2": 110.5,
    "people": 300,
    "m2_each": 0.368,
-   "practical_limit": 480,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -66,14 +35,14 @@
     16,
     21
    ],
-   "gap_m": 0.056
+   "gap_m": 0.056,
+   "scene_limit": 650
   },
   {
    "rooms": "under_31",
    "floor_m2": 110.5,
    "people": 400,
    "m2_each": 0.276,
-   "practical_limit": 480,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 70,
@@ -96,14 +65,44 @@
     0,
     1
    ],
-   "gap_m": 0.05
+   "gap_m": 0.05,
+   "scene_limit": 650
+  },
+  {
+   "rooms": "under_31",
+   "floor_m2": 110.5,
+   "people": 500,
+   "m2_each": 0.221,
+   "runs": 5,
+   "fits_with_clearance": true,
+   "stand": 256,
+   "stand_range": [
+    246,
+    266
+   ],
+   "sit": 244,
+   "sit_range": [
+    234,
+    254
+   ],
+   "lie_side": 0,
+   "lie_side_range": [
+    0,
+    0
+   ],
+   "lie_back": 0,
+   "lie_back_range": [
+    0,
+    0
+   ],
+   "gap_m": 0.05,
+   "scene_limit": 650
   },
   {
    "rooms": "to_stair_32",
    "floor_m2": 142.5,
    "people": 300,
    "m2_each": 0.475,
-   "practical_limit": 619,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -126,14 +125,14 @@
     46,
     58
    ],
-   "gap_m": 0.05
+   "gap_m": 0.05,
+   "scene_limit": 838
   },
   {
    "rooms": "to_stair_32",
    "floor_m2": 142.5,
    "people": 400,
    "m2_each": 0.356,
-   "practical_limit": 619,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -156,14 +155,14 @@
     16,
     23
    ],
-   "gap_m": 0.052
+   "gap_m": 0.052,
+   "scene_limit": 838
   },
   {
    "rooms": "to_stair_32",
    "floor_m2": 142.5,
    "people": 500,
    "m2_each": 0.285,
-   "practical_limit": 619,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 66,
@@ -186,14 +185,14 @@
     0,
     1
    ],
-   "gap_m": 0.052
+   "gap_m": 0.052,
+   "scene_limit": 838
   },
   {
    "rooms": "under_31_33",
    "floor_m2": 246.1,
    "people": 300,
    "m2_each": 0.82,
-   "practical_limit": 1070,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -216,14 +215,14 @@
     72,
     149
    ],
-   "gap_m": 0.095
+   "gap_m": 0.095,
+   "scene_limit": 1447
   },
   {
    "rooms": "under_31_33",
    "floor_m2": 246.1,
    "people": 400,
    "m2_each": 0.615,
-   "practical_limit": 1070,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -246,14 +245,14 @@
     100,
     133
    ],
-   "gap_m": 0.05
+   "gap_m": 0.05,
+   "scene_limit": 1447
   },
   {
    "rooms": "under_31_33",
    "floor_m2": 246.1,
    "people": 500,
    "m2_each": 0.492,
-   "practical_limit": 1070,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -276,14 +275,14 @@
     88,
     97
    ],
-   "gap_m": 0.05
+   "gap_m": 0.05,
+   "scene_limit": 1447
   },
   {
    "rooms": "under_31_33",
    "floor_m2": 246.1,
    "people": 1000,
    "m2_each": 0.246,
-   "practical_limit": 1070,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 387,
@@ -306,14 +305,14 @@
     0,
     0
    ],
-   "gap_m": 0.05
+   "gap_m": 0.05,
+   "scene_limit": 1447
   },
   {
    "rooms": "under_31_33_scan",
    "floor_m2": 261.7,
    "people": 300,
    "m2_each": 0.872,
-   "practical_limit": 1137,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -336,14 +335,14 @@
     149,
     149
    ],
-   "gap_m": 0.107
+   "gap_m": 0.107,
+   "scene_limit": 1539
   },
   {
    "rooms": "under_31_33_scan",
    "floor_m2": 261.7,
    "people": 400,
    "m2_each": 0.654,
-   "practical_limit": 1137,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -366,14 +365,14 @@
     139,
     161
    ],
-   "gap_m": 0.053
+   "gap_m": 0.053,
+   "scene_limit": 1539
   },
   {
    "rooms": "under_31_33_scan",
    "floor_m2": 261.7,
    "people": 500,
    "m2_each": 0.523,
-   "practical_limit": 1137,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 0,
@@ -396,14 +395,14 @@
     102,
     121
    ],
-   "gap_m": 0.053
+   "gap_m": 0.053,
+   "scene_limit": 1539
   },
   {
    "rooms": "under_31_33_scan",
    "floor_m2": 261.7,
    "people": 1000,
    "m2_each": 0.262,
-   "practical_limit": 1137,
    "runs": 5,
    "fits_with_clearance": true,
    "stand": 294,
@@ -426,7 +425,8 @@
     0,
     0
    ],
-   "gap_m": 0.05
+   "gap_m": 0.05,
+   "scene_limit": 1539
   }
  ]
 }

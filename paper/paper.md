@@ -2,9 +2,9 @@
 
 ## Abstract
 
-To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We took the two places of confinement named on a Dutch plan of 1774 and placed people of measured body size on their floors. The plan does not show where the larger room ended, so we tested three room sizes: 111, 143 and 246 m². We compared the results with the most crowded prison cells for which we found measurements, where each person had 0.23 m² of floor.
+To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We took the two places of confinement named on a Dutch plan of 1774 and placed people of measured body size on their floors. The plan does not show where the larger room ended, so we tested three room sizes: 111, 143 and 246 m².
 
-At 400 people, the middle room size gives 0.36 m² for each person. In the simulation about 360 of them sit and 40 lie down. At 1,000 people, the smallest and middle sizes give 0.11 and 0.14 m² each, far less than in the most crowded cells. The largest size gives 0.25 m², about the same as in those cells. There, about 610 people sit, 390 have to stand, and no one has room to lie down.
+People cannot stay standing for days. We therefore counted how many could all sit at the same time, with a gap of at least 5 cm between them. The number is about 350 for the smallest room size, 450 for the middle and 770 for the largest. About 200, 260 and 460 could all lie on their side. With 1,000 people, the floor for each person is 0.11, 0.14 or 0.25 m². In the largest size about 390 of them have to stand at any moment, so people could only sit and sleep in turns. For comparison, reports on overcrowded prisons since 1995 give 0.17 to 0.31 m² for each person.
 
 We found no historical record for the figure of 1,000 at Elmina. It remains unproven. The best written evidence we found is in Postma’s history of the Dutch slave trade (1990), which gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. A definitive figure would require work in the company’s archives and a survey on site.
 
@@ -21,7 +21,7 @@ Many accounts of Elmina Castle say that 1,000 enslaved people were held inside i
 
 To answer the second question we built a simulation. It places people of measured body size in the two rooms that a plan of 1774 names as places of confinement, and shows how many could lie down, how many could sit and how many would have had to stand. The plan’s key says where the captives were held but does not show where the larger room ended, so we tested several room sizes. Figure 1 shows the middle size. To our knowledge, no earlier study has set the number of captives against the measured floor of the castle.
 
-![Floor plans of the two rooms with 300, 400 and 500 people, spread over the floor. At 300 about two thirds sit and one third lie. At 400 most sit. At 500 most sit and some stand. For 1,000 people only the floor area per person is given.](figure-rooms-by-number.svg)
+![Floor plans of the two rooms with 300, 400 and 500 people, spread over the floor. At 300 about two thirds sit and one third lie. At 400 most sit. At 500 most sit and some stand. At 1,000 only the floor area per person is given.](figure-rooms-by-number.svg)
 
 *Figure 1. Simulated floor plans of the two rooms at the middle size, seen from above. People are spread over the free floor. As many as possible lie down or sit, and people stand only where there is no room to sit. One typical run is shown for each number.*
 
@@ -97,25 +97,30 @@ With the women’s room, the floor is 111 m² at the smallest size, 143 m² at t
 
 *Figure 5. The four postures from above, at the mean size of the men. The drawn figures stay inside the outlines used in the simulation.*
 
-**A given number of people.** For 300, 400, 500 and 1,000 people, the program lets as many people as possible lie down, half of them on the side and half on the back, while everyone else has room to sit. If they cannot all sit, as many as possible sit and the others stand. People close to a wall sit with their backs to it, and the others face different directions. The program then spreads everyone over the free floor, with a gap of about 5 cm or more between one person and the next. This way of spreading people is our assumption. Men are in the larger room and women in the women’s room, in proportion to the space. Each case was run five times with different people. We give the middle value.
+**A given number of people.** For 300, 400, 500 and 1,000 people, the program lets as many people as possible lie down, half of them on the side and half on the back, while everyone else has room to sit. If they cannot all sit, as many as possible sit and the others stand. People close to a wall sit with their backs to it, and the others face different directions. The program then spreads everyone over the free floor, typically with about 5 cm between one person and the next. This way of spreading people is our assumption. Men are in the larger room and women in the women’s room, in proportion to the space. Each case was run five times with different people. We give the middle value.
 
-**The tightest packing.** We also counted how many people would fit in one posture if their bodies touched, in two ways. In the first, people are placed in rows. In the second, they start at random places and face random directions, and the program pushes them apart. In both, people who do not fit are taken out until no outlines overlap. We ran each case 20 times, and we report the arrangement that holds more people. This number is a limit set by geometry. People do not settle like this, and we do not draw it.
+**The number who can all sit.** People held for days or weeks have to sit, and to lie down to sleep (section 2.5). Our main result is therefore the largest number of people who can all sit at the same time. Beside it we give the number who can all lie down. For these counts people are in rows, with at least 5 cm between any two of them. The gap is our assumption, and we also give the counts for 2 and 10 cm. Each count was run 20 times, and we give the middle value.
+
+**The tightest packing.** As a check, we also counted how many people would fit in one posture if their bodies touched, in two ways. In the first, people are placed in rows. In the second, they start at random places and face random directions, and the program pushes them apart. In both, people who do not fit are taken out until no outlines overlap. We ran each case 20 times, and we report the arrangement that holds more people. This number is a limit set by geometry. People do not settle like this, and we do not draw it.
 
 **Checks.** A separate program measured every saved floor plan for overlap. A second simulation was written by another AI tool from a description of the method alone, before it saw our program.
 
 **Assumptions.** The whole floor is free and flat. Doors, steps, buckets, water, irons and uneven walls are left out, and so are paths to move through the room. All of these would lower the numbers. Everyone is an adult. Children take less space, so we also ran the simulation with bodies 10 percent smaller in every direction.
 
-### 2.5 The most crowded prison cells
+### 2.5 Crowded cells and long standing
 
-To judge how much crowding people have been kept in for days or weeks, we looked for measurements of floor area in overcrowded prisons.
+**Floor area.** We looked for the floor area for each person in overcrowded prisons.
 
 | Place | Floor for each person | What was reported |
 | --- | --- | --- |
-| [Haiti, 2021](https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf), three places of detention (United Nations) | 0.23, 0.26 and 0.31 m² in the most crowded cells | A detainee said that people had to stand day and night, and that someone had to get up so that another could lie down |
-| [Rwanda, 1995](https://www.icrc.org/eng/resources/documents/misc/57jmug.htm) (Red Cross) | 0.25 m², or four people to the square metre | Detainees were unable to lie down |
-| [Maula prison, Malawi, 2015](https://www.msf.org/malawi-detained-having-dream) (Médecins Sans Frontières) | 0.29 m², from 204 people in a cell of 60 m² | People sat in rows for fifteen hours a day |
+| [Rwanda, 1995](https://www.hrw.org/report/1995/04/01/crisis-continues) (Human Rights Watch, from the Red Cross) | 0.17 m² in dormitory buildings, 0.25 m² in open courtyards | Whether the dormitories had bunks is not stated. The Red Cross wrote that detainees were [unable to lie down](https://www.icrc.org/eng/resources/documents/misc/57jmug.htm) |
+| [Mukobeko prison, Zambia, 2010](https://www.hrw.org/report/2010/04/27/unjust-and-unhealthy/hiv-tb-and-abuse-zambian-prisons) (Human Rights Watch) | 0.21 to 0.23 m², from 140 to 150 people in a cell of 8 by 4 m | Locked in from 4 p.m. to 6 a.m. “We must sit, packed in like bags” |
+| [Haiti, 2021](https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf), three places of detention (United Nations) | 0.23, 0.26 and 0.31 m² in the most crowded cells | Men in Haiti’s prisons were kept in their cells for most of the day and night. A detainee said that someone had to get up so that another could lie down |
+| [Maula prison, Malawi, 2015](https://www.msf.org/malawi-detained-having-dream) (Médecins Sans Frontières) | 0.29 m², from 204 people in a cell of 60 m² | People sat in rows for fifteen hours a day, with their heads on their knees |
 
-We use the lowest value, 0.23 m², as the practical limit. The simulation draws no scene with less floor than this for each person. Such crowding causes great harm. In Gitarama prison in Rwanda, where each person had less than half a square metre, [902 people died in nine months](https://www.msf.fr/sites/default/files/1995-06-01-MSF.pdf), about one in eight. For comparison, the Red Cross [recommends at least 3.4 m²](https://www.icrc.org/en/doc/assets/files/publications/icrc-002-4083.pdf) for each person in a shared cell.
+In the Zambian prisons, some inmates slept seated or in shifts. One man said: “We sit back against the wall with others in front of us.” Such crowding causes great harm. In Gitarama prison in Rwanda, where each person had less than half a square metre, [902 people died in nine months](https://www.msf.fr/sites/default/files/1995-06-01-MSF.pdf), about one in eight. The prisoners stood on wet and dirty ground, and infected wounds on their feet led to amputations and to deaths from blood poisoning. The Red Cross [recommends at least 3.4 m²](https://www.icrc.org/en/doc/assets/files/publications/icrc-002-4083.pdf) for each person in a shared cell.
+
+**Standing for days.** [Hinkle and Wolff (1956)](https://jamanetwork.com/journals/archneurpsyc/fullarticle/652242) described prisoners who were made to stand during interrogation. After 18 to 24 hours, fluid gathers in the legs, the feet and ankles swell to twice their size, the heart beats faster, and some people faint. Some prisoners stood for several days. Sooner or later the circulation fails in everyone. Delirium follows, and the kidneys can stop working. We found no study that counts deaths from standing alone. We conclude that a room in which everyone has to stand could not have been used to hold people for days or weeks.
 
 ### 2.6 The plan of the slave ship *Brookes*
 
@@ -127,47 +132,62 @@ We searched online reference works, academic papers, news reports and travel pag
 
 ## 3. Results
 
-### 3.1 The rooms at 300, 400, 500 and 1,000 people
+### 3.1 How many people could be held for days
 
-The table gives the floor for each person and the postures people take in the simulation when as many as possible lie down or sit. “Beyond the limit” means less than 0.23 m² each, the floor in the most crowded prison cells we found.
+The table gives the largest number of people who can all sit at the same time, and the numbers who can all lie down, with at least 5 cm between one person and the next.
+
+| Room size | All sit | All lie on the side | All lie flat |
+| --- | --- | --- | --- |
+| Smallest, 111 m² | 351 | 204 | 115 |
+| Middle, 143 m² | 447 | 264 | 153 |
+| Largest, 246 m² | 768 | 456 | 267 |
+| Largest, with the scanned width of the women’s room, 262 m² | 827 | 488 | 285 |
+
+![Bar chart for four room sizes. Each group has three bars: the number of people who can all sit, who can all lie on the side, and who can all lie flat.](figure-capacity.svg)
+
+*Figure 6. The number of people who can all sit, or all lie down, at the same time. The dashed lines mark 400, the number Postma gives as often held, and 1,000.*
+
+Above the number who can all sit, some people have to stand, and they could sit only when others got up. Above the number who can all lie on the side, people could lie down to sleep only in turns.
+
+Postma’s figure of 300 is below the sitting number in every room size. His figure of 400 is below it in the middle and largest sizes. The figure of 1,000 is above it in every size.
+
+The number depends on the gap between people. With 2 cm, about 900 people can sit in the largest size, and with 10 cm about 630. Section 3.3 gives all the counts.
+
+### 3.2 The rooms at 300, 400, 500 and 1,000 people
+
+The next table gives the floor for each person and the postures people take in the simulation when as many as possible lie down or sit.
 
 | Room size | 300 people | 400 people | 500 people | 1,000 people |
 | --- | --- | --- | --- | --- |
-| Smallest, 111 m² | 0.37 m² each. 33 lie, 267 sit | 0.28 m² each. 330 sit, 70 stand | 0.22 m² each. Beyond the limit | 0.11 m² each. Beyond the limit |
-| Middle, 143 m² | 0.48 m² each. 109 lie, 191 sit | 0.36 m² each. 42 lie, 358 sit | 0.29 m² each. 434 sit, 66 stand | 0.14 m² each. Beyond the limit |
+| Smallest, 111 m² | 0.37 m² each. 33 lie, 267 sit | 0.28 m² each. 330 sit, 70 stand | 0.22 m² each. 244 sit, 256 stand | 0.11 m² each |
+| Middle, 143 m² | 0.48 m² each. 109 lie, 191 sit | 0.36 m² each. 42 lie, 358 sit | 0.29 m² each. 434 sit, 66 stand | 0.14 m² each |
 | Largest, 246 m² | 0.82 m² each. 300 lie | 0.62 m² each. 254 lie, 146 sit | 0.49 m² each. 180 lie, 320 sit | 0.25 m² each. 613 sit, 387 stand |
 | Largest, with the scanned width of the women’s room, 262 m² | 0.87 m² each. 300 lie | 0.65 m² each. 302 lie, 98 sit | 0.52 m² each. 227 lie, 273 sit | 0.26 m² each. 706 sit, 294 stand |
 
-At 300 people, no one has to stand in any room size. At 400, everyone can sit or lie in all but the smallest size. There, 70 people have to stand, with 0.28 m² each. At 500, the smallest size is beyond the limit, and 66 people have to stand in the middle size.
+At 300 people, no one has to stand in any room size. At 400, everyone can sit or lie in all but the smallest size. There, 70 people have to stand at any moment. At 500, about half have to stand in the smallest size and 66 in the middle size.
 
-At 1,000 people, the smallest and middle sizes give each person about 50 to 60 percent of the floor in the most crowded cells. The largest size gives slightly more floor than those cells. About 610 people sit, 390 stand, and no one has room to lie down. Figure 6 shows this room.
+At 1,000 people, the smallest and middle sizes give 0.11 and 0.14 m² for each person. This is less floor than in any of the prisons in section 2.5, and we do not draw it. The largest size gives 0.25 m², which is within the range reported from those prisons. About 610 people sit and 390 stand at any moment, and no one has room to lie down. People held like this for days would have had to sit and sleep in turns. Figure 7 shows this room.
 
-![Floor plans of the largest room size with 300, 400, 500 and 1,000 people. At 300 to 500 people sit and lie. At 1,000 they fill the floor, sitting and standing.](figure-largest-room.svg)
+![Floor plans of the largest room size with 300, 400, 500 and 1,000 people. At 300 all lie down. At 400 and 500 people sit and lie. At 1,000 they fill the floor, sitting and standing.](figure-largest-room.svg)
 
-*Figure 6. Simulated floor plans at the largest room size. The rule for placing people is the same as in Figure 1.*
-
-### 3.2 The practical limit and the tightest packing
-
-![Bar chart for four room sizes. The first bar in each group is the practical limit. The bars below it give the tightest packing for people standing, sitting, lying on the side and lying flat.](figure-capacity.svg)
-
-*Figure 7. The number of people at the practical limit of 0.23 m² each, and the tightest packing in each posture. The dashed line marks 1,000.*
-
-| Room size | Practical limit | Standing | Sitting | Lying on the side | Lying flat |
-| --- | --- | --- | --- | --- | --- |
-| Smallest, 111 m² | 480 | 1,025 | 443 | 271 | 144 |
-| Middle, 143 m² | 619 | 1,313 | 573 | 346 | 187 |
-| Largest, 246 m² | 1,070 | 2,248 | 968 | 597 | 326 |
-| Largest, with the scanned width of the women’s room, 262 m² | 1,137 | 2,412 | 1,041 | 636 | 351 |
-
-The last four columns give the tightest packing, the middle value of 20 runs. In that packing, 1,025 standing people fit in the smallest size, about 9 to each square metre, with their bodies touching. The most crowded cells we found held about four. In the largest size, 1,000 people could all sit only in the tightest packing, and only if the women’s room had its scanned width.
-
-The practical limit is about 480 people for the smallest size, 620 for the middle and 1,070 for the largest. The measured floor is uncertain by about 6 percent, so 1,000 people in the largest size is close to the limit.
+*Figure 7. Simulated floor plans at the largest room size. The rule for placing people is the same as in Figure 1.*
 
 ### 3.3 Checks of the simulation
 
-**Overlap.** The separate check found no overlap in any of the floor plans with 300 to 1,000 people. In the tightest packings, five pairs of bodies overlap by up to about 0.5 mm in the saved files, because positions are saved to the nearest millimetre. We tested 76 packings of single rooms at full precision and found no overlap. In the floor plans, the typical distance to the nearest person is about 5 cm. It reaches about 9 cm where 300 people have the largest floor.
+**The gap between people.** The table gives the number of people who can all sit, for three gaps and for the tightest packing, in which bodies touch.
 
-**A second program.** The second simulation used its own values where our description was incomplete, for example for the spread of body sizes. The table gives the tightest packing from both programs, ours first.
+| Room size | 10 cm | 5 cm | 2 cm | Touching |
+| --- | --- | --- | --- | --- |
+| Smallest, 111 m² | 288 | 351 | 397 | 443 |
+| Middle, 143 m² | 366 | 447 | 513 | 573 |
+| Largest, 246 m² | 630 | 768 | 899 | 968 |
+| Largest, with the scanned width of the women’s room, 262 m² | 672 | 827 | 969 | 1,041 |
+
+In the largest size, 1,000 adults can all sit only if their bodies touch and the women’s room has its scanned width. With bodies 10 percent smaller, as in a group with many children, about 540 people can sit at the middle size with a gap of 5 cm, 930 at the largest, and 1,000 at the largest with the scanned width.
+
+People can also sit closer together than in the simulation, for example between another person’s legs. In the Zambian cells there were more than four people to each square metre.
+
+**A second program.** The second simulation used its own values where our description was incomplete, for example for the spread of body sizes. The table gives the tightest packing from both programs, ours first. The standing numbers are for this comparison only.
 
 | Room size | Standing | Sitting | Lying on the side | Lying flat |
 | --- | --- | --- | --- | --- |
@@ -175,16 +195,18 @@ The practical limit is about 480 people for the smallest size, 620 for the middl
 | Middle, 143 m² | 1,313 and 1,341 | 573 and 521 | 346 and 355 | 187 and 176 |
 | Largest, 246 m² | 2,248 and 2,339 | 968 and 875 | 597 and 612 | 326 and 300 |
 
-For standing people and for people lying on the side, the two programs agree within about 4 percent. For sitting, the second program places 9 to 11 percent fewer. The description it worked from made a sitting person a full rectangle, and ours is now narrower at the hips and knees. For lying flat it places 6 to 8 percent fewer.
+The two programs differ by at most 4.1 percent for standing people and 2.6 percent for people lying on the side. For sitting, the second program places 9 to 11 percent fewer. The description it worked from made a sitting person a full rectangle, and ours is now narrower at the hips and knees. For lying flat it places 6 to 8 percent fewer.
+
+**Overlap.** The separate check found no overlap in any of the floor plans with 300 to 1,000 people. In the tightest packings, five pairs of bodies overlap by up to about 0.5 mm in the saved files, because positions are saved to the nearest millimetre. We tested 76 packings of single rooms at full precision and found no overlap. In the floor plans, the typical distance to the nearest person is about 5 cm, and the smallest is 1.1 cm. The typical distance is 6 cm for 300 people at 246 m² and 9 cm at 262 m².
 
 **Body size.** The table gives the tightest packing at the middle room size.
 
-| Bodies | Standing | Sitting | Lying on the side | Lying flat |
-| --- | --- | --- | --- | --- |
-| Middle value, used above | 1,313 | 573 | 346 | 187 |
-| Shoulder breadth from Accra | 1,487 | 610 | 367 | 199 |
-| Shoulder breadth from Nigeria | 1,171 | 544 | 327 | 177 |
-| Middle value, 10 percent smaller | 1,620 | 700 | 428 | 234 |
+| Bodies | Sitting | Lying on the side | Lying flat |
+| --- | --- | --- | --- |
+| Middle value, used above | 573 | 346 | 187 |
+| Shoulder breadth from Accra | 610 | 367 | 199 |
+| Shoulder breadth from Nigeria | 544 | 327 | 177 |
+| Middle value, 10 percent smaller | 700 | 428 | 234 |
 
 **Standing crowds.** We also tested the program with the body sizes of a published crowd model, 49 by 25 cm on average. That model reaches 7.2 people to the square metre when packed at random (Dufour and others, 2025). Ours reaches 8.0, because it keeps moving people until the gaps are closed. The same paper reports that real crowds sometimes exceed 8.
 
@@ -194,7 +216,7 @@ For standing people and for people lying on the side, the two programs agree wit
 
 *Figure 8. Space per person on the plan of the Brookes and in the rooms at Elmina, drawn to one scale. The outlines are people of the mean size used in the simulation. A man’s shoulders are wider than the space the plan allowed.*
 
-If the floor is divided equally, 400 people have 0.36 m² each at the middle room size and 0.62 m² at the largest. Both are less than the 0.74 m² that the *Brookes* plan allowed for one man. Only 300 people at the largest size, with 0.82 m² each, have more floor than a man on the ship.
+If the floor is divided equally, 400 people have 0.36 m² each at the middle room size and 0.62 m² at the largest. Both are less than the 0.74 m² that the *Brookes* plan allowed for one man. Of the numbers we tested at the three main room sizes, only 300 people at the largest size, with 0.82 m² each, have more floor than a man on the ship.
 
 ### 3.5 Written evidence for the number of captives
 
@@ -262,9 +284,9 @@ The sculpture is a work of art and differs from the building in many places. We 
 
 ### 4.1 What the simulation shows
 
-The figure of 1,000 and Postma’s figures describe different conditions. At 300 people, everyone can sit, and some can lie down in every room size. At 400, everyone can sit in the middle and largest sizes, with little room to lie down in the middle one. In that size, people held for weeks would have had to take turns to lie down and sleep.
+The figure of 1,000 and Postma’s figures describe different conditions. At 300 people, everyone can sit in every room size. At 400, everyone can sit in the middle and largest sizes. In the middle size only about 260 people can lie down at once, so 400 people held for weeks would have had to take turns to lie down and sleep.
 
-Whether 1,000 people could have been held depends on the length of the larger room, which the plan does not show in full. At the smallest and middle sizes, each person would have had far less floor than in the most crowded prison cells we found. At the largest size, the floor for each person is about the same as in those cells, and nearly four in ten people have to stand.
+At 1,000 people, some have to stand in every room size when there is 5 cm between them. In the smallest and middle sizes, each person would have had less floor than in any of the prisons we found reports on. In the largest size the floor is within the range reported from those prisons, where some people slept sitting or in shifts. Nearly four in ten people would have been standing at any moment. Whether the room was that long is not known, because the plan does not show where it ended.
 
 The simulation shows what the rooms would have been like at a given number. It does not show how many people were held there. The written evidence we found gives 300 to 400.
 
@@ -294,7 +316,7 @@ Further work should include a check of the company records that Postma cites, a 
 
 ## 5. Conclusion
 
-This study simulates the rooms of confinement at Elmina Castle with people of measured body size, to our knowledge for the first time. At 300 people, everyone could sit in every room size we tested. At 400, the middle size gives 0.36 m² for each person, about half the space that the plan of the *Brookes* allowed for one man. At 1,000, the smallest and middle sizes give much less floor than the most crowded prison cells for which we found measurements. The largest size gives about the same as those cells, with no room for anyone to lie down.
+This study simulates the rooms of confinement at Elmina Castle with people of measured body size, to our knowledge for the first time. About 350, 450 or 770 people could all sit at the same time, depending on the size of the larger room. At 1,000, some people would have had to stand at any moment in every room size, and people held for days could have sat and slept only in turns.
 
 We found no historical record that 1,000 people were held at Elmina at one time, and the claim remains unproven. Postma gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. The simulation can be run again if the archives or a survey on site give better measurements.
 
@@ -319,6 +341,9 @@ The simulation, its results, the models and the measurements are in the [project
 - Ferreira, J. L. (2009). [São Jorge da Mina](https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina). *Encyclopaedia of Portuguese Expansion*.
 - Flores Guzmán, R. A. (2013). [The feeding of slave population in the United States, the Caribbean, and Brazil](https://www.scielo.org.mx/pdf/alhe/v20n2/v20n2a1.pdf). *América Latina en la Historia Económica* 20(2), 5–35. Table 3, from Higman (1979).
 - Herbstein, M. [Reading notes on Elmina](https://manuherbstein.com/menu5/elmina.htm).
+- Hinkle, L. E. and Wolff, H. G. (1956). [Communist interrogation and indoctrination of “enemies of the states”](https://jamanetwork.com/journals/archneurpsyc/fullarticle/652242). *A.M.A. Archives of Neurology and Psychiatry* 76(2), 115–174.
+- Human Rights Watch (1995). [Rwanda: The Crisis Continues](https://www.hrw.org/report/1995/04/01/crisis-continues).
+- Human Rights Watch (2010). [Unjust and Unhealthy: HIV, TB, and Abuse in Zambian Prisons](https://www.hrw.org/report/2010/04/27/unjust-and-unhealthy/hiv-tb-and-abuse-zambian-prisons).
 - International Committee of the Red Cross. [Rwanda: 1995 Retrospective Newsletter](https://www.icrc.org/eng/resources/documents/misc/57jmug.htm).
 - International Committee of the Red Cross (2012). [*Water, Sanitation, Hygiene and Habitat in Prisons: Supplementary Guidance*](https://www.icrc.org/en/doc/assets/files/publications/icrc-002-4083.pdf).
 - Médecins Sans Frontières (1995). [Report on the prisoners of Gitarama](https://www.msf.fr/sites/default/files/1995-06-01-MSF.pdf), 23 June 1995. In French.

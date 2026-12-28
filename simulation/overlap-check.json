@@ -403,5 +403,14 @@
   "wall_crossing_mm": 0.0,
   "gap_to_nearest_cm_median": 4.8,
   "gap_to_nearest_cm_min": 3.6
+ },
+ "settled/under_31/500": {
+  "people": 500,
+  "neighbour_pairs": 1983,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "wall_crossing_mm": 0.0,
+  "gap_to_nearest_cm_median": 4.8,
+  "gap_to_nearest_cm_min": 3.6
  }
 }

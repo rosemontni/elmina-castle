@@ -31,7 +31,7 @@ def rooms(reading, numbers, name, stacked=False):
         d = L.get(f"{reading}/{n}")
         area = La * Wa + Lb * Wb
         if d is None:
-            o.append(f'<text x="{x0}" y="{y-2}">{n:,} people: {area/n:.2f} m² for each person. This is beyond the most crowded cells measured, and it is not drawn.</text>'); y += 24; continue
+            o.append(f'<text x="{x0}" y="{y-2}">{n:,} people: {area/n:.2f} m² for each person. This is less floor than in any of the prisons we compared with, and it is not drawn.</text>'); y += 24; continue
         o.append(f'<text x="{x0}" y="{y-8}">{n:,} people, {area/n:.2f} m² each: {words(d["counts"])}</text>')
         if stacked:
             top = dict(d, people=[q for q in d["people"] if q[0] == 0], rooms=[d["rooms"][0]]); low = dict(d, people=[[0] + q[1:] for q in d["people"] if q[0] == 1], rooms=[d["rooms"][1]])
@@ -64,23 +64,22 @@ def best(reading, posture):
     return max(q, key=lambda r: r["placed_median"])
 
 def capacity(name):
-    """Practical limit (solid) above the tightest packing in each posture (pale)."""
+    """How many people can all sit, or all lie down, at the same time, with a 5 cm gap. Colours as in the floor plans."""
     LAB = {"under_31": "Smallest room size, 111 m²", "to_stair_32": "Middle room size, 143 m²", "under_31_33": "Largest room size, 246 m²", "under_31_33_scan": "Largest, with the scanned width of the women’s room, 262 m²"}
-    P = [("stand", "Standing"), ("sit", "Sitting"), ("lie_side", "Lying on the side"), ("lie_back", "Lying flat")]
-    limit = json.load(open("settled.json"))["practical_limit"]
-    top = 2700; x0 = 150; k = 540 / top; y = 76; o = []
-    o.append(f'<rect x="{x0}" y="8" width="22" height="13" fill="{WALL}"/><text x="{x0+30}" y="19">Practical limit, 0.23 m² each</text><rect x="{x0+240}" y="8" width="22" height="13" fill="#dfcfc9" stroke="{WALL}" stroke-width=".8"/><text x="{x0+270}" y="19">Tightest packing, bodies touching</text>')
-    for v in (0, 500, 1000, 1500, 2000, 2500):
-        o.append(f'<line x1="{x0+v*k:.1f}" x2="{x0+v*k:.1f}" y1="54" y2="568" stroke="{"#555" if v == 1000 else "#e4e1d9"}" {"stroke-dasharray=" + chr(34) + "4 3" + chr(34) if v == 1000 else ""}/><text x="{x0+v*k:.1f}" y="47" text-anchor="middle" fill="{SOFT}">{v:,}</text>')
+    P = [("sit", "All sit", "#b3a27f"), ("lie_side", "All lie on the side", "#6b808a"), ("lie_back", "All lie flat", "#9fb0b3")]
+    h = {(q["rooms"], q["posture"]): q["median"] for q in json.load(open("holding.json"))["results"] if q["gap_m"] == .05 and q["body_scale"] == 1}
+    x0 = 150; k = 540 / 1050; y = 50; o = []
+    for v in (0, 200, 400, 600, 800, 1000):
+        line = f'stroke="#555" stroke-dasharray="4 3"' if v in (400, 1000) else 'stroke="#e4e1d9"'
+        o.append(f'<line x1="{x0+v*k:.1f}" x2="{x0+v*k:.1f}" y1="26" y2="392" {line}/><text x="{x0+v*k:.1f}" y="19" text-anchor="middle" fill="{SOFT}">{v:,}</text>')
     for r, lab in LAB.items():
         o.append(f'<rect x="10" y="{y-9}" width="{12+7*len(lab)}" height="18" fill="#fff"/><text x="12" y="{y+5}" font-weight="bold">{lab}</text>'); y += 14
-        for p, pl in [(None, "Practical limit")] + P:
-            v = limit[r] if p is None else best(r, p)["placed_median"]; w = v * k
-            look = f'fill="{WALL}"' if p is None else f'fill="#dfcfc9" stroke="{WALL}" stroke-width=".8"'; t = f"{v:,}"
-            o.append(f'<text x="{x0-8}" y="{y+13}" text-anchor="end" fill="{INK if p is None else SOFT}">{pl}</text><path d="M{x0} {y+2}h{w-3:.1f}q3 0 3 3v8q0 3 -3 3h-{w-3:.1f}z" {look}/>'
-                     f'<rect x="{x0+w+3:.1f}" y="{y+1}" width="{8*len(t)+2}" height="16" fill="#fff"/><text x="{x0+w+6:.1f}" y="{y+14}">{t}</text>'); y += 20
+        for p, pl, c in P:
+            v = h[r, p]; w = v * k
+            o.append(f'<text x="{x0-8}" y="{y+13}" text-anchor="end" fill="{SOFT}">{pl}</text><path d="M{x0} {y+2}h{w-3:.1f}q3 0 3 3v8q0 3 -3 3h-{w-3:.1f}z" fill="{c}"/>'
+                     f'<rect x="{x0+w+3:.1f}" y="{y+1}" width="30" height="16" fill="#fff"/><text x="{x0+w+6:.1f}" y="{y+14}">{v:,}</text>'); y += 20
         y += 14
-    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" {F} font-size="13" fill="{INK}"><title>Practical limit and tightest packing, by room size</title><rect width="760" height="580" fill="#fff"/>' + "\n".join(o) + "</svg>")
+    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" {F} font-size="13" fill="{INK}"><title>How many people can all sit, or all lie down, at the same time, by room size</title><rect width="760" height="400" fill="#fff"/>' + "\n".join(o) + "</svg>")
 
 def brookes(name):
     """Space per person drawn to one scale. Every shape is 1 ft 4 in (0.41 m) wide, the width the ship's plan allows, except the boy's."""

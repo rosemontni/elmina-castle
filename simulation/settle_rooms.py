@@ -1,10 +1,10 @@
 """People as they would settle in a crowded cell, at a given number: spread over the floor, sitting, lying or standing.
 
 Usage:  python settle_rooms.py [runs]
-Writes: settled.json (summary) and settled_layouts.json (300, 400, 500 and 1,000 people, up to the practical limit)
+Writes: settled.json (summary) and settled_layouts.json (300, 400, 500 and 1,000 people, never with less floor each than 1 / MOST)
 
 Rules, stated as assumptions in the paper:
- 1. Everyone keeps at least CLEAR metres from the next person.
+ 1. Bodies are widened by CLEAR metres, so the gap to the next person is typically about 5 cm. It can be smaller at a corner.
  2. As many people as possible lie down, half on the side and half on the back, while everyone else has room to sit.
  3. If not everyone can sit, as many as possible sit and the others stand.
  4. People near a wall sit or stand with their backs to it. The others face random directions.
@@ -19,7 +19,7 @@ from simulate import overlap
 
 CLEAR = 0.05          # m between bodies: our assumption
 WALL = 0.012          # m: twice the least distance to a wall
-MOST = 1 / 0.23       # people per m2: the most crowded cells measured, Les Cayes, Haiti, 2021 (BINUH report, p. 9)
+MOST = 1 / 0.17       # people per m2: nothing is drawn with less floor than the most crowded cells found (Rwanda, 1995: six per m2, 0.17 m2 each)
 RUNS = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 SHIFT = np.array([.5, .5, 0])
 KINDS = s.POSTURES    # stand, sit, lie_side, lie_back
@@ -189,15 +189,6 @@ def one(job):
     return job, dict(counts=dict(zip(KINDS, c)), gap=round(sum(g * m for g, m in gaps) / n, 3), people=out)
 
 
-def clear_count(job):
-    """How many people fit in one posture when everyone keeps CLEAR metres from the next person."""
-    room, posture, run = job; L, W, sex = s.ROOMS[room]; s.PAD = CLEAR + .004; best = 0
-    for how in ("rows", "free"):
-        rng = np.random.default_rng([s.SEED, 12, list(s.ROOMS).index(room), KINDS.index(posture), run])
-        best = max(best, len(s.arrange(rng, s.people(rng, 6000, sex), posture, sex, how, L, W)[0]))
-    return job, best
-
-
 if __name__ == "__main__":
     area = {r: sum(s.ROOMS[q][0] * s.ROOMS[q][1] for q in v) for r, v in s.READINGS.items()}
     limit = {r: int(MOST * a) for r, a in area.items()}
@@ -206,22 +197,15 @@ if __name__ == "__main__":
     jobs.sort(key=lambda j: -j[1]); got = {}
     with Pool(os.cpu_count()) as pool:
         for job, q in pool.imap_unordered(one, jobs): got[job] = q; print(job, q and (q["counts"], q["gap"]), flush=True)
-    cj = [(q, p, k) for q in s.ROOMS for p in KINDS[1:] for k in range(RUNS)]
-    with Pool(os.cpu_count()) as pool: cc = dict(pool.imap_unordered(clear_count, cj))
-    practical = {}
-    for r, rooms in s.READINGS.items():
-        practical[r] = dict(any=limit[r], stand=limit[r])
-        for p in KINDS[1:]: practical[r][p] = min(limit[r], int(np.median([sum(cc[q, p, k] for q in rooms) for k in range(RUNS)])))
-    print(practical, flush=True)
     res = []; lay = {}
     for r, n in want:
         Q = [q for q in (got[r, n, k] for k in range(RUNS if n in s.ASKED else 1)) if q]
-        row = dict(rooms=r, floor_m2=round(area[r], 1), people=n, m2_each=round(area[r] / n, 3), practical_limit=limit[r], runs=len(Q), fits_with_clearance=bool(Q))
+        row = dict(rooms=r, floor_m2=round(area[r], 1), people=n, m2_each=round(area[r] / n, 3), scene_limit=limit[r], runs=len(Q), fits_with_clearance=bool(Q))
         if Q:
             Q.sort(key=lambda q: q["counts"]["sit"]); mid = Q[len(Q) // 2]
             for p in KINDS: v = [q["counts"][p] for q in Q]; row[p] = int(np.median(v)); row[p + "_range"] = [min(v), max(v)]
             row["gap_m"] = round(float(np.median([q["gap"] for q in Q])), 3)
             lay[f"{r}/{n}"] = dict(rooms=[s.ROOMS[q][:2] for q in s.READINGS[r]], counts=mid["counts"], gap_m=mid["gap"], people=mid["people"])
         res.append(row)
-    json.dump(dict(clearance_m=CLEAR, practical_m2_each=0.23, practical_limit=limit, practical_by_posture=practical, results=res), open("settled.json", "w"), indent=1)
+    json.dump(dict(clearance_m=CLEAR, scene_m2_each=0.17, scene_limit=limit, results=res), open("settled.json", "w"), indent=1)
     json.dump(dict(fields=["room (0 larger, 1 women's)", "posture", "x", "y", "turn in degrees", "across", "front to back", "height as placed"], layouts=lay), open("settled_layouts.json", "w"), separators=(",", ":"))
