@@ -30,7 +30,7 @@ h3{font-size:clamp(1.4rem,1.1rem + 1vw,2.2rem);line-height:1.15;font-weight:600;
 h4{font-size:1.08em;line-height:1.3;font-weight:650;margin:1.9em 0 .4em}
 .wrap{padding-inline:var(--side)}
 section{padding-block:var(--room)}
-#castle,#research,#sources{background:var(--wall)}
+
 .lead{font-size:1.18em;line-height:1.45}
 [hidden]{display:none!important}
 
@@ -73,7 +73,6 @@ header a,.finding a,footer a{text-decoration-color:#a9a9b0}
 @media(min-width:140rem){.pics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:44rem){.pics{grid-template-columns:minmax(0,1fr)}}
 figure{margin:0}
-#rooms{background:var(--wall)}
 #rooms h2{margin-bottom:.35em}
 .set{display:grid;gap:1.6rem 3rem;margin:clamp(1.6rem,3vw,3rem) 0;align-items:start}
 @media(min-width:62rem){.set{grid-template-columns:auto 1fr}.set>div:first-child{grid-column:1/-1}}
@@ -179,120 +178,125 @@ footer h2{color:#fff}
 footer ul{list-style:none;padding:0;margin:0}
 footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 @media print{nav,.stage button,.controls{display:none}}
+
+/* the story */
+.dark{background:var(--dark);color:#fff}.dark a{text-decoration-color:#a9a9b0}.dark a:hover{color:#fff;text-decoration-color:#fff}.dark :focus-visible{outline-color:#fff}
+.lime{background:var(--wall)}
+#rooms{background:var(--white)}#castle,#sources{background:var(--wall)}#castle,#inside{padding-bottom:0}#sculpture{padding-bottom:clamp(2.4rem,4vw,4.5rem)}
+.tell{padding-bottom:clamp(2.2rem,4vw,4.5rem)}.tell p:last-child{margin-bottom:0}
+.do{position:absolute;left:clamp(1rem,1.6vw,2rem);bottom:clamp(1rem,1.6vw,2rem);display:flex;flex-wrap:wrap;gap:.6rem}
+.stage .do button{position:static}
+.stage>video{width:100%;height:100%;display:block;background:var(--dark)}.stage:has(video){aspect-ratio:16/9;height:auto;max-height:84vh}
+@media(max-width:44rem){.do{position:static;padding:.8rem var(--side)}.stage:has(.do){background:none}.dark .stage .do{background:var(--dark)}}
+.pairwrap{padding-bottom:clamp(2.4rem,4vw,4.5rem)}
+.pairwrap p{color:#d5d5d9;font-size:.94em;padding:1.1em var(--side) 0;margin:0}
+/* one picture turns into another while the reader scrolls */
+.turn{height:260vh;position:relative;background:var(--dark);color:#fff}
+.turn .hold{position:sticky;top:3.6rem;height:calc(100vh - 3.6rem);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.turn .two{position:relative;min-height:0}
+.turn .two img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.turn .two img+img{opacity:var(--p,0)}
+.turn .lines{display:grid;padding:1.2rem var(--side) 1.8rem}
+.turn .lines p{grid-area:1/1;margin:0;transition:opacity .35s}
+.turn .lines b{font-weight:600}
+@media(max-width:52rem){.turn .hold{grid-template-rows:auto auto;align-content:center}.turn .two{aspect-ratio:1800/1126}}
+/* drawings with names on them */
+.drawing{position:relative;margin:0}
+.drawing b{position:absolute;font-weight:600;font-size:clamp(.78rem,.6rem + .75vw,1.5rem);line-height:1.2;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;padding:.4em .7em}
+.drawing b.red{background:var(--ox);color:#fff}
+.drawing svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.drawing+p,.after{padding:1.4em var(--side) 0;margin:0}
+/* the simulation in steps */
+.steps{position:relative;height:calc(6*85vh + 100vh)}
+.steps .hold{position:sticky;top:3.6rem;height:calc(100vh - 3.6rem);display:grid;grid-template-rows:minmax(0,1fr) auto auto;overflow:hidden;padding:1.2rem var(--side) 1.6rem}
+.steps svg{width:100%;height:100%;min-height:0;transition:none}
+.steps svg text{font-family:var(--sans)}
+.steps .key{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin:.6rem 0 1.4rem;font-size:.86em;color:var(--soft)}
+.key i{display:inline-block;width:.8em;height:.8em;margin-right:.45em;vertical-align:-.05em}
+.words{display:grid}
+.step{grid-area:1/1;opacity:0;transition:opacity .4s}
+.step.on{opacity:1}
+.step h3{font-size:clamp(1.7rem,1.1rem + 2vw,3.4rem);letter-spacing:-.025em;margin:0 0 .3em;border:0;padding:0}
+.step p{margin:0}
+@media(max-width:44rem){.steps .key{margin-bottom:.8rem}.steps .hold{padding-bottom:1rem}.step p{line-height:1.45}}
+.explore{border-top:1px solid var(--line);padding-top:var(--room)}
+/* floor for one person, one scale */
+.shares{--m:clamp(6.2rem,9.4vw,15rem);display:flex;flex-wrap:wrap;gap:2.4rem clamp(1.4rem,3vw,4.5rem);align-items:flex-end;margin:clamp(2.2rem,4vw,4rem) 0;padding:0;list-style:none}
+.shares li{margin:0;padding:0;width:max(calc(var(--m)*1.15),9.4rem)}.shares li:first-child{width:calc(var(--m)*1.86)}
+.shares svg{height:auto;margin-bottom:.9rem}
+.shares b{display:block;font-size:1.5em;line-height:1.1;letter-spacing:-.02em}
+.shares sup{font-size:.6em;line-height:0}
+.finding .wide{font-size:1.18em;line-height:1.45}
+.last{padding-block:var(--room) calc(var(--room)*1.3)}
+.last img{width:min(100%,calc(86vh*1.6));margin:0 auto}
+.last .wrap{padding-top:clamp(2rem,4vw,4.5rem)}
+details{border-top:1px solid var(--line);margin-top:2.4em}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:1em 0}
+summary::marker{color:var(--ox)}
+#research h3:first-of-type{margin-top:.6em;border:0;padding:0}
 </style>
 </head>
 <body>
-<nav aria-label="On this page"><div class="wrap"><a class="home" href="#top">Inside Elmina Castle</a><a href="#rooms">Simulation</a><a href="#sculpture">The sculpture</a><a href="#castle">The real castle</a><a href="#people">The people</a><a href="#research">The building</a><a href="#paper">Paper</a>
-<a href="#sources">Sources</a><a href="#credits">About</a></div></nav>
+<nav aria-label="On this page"><div class="wrap"><a class="home" href="#top">Inside Elmina Castle</a><a href="#sculpture">The sculpture</a><a href="#castle">The castle</a><a href="#two-worlds">Above and below</a><a href="#rooms">The simulation</a><a href="#people">The finding</a><a href="#paper">Paper</a><a href="#sources">Sources</a><a href="#credits">About</a></div></nav>
 <header id="top"><div class="opening">
 <div class="title"><h1>Inside Elmina Castle <span>A Simulation of the Rooms Where Captives Were Held</span></h1></div>
 <picture><source media="(max-width:52rem)" width="1200" height="904" srcset="site/opening-tall.jpg"><img width="2600" height="1056" src="site/opening-wide.jpg" alt="Digital model of Paa Joe’s white sculpture of Elmina Castle, lit alone in a dark gallery"></picture>
 </div><div class="wrap intro">
-<p class="lead">To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle could have held. Many accounts say that 1,000 people were held there at one time. We took the two rooms named on a Dutch plan of 1774 and placed people of measured body size on their floors.</p>
-<p>We found no historical record for the figure of 1,000. People held for days or weeks need to sit and to sleep, so we counted how many could all sit at the same time. The plan does not show where the larger room ended, and we tested three sizes. About 350 people could all sit at the smallest size, 450 at the middle and 770 at the largest. With 1,000 people, some would have had to stand at any moment in every size, and people could only sit and sleep in turns. A more exact answer would need research in the archives of the Dutch West India Company and a survey of the building. <a href="#rooms">Try the simulation</a></p>
-<p>The project started with Paa Joe’s sculpture of the castle, in the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">People’s Collection of the North Carolina Museum of Art</a> (NCMA). We made a 3D model of the sculpture, and then studied the building and the people who were held in it.</p>
+<p class="lead">This castle is made of wood. Paa Joe, a Ghanaian maker of figurative coffins, built it in memory of the enslaved people who died in Elmina Castle or were forced through it. It stands in the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">North Carolina Museum of Art</a>.</p>
+<p>Many accounts say that 1,000 captives were held in the real castle at one time. We wanted to know whether that could be true. We made a 3D model of the sculpture, then one of the building in Ghana, and placed people of measured body size in the two rooms where captives were locked up.</p>
 </div></header>
 <main>
-<section id="rooms"><div class="wrap">
-<h2>Simulation of the two rooms</h2>
-<p class="lead">The plan of 1774 names two rooms where captives were locked up. This simulation spreads people of measured body size over their floors, at true scale. As many as possible lie down or sit. People stand only where there is no room to sit.</p>
-<p>Choose the number of people and the room size. The plan does not show where the larger room ended, so we tested three sizes.</p>
+<section id="sculpture" class="dark" style="padding-top:0">
+<figure class="pairwrap" id="compare"><div class="pair"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-photograph.jpg" alt="Photograph of Paa Joe’s white wooden castle with dark red roofs on a gallery floor, seen from the front right with the courtyard open"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-model.jpg" alt="Our digital model of the same sculpture from the same place"><b>Photograph</b><b>Our model</b><i></i><input type="range" min="0" max="100" value="50" aria-label="Move the line between the photograph and our model" aria-valuetext="Half photograph, half model"></div><p>Paa Joe’s sculpture on the left, and our 3D model from the same camera position on the right. Drag the line.</p></figure>
+<div class="stage" id="sculpture-3d" data-src="web/index.html" data-title="Turn the sculpture in 3D"><img loading="lazy" width="1800" height="1126" src="site/7-from-above.jpg" alt="The whole model of the sculpture seen from above, with its red roofs and painted paving"><div class="do"><button type="button">Turn the sculpture in 3D</button><button type="button" data-film="site/sculpture-film.mp4" data-title="Film of our 3D model of Paa Joe’s sculpture">Play a film of it, 26 seconds</button></div></div>
+</section>
+<section id="castle" style="padding-top:0">
+<div class="turn"><div class="hold"><div class="two"><img loading="lazy" width="1800" height="1126" src="site/3-courtyard.jpg" alt="Courtyard of the sculpture with its double stair, white walls and brightly painted paving"><img loading="lazy" width="1800" height="1126" src="site/castle-stair.jpg" alt="The same courtyard in our model of the real castle, with a stone floor, taller walls and the sea behind"></div>
+<div class="lines"><p><b>The sculpture.</b> A double stair climbs to a porch at the end of the courtyard. Paa Joe painted the ground in yellow, pink and maroon stones.</p><p style="opacity:0"><b>The castle in Ghana.</b> The same stair is still there, at the end of a courtyard 52 metres long. The ground is worn grey stone.</p></div></div></div>
+<div class="wrap tell" style="padding-top:var(--room)"><h2>The building behind the sculpture</h2>
+<p class="lead">The Portuguese built Elmina Castle in 1482 to protect their trade in gold. It later became a centre of the slave trade. The Dutch captured it in 1637 and ran their West African trade from it. Britain took it over in 1872.</p>
+<p>Our second model shows the building itself. Its layout follows <a href="https://www.atlasofmutualheritage.nl/en/id/1227">a plan drawn in 1774</a> and a laser scan of the castle today, and its details follow photographs. The white walls, red roofs and lettering still recall the sculpture. You can walk through the rooms, open the doors and shutters, and raise the drawbridges.</p></div>
+<div class="stage" id="castle-3d" data-src="web/elmina.html" data-title="Walk through the castle"><img loading="lazy" width="1800" height="1126" src="site/castle-above.jpg" alt="Model of the real castle in sunlight, seen from above the entrance, with the sea behind it"><div class="do"><button type="button">Walk through the castle in 3D</button></div></div>
+</section>
+<section id="two-worlds" class="lime" style="padding-bottom:0"><div class="wrap tell"><h2>Soldiers above, captives below</h2>
+<p class="lead">Cut the long range beside the courtyard open and two worlds appear. The soldiers slept on the upper floor. The captives were locked up directly beneath them.</p></div>
+<figure class="drawing"><picture><source media="(max-width:52rem)" width="1500" height="1040" srcset="site/section-tall.jpg"><img loading="lazy" width="3200" height="1040" src="site/section.jpg" alt="Drawing of the building cut lengthwise. An empty upper floor with windows, and under it a room crowded with people sitting on the ground"></picture><b style="left:50%;top:40%">Soldiers’ quarters</b><b class="red" style="left:50%;top:73%">Captives</b></figure>
+</section>
+<section id="plan-1774" class="lime"><div class="wrap tell"><h2>Two rooms on a plan of 1774</h2>
+<p>J. F. Trenks drew the ground floor in 1774 and numbered 69 places. His key names two where people were confined. The larger one lay beneath the soldiers’ quarters and was reached through a gate under a stair. The women’s room lay beside a small inner court. We redrew the floor from his plan and put both rooms in place.</p></div>
+<figure class="drawing" id="plan-drawing"><img loading="lazy" width="3080" height="1480" src="site/plan.jpg" alt="Our drawing of the castle’s ground floor from above, with people in two of its rooms"><b class="red" style="left:68%;top:7%">Larger room</b><b class="red" style="left:45.4%;top:62%">Women’s room</b></figure>
+<p class="after"><a href="https://www.atlasofmutualheritage.nl/en/id/1227">See the original plan</a> in the Atlas of Mutual Heritage.</p>
+</section>
+<section id="rooms" style="padding-bottom:0"><div class="wrap tell"><h2>How many people could these rooms hold?</h2>
+<p class="lead">To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle could have held. Every figure has the size of a real person, and no two bodies overlap. As many people as possible lie down or sit. Someone stands only when there is no room left to sit.</p></div>
+<div class="steps"><div class="hold"><svg id="walk" role="img" aria-label="The two rooms from above, with the people drawn to scale"></svg><p class="key"><span><i style="background:#b9b7b0"></i>lying</span><span><i style="background:#6c6b70"></i>sitting</span><span><i style="background:#a3211c"></i>standing</span></p><div class="words">
+<div class="step on" data-n="0" data-r="large"><h3>The missing wall</h3><p>The plan does not show where the larger room ended. We tested three lengths: 19, 26 and 46 metres. The dotted lines mark the two shorter ones. We begin with the middle length.</p></div>
+<div class="step" data-n="300" data-r="middle"><h3>300 people</h3><p>The historian Johannes Postma gives this as the capacity of the castle’s “slave hole”. Each person has 0.48 square metres. About a third can lie down while the others sit.</p></div>
+<div class="step" data-n="400" data-r="middle"><h3>400 people</h3><p>Postma writes that as many as 400 were often packed in. Each person has 0.36 square metres. Everyone can still sit, but only 42 can lie down while the others sit. People held for weeks would have had to sleep in turns.</p></div>
+<div class="step" data-n="500" data-r="middle"><h3>500 people</h3><p>Now there is no room for everyone to sit. At any moment, 66 people have to stand. Standing for days harms people severely, so they would have had to take turns. At this length the limit for sitting is about 450 people.</p></div>
+<div class="step" data-n="1000" data-r="middle"><h3>1,000 people?</h3><p>Each would have 0.14 square metres, a square with sides of 38 centimetres. That is less floor than in any of the overcrowded prisons we compared, so we leave this room empty.</p></div>
+<div class="step" data-n="1000" data-r="large"><h3>1,000 people in the longest room</h3><p>If the room ran on for 46 metres, 1,000 people would have had 0.25 square metres each. Even then, only 613 can sit. The other 387 stand.</p></div></div></div></div>
+<div class="wrap explore" id="explore"><h3 style="margin-top:0">Try other numbers</h3>
 <form class="set" onsubmit="return false">
 <fieldset><legend>People held</legend><div class="pick"><label><input type="radio" name="many" value="300"><span>300</span></label><label><input type="radio" name="many" value="400" checked><span>400</span></label><label><input type="radio" name="many" value="500"><span>500</span></label><label><input type="radio" name="many" value="1000"><span>1,000</span></label></div></fieldset>
 <fieldset><legend>Room size, both rooms together</legend><div class="pick"><label><input type="radio" name="read" value="small"><span>Smallest, 111 m²</span></label><label><input type="radio" name="read" value="middle" checked><span>Middle, 143 m²</span></label><label><input type="radio" name="read" value="large"><span>Largest, 246 m²</span></label></div></fieldset>
 </form>
 <p id="fit" role="status"></p>
 <div class="floor" tabindex="0" role="region" aria-label="Plan of the two rooms"><svg id="floor" role="img" aria-labelledby="floort"><title id="floort">The two rooms from above, with the people drawn to scale</title></svg></div>
-<div class="show"><div class="stage" id="people-3d" data-src="web/elmina.html#people=400" data-title="Walk into this room with 400 people held"><img loading="lazy" width="1600" height="705" src="site/people.jpg" alt="Plain grey figures sitting close together along the whole length of a vaulted stone room"><button type="button">Walk into this room in 3D</button></div></div>
-<p>In this view 400 people are held in the two rooms at the middle size, and 338 of them are in the larger room.</p>
-<p>People held for days or weeks need to sit and to sleep, and standing for days harms them severely. The main result is how many could all sit at the same time, with at least 5 centimetres between them: 351 at the smallest size, 447 at the middle size and 768 at the largest. On their side, 204, 264 and 456 could all lie down. For comparison, reports on overcrowded prisons since 1995 give <a href="#paper-2-sources-and-method">0.17 to 0.31 square metres</a> for each person.</p>
-<p>Heights come from African-born adults recorded in Trinidad in 1813, and body widths from surveys in Ghana and Nigeria. The floor is taken as flat and free. The larger room is 19.2 metres long at the smallest size, 25.6 at the middle size and 45.7 at the largest. <a href="#paper-2-sources-and-method">How the simulation works</a> and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a></p>
-<h3>Space for one person, beside the slave ship <cite>Brookes</cite></h3>
-<p>Opponents of the slave trade published the plan of the <cite>Brookes</cite> in 1788 to show its cruelty. It gave each man 0.74 square metres. At Elmina, 400 people would have had 0.36 square metres each at the middle room size and 0.62 at the largest. The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.</p>
-<figure class="chart brookes" tabindex="0" role="group" aria-label="Space for one person, drawn to one scale"><img loading="lazy" width="740" height="651" src="paper/figure-brookes.svg" alt="Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people."></figure>
-</div></section>
-<section id="sculpture">
-<div class="split"><div class="say">
-<h2>The sculpture</h2>
-<p>Paa Joe (Joseph Tetteh-Ashong, born 1947) is a Ghanaian maker of figurative coffins. <cite>Elmina Castle—Elmina</cite> is one of thirteen sculptures of castles and forts on Ghana’s coast. The museum’s label calls them a memorial to the enslaved people who died in these buildings or were forced through them.</p>
-<p>We made this 3D model from photographs taken at the museum. It includes the red hand lettering and the painted paving stones. The Gate of No Return is at the back.</p>
-</div><div class="show"><div class="stage" id="sculpture-3d" data-src="web/index.html" data-title="Turn the sculpture in 3D"><img loading="lazy" width="1800" height="1126" src="site/1-gallery.jpg" alt="Digital model of the white sculpture with deep red roofs, standing on a wooden gallery floor"><button type="button">Turn the sculpture in 3D</button></div></div></div>
-<figure class="compare" id="compare">
-<h3>Comparison with a photograph</h3>
-<div class="pair"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-photograph.jpg" alt="Photograph of Paa Joe’s white wooden castle with dark red roofs on a gallery floor, seen from the front right with the courtyard open"><img loading="lazy" draggable="false" width="2000" height="1506" src="site/compare-model.jpg" alt="Our digital model of the same sculpture from the same place"><b>Photograph</b><b>Our model</b><i></i><input type="range" min="0" max="100" value="50" aria-label="Move the line between the photograph and our model" aria-valuetext="Half photograph, half model"></div>
-<figcaption>Left: Paa Joe’s sculpture at the North Carolina Museum of Art. Right: our 3D model from the same camera position. Drag the line to compare them.</figcaption>
-</figure>
-<figure class="film"><video controls playsinline muted preload="none" width="1920" height="1080" data-poster="site/sculpture-film.jpg" src="site/sculpture-film.mp4" aria-label="Film of the 3D model of Paa Joe’s sculpture"></video><figcaption>Film of our 3D model of the sculpture, showing the entrance, the courtyard and the Gate of No Return. 26 seconds, no sound.</figcaption></figure>
-<div class="pics">
-<figure><img loading="lazy" width="1800" height="1126" src="site/5-entrance.jpg" alt="Entrance side with the ornamental gate and red lettering"><figcaption>The entrance side</figcaption></figure>
-<figure><img loading="lazy" width="1800" height="1126" src="site/3-courtyard.jpg" alt="Courtyard with double stair and painted paving"><figcaption>The courtyard</figcaption></figure>
-<figure><img loading="lazy" width="1800" height="1126" src="site/4-gate-of-no-return.jpg" alt="Outer wall with a dark arched doorway lettered The Gate of No Return"><figcaption>The Gate of No Return</figcaption></figure>
-<figure><img loading="lazy" width="1800" height="1126" src="site/7-from-above.jpg" alt="The whole model seen from above"><figcaption>From above</figcaption></figure>
-</div>
+<p style="padding-bottom:var(--room);margin:0"><a href="#paper-2-sources-and-method">How the simulation works</a>, and <a href="https://github.com/rosemontni/elmina-castle/tree/main/simulation">its code and results</a>.</p></div>
 </section>
-<section id="castle">
-<div class="split left"><div class="say">
-<h2>The real castle</h2>
-<p>This second model shows the building itself. Its white walls and red roofs are borrowed from the sculpture. Its layout and stone floors follow the real castle. You can walk through the rooms, open the doors and shutters, and raise the two drawbridges. The outer drawbridge is based on <a href="https://commons.wikimedia.org/wiki/File:Overzicht_ophaalbrug_-_Elmina_-_20375044_-_RCE.jpg">a Dutch survey photograph</a>.</p>
-</div><div class="show"><div class="stage" id="castle-3d" data-src="web/elmina.html" data-title="Walk through the castle"><img loading="lazy" width="1800" height="1126" src="site/castle-above.jpg" alt="Model of the real castle in sunlight, seen from above the entrance, with the sea behind it"><button type="button">Walk through the castle</button></div></div></div>
-<div class="pics">
-<figure><img loading="lazy" width="1800" height="1126" src="site/castle-court.jpg" alt="Sunlit hall with double stair, porch and hooded windows across a paved court"><figcaption>The hall from the Great Court</figcaption></figure>
-<figure><img loading="lazy" width="1800" height="1126" src="site/castle-bridge.jpg" alt="Entrance with the outer drawbridge half raised by its beams and chains"><figcaption>The drawbridge, half raised</figcaption></figure>
-<figure><img loading="lazy" width="1800" height="1126" src="site/castle-sea.jpg" alt="The castle from the shore, with the river and the far bank behind it"><figcaption>From the sea side</figcaption></figure>
-<figure><img loading="lazy" width="1800" height="1126" src="site/castle-west.jpg" alt="Warehouse, stores and the round tower beside the walled yard"><figcaption>The Service Yard and warehouse</figcaption></figure>
-</div>
-<div class="wrap"><p style="margin:2.4em 0 0">The layout follows <a href="https://www.atlasofmutualheritage.nl/en/id/1227">a plan drawn in 1774</a> and a laser scan of the building today. The windows, doors, arcades and vaults follow <a href="https://commons.wikimedia.org/wiki/Category:Elmina_Castle">photographs</a>. The upper rooms around the Great Court, the stonework and the landscape are imagined.</p>
-</div></section>
-<section id="people"><div class="finding"><div class="wrap">
+<section id="inside" class="dark"><div class="wrap tell"><h2>At eye level</h2>
+<p class="lead">The same 400 people, seen from the gate. With the middle room size, 338 of them are in this room and 62 in the women’s room. This is one possible arrangement. Who they were, and where each of them sat, is not recorded.</p></div>
+<div class="stage" id="people-3d" data-src="web/elmina.html#people=400" data-title="Walk into this room with 400 people held"><img loading="lazy" width="2600" height="1170" src="site/room.jpg" alt="A long, dark vaulted room with light from two small openings. People sit close together on the floor as far as the end wall"><div class="do"><button type="button">Walk into this room in 3D</button></div></div>
+</section>
+<section id="people" style="padding:0"><div class="finding"><div class="wrap">
 <h2>Were 1,000 people held here at one time?</h2>
-<p class="lead">The figure of 1,000 appears in news reports and on travel pages. We found no historical record for it, and it remains unproven. The historian Johannes Postma describes a dungeon, which we take to be the one at Elmina. He gives its capacity as 300 people and says that up to 400 were often held there. The plan of 1774 shows two rooms where people were locked up. If 1,000 people had been held in these two rooms, each would have had between 0.11 and 0.25 square metres of floor. Some of them would have had to stand at any moment, at every room size we tested. With 400 people, each would have had between 0.28 and 0.62 square metres, and everyone could sit at the middle and largest sizes.</p>
-<dl class="sums">
-<div><dt>People held at one time, according to news reports and travel pages</dt><dd>1,000</dd></div>
-<div><dt>Capacity of the dungeon, and the number often held there, according to Postma</dt><dd>300 to 400</dd></div>
-<div><dt>Floor area for each of 1,000 people in the two rooms</dt><dd>0.11 to 0.25 m<sup>2</sup></dd></div>
-</dl>
-</div></div><div class="wrap">
-<h3 style="margin-top:0">Residents and captives, 1482 to the 1700s</h3>
-<div class="scroll"><table>
-<tr><th>When</th><th>Who</th><th>How many</th><th>Source</th></tr>
-<tr><td data-l="When">1482 to 1484</td><td data-l="Who">Men under the first Portuguese governor</td><td data-l="How many" class="num">about 60</td><td data-l="Source"><a href="https://fortalezas.no.comunidades.net/sao-jorge-da-mina">Fortalezas</a>, a Portuguese site on fortresses</td></tr>
-<tr><td data-l="When">1500s</td><td data-l="Who">Portuguese residents, the limit set by the Crown</td><td data-l="How many" class="num">50 to 60</td><td data-l="Source"><a href="https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina">J. L. Ferreira, Encyclopaedia of Portuguese Expansion</a>, 2009</td></tr>
-<tr><td data-l="When">1645</td><td data-l="Who">Europeans under Dutch rule, 69 of them the garrison</td><td data-l="How many" class="num">85</td><td data-l="Source">A. W. Lawrence, <cite>Trade Castles and Forts of West Africa</cite>, 1963, in <a href="https://manuherbstein.com/menu5/elmina.htm">reading notes by Manu Herbstein</a></td></tr>
-<tr><td data-l="When">1645</td><td data-l="Who">Enslaved people who appear to have worked for the castle</td><td data-l="How many" class="num">184</td><td data-l="Source">The same</td></tr>
-<tr><td data-l="When">1682</td><td data-l="Who">White soldiers, with perhaps as many Black soldiers</td><td data-l="How many" class="num">100, perhaps 200 in all</td><td data-l="Source">The same</td></tr>
-<tr><td data-l="When">1700s</td><td data-l="Who">Captives in the dungeon: its capacity, and the number often held</td><td data-l="How many" class="num">300, often 400</td><td data-l="Source">J. M. Postma, <cite>The Dutch in the Atlantic Slave Trade</cite>, 1990, p. 238</td></tr>
-<tr><td data-l="When">Not dated</td><td data-l="Who">Captives held for the ships at busy times</td><td data-l="How many" class="num">up to 500</td><td data-l="Source"><a href="https://www.historischnieuwsblad.nl/slavenhandel-een-marginale-business/">Historisch Nieuwsblad</a>, 2013</td></tr>
-<tr><td data-l="When">Not dated</td><td data-l="Who">Space for captives, 600 men and 400 women</td><td data-l="How many" class="num">1,000</td><td data-l="Source">News reports and travel pages</td></tr>
-</table></div>
-<p>The Portuguese built the castle in 1482 to protect the gold trade, and in the 1500s it became an important centre of the slave trade. The Dutch took it in 1637 and made it their headquarters on the coast. Its soldiers, clerks and enslaved workers lived in the castle, where the captives were also held.</p>
-
-<p>The <a href="#rooms">simulation</a> shows how many people fit in the two rooms where captives were locked up.</p>
-</div>
-</section>
-<section id="research"><div class="wrap">
-<h2>What we learned about the building</h2>
-<h3>The plan of 1774</h3>
-<p>J. F. Trenks drew the ground floor of the castle in 1774, with a key to 69 places. The scale of his plan agrees with a modern map to about 1 percent. It gives these details:</p>
-<ul>
-<li>There were two ditches on the land side, each crossed by a drawbridge. A walk between the ditches led to a small yard in the south.</li>
-<li>The Service Yard held stores, a smithy, a cooper’s shop, a kitchen, a well, a cistern stair and a stone pillar with a wooden dovecote.</li>
-<li>A compass made of stones was laid in the same yard. <a href="https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg">It is still there today</a>.</li>
-</ul>
-<p>The sea wall was widened in 1782 and 1783, after the plan was drawn.</p>
-<h3>The laser scan of 2017 and 2018</h3>
-<p>The Universities of Rochester and Ghana <a href="https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf">scanned the building</a> in 2017 and 2018. The Great Court, the ranges around it and the hall of our model match their plan to about a metre. Their study says that the walls are sandstone, laid in mud and later in lime, and that the vaults contain Dutch brick.</p>
-<h3>Differences between the sculpture and the building</h3>
-<p>Paa Joe made <cite>Elmina Castle—Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)</cite> in 2004 and 2005 from wood, enamel and nails. The table compares some of its details with the building.</p>
-<div class="scroll"><table>
-<tr><th></th><th>Sculpture</th><th>Castle</th></tr>
-<tr><td data-l="">Courtyard</td><td data-l="Sculpture">Double stair, raised stage and balcony on the short side</td><td data-l="Castle">The same arrangement, still there today</td></tr>
-<tr><td data-l="">Ground</td><td data-l="Sculpture">Painted stones in yellow, pink and maroon</td><td data-l="Castle">Worn grey stones</td></tr>
-<tr><td data-l="">Ditches</td><td data-l="Sculpture">One black band around the base</td><td data-l="Castle">Two ditches on the land side</td></tr>
-<tr><td data-l="">Words</td><td data-l="Sculpture">Title, dates and “The Gate of No Return” lettered on the walls</td><td data-l="Castle">A narrow, plain opening. The name is <a href="https://silverandsails.com/ports/elmina">probably modern</a></td></tr>
-</table></div>
-<h3>Block pattern on the sculpture’s walls</h3>
-<p>The white walls of the sculpture have a pattern of joints under the paint, so that the wood looks like large blocks of stone. The level joints are about one and a third times the height of a shutter apart, and the upright joints are offset from row to row. In the 3D model, the pattern is easiest to see in the small inner court.</p>
-</div></section>
+<p class="wide">We found no historical record for the figure. It appears in news reports and on travel pages, and it remains unproven. If 1,000 people were held in these two rooms, some had to stand at any moment in every room size we tested, and they could sit and sleep only in turns. Postma’s figures of 300 and 400 come from the records of the Dutch company. At 400, everyone could sit in the middle and largest sizes.</p>
+<ul class="shares" aria-label="Floor for one person, all drawn to one scale"></ul>
+<p>These shapes show the floor for one person, all at one scale. The first is the space for a man on the slave ship <cite>Brookes</cite>, from the plan that opponents of the trade published in 1788 to show its cruelty. The prison figures come from <a href="#paper-2-sources-and-method">reports since 1995</a>. An exact answer for Elmina needs work in the archives of the Dutch West India Company and a survey of the two rooms.</p>
+</div></div></section>
+<section class="dark last" id="gate"><img loading="lazy" width="1800" height="1126" src="site/4-gate-of-no-return.jpg" alt="Outer wall of the sculpture with a dark arched doorway, and above it in red letters The Gate of No Return"><div class="wrap"><p class="lead" style="margin:0">Paa Joe painted these words in red above the back doors of his castle. The people held at Elmina were taken from its rooms to the ships. This work is dedicated to them.</p></div></section>
 <!-- paper: start -->
 <section id="paper"><div class="wrap">
 <div class="sheet"><div><h2>The paper</h2>
@@ -552,6 +556,28 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <li>Outline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</li>
 </ul>
 <p>The models, measurements and scripts are free to download and reuse from the <a href="https://github.com/rosemontni/elmina-castle">project’s repository</a>, with a <a href="https://github.com/rosemontni/elmina-castle/blob/main/elmina/SOURCES.md">source for every part of the castle</a>.</p>
+<details id="research"><summary>Notes on the building</summary><h3>The plan of 1774</h3>
+<p>J. F. Trenks drew the ground floor of the castle in 1774, with a key to 69 places. The scale of his plan agrees with a modern map to about 1 percent. It gives these details:</p>
+<ul>
+<li>There were two ditches on the land side, each crossed by a drawbridge. A walk between the ditches led to a small yard in the south.</li>
+<li>The Service Yard held stores, a smithy, a cooper’s shop, a kitchen, a well, a cistern stair and a stone pillar with a wooden dovecote.</li>
+<li>A compass made of stones was laid in the same yard. <a href="https://commons.wikimedia.org/wiki/File:Compass_Castle.jpg">It is still there today</a>.</li>
+</ul>
+<p>The sea wall was widened in 1782 and 1783, after the plan was drawn.</p>
+<h3>The laser scan of 2017 and 2018</h3>
+<p>The Universities of Rochester and Ghana <a href="https://pdfs.semanticscholar.org/bc02/48870ce91ef2fae5e106276628a6d28a2b46.pdf">scanned the building</a> in 2017 and 2018. The Great Court, the ranges around it and the hall of our model match their plan to about a metre. Their study says that the walls are sandstone, laid in mud and later in lime, and that the vaults contain Dutch brick.</p>
+<h3>Differences between the sculpture and the building</h3>
+<p>Paa Joe made <cite>Elmina Castle—Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)</cite> in 2004 and 2005 from wood, enamel and nails. The table compares some of its details with the building.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Sculpture</th><th>Castle</th></tr>
+<tr><td data-l="">Courtyard</td><td data-l="Sculpture">Double stair, raised stage and balcony on the short side</td><td data-l="Castle">The same arrangement, still there today</td></tr>
+<tr><td data-l="">Ground</td><td data-l="Sculpture">Painted stones in yellow, pink and maroon</td><td data-l="Castle">Worn grey stones</td></tr>
+<tr><td data-l="">Ditches</td><td data-l="Sculpture">One black band around the base</td><td data-l="Castle">Two ditches on the land side</td></tr>
+<tr><td data-l="">Words</td><td data-l="Sculpture">Title, dates and “The Gate of No Return” lettered on the walls</td><td data-l="Castle">A narrow, plain opening. The name is <a href="https://silverandsails.com/ports/elmina">probably modern</a></td></tr>
+</table></div>
+<h3>Block pattern on the sculpture’s walls</h3>
+<p>The white walls of the sculpture have a pattern of joints under the paint, so that the wood looks like large blocks of stone. The level joints are about one and a third times the height of a shutter apart, and the upright joints are offset from row to row. In the 3D model, the pattern is easiest to see in the small inner court.</p>
+</details>
 </div></section>
 </main>
 <footer id="credits"><div class="wrap">
@@ -563,7 +589,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 <script>
 const stages = [...document.querySelectorAll('.stage')];
 function close(s) {
-  const f = s.querySelector('iframe');
+  const f = s.querySelector('iframe,.stage>video');
   if (!f) return;
   f.remove();
   s.nextElementSibling.remove();
@@ -572,14 +598,15 @@ function close(s) {
 function open(s, src = s.dataset.src, title = s.dataset.title) {                                               // one 3D view at a time, loaded only when asked for
   stages.forEach(close);
   for (const e of s.children) e.hidden = true;
-  const f = document.createElement('iframe'), b = document.createElement('button');
+  const film = src.endsWith('.mp4'), f = document.createElement(film ? 'video' : 'iframe'), b = document.createElement('button');
   f.src = src; f.title = title; f.allow = 'fullscreen';
-  b.className = 'away'; b.type = 'button'; b.textContent = 'Close the 3D view';
+  b.className = 'away'; b.type = 'button'; b.textContent = film ? 'Close the film' : 'Close the 3D view';
+  if (film) { f.controls = true; f.playsInline = true; f.muted = true; }
   b.onclick = () => { close(s); s.querySelector('button').focus(); };
-  s.append(f); s.after(b); f.focus();
+  s.append(f); s.after(b); f.focus(); if (film) f.play();
 }
-stages.forEach(s => s.querySelector('button').onclick = () => open(s));
-function arrive() { const s = stages.find(q => '#' + q.id === location.hash); if (s) { open(s); s.scrollIntoView(); } }
+stages.forEach(s => s.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.film ? open(s, b.dataset.film, b.dataset.title) : open(s)));
+function arrive() { if (location.hash === '#research') { const d = document.getElementById('research'); d.open = true; d.scrollIntoView(); } const s = stages.find(q => '#' + q.id === location.hash); if (s) { open(s); s.scrollIntoView(); } }
 addEventListener('hashchange', arrive);
 arrive();
 const near = (el, act) => { const w = new IntersectionObserver(e => { if (e.some(q => q.isIntersecting)) { w.disconnect(); act(); } }, { rootMargin: '1200px' }); w.observe(el); };
@@ -589,6 +616,11 @@ const links = [...document.querySelectorAll('nav a:not(.home)')], parts = links.
 const mark = () => { let k = -1; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) k = i; }); links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
 addEventListener('scroll', mark, { passive: true });
 mark();
+{                                                                  // the courtyard turns from sculpture to building
+const turn = document.querySelector('.turn'), lines = turn.querySelectorAll('.lines p');
+const go = () => { const b = turn.getBoundingClientRect(), p = Math.max(0, Math.min(1, (-b.top / (b.height - innerHeight) - .3) / .4)); turn.style.setProperty('--p', p); lines[0].style.opacity = p < .5 ? 1 : 0; lines[1].style.opacity = p < .5 ? 0 : 1; };
+addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); go();
+}
 {
 const pair = document.querySelector('.pair'), bar = pair.querySelector('input'), [left, right] = pair.querySelectorAll('b');
 const show = at => {
@@ -616,6 +648,15 @@ function words(c) {                                                 // "358 sit 
   const say = [[c.lie + c.lie_back, 'lie down'], [c.sit, 'sit'], [c.stand, 'stand']].filter(q => q[0]).sort((a, b) => b[0] - a[0]);
   return say.length === 1 ? `All of them can ${say[0][1]}` : say.map(q => q.join(' ')).join(' and ');
 }
+const TONE = { lie: ['#b9b7b0', '#8b8982'], sit: ['#6c6b70', '#37363b'], stand: ['#a3211c', '#5e0f0c'] };       // body, head
+function figures(people, y0) {                                      // one path for the bodies and one for the heads of each posture
+  const out = {};
+  for (const [px, py, deg, bw, bd, , pose] of people) {
+    const k = pose === 'lie_back' ? 'lie' : pose, at = [px, y0 - py, -deg / 57.29578, bw, bd], d = out[k] ||= ['', ''];
+    d[0] += shape(data.outlines[pose].body, ...at); d[1] += shape(data.outlines[pose].head, ...at);
+  }
+  return Object.entries(out).flatMap(([k, d]) => d.map((path, i) => ({ d: path, fill: TONE[k][i] })));
+}
 function draw() {
   const n = +form.elements.many.value, read = form.elements.read.value, size = data.rooms[read], scene = data.spread[read][n];
   const [W, H] = size.men, [w, h] = size.women, area = W * H + w * h;
@@ -627,12 +668,7 @@ function draw() {
     add('text', { x: -.3, y: Y - .4 - fs * .25, 'font-size': fs }, `${name}, ${rw.toFixed(1)} × ${rh.toFixed(1)} m`);
     add('rect', { x: -.15, y: Y - .15, width: rw + .3, height: rh + .3, fill: '#fff', stroke: '#7d1a17', 'stroke-width': .3 });
     if (!scene) { add('text', { x: rw / 2, y: Y + rh / 2 + fs * .35, 'font-size': fs, 'text-anchor': 'middle' }, 'Not drawn'); continue; }
-    let body = '', head = '';
-    for (const [px, py, deg, bw, bd, , pose] of scene.people[who]) {
-      const at = [px, Y + rh - py, -deg / 57.29578, bw, bd];
-      body += shape(data.outlines[pose].body, ...at); head += shape(data.outlines[pose].head, ...at);
-    }
-    add('path', { d: body, fill: '#77777d' }); add('path', { d: head, fill: '#3b3b41' });
+    for (const at of figures(scene.people[who], Y + rh)) add('path', at);
   }
   const bx = Math.min(bar, W - 5.2), by = y2 + h;
   add('path', { d: `M${bx} ${by}h5m-5 -.2v.4m5 -.4v.4`, stroke: '#17171b', 'stroke-width': .07, fill: 'none' });
@@ -642,6 +678,57 @@ function draw() {
   $('fit').textContent = scene ? `With ${many} people, each has ${each} square metres of floor. ${words(scene.counts)}.${scene.counts.stand ? ' They could sit and sleep only in turns.' : ''}${room}` : `With ${many} people, each would have ${each} square metres of floor. That is less than in any of the overcrowded prisons we compared, so there is no drawing.${room}`;
 }
 form.oninput = draw; addEventListener('resize', draw); draw();
+{                                                                  // the story: the room, its wall and the people change with the step in view
+const pic = $('walk'), steps = [...document.querySelectorAll('.step')], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const put = (tag, at, into = pic, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; into.append(e); return e; };
+const H = 4.9, Y2 = H + 1.9, [w2, h2] = data.rooms.middle.women, wall = '#7d1a17';
+const world = put('g', {}), big = put('rect', { x: -.15, fill: '#fff', stroke: wall, 'stroke-width': .3 }, world), small = put('rect', { x: -.15, y: Y2 - .15, width: w2 + .3, height: h2 + .3, fill: '#fff', stroke: wall, 'stroke-width': .3 }, world);
+const dots = put('g', { stroke: wall, 'stroke-width': .14, 'stroke-dasharray': '.05 .32', 'stroke-linecap': 'round' }, world);
+for (const r of ['small', 'middle']) put('path', { d: `M${data.rooms[r].men[0]} .15V${H - .15}` }, dots);
+const crowd = put('g', {}, world), names = put('g', { fill: '#17171b' });
+let now = null, state = { L: data.rooms.large.men[0], W: H, view: 47 }, timer = 0;
+function paint() {
+  const { L, W, view } = state, tall = innerWidth < innerHeight * .75, wide = Y2 + h2;                 // on a phone the rooms stand upright
+  const px = tall ? Math.max((wide + 1) / Math.max(1, pic.clientWidth), (view + 1) / Math.max(1, pic.clientHeight)) : view / Math.max(1, pic.clientWidth), size = Math.max(12, Math.min(18, innerWidth / 80)) * px;
+  pic.setAttribute('viewBox', tall ? `${-wide - .5} ${-.4 - size * 1.5} ${wide + 1} ${view + size * 1.5}` : `-.5 ${-.4 - size * 1.5} ${view} ${wide + .9 + size * 1.5}`);
+  world.setAttribute('transform', tall ? 'matrix(0 1 -1 0 0 0)' : '');
+  big.setAttribute('width', L + .3); big.setAttribute('height', W + .3); big.setAttribute('y', H - W - .15);
+  names.replaceChildren();
+  put('text', tall ? { x: .3, y: -.3 - size * .35, 'font-size': size, 'text-anchor': 'end' } : { x: -.3, y: H - W - .3 - size * .35, 'font-size': size }, names, `Larger room, ${L.toFixed(1)} metres long`);
+  put('text', tall ? { x: -wide + h2 + .3, y: w2 + .4 + size, 'font-size': size, 'text-anchor': 'end' } : { x: w2 + .6, y: wide, 'font-size': size }, names, 'Women’s room');
+}
+function show(step) {
+  if (step === now) return;
+  now = step; steps.forEach(q => q.classList.toggle('on', q === step));
+  const n = +step.dataset.n, read = step.dataset.r, [L, W] = data.rooms[read].men, to = { L, W, view: L + 1.2 }, from = { ...state }, t0 = performance.now(), scene = n && data.spread[read][n];
+  dots.style.display = n ? 'none' : '';
+  crowd.replaceChildren();
+  const old = crowd.getAttribute('data'), fill = () => { if (now !== step || !scene) return; for (const [who, y] of [['men', H], ['women', Y2 + h2]]) for (const at of figures(scene.people[who], y)) put('path', at, crowd); crowd.animate(calm ? [] : [{ opacity: 0 }, { opacity: 1 }], 500); };
+  cancelAnimationFrame(timer);
+  if (calm || Math.abs(from.L - L) < .01) { state = to; paint(); fill(); return; }
+  const tick = t => { const u = Math.min(1, (t - t0) / 1100), e = u * u * (3 - 2 * u); for (const k in to) state[k] = from[k] + (to[k] - from[k]) * e; paint(); if (u < 1) timer = requestAnimationFrame(tick); else fill(); };
+  timer = requestAnimationFrame(tick);
+}
+const track = document.querySelector('.steps'), pick = () => { const b = track.getBoundingClientRect(), u = -b.top / (b.height - innerHeight); show(steps[Math.max(0, Math.min(steps.length - 1, Math.floor(u * steps.length)))]); };
+addEventListener('scroll', pick, { passive: true }); addEventListener('resize', paint);
+paint(); pick();
+}
+{                                                                  // floor for one person, one scale
+const list = document.querySelector('.shares'), side = a => [Math.sqrt(a), Math.sqrt(a)];
+const each = (n, r) => { const { men, women } = data.rooms[r]; return (men[0] * men[1] + women[0] * women[1]) / n; };
+for (const [name, area, w, d, pose, size] of [
+  ['a man on the Brookes, 1788', '0.74', 1.829, .406, 'lie_back', [.46, 1.633]],
+  ['one of 400 people, middle room size', each(400, 'middle').toFixed(2), ...side(each(400, 'middle')), 'sit', [.46, .56]],
+  ['one of 1,000 people, largest room size', each(1000, 'large').toFixed(2), ...side(each(1000, 'large')), 'sit', [.46, .56]],
+  ['a person in overcrowded prisons', '0.17 to 0.31', ...side(.24), null],
+  ['one of 1,000 people, smallest room size', each(1000, 'small').toFixed(2), ...side(each(1000, 'small')), 'sit', [.46, .56]]]) {
+  const li = document.createElement('li'), W = Math.max(w, size && pose === 'sit' ? size[0] : 0, pose ? 0 : .56) + .02, D = Math.max(d, size && pose === 'sit' ? size[1] : 0, pose ? 0 : .56) + .02;
+  const people = !pose ? '' : pose === 'sit' ? `<path fill="#fff" fill-opacity=".38" d="${shape(data.outlines.sit.body, 0, 0, 0, ...size)}"/><path fill="#fff" fill-opacity=".6" d="${shape(data.outlines.sit.head, 0, 0, 0, ...size)}"/>` : `<path fill="#fff" fill-opacity=".38" d="${shape(data.outlines[pose].body, 0, 0, Math.PI / 2, ...size)}"/><path fill="#fff" fill-opacity=".6" d="${shape(data.outlines[pose].head, 0, 0, Math.PI / 2, ...size)}"/>`;
+  const box = (a, extra = '') => `<rect x="${-Math.sqrt(a) / 2}" y="${-Math.sqrt(a) / 2}" width="${Math.sqrt(a)}" height="${Math.sqrt(a)}" fill="none" stroke="#fff" stroke-width=".012" ${extra}/>`;
+  li.innerHTML = `<svg aria-hidden="true" viewBox="${-W / 2} ${-D / 2} ${W} ${D}" style="width:calc(var(--m)*${W.toFixed(3)})">${people}${pose ? `<rect x="${-w / 2}" y="${-d / 2}" width="${w}" height="${d}" fill="none" stroke="#fff" stroke-width=".012"/>` : box(.31) + box(.17, 'stroke-dasharray=".03 .02"')}</svg><b>${area} m<sup>2</sup></b>${name}`;
+  list.append(li);
+}
+}
 });
 </script>
 </body>
