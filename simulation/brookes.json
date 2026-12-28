@@ -1,0 +1,73 @@
+{
+ "source": "Stowage of the British slave ship Brookes, transcript, National Archives (USA)",
+ "brookes": [
+  {
+   "person": "Man",
+   "length_m": 1.829,
+   "width_m": 0.406,
+   "area_m2": 0.743
+  },
+  {
+   "person": "Woman",
+   "length_m": 1.778,
+   "width_m": 0.406,
+   "area_m2": 0.723
+  },
+  {
+   "person": "Boy",
+   "length_m": 1.524,
+   "width_m": 0.356,
+   "area_m2": 0.542
+  }
+ ],
+ "elmina": [
+  {
+   "reading": "Plan of 1774, 101 m²",
+   "people": 300,
+   "area_m2": 0.338,
+   "length_at_that_width_m": 0.831
+  },
+  {
+   "reading": "Plan of 1774, 101 m²",
+   "people": 400,
+   "area_m2": 0.253,
+   "length_at_that_width_m": 0.623
+  },
+  {
+   "reading": "Plan of 1774, 101 m²",
+   "people": 500,
+   "area_m2": 0.203,
+   "length_at_that_width_m": 0.499
+  },
+  {
+   "reading": "Plan of 1774, 101 m²",
+   "people": 1000,
+   "area_m2": 0.101,
+   "length_at_that_width_m": 0.249
+  },
+  {
+   "reading": "Largest reading, 231 m²",
+   "people": 300,
+   "area_m2": 0.771,
+   "length_at_that_width_m": 1.897
+  },
+  {
+   "reading": "Largest reading, 231 m²",
+   "people": 400,
+   "area_m2": 0.578,
+   "length_at_that_width_m": 1.422
+  },
+  {
+   "reading": "Largest reading, 231 m²",
+   "people": 500,
+   "area_m2": 0.462,
+   "length_at_that_width_m": 1.138
+  },
+  {
+   "reading": "Largest reading, 231 m²",
+   "people": 1000,
+   "area_m2": 0.231,
+   "length_at_that_width_m": 0.569
+  }
+ ]
+}

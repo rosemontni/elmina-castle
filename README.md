@@ -1,10 +1,11 @@
 # Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork
 
-Two digital models of Elmina Castle in Ghana, and a paper on how many captives it could have held.
+A simulation of how many captives the rooms of Elmina Castle in Ghana could have held, two digital models of the castle, and the paper.
 
 1. **The sculpture** (`model/`): a study of *Elmina Castle—Elmina* (2004–2005, 2014) by **Paa Joe (Joseph Tetteh-Ashong)**, a memorial to the enslaved people who were held in the castle and forced through it. It was modelled from visitor photographs.
 2. **The real castle** (`elmina/`): the building in metres, with colours taken from the sculpture.
-3. **The paper** (`paper/`): the full text, its PDF and the script that puts it on the page (`node paper/build.js`).
+3. **The simulation** (`simulation/`): the program that places people in the two rooms named on the plan of 1774, and its results. The site reads the same results.
+4. **The paper** (`paper/`): the full text, its PDF and the script that puts it on the page (`node paper/build.js`).
 
 The site is at <https://rosemontni.github.io/elmina-castle/>, one page with both models, the paper and its sources. It has not been peer reviewed.
 

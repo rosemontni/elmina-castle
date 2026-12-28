@@ -1,0 +1,162 @@
+[
+ {
+  "reading": "plan_1774",
+  "people": 300,
+  "runs": 10,
+  "sitting_median": 300,
+  "sitting_min": 300,
+  "sitting_max": 300,
+  "placed_min": 300,
+  "placed_median": 300
+ },
+ {
+  "reading": "plan_1774",
+  "people": 400,
+  "runs": 10,
+  "sitting_median": 342,
+  "sitting_min": 339,
+  "sitting_max": 348,
+  "placed_min": 400,
+  "placed_median": 400
+ },
+ {
+  "reading": "plan_1774",
+  "people": 500,
+  "runs": 10,
+  "sitting_median": 287,
+  "sitting_min": 280,
+  "sitting_max": 295,
+  "placed_min": 500,
+  "placed_median": 500
+ },
+ {
+  "reading": "plan_1774",
+  "people": 1000,
+  "runs": 10,
+  "sitting_median": 0,
+  "sitting_min": 0,
+  "sitting_max": 18,
+  "placed_min": 1000,
+  "placed_median": 1000
+ },
+ {
+  "reading": "scan_width",
+  "people": 300,
+  "runs": 10,
+  "sitting_median": 300,
+  "sitting_min": 300,
+  "sitting_max": 300,
+  "placed_min": 300,
+  "placed_median": 300
+ },
+ {
+  "reading": "scan_width",
+  "people": 400,
+  "runs": 10,
+  "sitting_median": 400,
+  "sitting_min": 400,
+  "sitting_max": 400,
+  "placed_min": 400,
+  "placed_median": 400
+ },
+ {
+  "reading": "scan_width",
+  "people": 500,
+  "runs": 10,
+  "sitting_median": 383,
+  "sitting_min": 379,
+  "sitting_max": 392,
+  "placed_min": 500,
+  "placed_median": 500
+ },
+ {
+  "reading": "scan_width",
+  "people": 1000,
+  "runs": 10,
+  "sitting_median": 110,
+  "sitting_min": 98,
+  "sitting_max": 113,
+  "placed_min": 1000,
+  "placed_median": 1000
+ },
+ {
+  "reading": "longer_room",
+  "people": 300,
+  "runs": 10,
+  "sitting_median": 300,
+  "sitting_min": 300,
+  "sitting_max": 300,
+  "placed_min": 300,
+  "placed_median": 300
+ },
+ {
+  "reading": "longer_room",
+  "people": 400,
+  "runs": 10,
+  "sitting_median": 400,
+  "sitting_min": 400,
+  "sitting_max": 400,
+  "placed_min": 400,
+  "placed_median": 400
+ },
+ {
+  "reading": "longer_room",
+  "people": 500,
+  "runs": 10,
+  "sitting_median": 500,
+  "sitting_min": 492,
+  "sitting_max": 500,
+  "placed_min": 500,
+  "placed_median": 500
+ },
+ {
+  "reading": "longer_room",
+  "people": 1000,
+  "runs": 10,
+  "sitting_median": 261,
+  "sitting_min": 255,
+  "sitting_max": 270,
+  "placed_min": 1000,
+  "placed_median": 1000
+ },
+ {
+  "reading": "largest",
+  "people": 300,
+  "runs": 10,
+  "sitting_median": 300,
+  "sitting_min": 300,
+  "sitting_max": 300,
+  "placed_min": 300,
+  "placed_median": 300
+ },
+ {
+  "reading": "largest",
+  "people": 400,
+  "runs": 10,
+  "sitting_median": 400,
+  "sitting_min": 400,
+  "sitting_max": 400,
+  "placed_min": 400,
+  "placed_median": 400
+ },
+ {
+  "reading": "largest",
+  "people": 500,
+  "runs": 10,
+  "sitting_median": 500,
+  "sitting_min": 500,
+  "sitting_max": 500,
+  "placed_min": 500,
+  "placed_median": 500
+ },
+ {
+  "reading": "largest",
+  "people": 1000,
+  "runs": 10,
+  "sitting_median": 733,
+  "sitting_min": 725,
+  "sitting_max": 742,
+  "placed_min": 1000,
+  "placed_median": 1000
+ }
+]

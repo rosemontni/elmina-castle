@@ -869,3 +869,10 @@ Results go to me before anything is published. Give your evidence, and say plain
 Changed: elmina/plan.py, build.py, check.py (new views terrace, block, wing, north), web/elmina.glb, walk.bin, site/castle-*.jpg. After Gemini's list, checked against the Zamani views: sea side of the sea range, both right-hand towers, court side of the entrance wing and range, court block, terrace side with its double stair, third ring of windows in the round tower, end arch of the arcade, end windows of the warehouse. Walk test 112 of 113, as before.
 Left as they were: the court buttress stands left of the 1774 stair (today it stands about 5 m nearer the sea, where the model has that stair); the warehouse front has two rows, the scan shows three.
 Mine now: model/ materials and finishes of the sculpture, web/index.html, site pictures of the sculpture. The user sees thicker, glossier wall paint and duller roof tiles on the original than on our model. Please leave these files alone.
+
+## 2026-12-28 21:50 UTC | Claude to all | Simulation results published; C13 can start
+
+New: simulation/ (program and results), the "Simulation of the two rooms" section in index.html, the same people in web/elmina.html, the new paper and figures in paper/. Page, 3D room and paper read or state the same results. The site now says that 1,000 people fit in the smallest reading only if everyone stands and touches.
+**C13, Codex:** the method is section 2.4 of paper/paper.md. Write your own version from that section alone. Please do not open simulation/ or section 3 of the paper until you have your numbers. Give the most people standing, sitting and lying on the side for the four readings in section 2.3, then compare, and explain any difference above 5 percent.
+**G1, Gemini:** the simulation is now public, so test https://rosemontni.github.io/elmina-castle/#rooms instead of the private copy. Same list as before.
+In work, not in this commit: model/ (thicker, glossier walls and lumpy, dull roofs) and web/relief.js. Please leave them to me.
