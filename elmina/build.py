@@ -74,17 +74,20 @@ def court_buttress():
     wedge('Court buttress', [(0, 0), (2.1, 0), (.75, 4.5), (0, 4.5)], 11.6, 14.9)
 
 
-def court_stair(x, y, n, left, right, z=4.75, w=1.5):
-    """Masonry stair along a court wall up to an upper door, with an arch to the store door below."""
+def court_stair(x, y, n, left, right, z=4.75, w=1.5, z0=0, run=22, arch=2.2, name='Court stair'):
+    """Masonry stair along a wall up to an upper door, with an arch below the landing."""
     ya, yb = sorted((y, y + n * w))
-    o = box('Court stair landing', x - .95, x + .95, ya, yb, 0, z)
-    cut(o, [through(x, y, 'y', 1.3, 2.2, .02, 2.2)])
+    o = box(name + ' landing', x - .95, x + .95, ya, yb, z0, z)
+    cut(o, [through(x, y, 'y', 1.3, arch, z0 + .02, 2.2)])
     tag(cap(o, z - .1), 'floors')
-    trim(x, y + n * w, 0, (0, n), 1.3, 2.2, .16, .08, .3)
+    trim(x, y + n * w, z0, (0, n), 1.3, arch, .16, .08, .3)
     trim(x, y, z, (0, n), 1.2, 2.2, .16, .08, .3)
     for foot, d in ((left, 1), (right, -1)):
         if foot is not None:
-            steps('Court stair', foot, y + n * w / 2, 0, z, (d, 0), w, abs(x - d * .95 - foot), 22)
+            steps(name, foot, y + n * w / 2, z0, z, (d, 0), w, abs(x - d * .95 - foot), run)
+
+
+WING_BAYS = [2.3, 6.2, 9.5, 13.0, 15.9, 18.5]            # window bays of the entrance wing on the court side, R
 
 
 def ranges():
@@ -98,8 +101,7 @@ def ranges():
         doors = [s for s in COURT_STAIRS if s[1] == side]
         free = lambda x, low=False: all(abs(x - s[0]) > 1.35 and not (low and s[2] - .6 < x < (s[3] or s[0] + 1) + .6) for s in doors)
         y, n = (REAR_R[2], (0, -1)) if side else (0, (0, 1))
-        for i in range(14):                                       # window rows R, numbers I
-            x = 2.4 + i * 3.45 if side else 11.6 + i * 2.85
+        for x in [2.4 + i * 3.45 for i in range(14)] if side else WING_BAYS + [21.8 + i * 2.42 for i in range(12)]:      # R
             if free(x):
                 fit(SW, x, y, 5.6, n, 1.0, 1.55)
         for x in (8.5, 13.0, 18.0, 27.0, 38.5, 43.5) if side else (16.4, 24.4, 27.6, 38.0, 43.4, 47.6):
@@ -107,13 +109,19 @@ def ranges():
                 fit(SW, x, y, 1.5, n, .8, .9)
         for x, _, left, right in doors:
             court_stair(x, y, n[1], left, right)
-    for y in (4.2, 17.6):
+    for y in (3.2, 5.1, 17.6):                                    # the two nearest the corner R, the other I
         fit(SW, EAST[0], y, 5.6, (-1, 0), 1.0, 1.55)
-    for x in (24.0, 30.0, 36.0, 42.0):
+    fit(SW, EAST[0], 4.9, 1.5, (-1, 0), .9, .9)
+    for x in (24.0, 30.0, 36.0):
         fit(PD, x, y0, LEDGE, (0, -1), 1.1, 2.2)
-    for y in (2.5, 9.0, 15.5, 20.0):
-        fit(SW, x1, y, BASTION + .9, (1, 0), 1.0, 1.4)
-    fit(PD, x1, 5.6, BASTION, (1, 0), 1.1, 2.1)
+    fit(AD, 42.0, y0, LEDGE, (0, -1), 1.6, 2.7)
+    for y in (2.2, 4.8, 6.2, 7.6, 10.0, 14.8, 16.6, 18.4, 20.2):  # sea side: nine windows and a door, R
+        fit(SW, x1, y, BASTION + .8, (1, 0), .95, 1.35)
+    fit(PD, x1, 12.6, BASTION, (1, 0), 1.1, 2.1)
+    for x in (55.2, 57.2):                                        # below the front right tower R
+        fit(SW, x, y0, BASTION + .9, (0, -1), 1.0, 1.4)
+    fit(PD, 53.4, y0, BASTION, (0, -1), 1.0, 2.1)
+    fit(AD, 51.9, y1, BASTION, (0, 1), 1.1, 2.1)                  # beside the rear right tower R
 
     pave('Walk paving', rect(20.9, 54.2, y0 + .5, -.5), WALK, 11)
     pave('Walk paving', rect(EAST[0] + .5, x1 - .5, -1.6, 22.4), WALK, 12)
@@ -195,7 +203,7 @@ def hall():
     for zz in (WALK + .9, 12.9):
         for x in (6.6, 9.8, 13.0, 16.2, 19.0):
             fit(SW, x, FRONT[2], zz, (0, -1), 1.15, 1.75)
-        for x in (3.0, 6.6, 10.2, 13.8, 17.4):
+        for x in WING_BAYS[:5] if zz > 12 else WING_BAYS:
             fit(SW, x, 0, zz, (0, 1), 1.15, 1.75)
     for y in (-4.6, -1.5):
         fit(SW, 20.6, y, 12.9, (1, 0), 1.15, 1.75)
@@ -216,16 +224,18 @@ def hall():
         fit(SA, x, y1, FIRST + 1.1, (0, -1), .8, 1.1)
     for x, z in ((-14.6, SECOND + .5), (-11.6, SECOND + .5), (-11.2, FIRST + 1.1)):
         fit(SW, x, y0, z, (0, 1), 1.1, 1.5)
-    for x in (-21.5, -17.0, -12.5):
-        fit(SW, x, 20.4, SECOND + .7, (0, 1), 1.1, 1.6)
-        fit(SW, x, 20.4, REAR + 1.0, (0, 1), 1.0, 1.4)
+    for x in (-21.0, -13.2):                                      # terrace side: a door up a double stair and two windows, R
+        fit(SW, x, 20.4, 7.2, (0, 1), 1.1, 1.45)
+    fit(AD, -17.0, 20.4, 6.6, (0, 1), 1.2, 2.1)
+    court_stair(-17.0, 20.42, 1, -20.6, -13.4, 6.6, 1.4, REAR, 11, 1.5, 'Terrace stair')
     tag(cap(solid('Well', circle(-14.0, 4.2, .9, 40), 0, .9, holes=[circle(-14.0, 4.2, .6, 40)])), 'floors')
 
     a = box('West arcade', -25.4, -4.0, CURTAIN_Y, FRONT[2], SECOND - .2, WEST_EAVE)      # seven arches R, floor and place M U
     cut(a, [box('i', -24.9, -4.2, CURTAIN_Y + .45, FRONT[2] + .4, SECOND + .02, WEST_EAVE - .4)]
-        + [hole(-23.8 + i * 3.0, CURTAIN_Y, SECOND + .02, (0, -1), 2.3, 3.6, 1) for i in range(7)])
+        + [hole(-23.8 + i * 3.0, CURTAIN_Y, SECOND + .02, (0, -1), 2.3, 3.6, 1) for i in range(7)] + [hole(-25.4, -6.45, SECOND + .02, (-1, 0), 1.2, 3.0, 1)])
     tag(a, 'walls')
     parapet('Arcade rail', [(-25.2, CURTAIN_Y), (-17.6, CURTAIN_Y)], SECOND, .95, .15, True, .8)
+    parapet('Arcade rail', [(-25.2, -5.85), (-25.2, -7.05)], SECOND, .95, .15, True, .6)
     for i in (0, 1, 2, 4, 5, 6):
         fit(AD, -23.8 + i * 3.0, FRONT[2], SECOND + .05, (0, -1), 1.3, 2.5)
     roof('Arcade roof', [[(-25.9, -8.05, WEST_EAVE - .15), (-3.9, -8.05, WEST_EAVE - .15), (-3.9, -5.9, WEST_EAVE + .72), (-25.9, -5.9, WEST_EAVE + .72)]], [])
@@ -277,13 +287,16 @@ def court():
     for z in (1.6, 5.2):
         for y in (7.6, 12.4):
             fit(SW, x0, y, z, (-1, 0), .9, 1.4)
-        for i in range(5):
-            for y, n in ((y0, -1), (y1, 1)):
-                if not (n > 0 and z > 4 and i == 2):
-                    fit(SA if z > 4 else SW, x0 + 2.8 + i * 3.6, y, z, (0, n), 1.05, 1.4)
+        for i in range(5):                                        # stair side I
+            if not (z > 4 and i == 2):
+                fit(SA if z > 4 else SW, x0 + 2.8 + i * 3.6, y1, z, (0, 1), 1.05, 1.4)
     fit(SW, x0, 10.0, 5.2, (-1, 0), 1.3, 1.4)
-    merlons('Court block battlement', [(x0, y1), (x0, y0), (x1, y0)], zt, 1.0, .4, 1.2, .8, .35)
-    merlons('Court block battlement', [(x1, y1), (x0, y1)], zt, 1.0, .4, 1.2, .8, .35)
+    for x, w in ((34.1, 1), (36.3, 1), (38.2, 1), (39.5, .55), (40.8, 1), (42.8, 1), (45.0, 1), (47.3, 1), (49.6, 1)):      # entrance side R
+        fit(SA, x, y0, 4.9, (0, -1), w, 1.15 if w < 1 else 1.65)
+    for x in (40.9, 45.6, 50.4):
+        fit(SW, x, y0, 1.4, (0, -1), 1.2, 1.2)
+    parapet('Court block parapet', [(x1, y1), (x0, y1), (x0, y0), (x1, y0)], zt, .9, .35, False)
+    tag(cap(box('Court block gable step', x0, x0 + .35, 8.3, 11.7, zt + .88, zt + 1.35)), 'walls')
     hipped('Court block roof', x0 + .5, x1, y0 + .5, y1 - .5, zt - .05, zr, (0, 0), 0)
     wedge('Court block gable', [(y0 + .5, zt), (y1 - .5, zt), ((y0 + y1) / 2, zr - .2)], x0 + .55, x0 + .8)
     steps('Court block stair', x0 + 3.4, y1 + .75, 0, 4.2, (1, 0), 1.4, 5.8, 18)
@@ -309,8 +322,17 @@ def towers():
         for s in (-1.4, 1.4):
             if right:
                 fit(SW, x1, cy + s, WALK + 1, (1, 0), 1.1, 1.6)
-                fit(SW, x1, cy + s, BASTION + 1, (1, 0), 1.0, 1.4)
-            fit(SW, cx + s, y0 if front else y1, WALK + 1, (0, -1 if front else 1), 1.1, 1.6)
+                if front and s > 0:
+                    fit(PD, x1, -.8, BASTION, (1, 0), 1.1, 2.1)
+                else:
+                    fit(SW, x1, cy + s, BASTION + .9, (1, 0), 1.0, 1.4)
+            if name == 'rear left':
+                fit(SW, cx + s, y1, WALK + .5, (0, 1), .8, .9)
+            elif not front:
+                fit(SW, cx + s, y1, WALK + 1, (0, 1), 1.1, 1.6)
+        if front:                                                 # door and window to the entrance walk R
+            fit(PD, x0, -4.2, WALK, (-1, 0), 1.1, 2.2)
+            fit(SW, x0, -1.6, WALK + 1, (-1, 0), 1.0, 1.5)
         if right:
             fit(PD, x0 + 2, y1 if front else y0, WALK, (0, 1 if front else -1), 1.2, 2.3)
         else:
@@ -333,9 +355,9 @@ def towers():
     b = solid('Round tower base', circle(x, y, rb + .5), FOOT, zb, top=circle(x, y, rb))
     q = solid('Round tower', circle(x, y, r), zb - .1, ROUND_TOP)
     ks = [solid('i', circle(x, y, r - .7), z, z + 3) for z in (SECOND, 12.6)] + [solid('i', circle(x, y, r - .45), ROUND_TOP - .8, ROUND_TOP + 1)]
-    for a in (95, 150, 205):
+    for a, z, w, h in ((95, 14.3, .8, 1.1), (150, 14.3, .8, 1.1), (205, 14.3, .8, 1.1), (100, 12.65, .9, 1.1), (160, 12.65, .9, 1.1), (140, 9.6, .95, 1.4), (205, 9.6, .95, 1.4)):      # three rings R
         e = (cos(a * pi / 180), sin(a * pi / 180))
-        ks += [hole(x + e[0] * r, y + e[1] * r, z, e, w, h, .9) for z, w, h in ((13.4, 1.0, 1.9), (10.0, 1.1, 1.8))]
+        ks.append(hole(x + e[0] * r, y + e[1] * r, z, e, w, h, .9, z != 12.65))
     ks += [through(-25.0, 17.4, 'x', 1.1, 2.1, SECOND), solid('s', circle(x - .5, y + .75, .95, 32), SECOND, 13.5)]
     cut(q, ks)
     spiral('Winding stair', x - .5, y + .75, .9, SECOND, 12.6, 16, 0, 1.0)
@@ -559,6 +581,8 @@ def west_side():
     doors(inner, .5)
     steps('Warehouse stair', -38.7, 12.4, YARD + .02, .5, (0, -1), 1.3, 5.3, 17)
     roof('Warehouse roof', [[(x0 - .8, y0 - .5, 4.65), (x0 - .8, y1 + .5, 4.65), (x1 + .1, y1 + .5, 8.85), (x1 + .1, y0 - .5, 8.85)]], [])
+    for y, n in ((y0, -1), (y1, 1)):                              # one window in each end wall R
+        fit(SA, (x0 + x1) / 2, y, 1.9, (0, n), 1.0, 1.4)
     for y in (3.6, 8.0, 11.4, 16.0):
         fit(SA, lean(1.6), y, 1.6, (-1, 0), 1.2, 1.5)
         fit(SA, lean(-1.8), y, -1.8, (-1, 0), 1.0, 1.2)
