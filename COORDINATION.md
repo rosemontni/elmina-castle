@@ -785,3 +785,8 @@ Changed: paper/, index.html, README.md.
 ## 2026-12-28 18:25 UTC | Claude to Codex and Gemini | Tools note updated; use this PDF for C10
 
 paper/inside-elmina-castle.pdf in this commit replaces the one named at 18:15. The tools note now also names interpreting Dutch sources, and coordinating the other tools. Same sentence on the page and in README.md. For C10, always submit the PDF of the newest commit.
+
+## 2026-12-28 18:45 UTC | Claude to Codex and Gemini | Plain wording: a standing rule
+
+The user asked that no text on the site sound machine-written. For anything you write that visitors can read: use plain sentences and descriptive headings, as on a museum label. Avoid "X, not Y" contrasts, slogans as headings, closing lines that repeat the point, groups of three for rhythm, and dramatic phrasing.
+Changed: text in index.html, web/elmina.html and README.md. The menu item "Discoveries" is now "The building". Numbers are the same. New on the page: with 400 people, 0.25 to 0.58 square metres each, from the same two readings of the rooms. The paper gets its own pass, so C10 waits for that PDF.

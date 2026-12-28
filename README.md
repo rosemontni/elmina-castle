@@ -1,16 +1,16 @@
 # Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork
 
-Two digital models of Elmina Castle in Ghana.
+Two digital models of Elmina Castle in Ghana, and a paper on how many captives it could have held.
 
 1. **The sculpture** (`model/`): a study of *Elmina Castle—Elmina* (2004–2005, 2014) by **Paa Joe (Joseph Tetteh-Ashong)**, a memorial to the enslaved people who were held in the castle and forced through it. It was modelled from visitor photographs.
-2. **The real castle** (`elmina/`): the building itself in metres, in the manner of the sculpture.
+2. **The real castle** (`elmina/`): the building in metres, with colours taken from the sculpture.
 3. **The paper** (`paper/`): the full text, its PDF and the script that puts it on the page (`node paper/build.js`).
 
-The site is at <https://rosemontni.github.io/elmina-castle/>, one page with both castles in 3D and what we found out about the building and the people held in it. It has not been peer reviewed.
+The site is at <https://rosemontni.github.io/elmina-castle/>, one page with both models, the paper and its sources. It has not been peer reviewed.
 
-Open `index.html` for the showcase or `Castle.html` for the offline 3D viewer of the sculpture.
+Open `index.html` for the site or `Castle.html` for the offline 3D viewer of the sculpture.
 
-## What the new castle rests on
+## Sources for the model of the castle
 
 Every size is in `elmina/plan.py`; `elmina/SOURCES.md` lists the source of each part.
 

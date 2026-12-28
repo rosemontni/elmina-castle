@@ -30,7 +30,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <canvas id="c" aria-label="3D model of Elmina Castle"></canvas>
 <div class="panel" id="top">
 <h1>Inside Elmina Castle</h1>
-<p>People were held captive in these rooms and forced from here onto ships.</p>
+<p>A 3D model of the castle, where captives were held before they were forced onto ships.</p>
 <p class="more">The rooms follow a plan of 1774 and a scan of the building today. The upper rooms around the Great Court are imagined.</p>
 </div>
 <div class="panel" id="bar">
@@ -238,7 +238,7 @@ function showPeople(on) {                                          // 312 plain 
   dirty = true;
   $('people').setAttribute('aria-pressed', on);
   $('people').textContent = on ? 'Hide the people' : 'Show people at life size';
-  if (on) { go('Beneath the soldiers’ quarters'); hint('312 people, this room’s share if 400 were held in the castle’s two dungeons.'); }
+  if (on) { go('Beneath the soldiers’ quarters'); hint('If 400 people were held in the two dungeons, about 312 of them would have been in this room.'); }
 }
 
 const ray = new T.Raycaster(), keys = new Set();
