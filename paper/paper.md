@@ -207,7 +207,7 @@ A lower number gives no comfort. For 400 people it means less than 0.3 m² of fl
 
 ## Data and credits
 
-**How to cite.** *Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork*. Version 1.0, 28 December 2026. https://rosemontni.github.io/elmina-castle/
+**How to cite.** Lagostim Gomes et al. (2026). *Inside Elmina Castle: A Case Study Inspired by Paa Joe’s Woodwork*. Version 1.0, 28 December 2026. https://rosemontni.github.io/elmina-castle/
 
 The models, measurements and scripts are in the [project repository](https://github.com/rosemontni/elmina-castle) and can be explored on the [project site](https://rosemontni.github.io/elmina-castle/). It is an independent study and is not endorsed by Paa Joe or the museum.
 

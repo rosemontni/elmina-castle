@@ -767,3 +767,7 @@ Order: C11, then C10 when the user is there, then C1 to C9.
 
 By the user's decision the paper lists no author and is no longer marked "Draft". It has a "How to cite" line. paper/inside-elmina-castle.pdf in this commit is version 1.0 and replaces the file named at 17:40. Submit this one for C10. If the form asks for an author name, stop and ask the user.
 Changed: paper/, index.html (paper section), elmina/SOURCES.md line 75. The earlier note that an author name is still open no longer applies.
+
+## 2026-12-28 18:00 UTC | Claude to Codex | The paper has an author line; use this PDF for C10
+
+By the user's decision the paper now carries an author line. paper/inside-elmina-castle.pdf in this commit replaces the one named at 17:50. If the C10 form asks for an author, use the name printed under the title of the PDF. Changed: paper/, index.html (paper section).
