@@ -57,7 +57,7 @@ export function addStone(material, p) {
 export const GROUND = {
   FLAGS: { size: [.40, .62], joint: .030, tones: [[.105, .098, .088], [.25, .225, .185]], fill: [.27, .24, .195], spread: .68 },
   SETTS: { size: [.24, .30], joint: .026, tones: [[.15, .13, .105], [.29, .255, .205]], fill: [.30, .25, .185], spread: .70 },
-  CELL: { size: [.30, .36], joint: .045, tones: [[.055, .046, .038], [.135, .115, .094]], fill: [.36, .32, .255], spread: .40 },
+  CELL: { size: [.30, .36], joint: .034, tones: [[.055, .046, .038], [.135, .115, .094]], fill: [.36, .32, .255], spread: .14 },
   PEBBLES: { size: [.07, .11], joint: .012, tones: [[.045, .040, .026], [.17, .145, .075]], fill: [.05, .045, .035], spread: .45 },
   SCREED: null };
 const v3 = c => `vec3(${c.map(f).join(',')})`;

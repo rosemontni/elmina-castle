@@ -75,7 +75,7 @@ def _lime(m, light, dark, stone=False):
 GROUND = {   # stone size in metres (along the court, across it), joint, stone colours, joint colour, how much the joint filling has spread
     'FLAGS': ((.40, .62), .030, ((.105, .098, .088), (.25, .225, .185)), (.27, .24, .195), .68),     # Great Court, bastions: large worn flags
     'SETTS': ((.24, .30), .026, ((.15, .13, .105), (.29, .255, .205)), (.30, .25, .185), .70),       # Service Yard: small ones, half in sand
-    'CELL': ((.30, .36), .045, ((.055, .046, .038), (.135, .115, .094)), (.36, .32, .255), .40),    # vaulted rooms: dark stones in pale lime
+    'CELL': ((.30, .36), .034, ((.055, .046, .038), (.135, .115, .094)), (.36, .32, .255), .14),    # vaulted rooms: dark stones in pale lime
     'PEBBLES': ((.07, .11), .012, ((.045, .040, .026), (.17, .145, .075)), (.05, .045, .035), .45)}
 
 

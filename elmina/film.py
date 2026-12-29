@@ -124,6 +124,20 @@ def crowd(who='men', key='31'):
     return len(here)
 
 
+def lens(stops, base={}):
+    """Open the lens in the light itself, not in the picture: in a dark room the denoiser leaves specks when all values are tiny."""
+    if not base:
+        base.update({l: l.energy for l in bpy.data.lights})
+        base.update({n: n.inputs['Strength'].default_value for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'})
+    for k, v in base.items():
+        if hasattr(k, 'energy'):
+            k.energy = v * 2 ** stops
+        else:
+            k.inputs['Strength'].default_value = v * 2 ** stops
+    sc.view_settings.exposure = 0
+    sc.cycles.sample_clamp_indirect = 4 * 2 ** max(0, stops)
+
+
 at_gate = lambda o: hypot(o.matrix_world.translation.x / K - GATE[0], o.matrix_world.translation.y / K - GATE[1]) < 1.6 and o.matrix_world.translation.z / K < 2.5
 
 if __name__ == '__main__':
@@ -150,6 +164,7 @@ if __name__ == '__main__':
     r.use_persistent_data = True
     sc.cycles.samples, sc.cycles.adaptive_threshold = (24, .1) if '--draft' in args else (256, .02)
     sc.cycles.sample_clamp_indirect = 4
+    sc.cycles.denoiser, sc.cycles.denoising_prefilter, sc.cycles.denoising_quality = 'OPENIMAGEDENOISE', 'ACCURATE', 'HIGH'      # the other one leaves dark specks
     sc.cycles.max_bounces, sc.cycles.diffuse_bounces = 12, 10
     cam.data.sensor_width = 36
     if '--check' in args:                                          # distance from the lens to the nearest surface along the whole way
@@ -171,7 +186,7 @@ if __name__ == '__main__':
     if '--room' in args:                                           # one still at eye level along the larger room, for the page
         cam.location, cam.data.lens = Vector((*STOP, 1.62)) * K, 21
         cam.rotation_euler = (Vector((20, 25.15, .75)) - Vector((*STOP, 1.62))).to_track_quat('-Z', 'Y').to_euler()
-        sc.view_settings.exposure = opt('--light', 25) / 10
+        lens(opt('--light', 25) / 10)
         r.resolution_y = round(w * 9 / 20)
         r.filepath = os.path.join(out, 'room.png')
         r.image_settings.file_format = 'PNG'
@@ -190,6 +205,6 @@ if __name__ == '__main__':
         cam.data.lens = 34 - 11 * day.ramp(8, 16, t)
         share = .95 * (1 - day.ramp(*SHUT, t) ** 1.0)
         set_open(share, lambda o: o.name in names)
-        sc.view_settings.exposure = exposure(t)
+        lens(exposure(t))
         r.filepath = path
         bpy.ops.render.render(write_still=True)

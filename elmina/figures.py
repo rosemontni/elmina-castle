@@ -3,6 +3,7 @@ Needs the MPFB add-on 2.0.18 with the MakeHuman system assets. Faces are generat
 Dress is plain cloth wrapped round the body; its look is estimated, see elmina/SOURCES.md.
   blender -b --python-exit-code 1 -P elmina/figures.py -- OUT.blend [--test OUT.png]"""
 import math
+import time
 import random
 import sys
 
@@ -158,7 +159,7 @@ def cloth(name, color, thread=.0016, stripe=None, worn=.5):
 
 
 # ---------------------------------------------------------------- body
-def person(seed, sex, height, age=.55, weight=.42, muscle=.58, tone=.62, wet=.6, race='african', hair=None):
+def person(seed, sex, height, age=.55, weight=.34, muscle=.48, tone=.62, wet=.6, race='african', hair=None, eyes_shut=.45):
     """Body with skeleton, standing at the origin and looking towards -y. Metres."""
     HS, TS, LS = tools()
     rng = random.Random(seed)
@@ -167,6 +168,8 @@ def person(seed, sex, height, age=.55, weight=.42, muscle=.58, tone=.62, wet=.6,
     d['race'] = {k: float(k == race) for k in ('african', 'asian', 'caucasian')}
     b = HS.create_human(macro_detail_dict=d, scale=.1)
     eyes = HS.add_mhclo_asset(LS.get_user_data('eyes/high-poly/high-poly.mhclo'), b, asset_type='Eyes', subdiv_levels=0)
+    for side in ('left', 'right'):
+        TS.load_target(b, LS.get_mpfb_data(f'targets/expression/units/{race}/eye-{side}-closure.target.gz'), weight=eyes_shut, name='shut-' + side)
     extra = [HS.add_mhclo_asset(LS.get_user_data(f'hair/{hair}/{hair}.mhclo'), b, asset_type='Hair', subdiv_levels=0)] if hair else []
     rig = HS.add_builtin_rig(b, 'mixamo')
     for o in (b, eyes, *extra):                                              # keep the shape, drop the sliders
@@ -307,9 +310,10 @@ class Pose:
                 b.keyframe_insert('location', frame=frame)
 
 
-def sit(who, arms='shins', bow=.6, lean=0, open_=.085, feet=.30, look=0, down=(0, 0)):
+def sit(who, arms='shins', bow=.6, lean=0, open_=.085, feet=.30, look=0, down=(0, 0), elbow=.5, hunch=0):
     """On the floor with the knees drawn up. down: how far hips and feet still hang above the floor."""
     p, H, k = Pose(who), who['H'], who['k']
+    p.want = {}
     s = H / 1.65
     hip = p.bones['Hips'].head_local
     p.root = Vector((0, 0, .112 * s / k - down[0] / k - hip.z + (hip.z - p.bones['LeftUpLeg'].head_local.z)))
@@ -325,49 +329,142 @@ def sit(who, arms='shins', bow=.6, lean=0, open_=.085, feet=.30, look=0, down=(0
         p.aim(side + 'Foot', (x * .12, -1, -.36))
         p.aim(side + 'ToeBase', (x * .08, -1, -.04))
     p.walk()
+    for side, x in (('Left', 1), ('Right', -1)):                      # shoulders drawn forward and in
+        d = p.at[side + 'Shoulder'].to_quaternion() @ Vector((0, 1, 0))
+        p.aim(side + 'Shoulder', d + Vector((-x * .55 * hunch, -.9 * hunch, .10 * hunch)))
+    p.walk()
     for side, x in (('Left', 1), ('Right', -1)):
         knee, other = p.at[side + 'Leg'].translation * k, p.at[('Right' if x > 0 else 'Left') + 'Leg'].translation * k
         ankle = p.at[side + 'Foot'].translation * k
         if arms == 'shins':
             t = knee.lerp(ankle, .42 + .05 * x)
             t = Vector((x * .01 * s, t.y - (.085 + .02 * x) * s, t.z))
-            p.limb(side + 'Arm', side + 'ForeArm', t, (x * .5 * s, -.1 * s, .25 * s))
+            p.limb(side + 'Arm', side + 'ForeArm', t, (x * elbow * s, -.1 * s, .25 * s))
             p.hand(side, (-x * .9, .05, -.30), (0, 1, 0), 26)
         elif arms == 'wide':                                         # on the way down: clear of the cloth
             p.limb(side + 'Arm', side + 'ForeArm', (x * .42 * s, -(feet + .22) * s, .52 * s), (x * .9 * s, 0, .4 * s))
         elif arms == 'knees':
             t = Vector((other.x * .55, knee.y - (.02 + .03 * x) * s, knee.z + (.085 + .028 * x) * s))
-            p.limb(side + 'Arm', side + 'ForeArm', t, (x * .6 * s, -.35 * s, .35 * s))
+            p.limb(side + 'Arm', side + 'ForeArm', t, (x * (elbow + .1) * s, -.35 * s, .35 * s))
             p.hand(side, (-x, .05, -.22), (0, .1, -1), 20)
         else:                                                        # hands resting between the knees
             t = Vector((x * .03 * s, knee.y - .02 * s, knee.z - .10 * s))
-            p.limb(side + 'Arm', side + 'ForeArm', t, (x * .7 * s, -.1 * s, .3 * s))
+            p.limb(side + 'Arm', side + 'ForeArm', t, (x * (elbow + .2) * s, -.1 * s, .3 * s))
             p.hand(side, (-x * .25, -.8, -.7), (-x, 0, -.4), 24)
+        p.want[side] = Vector(t) if arms != 'wide' else None
     return p
 
 
-def lie(who):
-    """On the right side, knees a little bent, head on the arm. The skeleton itself is turned to lie down afterwards."""
+def lie(who, tuck=1):
+    """On the right side, knees a little bent, one hand by the face. The skeleton itself is turned to lie down afterwards."""
     p, s = Pose(who), who['H'] / 1.65
     z = p.bones['Hips'].head_local.z * who['k']
     p.aim('Hips', (0, 0, 1))
     p.aim('Spine1', (0, -.05, 1))
-    p.aim('Spine2', (.05, -.20, 1))
-    p.aim('Neck', (.12, -.30, 1))
-    p.aim('Head', (.10, -.30, 1))
-    p.limb('LeftUpLeg', 'LeftLeg', (-.03 * s, .05 * s, z - .745 * s), (.0, -2, z - .3))
-    p.limb('RightUpLeg', 'RightLeg', (-.12 * s, .11 * s, z - .73 * s), (-.05, -2, z - .3))
-    p.aim('LeftFoot', (0, -.7, -.7))
-    p.aim('RightFoot', (0, -.7, -.7))
+    p.aim('Spine2', (.02, -.10, 1))
+    p.aim('Neck', (-.34, -.12, 1))
+    p.aim('Head', (-.52, -.14, 1))
+    p.limb('LeftUpLeg', 'LeftLeg', (-.03 * s, .02 * s, z - .845 * s), (.0, -2, z - .3))
+    p.limb('RightUpLeg', 'RightLeg', (-.12 * s, .05 * s, z - .835 * s), (-.05, -2, z - .3))
+    p.aim('LeftFoot', (0, -.9, -.45))
+    p.aim('RightFoot', (0, -.9, -.45))
     top = z + .52 * s
-    p.limb('RightArm', 'RightForeArm', (-.135 * s, -.07 * s, top + .235 * s), (-.20 * s, -1.2 * s, top + .1))
-    p.limb('LeftArm', 'LeftForeArm', (.155 * s, -.085 * s, z - .05 * s), (.30 * s, .9 * s, top - .3))
-    p.hand('Right', (.3, -.2, 1), (-.2, 1, 0), 22)
-    p.hand('Left', (-.25, -.35, -1), (-1, .1, 0), 14)
+    p.limb('RightArm', 'RightForeArm', (-.10 * s, -.125 * s, top + .08 * s), (-.16 * s, .08 * s, top - 2))
+    p.limb('LeftArm', 'LeftForeArm', (.17 * s, -.035 * s, z - .06 * s), (.40 * s, .35 * s, top - .3))
+    p.hand('Right', (-.1, .1, 1), (.3, 1, 0), 26)
+    p.hand('Left', (-.12, -.30, -1), (-1, .1, .1), 30)
     return p
 
 
 # ---------------------------------------------------------------- cloth
+def reach(who, turn=0):
+    """Smallest and largest x and y of the skin in the pose of the current frame, seen from above."""
+    b, dg = who['body'], bpy.context.evaluated_depsgraph_get()
+    if 'skin' not in who:
+        who['skin'] = [i for i in range(0, 13380, 3)]
+    hide = [m for m in b.modifiers if m.type != 'ARMATURE' and m.show_viewport]
+    for m in hide:
+        m.show_viewport = False
+    dg.update()
+    e = b.evaluated_get(dg)
+    co = np.empty(len(e.data.vertices) * 3, np.float32)
+    e.data.vertices.foreach_get('co', co)
+    m4 = np.array(e.matrix_world)
+    p = co.reshape(-1, 3)[who['skin']] @ m4[:3, :3].T + m4[:3, 3]
+    for m in hide:
+        m.show_viewport = True
+    return p.min(0), p.max(0)
+
+
+def apart(a, b, c, d):
+    """Distance between two limbs, each a line from one point to another."""
+    return min((a.lerp(b, i / 8) - c.lerp(d, j / 8)).length for i in range(9) for j in range(9))
+
+
+def pressed(p, s):
+    """How far limbs run into each other, from their usual thickness."""
+    k, at, total = p.k, lambda n: p.at[n].translation, 0
+    chest = (at('Spine1') + (at('Spine2') - at('Spine1')) * .4, at('Neck'))
+    for side in ('Left', 'Right'):
+        arm = [(at(side + 'Arm'), at(side + 'ForeArm'), .045), (at(side + 'ForeArm'), at(side + 'Hand'), .035)]
+        for leg in ('Left', 'Right'):
+            for a, b, r in arm:
+                total += max(0, (r + .062) * s - apart(a, b, at(leg + 'UpLeg').lerp(at(leg + 'Leg'), .3), at(leg + 'Leg')) * k)
+                total += max(0, (r + .045) * s - apart(a, b, at(leg + 'Leg'), at(leg + 'Foot')) * k)
+        total += max(0, .150 * s - apart(at(side + 'UpLeg').lerp(at(side + 'Leg'), .6), at(side + 'Leg'), *chest) * k)
+        total += max(0, .125 * s - apart(*arm[1][:2], *chest) * k)
+        total += 2 * max(0, (at(side + 'Hand') * k - p.want[side]).length - .02)       # the hand must get where it belongs
+    a, b = (at(q + 'ForeArm') for q in ('Left', 'Right'))
+    return total + max(0, .070 * s - apart(a, at('LeftHand'), b, at('RightHand')) * k)
+
+
+def fit(who, arms, look, room):
+    """Seated pose that stays closest to a rectangle of the simulation: width, depth. Changes the hold of the arms if it has to."""
+    found = [one_fit(who, a, look, room) for a in (arms, *(a for a in ('shins', 'knees', 'lap') if a != arms))]
+    pick = found[0] if found[0][0] < .12 else min(found, key=lambda f: f[0] + (.04 if f is not found[0] else 0))
+    print('> fit', pick[3], '%.2f x %.2f for %.2f x %.2f' % (pick[2][0], pick[2][1], *room), [round(f[0], 3) for f in found], flush=True)
+    return pick[3], pick[1]
+
+
+def one_fit(who, arms, look, room):
+    best = None
+    tries = []
+    for hunch in (0, .3, .6):
+        for elbow in (.6, .45, .3, .15):
+            for feet in (.33, .30, .27, .24):
+                for open_ in (.085, .055, .12):
+                    q = dict(look, elbow=elbow, hunch=hunch, feet=feet, open_=open_)
+                    tries.append((pressed(sit(who, arms, **q), who['H'] / 1.65), len(tries), q))
+    for press, _, q in sorted(tries)[:30]:
+        sit(who, arms, **q).key(200)
+        bpy.context.scene.frame_set(200)
+        lo, hi = reach(who)
+        over = max(0, hi[0] - lo[0] - room[0]) + max(0, hi[1] - lo[1] - room[1])
+        score = over + 1.6 * press + .01 * q['hunch']
+        if best is None or score < best[0]:
+            best = (score, q, hi - lo, arms)
+    return best
+
+
+def gather(parts, lo, hi, over=.03):
+    """Cloth spread on the floor drawn in to the person's own place, at most `over` metres beyond it. The skin does not move."""
+    for o in parts:
+        if ' Cloth' not in o.name:
+            continue
+        co = np.empty(len(o.data.vertices) * 3, np.float32)
+        o.data.vertices.foreach_get('co', co)
+        co = co.reshape(-1, 3)
+        for axis in (0, 1):
+            for sign, stop in ((-1, -lo[axis]), (1, hi[axis])):
+                far = (co[:, axis] * sign - stop).clip(0)
+                near = over * (1 - np.exp(-far / over))
+                co[:, axis] -= sign * (far - near)
+                co[:, 2] += (far - near) * .10                       # the folds rise a little as they close
+        o.data.vertices.foreach_set('co', co.ravel())
+        o.data.update()
+    return parts
+
+
 def lowest(who, *parts):
     """Lowest skin point of some body parts, in the pose of the current frame."""
     b, dg = who['body'], bpy.context.evaluated_depsgraph_get()
@@ -389,7 +486,7 @@ def lowest(who, *parts):
     return z
 
 
-def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012):
+def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012, knees=False, back=0):
     """Cloth wound round the standing body from one height to another (parts of body height), with room for folds."""
     b, rig, k, H = who['body'], who['rig'], who['k'], who['H']
     pts = np.array([v.co for v in b.data.vertices][:13380]) * k
@@ -418,8 +515,9 @@ def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012):
         wave = sum(np.sin(ang * m + f) * w for m, f, w in zip((13, 19, 29, 37, 8), phase, (.35, .3, .2, .1, .4)))
         rr = rad * (1 + .34 * fold * (wave * .5 + .5))
         for a, q in zip(ang, rr):
-            v.append((math.cos(a) * q + c[0], math.sin(a) * q + c[1], z))
-            uv.append((a / math.tau * n * grid * .62, z))
+            up = z + back * H * max(0, math.sin(a) * .7 + .3) * r / rows     # shorter behind, where the person sits on it
+            v.append((math.cos(a) * q + c[0], math.sin(a) * q + c[1], up))
+            uv.append((a / math.tau * n * grid * .62, up))
     f = [(r * n + i, (r + 1) * n + i, (r + 1) * n + (i + 1) % n, r * n + (i + 1) % n) for r in range(rows) for i in range(n) if abs((i + .5) / n * 360 - 270) >= gap]
     me = bpy.data.meshes.new('Cloth')
     me.from_pydata([(x / k, y / k, z / k) for x, y, z in v], [], f)
@@ -450,6 +548,12 @@ def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012):
     pin = o.vertex_groups.new(name='pin')
     for r, g in ((0, 1), (1, 1), (2, .5)):
         pin.add(list(range(r * n, r * n + n)), g, 'REPLACE')
+    if knees:                                                        # drawn over the knees and kept there, as a seated person does
+        at = [rig.data.bones[P + side + 'Leg'].head_local * k for side in ('Left', 'Right')]
+        for i, (x, y, z) in enumerate(v):
+            far = math.hypot(max(0, abs(x) - abs(at[0].x)), max(0, z - at[0].z))
+            if i >= 3 * n and y < at[0].y and far < .10:             # at the knee firmly, down the shin loosely
+                pin.add([i], (.6 if z > at[0].z - .05 else .40) * (1 - far / .10) ** .5, 'REPLACE')
     o.modifiers.new('Armature', 'ARMATURE').object = rig
     return o
 
@@ -465,7 +569,7 @@ def drape(who, garments, frames, stiff=1):
             continue
         m = o.modifiers.new('Cloth', 'CLOTH')
         s = m.settings
-        s.quality, s.mass = 9, .22
+        s.quality, s.mass = 12, .22
         s.tension_stiffness = s.compression_stiffness = 18 * stiff
         s.shear_stiffness, s.bending_stiffness = 6 * stiff, .35 * stiff
         s.air_damping = 1.5
@@ -476,6 +580,22 @@ def drape(who, garments, frames, stiff=1):
         m.point_cache.frame_start, m.point_cache.frame_end = 1, frames
     for f in range(1, frames + 1):
         sc.frame_set(f)
+        if f % 20 == 0:
+            print('> cloth', f, 'of', frames, time.strftime('%H:%M:%S'), flush=True)
+
+
+def covered(who, g):
+    """Share of the skin of the thighs that lies under the cloth. A knee that has slipped through shows here."""
+    b, dg = who['body'], bpy.context.evaluated_depsgraph_get()
+    legs = {v.index for v in b.vertex_groups if v.name.endswith('UpLeg')}
+    want = [v.index for v in b.data.vertices[:13380] if sum(q.weight for q in v.groups if q.group in legs) > .6][::4]
+    c, s = g.evaluated_get(dg), b.evaluated_get(dg)
+    tree = BVHTree.FromPolygons([c.matrix_world @ v.co for v in c.data.vertices], [p.vertices for p in c.data.polygons])
+    turn, hit = s.matrix_world.to_3x3(), 0
+    for i in want:
+        v = s.data.vertices[i]
+        hit += tree.ray_cast(s.matrix_world @ v.co - turn @ v.normal * .004, (turn @ v.normal).normalized(), .30)[0] is not None
+    return hit / len(want)
 
 
 def tufts(who, count=15000, size=.0017):
@@ -793,8 +913,8 @@ def soldier(seed=43, height=1.70, name='Soldier'):
         shell(who, lambda c, a: .040 * H < c[2] < .31 * H and a < .1, .003, knit, 1, name='Stockings'),
         shell(who, lambda c, a: .265 * H < c[2] < .62 * H and a < .3, .012, buff, 4, sim=.25, slack=.05, name='Breeches'),
         shell(who, lambda c, a: .50 * H < c[2] < .838 * H and a < .4, .009, linen, 5, name='Waistcoat'),
-        shell(who, lambda c, a: .820 * H < c[2] < .873 * H and a < .2 and abs(c[0]) < .085 and abs(c[1] - neck.y) < .10, .008, linen, 3, name='Neckcloth'),
-        shell(who, lambda c, a: (a < .5 and .575 * H < c[2] < .845 * H and not front(c, .030 + .10 * max(0, .80 - c[2] / H)) and (abs(c[0]) > .062 or c[1] > neck.y + .02 or c[2] < .80 * H)) or (a >= .5 and reach(c) > .015), .017, wool, 5, sim=.12, slack=.07, name='Coat'),
+        shell(who, lambda c, a: .808 * H < c[2] < .873 * H and a < .2 and abs(c[0]) < .10 and abs(c[1] - neck.y) < .10, .008, linen, 3, name='Neckcloth'),
+        shell(who, lambda c, a: (a < .5 and .575 * H < c[2] < .864 * H and not front(c, .030 + .10 * max(0, .80 - c[2] / H)) and (math.hypot(c[0], c[1] - neck.y - .01) > .058 or c[2] < .80 * H)) or (a >= .5 and reach(c) > .015), .017, wool, 5, sim=.12, slack=.07, name='Coat'),
         shell(who, lambda c, a: a > .5 and .0 < reach(c) < .125, .030, lining, 6, name='Cuffs'),
         wrap(who, .605, .325, wool, full=1.5, hem=.27, gap=16, pad=.026),
         wrap(who, .612, .583, leather, full=1, hem=0, pad=.033),
@@ -842,18 +962,21 @@ def soldier(seed=43, height=1.70, name='Soldier'):
     return out
 
 
-def captive(seed, sex, height, posture='sit', arms='shins', color=UNDYED, stripe=None, name=None, move=60, rest=34, **body):
+def captive(seed, sex, height, posture='sit', arms='shins', color=UNDYED, stripe=None, name=None, move=100, rest=34, room=None, **body):
     look = {k: body.pop(k) for k in ('bow', 'lean', 'open_', 'feet', 'look') if k in body}
     who = person(seed, sex, height, **body)
     sc, rig = bpy.context.scene, who['rig']
     if posture == 'sit':
         down = [0, 0]
-        for _ in range(3):
+        for i in range(6 if room else 3):
+            if room and i == 3:
+                arms, look = fit(who, arms, dict(look, down=down), room)
+                look.pop('down')
             sit(who, arms, down=down, **look).key(move)
             sc.frame_set(move)
             down[0] += lowest(who, 'Hips', 'UpLeg') + .008             # flesh gives a little on stone
             down[1] += lowest(who, 'Foot', 'Toe') + .002
-        sit(who, 'wide', down=down, **look).key(move - 14)
+        sit(who, 'wide', down=down, **look).key(move - 24)
     else:
         lie(who).key(move)
         rig.keyframe_insert('rotation_euler', frame=1)
@@ -864,12 +987,19 @@ def captive(seed, sex, height, posture='sit', arms='shins', color=UNDYED, stripe
         rig.keyframe_insert('location', frame=1)
         rig.location.z = -lowest(who, 'Hips', 'Leg', 'Spine', 'Arm', 'Head') - .006
         rig.keyframe_insert('location', frame=move)
+    sc.frame_set(move)
+    lo, hi = reach(who)
+    mid, size = (lo + hi) / 2, hi - lo
+    size[:2] = np.maximum(size[:2], (room if posture == 'sit' else room[::-1]) if room else 0)
+    print('> body', posture, '%.2f x %.2f' % tuple((hi - lo)[:2]), 'place', room, flush=True)
     sc.frame_set(1)
     Pose(who).key(1)
     sc.frame_set(1)
-    g = wrap(who, .640 if sex == 'm' else .79, .11 if sex == 'm' else .18, cloth('Cloth %d' % seed, color, stripe=stripe))
+    g = wrap(who, .640 if sex == 'm' else .79, .02 if posture == 'sit' else .10, cloth('Cloth %d' % seed, color, stripe=stripe), knees=posture == 'sit', back=.30 if posture == 'sit' else 0)
     drape(who, [g], move + rest)
-    return freeze(who, [g], name or f'Person {seed}')
+    print('> thighs under cloth %.0f%%' % (100 * covered(who, g)), flush=True)
+    parts = freeze(who, [g], name or f'Person {seed}')
+    return gather(parts, mid - size / 2, mid + size / 2) if room else parts
 
 
 # People of the first test picture: number in web/room.json (people["400"]), body, pose
@@ -877,7 +1007,7 @@ ROOM = [
     dict(sex='m', arms='shins', bow=.45, tone=.80, color=UNDYED, look=.35),
     dict(sex='f', arms='knees', bow=.85, tone=.90, age=.60, color=(.085, .10, .125)),
     dict(sex='m', arms='lap', bow=.80, tone=.70, age=.80, weight=.36, color=OCHRE, lean=-.10),
-    dict(sex='m', posture='lie', tone=.76, color=BROWN)]
+    dict(sex='m', posture='lie', eyes_shut=1, tone=.76, color=BROWN)]
 
 
 def grouped(objects, name):
@@ -895,10 +1025,11 @@ if __name__ == '__main__':
     if '--soldier' in args:
         grouped(soldier(), 'Soldier')
     else:
+        room = [(.42, .52), (.45, .50), (.50, .52), (.25, 1.65)]
         only = [int(args[args.index('--only') + 1])] if '--only' in args else range(len(ROOM))
         tall = [float(v) for v in args[args.index('--heights') + 1].split(',')] if '--heights' in args else [1.64, 1.55, 1.62, 1.66]
         for i in only:
-            e = grouped(captive(seed=11 + i, height=tall[i], **ROOM[i]), 'Person %d' % i)
+            e = grouped(captive(seed=11 + i, height=tall[i], room=room[i] if '--tight' in args else None, **ROOM[i]), 'Person %d' % i)
             e.location.x = 0 if '--apart' not in args else i * 1.0
     bpy.data.objects.remove(base)
     bpy.ops.wm.save_as_mainfile(filepath=args[0])

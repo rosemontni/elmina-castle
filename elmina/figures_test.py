@@ -23,26 +23,29 @@ PLACES = [70, 35, 160, 60]                                         # rows of peo
 
 def bring(path):
     """Load people made in metres and fit their materials to the castle's scale."""
-    with bpy.data.libraries.load(path) as (src, dst):
-        dst.objects = src.objects
-    for o in dst.objects:
+    new = []
+    for one in path.split(','):
+        with bpy.data.libraries.load(one) as (src, dst):
+            dst.objects = src.objects
+        new += dst.objects
+    for o in new:
         sc.collection.objects.link(o)
-    for m in {s.material for o in dst.objects for s in o.material_slots if s.material}:
+    for m in {s.material for o in new for s in o.material_slots if s.material}:
         for n in m.node_tree.nodes:
             if n.type == 'BUMP':
                 n.inputs['Distance'].default_value *= K
             if n.type == 'BSDF_PRINCIPLED':
                 n.inputs['Subsurface Scale'].default_value *= K
     bpy.context.view_layer.update()
-    return sorted((o for o in dst.objects if o.type == 'EMPTY'), key=lambda o: o.name)
+    return sorted((o for o in new if o.type == 'EMPTY'), key=lambda o: o.name)
 
 
 def outline(e, turn=0):
     """Size of a person on the floor and the middle of it."""
     r = Matrix.Rotation(turn, 4, 'Z')
-    p = [r @ v.co for o in e.children if not o.name.split(' ')[-1].startswith('Cloth') for v in o.data.vertices]
+    p = [r @ v.co for o in e.children for v in o.data.vertices]
     lo, hi = [min(q[i] for q in p) for i in (0, 1)], [max(q[i] for q in p) for i in (0, 1)]
-    return (hi[0] - lo[0], hi[1] - lo[1]), Vector(((hi[0] + lo[0]) / 2, (hi[1] + lo[1]) / 2, 0))
+    return (hi[0] - lo[0], hi[1] - lo[1]), Vector(((hi[0] + lo[0]) / 2, (hi[1] + lo[1]) / 2, 0))      # with the cloth
 
 
 day.DRAFT = True
@@ -82,7 +85,8 @@ r = sc.render
 w = int(opt('--size', 1000))
 r.resolution_x, r.resolution_y, r.resolution_percentage = w, round(w * 9 / 16), 100
 sc.cycles.samples, sc.cycles.adaptive_threshold = (64, .05) if '--draft' in args else (1024, .008)
-sc.cycles.sample_clamp_indirect = 4
+sc.cycles.denoiser, sc.cycles.denoising_prefilter, sc.cycles.denoising_quality = 'OPENIMAGEDENOISE', 'ACCURATE', 'HIGH'      # the other one leaves dark specks
+sc.cycles.adaptive_min_samples = 128
 sc.cycles.max_bounces, sc.cycles.diffuse_bounces = 12, 10
 cam.data.sensor_width, cam.data.lens = 36, opt('--lens', lens)
 cam.location = Vector(eye) * K

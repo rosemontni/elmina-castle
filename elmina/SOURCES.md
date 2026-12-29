@@ -81,6 +81,16 @@ The split of people by floor area is an assumption.
 Numbers held: J. Delepeleire (thesis, Ghent, 2004), [part 4](https://www.ethesis.net/wic/wic_deel_4.htm), section 11.c.2.1, read in Dutch: 300 to 400 when full, citing Postma 1990, p. 238. That page gives a "slave hole or dungeon" for 300 people, often packed with as many as 400, and its note cites company minutes of January 1737. The slave overseer's counts are lost. "More than 300 or 400" at the peak of 1715 is the author's estimate from about 190 and 200 arrivals in three quarters of the year; departures are not subtracted. The same thesis records 394 people leaving by ship by 30 September 1715, so the estimate is weak. The 300 to 400 is a capacity, not a count. [Part 2](https://www.ethesis.net/wic/wic_deel_2.htm), section 4.c, places the men's cells under the large soldiers' quarters on the northeast wall and the women's by the small inner court.
 At 400 people: 0.25 m2 each with the widths of 1774, 0.29 m2 with the scanned width of room 53. The 3D room shows 312, its share of 400.
 
+## Dress, weapons and the figures
+
+Made by elmina/figures.py and elmina/musket.py. No record found describes the clothing of people held at Elmina or the dress of its guards and clerks, so every garment and person is I.
+
+- Cloth of the captives: [Isert, eighth letter, Christiansborg 1785](https://fonteshistoriaeafricanae.co.uk/wp-content/uploads/2025/09/Letters-on-West-Africa-and-the-Slave-Trade.pdf), pp. 112-117, describes a hip band with a strip of cloth and a larger wrap, sometimes of coarse cotton, near Accra. The larger wrap is used here. Colours and lengths are I.
+- Guard: hat, coat and musket in outline after [Caspari, 1787](https://www.rijksmuseum.nl/nl/collectie/object/Herschepping-van-de-Kees--f0e62eeb9788c291d1681ff547ff3747), a Dutch militiaman. No regiment is shown.
+- Musket: size after [Colonial Williamsburg 1935-210](https://emuseum.colonialwilliamsburg.org/objects/21559/dutch-musket), Dutch type, about 1730-40. Bayonet: [2004-6](https://emuseum.colonialwilliamsburg.org/objects/70011/dutch-flatbladed-bayonet), Low Countries, about 1740-60.
+- Lock and bolt: general form after [Met 49.117.44](https://www.metmuseum.org/art/collection/search/4763), 1700-1800.
+- Bodies: MakeHuman body, skins and hair through the MPFB add-on for Blender, assets CC0. Nobody is a likeness of a real person. The space each person takes in the holding room comes from the simulation.
+
 ## Looked for and not read
 
 Lawrence, *Trade Castles and Forts of West Africa* (1963); DeCorse, *An Archaeology of Elmina* (2001); reports held by UNESCO that refuse automated reading. These may settle the upper floors and the doors.
