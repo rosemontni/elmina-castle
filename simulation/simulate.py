@@ -23,10 +23,14 @@ ASKED = [300, 400, 500, 1000]
 ROOMS = {             # length, width in metres; who was held there
     # measured twice, independently, on the plan of 1774: beneath 31; beneath 31 and on to stair 32; beneath 31 and 33
     "larger_19.2": (19.2, 4.6, "M"), "larger_25.6": (25.6, 4.7, "M"), "larger_45.7": (45.7, 4.9, "M"),
-    "women_2.0": (11.1, 2.0, "F"), "women_3.4": (11.1, 3.4, "F")}
+    "women_2.0": (11.1, 2.0, "F"), "women_3.4": (11.1, 3.4, "F"),
+    # measured on the floor plan of 1987 by Joustra and Six
+    "larger_1987": (28.5, 4.5, "M"), "part_17.7": (17.7, 4.5, "M"), "part_10.6": (10.6, 4.5, "M"), "women_1987": (8.1, 3.0, "F")}
 READINGS = {          # reading: larger room, women's room
     "under_31": ("larger_19.2", "women_2.0"), "to_stair_32": ("larger_25.6", "women_2.0"),
     "under_31_33": ("larger_45.7", "women_2.0"), "under_31_33_scan": ("larger_45.7", "women_3.4")}
+MODERN = {"plan_1987": ("larger_1987", "women_1987"),                           # counted in holding.py and nested.py only
+          "plan_1987_divided": ("part_17.7", "part_10.6", "women_1987")}        # if the thin line on the plan of 1987 is a wall
 
 # Stature: African-born adults, Trinidad 1813 (Higman 1979, in Flores Guzman 2013, table 3).
 # Proportions: Accra 2017 (Tetteh et al.) and south-eastern Nigeria 2017 (Oduma and Oluka).
@@ -303,7 +307,7 @@ def check(X, p, posture, L, W):
 
 
 def main():
-    jobs = [(r, p, h, k, "main", 1.0, 0.0) for r in ROOMS for p in POSTURES for h in ("rows", "free") for k in range(RUNS)]
+    jobs = [(r, p, h, k, "main", 1.0, 0.0) for r in ROOMS if "1987" not in r and not r.startswith("part") for p in POSTURES for h in ("rows", "free") for k in range(RUNS)]
     extra = max(10, RUNS // 5)
     for body, scale, gap in (("narrow", 1.0, 0.0), ("broad", 1.0, 0.0), ("main", 0.9, 0.0)):
         jobs += [(r, p, h, k, body, scale, gap) for r in ("larger_25.6", "women_2.0") for h in ("rows", "free")

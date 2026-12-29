@@ -1,5 +1,5 @@
 """One continuous shot: from above the river, over the bridges and the Great Court, into the room beneath the soldiers' quarters (owner: Claude).
-  blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/film.py -- OUTDIR [--draft] [--check] [--from F] [--to F] [--step N] [--size W]
+  blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/film.py -- OUTDIR [--draft] [--check] [--from F] [--to F] [--step N] [--frames A,B,..] [--size W] [--outside]
 The people are the ones the simulation places, at the middle room size with 400 held: web/room.json for this room (made by holding_room.mjs), simulation/simulation-site.json for the women's room.
 """
 import json
@@ -146,15 +146,11 @@ if __name__ == '__main__':
     day.DRAFT = True
     cam = day.setup()
     day.sky(41, 128)
-    crowd()
+    if '--outside' not in args:                                    # the people held are not to be seen before the gate
+        crowd()
     set_lift(0)
     set_open(.95)
     staff = film_staff.add_staff()
-    plain = bpy.data.materials['People']                           # everyone in the film is a plain figure without a face or colours
-    for o in bpy.data.objects:
-        for k, m in enumerate(o.data.materials if o.type == 'MESH' else ()):
-            if m and m.name.startswith('Staff'):
-                o.data.materials[k] = plain
     leaves = [o for o in bpy.data.objects if 'hinge' in o and at_gate(o)]
     print('gate leaves', [(o.name, [round(v / K, 2) for v in o.matrix_world.translation], round(o['open_max']), o['open_sign']) for o in leaves], flush=True)
     names = {o.name for o in leaves}
@@ -193,7 +189,8 @@ if __name__ == '__main__':
         bpy.ops.render.render(write_still=True)
         raise SystemExit
     step = opt('--step', 1)
-    for f in range(opt('--from', 0), opt('--to', int(DARK * FPS)), step):
+    some = [int(v) for v in args[args.index('--frames') + 1].split(',')] if '--frames' in args else range(opt('--from', 0), opt('--to', int(DARK * FPS)), step)
+    for f in some:
         path = os.path.join(out, 'f%04d.jpg' % f)
         if os.path.exists(path):
             continue

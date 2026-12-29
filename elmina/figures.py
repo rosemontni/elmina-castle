@@ -169,7 +169,16 @@ def cloth(name, color, thread=.0016, stripe=None, worn=.5):
 
 
 # ---------------------------------------------------------------- body
-def person(seed, sex, height, age=.55, weight=.34, muscle=.48, tone=.62, wet=.6, race='african', hair=None, eyes_shut=.45):
+ONE, WAY = ('decr', 'incr'), ('down', 'up')
+FACE = {'nose': {'nose-hump': ONE, 'nose-point-width': ONE, 'nose-scale-horiz': ONE, 'nose-scale-vert': ONE, 'nose-flaring': ONE, 'nose-point': WAY},
+        'chin': {'chin-width': ONE, 'chin-height': ONE, 'chin-prominent': ONE, 'chin-bones': ONE},
+        'mouth': {'mouth-scale-horiz': ONE, 'mouth-lowerlip-volume': ONE, 'mouth-lowerlip-height': ONE},
+        'cheek': {'cheek-bones': ONE, 'cheek-volume': ONE}, 'eyes': {'eye-scale': ONE, 'eye-bag': ONE},
+        'eyebrows': {'eyebrows-trans': WAY, 'eyebrows-angle': WAY}, 'forehead': {'forehead-scale-vert': ONE},
+        'head': {'head-fat': ONE, 'head-scale-horiz': ONE, 'head-scale-vert': ONE}}
+
+
+def person(seed, sex, height, age=.55, weight=.34, muscle=.48, tone=.62, wet=.6, race='african', hair=None, eyes_shut=.45, face=.38):
     """Body with skeleton, standing at the origin and looking towards -y. Metres."""
     HS, TS, LS = tools()
     rng = random.Random(seed)
@@ -180,6 +189,12 @@ def person(seed, sex, height, age=.55, weight=.34, muscle=.48, tone=.62, wet=.6,
     eyes = HS.add_mhclo_asset(LS.get_user_data('eyes/high-poly/high-poly.mhclo'), b, asset_type='Eyes', subdiv_levels=0)
     for side in ('left', 'right'):
         TS.load_target(b, LS.get_mpfb_data(f'targets/expression/units/{race}/eye-{side}-closure.target.gz'), weight=eyes_shut, name='shut-' + side)
+    for part, kinds in FACE.items():                                  # nobody has the same face
+        for kind, ends in kinds.items():
+            v = rng.gauss(0, face)
+            v = max(-.8, min(.8, v)) * (.5 if part == 'head' else 1)
+            for q in ('l-', 'r-') if part in ('cheek', 'eyes') else ('',):
+                TS.load_target(b, LS.get_mpfb_data(f'targets/{part}/{q}{kind}-{ends[v > 0]}.target.gz'), weight=abs(v), name=f'{q}{kind}')
     extra = [HS.add_mhclo_asset(LS.get_user_data(f'hair/{hair}/{hair}.mhclo'), b, asset_type='Hair', subdiv_levels=0)] if hair else []
     rig = HS.add_builtin_rig(b, 'mixamo')
     for o in (b, eyes, *extra):                                              # keep the shape, drop the sliders
@@ -307,6 +322,11 @@ class Pose:
             axis = o.matrix_local.to_3x3().inverted() @ (o.tail_local - o.head_local).cross(n)
             self.spin(o.name.replace(P, ''), axis.normalized(), curl * .45)
         self.walk()
+        if curl < 50:                                                 # an idle thumb lies along the hand, a little towards the palm
+            for j in (1, 2, 3):
+                d = self.at[f'{side}HandThumb{j}'].to_quaternion() @ Vector((0, 1, 0))
+                self.aim(f'{side}HandThumb{j}', d * .45 + y * .55 + want * .22)
+                self.walk()
 
     def key(self, frame):
         self.walk()
@@ -668,8 +688,22 @@ def tufts(who, count=15000, size=.0017):
     return q
 
 
+def movable(o):
+    """Remember for each point how far it goes with the head and with the breath, for the film."""
+    names = {g.index: g.name.replace(P, '') for g in o.vertex_groups if g.name.startswith(P)}
+    part = {'turn': {'Head': 1, 'HeadTop_End': 1, 'Neck': .45}, 'breath': {'Spine2': 1, 'Spine1': .8, 'Spine': .35, 'LeftShoulder': .5, 'RightShoulder': .5}}
+    for key, share in part.items():
+        w = np.zeros(len(o.data.vertices), np.float32)
+        for v in o.data.vertices:
+            all_ = [(names[g.group], g.weight) for g in v.groups if g.group in names]
+            w[v.index] = sum(share.get(n, 0) * g for n, g in all_) / (sum(g for _, g in all_) or 1)
+        o.data.attributes.new(key, 'FLOAT', 'POINT').data.foreach_set('value', w)
+
+
 def freeze(who, garments, name):
     """Still copies of everything, in metres."""
+    for o in [who['body'], who['eyes'], *who['extra'], *garments]:
+        movable(o)
     dg = bpy.context.evaluated_depsgraph_get()
     out = [] if who['extra'] else [tufts(who)]
     for o in [who['body'], who['eyes'], *who['extra'], *garments]:
@@ -853,7 +887,7 @@ def shoe(who, side, mat):
     return o
 
 
-def hat(who, mat):
+def hat(who, mat, brim=.104, turn=0):
     """Felt hat with the brim turned up on three sides, a corner to the front."""
     b, k = who['body'], who['k']
     g = b.vertex_groups['scalp'].index
@@ -867,8 +901,8 @@ def hat(who, mat):
     for u in np.linspace(.08, 1, 12):
         ring = []
         for a in np.linspace(0, math.tau, n, endpoint=False):
-            up = (.5 - .5 * math.cos(3 * (a + math.pi / 2))) ** .8
-            wide, bend = .115 * u, up * u ** .7
+            up = (.5 - .5 * math.cos(3 * (a + turn + math.pi / 2))) ** .8
+            wide, bend = brim * u, up * u ** .7
             out = wide * (1 - .80 * bend) + .006
             ring.append((cx + (rx + out) * math.cos(a), cy + (ry + out) * math.sin(a), z0 + wide * (.12 + .98 * bend) + .003 * math.sin(5 * a + 1)))
         rows.append(ring)
@@ -879,17 +913,64 @@ def hat(who, mat):
     return o
 
 
-def soldier(seed=43, height=1.70, name='Soldier'):
+def book(leather, paper):
+    """An open ledger, its spine along y and its pages up. Metres."""
+    def slab(name, half, deep, z0, z1, mat, curve):
+        xs = np.linspace(-half, half, 25)
+        top = [z1 + curve * math.sin(min(1, abs(x) / half) * math.pi) ** .7 - .006 * math.exp(-(x / .006) ** 2) * (curve > 0) for x in xs]
+        v = [(x, y, z0) for x in xs for y in (-deep, deep)] + [(x, y, t) for x, t in zip(xs, top) for y in (-deep, deep)]
+        n, f = 50, []
+        for i in range(24):
+            a = 2 * i
+            f += [(a, a + 1, a + 3, a + 2), (n + a, n + a + 2, n + a + 3, n + a + 1), (a, a + 2, n + a + 2, n + a), (a + 1, n + a + 1, n + a + 3, a + 3)]
+        f += [(0, n, n + 1, 1), (48, 49, n + 49, n + 48)]
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(v, [], f)
+        me.materials.append(mat)
+        o = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(o)
+        return o
+    return [slab('Ledger cover', .152, .118, -.004, 0, leather, 0), slab('Ledger pages', .146, .112, .0004, .010, paper, .007)]
+
+
+def cane(wood, brass, tall):
+    """A walking cane along x with a brass knob."""
+    parts = []
+    for name, mat, rows in (('Cane', wood, [(0, .007), (.03, .008), (.5, .010), (tall - .03, .0125), (tall - .02, .0125)]),
+                            ('Knob', brass, [(tall - .034, .0135), (tall - .022, .0145), (tall - .018, .012), (tall - .008, .019), (tall + .006, .021), (tall + .018, .016), (tall + .024, .005)])):
+        v = [(x, r * math.cos(a), r * math.sin(a)) for x, r in rows for a in np.linspace(0, math.tau, 24, endpoint=False)]
+        f = [(24 * i + j, 24 * i + (j + 1) % 24, 24 * (i + 1) + (j + 1) % 24, 24 * (i + 1) + j) for i in range(len(rows) - 1) for j in range(24)] + [tuple(range(24))[::-1], tuple(range(24 * (len(rows) - 1), 24 * len(rows)))]
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(v, [], f)
+        me.materials.append(mat)
+        me.shade_smooth()
+        o = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(o)
+        parts.append(o)
+    return parts
+
+
+# The garrison and the Company's men in the film. All are imagined.
+STAFF = {
+    'Outer sentry': dict(seed=43, height=1.70),
+    'Court sentry': dict(seed=52, height=1.66, wool=(.050, .058, .066), hair='short04', body=dict(age=.72, weight=.60, muscle=.45, tone=.56), look=-.35, stance=(.095, .02, -.12, -.06), hat=dict(brim=.110, turn=.12)),
+    'Stair sentry': dict(seed=61, height=1.76, wool=(.072, .080, .090), hair='short03', body=dict(age=.42, weight=.34, muscle=.50, tone=.64), look=.15, stance=(.10, -.06, -.14, .01), hat=dict(brim=.098, turn=-.10)),
+    'Clerk': dict(seed=71, height=1.68, wool=(.115, .098, .070), hair='short01', tool='book', body=dict(age=.45, weight=.32, muscle=.38, tone=.64), look=.1, nod=.5, stance=(.075, .02, -.095, -.05), hat=None),
+    'Company agent': dict(seed=82, height=1.73, wool=(.085, .045, .030), hair='short02', tool='cane', body=dict(age=.75, weight=.62, muscle=.45, tone=.60), look=-.3, stance=(.085, .015, -.13, -.09), hat=dict(brim=.100))}
+
+
+def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair='short02', tool='musket', body={}, look=.45, nod=0, stance=(.085, .015, -.15, -.105), hat=dict()):
     """A guard at rest: coat over waistcoat, breeches, stockings, hat, his musket standing on the ground. Dress estimated from
     Dutch pictures of about 1750-1790 (reviews and elmina/SOURCES.md); no record of Elmina's own issue was found."""
     import os
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import musket as arms
     sc = bpy.context.scene
-    who = person(seed, 'm', height, age=.60, weight=.45, muscle=.52, tone=.60, wet=.45, race='caucasian', hair='short02', eyes_shut=.12)
+    who = person(seed, 'm', height, **{**dict(age=.60, weight=.45, muscle=.52, tone=.60, wet=.45, race='caucasian', hair=hair, eyes_shut=.12), **body})
     H, k, s = height, who['k'], height / 1.65
     gun, lean = Vector((-.315 * s, -.13 * s, 0)), Vector((.035, .02, 1)).normalized()
-    hold = gun + lean * (1.00 * s)
+    hold = gun + lean * ((1.00 if tool == 'musket' else .90) * s)
+    page = Vector((.0, -.335, 1.085)) * s                             # middle of an open ledger
 
     def pose(down, hands=True):
         p = Pose(who)
@@ -898,13 +979,23 @@ def soldier(seed=43, height=1.70, name='Soldier'):
         p.aim('Spine', (.0, .02, 1))
         p.aim('Spine1', (.05, .10, 1))
         p.aim('Spine2', (.05, -.26, 1))
-        p.aim('Neck', (.0, -.42, 1), .25)
-        p.aim('Head', (.02, -.16, 1), .45)
-        for side, x, foot, z in (('Left', 1, (.085, .015), down[1]), ('Right', -1, (-.15, -.105), down[2])):
+        p.aim('Neck', (.0, -.42 - .3 * nod, 1), look * .55)
+        p.aim('Head', (.02, -.16 - 1.0 * nod, 1), look)
+        for side, x, foot, z in (('Left', 1, stance[:2], down[1]), ('Right', -1, stance[2:], down[2])):
             p.limb(side + 'UpLeg', side + 'Leg', (foot[0] * s, foot[1] * s, .085 * s - z), (x * .25, -3, .6))
             p.aim(side + 'Foot', (x * (.22 if x > 0 else .42), -1, -.36))
             p.aim(side + 'ToeBase', (x * (.22 if x > 0 else .42), -1, -.03))
-        if hands:
+        if hands and tool == 'book':
+            p.limb('LeftArm', 'LeftForeArm', page + Vector((.105, .085, -.045)) * s, (.55 * s, .5 * s, .6 * s))
+            p.hand('Left', (-.55, -.85, .10), (.1, .2, 1), 16)
+            p.limb('RightArm', 'RightForeArm', page + Vector((-.145, .055, .060)) * s, (-.6 * s, .45 * s, .7 * s))
+            p.hand('Right', (.75, -.62, -.12), (0, -.15, -1), 18)
+        elif hands and tool == 'cane':
+            p.limb('RightArm', 'RightForeArm', hold + Vector((-.012, .070, .050)) * s, (-1.2 * s, .9 * s, 1.0 * s))
+            p.hand('Right', (.05, -1, -.42), (.15, .1, -1), 34)
+            p.limb('LeftArm', 'LeftForeArm', (.335 * s, -.055 * s, .80 * s), (.5 * s, 1.0 * s, 1.0 * s))
+            p.hand('Left', (.03, -.14, -1), (-1, .25, 0), 24)
+        elif hands:
             p.limb('RightArm', 'RightForeArm', hold + Vector((-.040, .085, .028)) * s, (-1.2 * s, .9 * s, 1.0 * s))
             p.hand('Right', (.06, -1, -.22), (1, 0, 0), 66)
             p.limb('LeftArm', 'LeftForeArm', (.365 * s, -.075 * s, .80 * s), (.5 * s, 1.0 * s, 1.0 * s))
@@ -924,7 +1015,7 @@ def soldier(seed=43, height=1.70, name='Soldier'):
     wrist, elbow, neck = (bone[n].head_local * k for n in ('LeftHand', 'LeftForeArm', 'Neck'))
     along = (Vector(elbow) - Vector(wrist)).normalized()
     reach = lambda c: (Vector((abs(c[0]), c[1], c[2])) - Vector(wrist)).dot(along)       # how far up the arm from the wrist
-    linen, wool = cloth('Shirt', (.52, .47, .37), .0011), cloth('Coat wool', (.060, .072, .088), .0014, worn=.35)
+    linen, wool = cloth('Shirt', (.52, .47, .37), .0011), cloth('Coat wool ' + name, wool, .0014, worn=.35)
     buff, lining, knit = cloth('Breeches', (.27, .21, .135), .0014), cloth('Coat facing', (.10, .088, .072), .0014), cloth('Stockings', (.40, .37, .30), .0024)
     leather, felt = worn('Leather', (.018, .010, .006), (.060, .032, .017), .48, 26), worn('Felt', (.013, .012, .011), (.020, .018, .016), .95, 40, bump=.8)
     brass = worn('Brass', (.16, .09, .03), (.42, .27, .09), .38, 60, 1, .2)
@@ -940,13 +1031,14 @@ def soldier(seed=43, height=1.70, name='Soldier'):
         shell(who, lambda c, a: a > .5 and .0 < reach(c) < .125, .036, lining, 6, name='Cuffs'),
         wrap(who, .625, .325, wool, full=1.5, hem=.30, gap=16, pad=.0245, ease=.018),
         wrap(who, .615, .455, linen, full=1.0, hem=.0, gap=2, pad=.013, ease=.014),
-        shell(who, lambda c, a: .268 * H < c[2] < .290 * H and a < .1, .016, buff, 2, name='Knee band'),
-        hat(who, felt)]
+        shell(who, lambda c, a: .268 * H < c[2] < .290 * H and a < .1, .016, buff, 2, name='Knee band')]
+    if hat is not None:
+        g.append(globals()['hat'](who, felt, **hat))
+        g[-1]['thick'] = .0045
     for o in g[3:7]:
         o['away'] = .010
     g[8]['away'], g[8]['over'] = .015, True
     g[9].name, g[9]['still'] = 'Waistcoat skirt', True
-    g[11]['thick'] = .0045
     g[9].modifiers.new('Collision', 'COLLISION')                      # the coat hangs over it
     g[9].collision.thickness_outer, g[9].collision.thickness_inner = .004, .02
     ring = [(math.cos(a) * .008, math.sin(a) * .008) for a in np.linspace(0, math.tau, 12, endpoint=False)]
@@ -978,7 +1070,9 @@ def soldier(seed=43, height=1.70, name='Soldier'):
     z = (z - x * z.dot(x)).normalized()
     m = Matrix((x, z.cross(x), z)).transposed().to_4x4()
     m.translation = gun
-    for o in arms.musket():
+    if tool == 'book':
+        m = Matrix.Translation(page) @ Matrix.Rotation(math.radians(24), 4, 'X')
+    for o in arms.musket() if tool == 'musket' else cane(worn('Cane wood', (.05, .022, .010), (.11, .05, .022), .42, 20), brass, .93 * s) if tool == 'cane' else book(leather, cloth('Paper', (.60, .54, .42), .0009, worn=.2)):
         o.matrix_world = m @ o.matrix_world
         out.append(o)
     return out
@@ -1045,7 +1139,8 @@ if __name__ == '__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True)
     base = floor()
     if '--soldier' in args:
-        grouped(soldier(), 'Soldier')
+        role = args[args.index('--soldier') + 1]
+        grouped(soldier(name=role, **STAFF[role]), role)
     else:
         room = [(.42, .52), (.45, .50), (.50, .52), (.25, 1.65)]
         only = [int(args[args.index('--only') + 1])] if '--only' in args else range(len(ROOM))
@@ -1054,4 +1149,6 @@ if __name__ == '__main__':
             e = grouped(captive(seed=11 + i, height=tall[i], room=room[i] if '--tight' in args else None, **ROOM[i]), 'Person %d' % i)
             e.location.x = 0 if '--apart' not in args else i * 1.0
     bpy.data.objects.remove(base)
-    bpy.ops.wm.save_as_mainfile(filepath=args[0])
+    for i in bpy.data.images:                                         # found again wherever the file goes
+        i.filepath = bpy.path.abspath(i.filepath)
+    bpy.ops.wm.save_as_mainfile(filepath=args[0], relative_remap=False)

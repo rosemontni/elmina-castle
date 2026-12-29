@@ -1,8 +1,8 @@
 {
  "smallest_real_gap_m": {
   "0.02": 0.0217,
-  "0.05": 0.0521,
-  "0.1": 0.1024
+  "0.05": 0.052,
+  "0.1": 0.102
  },
  "results": [
   {
@@ -796,6 +796,402 @@
    "min": 297,
    "max": 301,
    "larger_room": 253
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "sit",
+   "gap_m": 0.02,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 547,
+   "min": 542,
+   "max": 555,
+   "larger_room": 449
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "sit",
+   "gap_m": 0.05,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 485,
+   "min": 480,
+   "max": 492,
+   "larger_room": 398
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "sit",
+   "gap_m": 0.1,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 390,
+   "min": 386,
+   "max": 396,
+   "larger_room": 323
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "sit",
+   "gap_m": 0.02,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 677,
+   "min": 670,
+   "max": 682,
+   "larger_room": 557
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "sit",
+   "gap_m": 0.05,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 582,
+   "min": 576,
+   "max": 588,
+   "larger_room": 479
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "sit",
+   "gap_m": 0.1,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 460,
+   "min": 456,
+   "max": 473,
+   "larger_room": 378
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_side",
+   "gap_m": 0.02,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 330,
+   "min": 324,
+   "max": 331,
+   "larger_room": 276
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_side",
+   "gap_m": 0.05,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 278,
+   "min": 275,
+   "max": 285,
+   "larger_room": 232
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_side",
+   "gap_m": 0.1,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 223,
+   "min": 222,
+   "max": 229,
+   "larger_room": 187
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_side",
+   "gap_m": 0.02,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 405,
+   "min": 398,
+   "max": 408,
+   "larger_room": 337
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_side",
+   "gap_m": 0.05,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 339,
+   "min": 335,
+   "max": 345,
+   "larger_room": 282
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_side",
+   "gap_m": 0.1,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 272,
+   "min": 271,
+   "max": 274,
+   "larger_room": 226
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_back",
+   "gap_m": 0.02,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 180,
+   "min": 176,
+   "max": 184,
+   "larger_room": 150
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_back",
+   "gap_m": 0.05,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 163,
+   "min": 158,
+   "max": 169,
+   "larger_room": 138
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_back",
+   "gap_m": 0.1,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 144,
+   "min": 143,
+   "max": 146,
+   "larger_room": 121
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_back",
+   "gap_m": 0.02,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 221,
+   "min": 217,
+   "max": 229,
+   "larger_room": 184
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_back",
+   "gap_m": 0.05,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 200,
+   "min": 195,
+   "max": 204,
+   "larger_room": 166
+  },
+  {
+   "rooms": "plan_1987",
+   "posture": "lie_back",
+   "gap_m": 0.1,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 173,
+   "min": 169,
+   "max": 177,
+   "larger_room": 145
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "sit",
+   "gap_m": 0.02,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 546,
+   "min": 542,
+   "max": 554,
+   "larger_room": 280
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "sit",
+   "gap_m": 0.05,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 480,
+   "min": 467,
+   "max": 489,
+   "larger_room": 247
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "sit",
+   "gap_m": 0.1,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 386,
+   "min": 383,
+   "max": 391,
+   "larger_room": 199
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "sit",
+   "gap_m": 0.02,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 669,
+   "min": 664,
+   "max": 674,
+   "larger_room": 344
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "sit",
+   "gap_m": 0.05,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 574,
+   "min": 570,
+   "max": 586,
+   "larger_room": 294
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "sit",
+   "gap_m": 0.1,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 457,
+   "min": 451,
+   "max": 466,
+   "larger_room": 233
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_side",
+   "gap_m": 0.02,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 325,
+   "min": 322,
+   "max": 332,
+   "larger_room": 170
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_side",
+   "gap_m": 0.05,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 274,
+   "min": 270,
+   "max": 278,
+   "larger_room": 144
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_side",
+   "gap_m": 0.1,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 220,
+   "min": 218,
+   "max": 224,
+   "larger_room": 114
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_side",
+   "gap_m": 0.02,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 398,
+   "min": 393,
+   "max": 402,
+   "larger_room": 209
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_side",
+   "gap_m": 0.05,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 337,
+   "min": 331,
+   "max": 341,
+   "larger_room": 176
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_side",
+   "gap_m": 0.1,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 266,
+   "min": 263,
+   "max": 269,
+   "larger_room": 138
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_back",
+   "gap_m": 0.02,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 181,
+   "min": 174,
+   "max": 184,
+   "larger_room": 94
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_back",
+   "gap_m": 0.05,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 159,
+   "min": 155,
+   "max": 163,
+   "larger_room": 83
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_back",
+   "gap_m": 0.1,
+   "body_scale": 1.0,
+   "runs": 20,
+   "median": 142,
+   "min": 140,
+   "max": 143,
+   "larger_room": 74
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_back",
+   "gap_m": 0.02,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 219,
+   "min": 214,
+   "max": 223,
+   "larger_room": 115
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_back",
+   "gap_m": 0.05,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 198,
+   "min": 193,
+   "max": 202,
+   "larger_room": 104
+  },
+  {
+   "rooms": "plan_1987_divided",
+   "posture": "lie_back",
+   "gap_m": 0.1,
+   "body_scale": 0.9,
+   "runs": 20,
+   "median": 169,
+   "min": 163,
+   "max": 175,
+   "larger_room": 87
   }
  ]
 }

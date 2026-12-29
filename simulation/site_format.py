@@ -41,7 +41,8 @@ NOTE = ("Metres and degrees. Room sizes: small = beneath 31 only (a lower limit)
     "corner; turn is counterclockwise. Keep the three decimals. outlines = the drawn body and head as closed polygons in shares of the person's own "
     "floor size: u from -0.5 (left) to 0.5 (right), v from -0.5 (back, or head end when lying) to 0.5 (front, or feet); at turn 0, u points to +x "
     "and v to +y. packed_outlines = the simple shapes the program placed; the drawn body stays inside them, and no two of them overlap.")
-json.dump(dict(note=NOTE, seed=s.SEED, rooms=rooms, outlines=outlines, packed_outlines=packed, practical=practical, scene_limit={NAME[r]: v for r, v in S["scene_limit"].items()}, by_gap=[dict(q, rooms=NAME[q["rooms"]], posture=POST[q["posture"]]) for q in json.load(open("holding.json"))["results"]],
+json.dump(dict(note=NOTE, seed=s.SEED, rooms=rooms, outlines=outlines, packed_outlines=packed, practical=practical, scene_limit={NAME[r]: v for r, v in S["scene_limit"].items()}, by_gap=[dict(q, rooms=NAME[q["rooms"]], posture=POST[q["posture"]]) for q in json.load(open("holding.json"))["results"] if q["rooms"] in NAME],
+               nested=json.load(open("nested.json"))["results"], plan_1987=[q for q in json.load(open("holding.json"))["results"] if q["rooms"] not in NAME],
                practical_source=PS, prison_cells=CELLS,
                capacity=caps, spread_numbers={k: sorted(int(n) for n in v) for k, v in spread.items()}, spread=spread, people_at_a_number=S["results"],
                brookes=json.load(open("brookes.json"))), open("simulation-site.json", "w"), separators=(",", ":"), ensure_ascii=False)

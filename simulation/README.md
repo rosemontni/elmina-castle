@@ -9,15 +9,18 @@ Python 3 with `numpy`, `numba` and `shapely`. The seed is fixed at 1482. Run in 
 1. `python simulate.py 20` counts the tightest packing in each posture. Writes `results.csv`, `results.json` and `layouts.json`. About 40 minutes on 4 cores.
 2. `python settle_rooms.py 5` spreads 300, 400, 500 and 1,000 people over the floor. Writes `settled.json` and `settled_layouts.json`. About 25 minutes.
 3. `python holding.py 20` counts how many people can all sit, or all lie down, at the same time, with gaps of 2, 5 and 10 cm. Writes `holding.json`. Under a minute.
-4. `python check_layouts.py` measures overlap in every saved layout with separate code. Writes `overlap-check.json`.
-5. `python figures.py` draws the figures and writes `brookes.json`. `shapes.py` holds the drawn bodies.
-6. `python site_format.py` writes `simulation-site.json` for the website and the film. Its `note` explains the fields.
+4. `python nested.py 20` counts how many people can all sit when each sits between the legs of the person behind, with bodies touching and with gaps of 1, 2 and 5 cm. It also runs the posture for a prison cell of known size and head count. Writes `nested.json`. About 7 minutes.
+5. `python check_layouts.py` measures overlap in every saved layout with separate code. Writes `overlap-check.json`.
+6. `python figures.py` draws the figures and writes `brookes.json`. `shapes.py` holds the drawn bodies.
+7. `python site_format.py` writes `simulation-site.json` for the website and the film. Its `note` explains the fields.
 
 `python validate.py` packs the body sizes of a published crowd model (arXiv 2508.19865), which reaches 7.2 people per square metre. This program reaches 8.0.
 
 ## Which number is which
 
-- **All sit, all lie** (`holding.json`; `practical` in the site file): the number of people who can all sit, or all lie down, at the same time, with at least 5 cm between them. People held for days or weeks need to sit and to sleep, and standing for days harms people severely, so this is the main result. Above it, people can sit or lie only in turns.
+- **All sit, all lie** (`holding.json`; `practical` in the site file): the number of people who can all sit, or all lie down, at the same time, with at least 5 cm between them. People held for days or weeks need to sit and to sleep, and standing for days harms people severely, so this is the main result. Above it, people can sit or lie only in turns, unless they sit between each other's legs.
+- **Sitting between each other's legs** (`nested.json`; `nested` in the site file): `legs` = `under` is the result in the paper, where the legs pass under the shoulders of the person in front. In `beside` they stay outside the shoulders. `mukobeko` is the test on the prison cell of 8 by 4 m that held 140 to 150 people. This is reported as a number and is not drawn as a scene.
+- **Rooms of 1987** (`plan_1987` in `holding.json` and `nested.json`): sizes we measured on the floor plan by Joustra and Six. `plan_1987_divided` treats the thin line in the larger room as a wall.
 - **Tightest packing** (`results.json`; `capacity` in the site file): bodies touching. It is used only to check the program and compare it with a second one.
 - **Scene limit**: nothing is drawn with less than 0.17 m² for each person, the least floor in the prisons we compared with (Rwanda, 1995).
 
@@ -31,4 +34,4 @@ For the film we recommend **400 people at the middle room size** (`spread.middle
 
 ## Sources
 
-Room sizes: the plan of 1774 (Nationaal Archief, VEL0779A), measured twice, independently. Heights: African-born adults in Trinidad, 1813 (Higman 1979, in Flores Guzmán 2013, table 3). Proportions: Tetteh and others 2017 (Accra); Oduma and Oluka 2017 (south-eastern Nigeria); Dufour and others 2025 (chest depth). Floor in prison cells: Human Rights Watch 1995 and 2010, BINUH 2021 (p. 9), Médecins Sans Frontières 2015. Space on the *Brookes*: National Archives (USA), transcript of the print. It gives a man, a woman and a boy, and no figure for girls.
+Room sizes: the plan of 1774 (Nationaal Archief, VEL0779A), measured twice, independently. Heights: African-born adults in Trinidad, 1813 (Higman 1979, in Flores Guzmán 2013, table 3). Proportions: Tetteh and others 2017 (Accra); Oduma and Oluka 2017 (south-eastern Nigeria); Dufour and others 2025 (chest depth). Floor in prison cells: Human Rights Watch 1995 and 2010, BINUH 2021 (p. 9), Médecins Sans Frontières 2015. Space on the *Brookes*: a [transcript of the print](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm). It gives a man, a woman and a boy, and no figure for girls.

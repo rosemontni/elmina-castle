@@ -2,9 +2,9 @@
 const fs = require('fs');
 const PICTURES = {  // current renders on the site stand in for the files named in the text
   'sculpture-model.jpg': ['site/7-from-above.jpg', 1800, 1126], 'castle-model.jpg': ['site/castle-above.jpg', 1800, 1126],
-  'figure-3-rooms.svg': ['paper/figure-3-rooms.svg', 712, 264], 'figure-rooms-by-number.svg': ['paper/figure-rooms-by-number.svg', 760, 482],
-  'figure-capacity.svg': ['paper/figure-capacity.svg', 760, 400], 'figure-brookes.svg': ['paper/figure-brookes.svg', 740, 673],
-  'figure-postures.svg': ['paper/figure-postures.svg', 700, 312], 'figure-largest-room.svg': ['paper/figure-largest-room.svg', 760, 666] };
+  'figure-3-rooms.svg': ['paper/figure-3-rooms.svg', 712, 374], 'figure-rooms-by-number.svg': ['paper/figure-rooms-by-number.svg', 760, 482],
+  'figure-capacity.svg': ['paper/figure-capacity.svg', 760, 600], 'figure-brookes.svg': ['paper/figure-brookes.svg', 740, 673],
+  'figure-postures.svg': ['paper/figure-postures.svg', 870, 312], 'figure-largest-room.svg': ['paper/figure-largest-room.svg', 760, 666] };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = s => esc(s).replace(/\[((?:[^\[\]])+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/(^|\s)(https:\/\/[^\s<]+)/g, '$1<a href="$2">$2</a>')
@@ -34,7 +34,7 @@ const size = Math.round(fs.statSync('paper/inside-elmina-castle.pdf').size / 102
 const html = `<!-- paper: start -->
 <section id="paper"><div class="wrap">
 <div class="sheet"><div><h2>The paper</h2>
-<p>Lagostim Gomes et al.<br>Version 1.0, 28 December 2026</p></div>
+<p>Lagostim Gomes et al.<br>Version 1.1, 29 December 2026</p></div>
 <a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>${size} KB</span></a></div>
 <p class="parts">${parts.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join(' ')}</p>
 <div class="text">

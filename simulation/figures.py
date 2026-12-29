@@ -56,8 +56,11 @@ def outlines(name):
     o.append(f'<text x="{x}" y="152" font-weight="bold">Women’s room (number 53)</text>')
     o.append(f'<rect x="{x}" y="164" width="{11.1*k:.1f}" height="{3.4*k:.1f}" fill="#f1efe9" stroke="#8a8574" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="{x}" y="164" width="{11.1*k:.1f}" height="{2*k:.1f}" fill="#cfb0a8" stroke="#7a1f1f" stroke-width="1.5"/>')
     o.append('<text x="196" y="183">Plan of 1774: 11.1 × 2.0 m, 22 m²</text><text x="196" y="207">Laser scan: 11.1 × 3.4 m, 38 m²</text>')
-    o.append(f'<path d="M{x} 242v8m0-4h{10*k:.0f}m0-4v8" stroke="{INK}" fill="none"/><text x="{x+10*k+8:.0f}" y="250">10 metres</text>')
-    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 264" {F} font-size="13" fill="{INK}"><title>Outlines of the two places of confinement, drawn to one scale</title><rect width="712" height="264" fill="#fff"/>' + "\n".join(o) + "</svg>")
+    o.append(f'<text x="{x}" y="252" font-weight="bold">Sizes measured on the floor plan of 1987</text>')
+    for cx, L, W, t in ((0, 28.5, 4.5, "28.5 × 4.5 m, 128 m²"), (31, 8.1, 3.0, "8.1 × 3.0 m, 24 m²")):
+        o.append(f'<rect x="{x+cx*k:.1f}" y="264" width="{L*k:.1f}" height="{W*k:.1f}" fill="#e4e8e9" stroke="#6b808a" stroke-width="1.5"/><text x="{x+(cx+L/2)*k:.0f}" y="{264+(W*k/2+5 if L > 20 else W*k+18):.0f}" text-anchor="middle">{t}</text>')
+    o.append(f'<path d="M{x} 352v8m0-4h{10*k:.0f}m0-4v8" stroke="{INK}" fill="none"/><text x="{x+10*k+8:.0f}" y="360">10 metres</text>')
+    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 374" {F} font-size="13" fill="{INK}"><title>Outlines of the two places of confinement, drawn to one scale</title><rect width="712" height="374" fill="#fff"/>' + "\n".join(o) + "</svg>")
 
 def best(reading, posture):
     q = [r for r in res if r["reading"] == reading and r["posture"] == posture and r["bodies"] == "main" and r["asked"] == "as many as fit"]
@@ -65,26 +68,27 @@ def best(reading, posture):
 
 def capacity(name):
     """How many people can all sit, or all lie down, at the same time, with a 5 cm gap. Colours as in the floor plans."""
-    LAB = {"under_31": "Smallest room size, 111 m²", "to_stair_32": "Middle room size, 143 m²", "under_31_33": "Largest room size, 246 m²", "under_31_33_scan": "Largest, with the scanned width of the women’s room, 262 m²"}
-    P = [("sit", "All sit", "#b3a27f"), ("lie_side", "All lie on the side", "#6b808a"), ("lie_back", "All lie flat", "#9fb0b3")]
+    LAB = {"under_31": "Smallest room size, 111 m²", "to_stair_32": "Middle room size, 143 m²", "under_31_33": "Largest room size, 246 m²", "under_31_33_scan": "Largest, with the scanned width of the women’s room, 262 m²", "plan_1987": "Sizes measured on the floor plan of 1987, 153 m²"}
+    P = [("nested", "Sit between legs", "#7d6c49"), ("sit", "Sit, 5 cm apart", "#b3a27f"), ("lie_side", "Lie on the side", "#6b808a"), ("lie_back", "Lie flat", "#9fb0b3")]
     h = {(q["rooms"], q["posture"]): q["median"] for q in json.load(open("holding.json"))["results"] if q["gap_m"] == .05 and q["body_scale"] == 1}
-    x0 = 150; k = 540 / 1050; y = 50; o = []
-    for v in (0, 200, 400, 600, 800, 1000):
+    h.update({(q["rooms"], "nested"): q["median"] for q in json.load(open("nested.json"))["results"] if q["gap_m"] == 0 and q["legs"] == "under"})
+    x0 = 150; k = 540 / 1290; y = 50; o = []
+    for v in (0, 200, 400, 600, 800, 1000, 1200):
         line = f'stroke="#555" stroke-dasharray="4 3"' if v in (400, 1000) else 'stroke="#e4e1d9"'
-        o.append(f'<line x1="{x0+v*k:.1f}" x2="{x0+v*k:.1f}" y1="26" y2="392" {line}/><text x="{x0+v*k:.1f}" y="19" text-anchor="middle" fill="{SOFT}">{v:,}</text>')
+        o.append(f'<line x1="{x0+v*k:.1f}" x2="{x0+v*k:.1f}" y1="26" y2="592" {line}/><text x="{x0+v*k:.1f}" y="19" text-anchor="middle" fill="{SOFT}">{v:,}</text>')
     for r, lab in LAB.items():
         o.append(f'<rect x="10" y="{y-9}" width="{12+7*len(lab)}" height="18" fill="#fff"/><text x="12" y="{y+5}" font-weight="bold">{lab}</text>'); y += 14
         for p, pl, c in P:
             v = h[r, p]; w = v * k
             o.append(f'<text x="{x0-8}" y="{y+13}" text-anchor="end" fill="{SOFT}">{pl}</text><path d="M{x0} {y+2}h{w-3:.1f}q3 0 3 3v8q0 3 -3 3h-{w-3:.1f}z" fill="{c}"/>'
-                     f'<rect x="{x0+w+3:.1f}" y="{y+1}" width="30" height="16" fill="#fff"/><text x="{x0+w+6:.1f}" y="{y+14}">{v:,}</text>'); y += 20
+                     f'<rect x="{x0+w+3:.1f}" y="{y+1}" width="{38 if v > 999 else 30}" height="16" fill="#fff"/><text x="{x0+w+6:.1f}" y="{y+14}">{v:,}</text>'); y += 20
         y += 14
-    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" {F} font-size="13" fill="{INK}"><title>How many people can all sit, or all lie down, at the same time, by room size</title><rect width="760" height="400" fill="#fff"/>' + "\n".join(o) + "</svg>")
+    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" {F} font-size="13" fill="{INK}"><title>How many people can all sit, or all lie down, at the same time, by room size</title><rect width="760" height="600" fill="#fff"/>' + "\n".join(o) + "</svg>")
 
 def brookes(name):
     """Space per person drawn to one scale. Every shape is 1 ft 4 in (0.41 m) wide, the width the ship's plan allows, except the boy's."""
     ft = .3048; W = 16 / 12 * ft; k = 118.0
-    out = dict(source="Stowage of the British slave ship Brookes, transcript, National Archives (USA)", brookes=[], elmina=[])
+    out = dict(source="Description of the slave ship Brookes, transcript of the print, https://www.emersonkent.com/source_documents/slave_ship_brookes.htm", brookes=[], elmina=[])
     o = []; base = 262; x = 20
     o.append(f'<text x="{x}" y="22" font-weight="bold">Plan of the slave ship Brookes: space allowed to lie down</text>')
     for lab, L, w, body in (("Man", 6 * ft, W, (.463, 1.633)), ("Woman", 70 / 12 * ft, W, (.425, 1.539)), ("Boy", 5 * ft, 14 / 12 * ft, None)):

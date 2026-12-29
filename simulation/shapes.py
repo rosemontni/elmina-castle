@@ -86,7 +86,16 @@ def postures(name):
         a, b = (float(q[0]) for q in s.footprint(M["M"], p))
         o.append(packed(p, X[p], 130, a, b, k) + shape(p, X[p], 130, 0, a, b, k) +
                  f'<text x="{X[p]}" y="252" text-anchor="middle">{NAMES[p]}</text><text x="{X[p]}" y="270" text-anchor="middle" fill="#555">{a*100:.0f} × {b*100:.0f} cm</text>')
+    # three people of mean size in a file, each between the legs of the person behind
+    from nested import shape as low_high
+    m = [M["M"][0][[0, 1, 2, 3]]] * 3; step = max(m[0][2] + .03, m[0][3] - m[0][2]) + .02; X0, Y0 = 775, 190
+    for i in range(3):
+        low, high = low_high(m[i], m[i + 1] if i < 2 else None, step, .02, "under")
+        for g, c, op in ((low, "#e3dccb", 1), (high, "#b3a383", .9)):
+            o.append('<path d="M' + "L".join(f"{X0+u*k:.1f} {Y0-(v+i*step)*k:.1f}" for u, v in list(g.exterior.coords)[:-1]) + f'Z" fill="{c}" fill-opacity="{op}" stroke="#8a7a5c" stroke-width=".8"/>')
+    for i, q in enumerate(("Three people sitting", "between each other’s legs", f"one person every {step*100:.0f} cm")):
+        o.append(f'<text x="{X0}" y="{234+18*i}" text-anchor="middle"{" fill=" + chr(34) + "#555" + chr(34) if i == 2 else ""}>{q}</text>')
     o.append(f'<path d="M20 292v8m0-4h{k}m0-4v8" stroke="#1a1a1a" fill="none"/><text x="{28+k}" y="300">1 metre</text>')
-    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 312" {F} font-size="13" fill="#1a1a1a"><title>Outlines of an average man from above, in the four postures</title><rect width="700" height="312" fill="#fff"/>' + "\n".join(o) + "</svg>")
+    open(name, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 312" {F} font-size="13" fill="#1a1a1a"><title>Outlines of an average man from above, in the four postures</title><rect width="870" height="312" fill="#fff"/>' + "\n".join(o) + "</svg>")
 
 if __name__ == "__main__": postures("figure-postures.svg")

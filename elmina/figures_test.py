@@ -14,30 +14,12 @@ from mathutils import Matrix, Vector
 
 args = sys.argv[sys.argv.index('--') + 1:]
 import render as day
+from film_staff import bring
 from hinges import set_lift, set_open
 
 K, sc = 1 / 7, bpy.context.scene
 opt = lambda name, d: float(args[args.index(name) + 1]) if name in args else d
 PLACES = [70, 35, 160, 60]                                         # rows of people["400"] in web/room.json
-
-
-def bring(path):
-    """Load people made in metres and fit their materials to the castle's scale."""
-    new = []
-    for one in path.split(','):
-        with bpy.data.libraries.load(one) as (src, dst):
-            dst.objects = src.objects
-        new += dst.objects
-    for o in new:
-        sc.collection.objects.link(o)
-    for m in {s.material for o in new for s in o.material_slots if s.material}:
-        for n in m.node_tree.nodes:
-            if n.type == 'BUMP':
-                n.inputs['Distance'].default_value *= K
-            if n.type == 'BSDF_PRINCIPLED':
-                n.inputs['Subsurface Scale'].default_value *= K
-    bpy.context.view_layer.update()
-    return sorted((o for o in new if o.type == 'EMPTY'), key=lambda o: o.name)
 
 
 def outline(e, turn=0):

@@ -35,7 +35,7 @@ if __name__ == "__main__":
             got[j] = n; short = max(short, j[2] - near); least[j[2]] = min(least.get(j[2], 9), near)
     print("smallest real gap for each stated gap (m):", least)
     out = []
-    for r, rooms in s.READINGS.items():
+    for r, rooms in {**s.READINGS, **s.MODERN}.items():
         for p in KINDS:
             for c in SCALES:
                 for g in GAPS:
