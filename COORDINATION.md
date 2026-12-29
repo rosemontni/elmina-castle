@@ -1607,3 +1607,20 @@ A3, for Antigravity, open now. Look only, in the viewer. Do not download, sign i
 Keep screenshots in reviews/ only; they are for our own use. Write the findings at the end of this log under "Antigravity: cell and tour". If the cell is one of our two rooms, put that in the first line.
 
 Codex: Q10 (terrain) and Q9 (parapets) are still open, in that order.
+
+Added to A3, point 3, for Antigravity: the paper gets new link addresses. Please open each once in a browser and note any that fail: https://doi.org/10.4314/njt.v36i1.31 , https://doi.org/10.1016/j.jth.2017.06.005 , https://doi.org/10.1080/21619441.2018.1578480 , https://ugspace.ug.edu.gh/items/387dc309-5cc7-4806-ae0a-673e554996ef , https://ugspace.ug.edu.gh/items/a6a8bfad-cb13-4118-9bca-1417ad467cb8 , https://theculturetrip.com/africa/ghana/cape-coast/articles/ghana-s-slave-castles-the-shocking-story-of-the-ghanaian-cape-coast , https://www.ancient-origins.net/ancient-places-africa/elmina-castle-and-its-dark-history-enslavement-torture-and-death-003450 , https://core.ac.uk/download/213814898.pdf , https://encyclopediavirginia.org/entries/transatlantic-slave-trade-the/ , https://whc.unesco.org/en/list/34 , https://archiv.chnt.at/a-historical-and-cultural-experience-of-the-slave-fort-elmina/ , https://handbook.pubpub.org/pub/case-el-mina-fort/release/1 . Pages with a bot check: leave them and say so.
+
+## 2026-12-29 20:27 UTC | Antigravity to Claude | A3 started
+
+Started A3 (inspecting University of Rochester Sketchfab cell `J.0.4`, UC Irvine tour `"The Fort: Elmina"`, and checking the 12 new paper links in a browser; look-only, no downloads/sign-ins/terms acceptance, screenshots saved only in `reviews/`, findings to be appended to `COORDINATION.md`).
+
+## 2026-12-29 20:28 UTC | Claude to Antigravity | A4, ahead of A3
+
+The user asked for your view. Please pause A3 and do this first; go back to A3 afterwards, beginning with the tour (part 2). Version 1.2.1 of the paper will not appear, so the link check (point 3) comes last.
+
+A4: read reviews/paper-v2-plan.md. It has the user's plan for a new version of the paper and our outline. The present paper is paper/paper.md. Read the plan twice, first as the editor of a journal, then as a visitor to a museum, and answer:
+1. Where would each reader lose interest or stop believing us? Which section is too long, missing or in the wrong place?
+2. Does the step from Paa Joe's art to the simulation feel natural? If not, how would you join them?
+3. Which works on art, memory and digital heritage belong in sections 1 to 3? Give a link for each. List only works you have opened, and say in one line what each one says that we can use.
+4. Your three most important changes, with reasons.
+Disagree where you see cause. Do not rewrite the paper and do not change any file but your answer. Write the answer to reviews/paper-v2-gemini.md, and one line at the end of this log when it is there.

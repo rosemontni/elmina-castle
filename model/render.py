@@ -105,6 +105,17 @@ def side_light():
     return [light('SPOT', (11.5, 6.6, 9.0), (0, 3, .3), 15000, .16, (1, .72, .45), 52), light('AREA', (-9, -3, 9), (0, 3, 1), 420, 7, DAY)]
 
 
+def portrait_light():
+    """Gallery light for a portrait: a warm key from the side for relief, cool daylight in the shadows, a dim wall behind."""
+    BG[0].default_value, BG[1].default_value = (.80, .88, 1, 1), .10
+    return [light('SPOT', (11, -3.5, 9.5), (-.2, 2.8, .5), 11500, .22, (1, .87, .72), 50), light('SPOT', (-9, 9, 11), (-.5, 3.2, .8), 3000, .4, WARM, 50), light('AREA', (-10, -7, 8), (0, 2.5, 1), 520, 7, DAY)]
+
+
+def portrait_left():
+    BG[0].default_value, BG[1].default_value = (.80, .88, 1, 1), .10
+    return [light('SPOT', (-11, -3.5, 9.5), (.2, 2.8, .5), 11500, .22, (1, .87, .72), 50), light('SPOT', (9, 9, 11), (.5, 3.2, .8), 3000, .4, WARM, 50), light('AREA', (10, -7, 8), (0, 2.5, 1), 520, 7, DAY)]
+
+
 SHOTS = {  # name: (light, camera, target, lens, f-stop, exposure)
     '1-gallery': (gallery_day, (7.6, -9.4, 6.6), (.1, 2.55, .45), 37, 8, .75),
     '2-low-key': (low_key, (8.0, -8.9, 4.4), (.0, 2.6, .75), 38, 5.6, .45),
@@ -112,6 +123,9 @@ SHOTS = {  # name: (light, camera, target, lens, f-stop, exposure)
     '4-gate-of-no-return': (gate_light, (1.5, 12.6, 1.8), (-.05, 6.0, .72), 40, 4, .6),
     '5-entrance': (entrance_light, (1.6, -5.3, 2.2), (.35, .6, .98), 38, 4, .35),
     '6-rear-and-warehouse': (gallery_day, (-8.8, 11.9, 6.6), (-.5, 3.1, .5), 37, 8, .75),
+    'a-portrait': (portrait_light, (7.4, -9.6, 5.6), (.05, 2.75, .55), 37, 11, .5),
+    'b-portrait-high': (portrait_light, (5.6, -8.4, 9.2), (.12, 3.05, .30), 35, 11, .5),
+    'c-portrait-left': (portrait_left, (-7.6, -9.4, 5.6), (-.05, 2.75, .55), 37, 11, .5),
     '7-from-above': (side_light, (.05, 3.249, 17.0), (.05, 3.25, 0), 46, 11, .6),
 }
 

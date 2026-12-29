@@ -398,10 +398,13 @@ The castle also housed its garrison and staff. The number of residents changed o
 | --- | --- | --- |
 | 1500s | Portuguese residents, [a limit on their number](https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina) | 50 to 60 |
 | 1645 | Europeans, of whom 69 were the garrison | 85 |
-| 1645 | Enslaved people who appear to have worked for the castle | 184 |
+| 1645 | Enslaved people who worked for the company | 84 |
+| 1645 | Captives waiting for the crossing | 100 |
 | 1682 | White soldiers, with “perhaps as many” Black soldiers | 100, perhaps 200 in all |
 
-In 1715 the staff was much smaller. The castle and the nearby fort together had 78 men, of whom 29 were soldiers (Delepeleire, 2004). The figures for 1645 and 1682 come from Lawrence (1963), as quoted in [reading notes by Manu Herbstein](https://manuherbstein.com/menu5/elmina.htm).
+In 1715 the staff was much smaller. The castle and the nearby fort together had 78 men, of whom 29 were soldiers (Delepeleire, 2004). The figures for 1645 and 1682 come from Lawrence (1963), as quoted in [reading notes by Manu Herbstein](https://manuherbstein.com/menu5/elmina.htm). The division of the 184 enslaved people of 1645 follows Lawrence as cited by [Reed (2006)](https://core.ac.uk/download/213814898.pdf).
+
+*Correction, 29 December 2026: an earlier copy of version 1.2 counted all 184 as people who worked for the castle. The PDF of version 1.2 still has the old row.*
 
 On the 1774 plan, the soldiers’ quarters are directly above the larger place of confinement.
 
