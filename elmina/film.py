@@ -103,6 +103,19 @@ def lens(stops, base={}):
     sc.cycles.sample_clamp_indirect = 4 * 2 ** max(0, stops)
 
 
+def soften(strength, only_people=True):
+    """A weak soft light under the vault, so that the people do not sink into black. The stone gets much less of it, only enough to be free of specks."""
+    x, y, long, wide = film_people.X0, film_people.Y0, film_people.LONG, film_people.WIDE
+    lamp = bpy.data.lights.new('Under the vault', 'AREA')
+    lamp.shape, lamp.size, lamp.size_y = 'RECTANGLE', (long - 1) * K, (wide - 1.6) * K
+    lamp.energy, lamp.color = strength * lamp.size * lamp.size_y, (1, .93, .84)
+    o = bpy.data.objects.new('Under the vault', lamp)
+    o.location, o.visible_camera = Vector((x + long / 2, y + wide / 2, 3.3)) * K, False
+    sc.collection.objects.link(o)
+    if only_people:
+        o.light_linking.receiver_collection = bpy.data.collections['People held']
+
+
 at_gate = lambda o: hypot(o.matrix_world.translation.x / K - GATE[0], o.matrix_world.translation.y / K - GATE[1]) < 1.6 and o.matrix_world.translation.z / K < 2.5
 
 if __name__ == '__main__':
@@ -113,6 +126,8 @@ if __name__ == '__main__':
     day.sky(41, 128)
     if '--outside' not in args:                                    # the people held are not to be seen before the gate
         held = film_people.add_people('--again' in args)
+        soften(.22)
+        soften(opt('--soft', 40) / 1000, False)
     set_lift(0)
     set_open(.95)
     staff = film_staff.add_staff()

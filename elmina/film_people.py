@@ -47,6 +47,11 @@ def load():
                 'lie': Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Rotation(radians(90), 4, 'Z')}[posture]
         t = np.array(turn.to_3x3())
         skin = next(o for o in parts if o.data.attributes.get('crown') and 'Hair' not in o.name)
+        nodes = skin.data.materials[0].node_tree.nodes
+        if any(n.type == 'TEX_IMAGE' and n.image and n.image.name.startswith('old_') for n in nodes):       # this skin picture is much redder than the others
+            for n in nodes:
+                if n.type == 'HUE_SAT':
+                    n.inputs['Saturation'].default_value, n.inputs['Value'].default_value = .62, .58
         body = points(skin) @ t.T
         lo, hi = np.percentile(body, .3, 0), np.percentile(body, 99.7, 0)
         mid = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0])
@@ -63,7 +68,7 @@ def load():
     return members
 
 
-def place(rows, members, rounds=4):
+def place(rows, members, rounds=7):
     """Choose a person, and at most a few centimetres of shift, for every place, so that nobody runs into anybody."""
     nx, ny, nz = int((LONG + .6) / CELL), int((WIDE + .6) / CELL), 75
     grid = np.zeros((nx, ny, nz), np.uint8)
@@ -98,8 +103,9 @@ def place(rows, members, rounds=4):
                         best = dict(cost=cost, hit=hit, i=m['i'], x=x + dx, y=y + dy, deg=deg + dt + back, s=s.tolist(), cells=c, shift=hypot(dx, dy), m=m)
                 if best['hit'] < 25:
                     break
-                m = best['m']
-                tries = [(m, a, b, t, back) for a in (-.03, 0, .03) for b in (-.03, 0, .03) for t in (-9, 0, 9) for back in ((0, 180) if pose != 'sit' else (0,))]
+                far = (-.03, 0, .03) if turn < 2 else (-.06, -.03, 0, .03, .06)
+                some = [best['m']] if turn < 2 else [best['m']] + [m for m in fit if m is not best['m']][:2]      # later rounds look further for the few that are left
+                tries = [(m, a, b, t, back) for m in some for a in far for b in far for t in (-9, 0, 9) for back in ((0, 180) if pose != 'sit' else (0,))]
             now[k] = best
             view[best['cells']] += 1
             total += best['hit']
