@@ -88,10 +88,11 @@ def capacity(name):
 def brookes(name):
     """Space per person drawn to one scale. Every shape is 1 ft 4 in (0.41 m) wide, the width the ship's plan allows, except the boy's."""
     ft = .3048; W = 16 / 12 * ft; k = 118.0
-    out = dict(source="Description of the slave ship Brookes, transcript of the print, https://www.emersonkent.com/source_documents/slave_ship_brookes.htm", brookes=[], elmina=[])
+    BOY = (52 / 12 * ft * .463 / 1.633, 52 / 12 * ft)       # 4 ft 4 in tall, the greatest height of a child under the Act of 1788; the man's proportions
+    out = dict(source="Description of the slave ship Brookes, transcript of the print, https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_(1791)/Chapter_3", brookes=[], elmina=[])
     o = []; base = 262; x = 20
     o.append(f'<text x="{x}" y="22" font-weight="bold">Plan of the slave ship Brookes: space allowed to lie down</text>')
-    for lab, L, w, body in (("Man", 6 * ft, W, (.463, 1.633)), ("Woman", 70 / 12 * ft, W, (.425, 1.539)), ("Boy", 5 * ft, 14 / 12 * ft, None)):
+    for lab, L, w, body in (("Man", 6 * ft, W, (.463, 1.633)), ("Woman", 70 / 12 * ft, W, (.425, 1.539)), ("Boy", 5 * ft, 14 / 12 * ft, BOY)):
         o.append(f'<rect x="{x}" y="{base-L*k:.1f}" width="{w*k:.1f}" height="{L*k:.1f}" fill="#efe7e3" stroke="{WALL}" stroke-width="1.5"/>' + (shapes.use("lie_back", x + w * k / 2, base - L * k / 2, 0, *body, k) if body else "") + f'<rect x="{x}" y="{base-L*k:.1f}" width="{w*k:.1f}" height="{L*k:.1f}" fill="none" stroke="{WALL}" stroke-width="1.5"/>' +
                  f'<text x="{x+w*k/2:.0f}" y="{base+18}" text-anchor="middle">{lab}</text><text x="{x+w*k/2:.0f}" y="{base+35}" text-anchor="middle" fill="{SOFT}">{L*w:.2f} m²</text>')
         out["brookes"].append(dict(person=lab, length_m=round(L, 3), width_m=round(w, 3), area_m2=round(L * w, 3))); x += 84

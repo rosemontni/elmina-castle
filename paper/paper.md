@@ -82,7 +82,7 @@ The key does not give the far end of the larger room. The next entry seems to de
 - **Middle:** beneath 31 and on to stair 32, 25.6 by 4.7 m. This is the shortest room that fits the key, which names both quarters and both stairs.
 - **Largest:** beneath all of 31 and 33, 45.7 by 4.9 m. This is the longest room that fits the key.
 
-With the women’s room, the floor is 111 m² at the smallest size, 143 m² at the middle size and 246 m² at the largest. The scanned width of the women’s room raises 246 to 262 m².
+With the women’s room, the floor is 111 m² at the smallest size, 143 m² at the middle size and 246 m² at the largest. These three sizes use the width of the women’s room on the plan, 2.0 m. The scanned width of 3.4 m raises 246 to 262 m².
 
 **The rooms in 1987.** The castle was altered after 1774. It later housed [a school, offices and a police academy](https://escholarship.org/content/qt8r99s82c/qt8r99s82c.pdf), and it was restored in the 1990s. We used the plan of 1774 because it names the rooms where captives were held at a time when the company was still trading in people. As a fourth case we measured the same places on the floor plan of 1987, which is drawn at the level of the court. It gives a larger room of about 28.5 by 4.5 m and a women’s room of about 8.1 by 3.0 m, or 153 m² in all, close to the middle size. The print is small, and lengths are good to about 0.4 m. The laser scan has walls in the same places to within half a metre. In both drawings a thin line may divide the larger room into two parts. The two court stairs of 1774 are gone, and one stair stands in another place.
 
@@ -104,7 +104,12 @@ With the women’s room, the floor is 111 m² at the smallest size, 143 m² at t
 
 **The number who can all sit, each in their own place.** People held for days or weeks have to sit, and to lie down to sleep (section 2.5). Our main result is therefore the largest number of people who can all sit at the same time. Beside it we give the number who can all lie down. For these counts people are in rows, with at least 5 cm between any two of them. The gap is our assumption, and we also give the counts for 2 and 10 cm. Each count was run 20 times, and we give the middle value.
 
-**Sitting between each other’s legs.** People in crowded cells also sit in files, each person between the legs of the one behind. We simulated this as a second way of sitting. Everyone in a file faces the same way, with the knees drawn up and apart. The hips and legs form one outline and the shoulders another, higher up. Outlines at the same height never overlap, but the legs pass under the shoulders of the person in front. The lower leg is taken as 7 percent of height in breadth. In a file of men of mean size, one person sits every 30 cm when bodies touch. Files fill the room side by side, along it or across it, and the arrangement that seats the most people is kept. We ran this 20 times with bodies touching, and with gaps of 1, 2 and 5 cm.
+**Sitting between each other’s legs.** People in crowded cells also sit in files, each person between the legs of the one behind. We simulated this as a second way of sitting. Everyone in a file faces the same way, with the knees drawn up and apart. Each person has two outlines, one low and one high.
+
+- **Low:** the hips are a rectangle, 0.81 of the shoulder breadth wide and as deep as the chest. Each leg is a strip 7 percent of height in breadth. It bends out from the hip, passes just outside the hips of the person in front, and ends at the distance from buttock to knee, measured from the person’s own back.
+- **High:** the shoulders are an oval of shoulder breadth and chest depth.
+
+Outlines at the same height never overlap, but the legs pass under the shoulders of the person in front. The distance from one back to the next depends on the two people. It is the larger of two lengths: the chest depth of the person behind plus 3 cm for the thighs, or the distance from buttock to knee of the person behind less the chest depth of the person in front. For men of mean size this is 30 cm. A chosen gap is added to the second length, and replaces the 3 cm when it is larger. The first person has their back to the wall. The last has the legs straight ahead, no wider than the hips, and the feet must fit inside the room. No fixed width is set aside for a file. Each file is moved up to the one before it until outlines at the same height touch or reach the chosen gap. Files run along the room or across it, or across it with the last part of the room filled by files along it, and the arrangement that seats the most people is kept. We ran this 20 times with bodies touching, and with gaps of 1, 2 and 5 cm.
 
 To test this posture we ran it for the cell in Mukobeko prison described in section 2.5, which is 8 by 4 m and held 140 to 150 people.
 
@@ -140,7 +145,7 @@ The floor area alone does not show where people slept. The Haiti report describe
 
 ### 2.6 The plan of the slave ship *Brookes*
 
-For comparison we use the plan of the British slave ship *Brookes*, which opponents of the slave trade [first published in 1788](https://understandingslavery.com/artefact/description-of-a-slave-ship-about-1788/) to show its cruelty. The plan follows the space allowed under the Act of 1788 that regulated the trade. Each man had [6 feet by 1 foot 4 inches](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm), or 0.74 m². Each woman had 5 feet 10 inches by 1 foot 4 inches, or 0.72 m², and each boy had 5 feet by 1 foot 2 inches, or 0.54 m². The print adds that so much space was seldom allowed. The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.
+For comparison we use the plan of the British slave ship *Brookes*, which opponents of the slave trade [first published in 1788](https://understandingslavery.com/artefact/description-of-a-slave-ship-about-1788/) to show its cruelty. The plan follows the space allowed under the Act of 1788 that regulated the trade. Each man had [6 feet by 1 foot 4 inches](https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_%281791%29/Chapter_3), or 0.74 m². Each woman had 5 feet 10 inches by 1 foot 4 inches, or 0.72 m², each boy had 5 feet by 1 foot 2 inches, or 0.54 m², and each girl had 4 feet 6 inches by 1 foot, or 0.42 m². The print adds that so much space was [seldom allowed](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm). The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.
 
 ### 2.7 Written sources
 
@@ -170,7 +175,7 @@ If the floor area is off by the amounts in section 2.3, the sitting number at 5 
 
 **A prison cell as a test.** For the cell in Mukobeko, with bodies touching, the simulation seats 150 people of the size used for Elmina (147 to 153 in 20 runs) and 134 people of the height measured in Accra in 2017 (130 to 141). The report gives 140 to 150. Sitting between each other’s legs with bodies touching is therefore close to the most crowded sitting we have a report of. With a gap of 5 cm the simulation seats 97 to 109.
 
-**1,000 people.** With 5 cm between people, 1,000 is above the sitting number in every room size. When people sit between each other’s legs, 1,000 can all sit in the largest size, with bodies touching or up to about 2 cm apart. They cannot in the smallest and middle sizes, or in the rooms of 1987. No more than about 490 people could lie on their side in any size.
+**1,000 people.** With 5 cm between people, 1,000 is above the sitting number in every room size. When people sit between each other’s legs, 1,000 can all sit in the largest size, with the women’s room at either width, and with bodies touching or up to about 2 cm apart. They cannot in the smallest and middle sizes, or in the rooms of 1987. No more than about 490 people could lie on their side in any size.
 
 **Each room on its own.** The table gives the numbers for the larger room and the women’s room separately.
 
@@ -245,7 +250,20 @@ In these files, the gap is kept between a back and the knees behind it, between 
 
 In their own places, 1,000 adults can all sit in the touching arrangement we found for the largest size with the scanned width of the women’s room, and not in the arrangement with 2 cm. With bodies 10 percent smaller and a gap of 5 cm, about 540 people can sit at the middle size, 930 at the largest, and 1,000 at the largest with the scanned width.
 
-A separate program written by Codex repeated the counts for people in their own places with a 5 cm gap. It agrees within 1.4 percent for sitting and 3.5 percent for lying flat. For lying on the side it places 4.7 to 5.4 percent more people than ours, so our counts are not the largest possible. It has not yet repeated the count for people who sit between each other’s legs.
+A separate program written by Codex repeated the counts for people in their own places with a 5 cm gap. It agrees within 1.4 percent for sitting and 3.5 percent for lying flat. For lying on the side it places 4.7 to 5.4 percent more people than ours, so our counts are not the largest possible.
+
+Codex also repeated the count for people who sit between each other’s legs, from the description in section 2.4 and without seeing our program. The table gives the middle of 20 runs with bodies touching.
+
+| Rooms | Ours | Codex |
+| --- | --- | --- |
+| Smallest, 111 m² | 534 | 554.5 |
+| Middle, 143 m² | 702 | 703 |
+| Largest, 246 m² | 1,170 | 1,194.5 |
+| Largest, with the scanned width of the women’s room, 262 m² | 1,253 | 1,278 |
+| Plan of 1987, 153 m² | 734 | 749.5 |
+| Cell in Mukobeko, 32 m² | 150 | 152 |
+
+The second program seats up to 4 percent more people than ours. In both programs, 1,000 people can all sit only in the largest size.
 
 **A second program.** The second simulation used its own values where our description was incomplete, for example for the spread of body sizes. The table gives the tightest packing from both programs, ours first. The standing numbers are for this comparison only.
 
@@ -276,7 +294,7 @@ The two programs differ by at most 4.1 percent for standing people and 2.6 perce
 
 ![Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes, with body outlines. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people.](figure-brookes.svg)
 
-*Figure 8. Space per person on the plan of the Brookes and in the rooms at Elmina, drawn to one scale. The outlines are people of the mean size used in the simulation. A man’s shoulders are wider than the space the plan allowed.*
+*Figure 8. Space per person on the plan of the Brookes and in the rooms at Elmina, drawn to one scale. The man and the woman have the mean size used in the simulation. The boy is 4 feet 4 inches (1.32 m) tall, the greatest height at which the [Act of 1788](https://worldhistorycommons.org/dolbens-act-1788) counted a captive as a child, and we gave him the proportions of the man. The shoulders of the man and the boy are wider than the space the plan allowed.*
 
 If the floor is divided equally, 400 people have 0.36 m² each at the middle room size and 0.62 m² at the largest. Both are less than the 0.74 m² that the *Brookes* plan allowed for one man. Of the numbers we tested at the three main room sizes, only 300 people at the largest size, with 0.82 m² each, have more floor than a man on the ship.
 
@@ -394,6 +412,8 @@ The simulation, its results, the models and the measurements are in the [project
 
 ## References
 
+- *Abstract of the evidence for the abolition of the slave-trade* (1791), [chapter 3](https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_%281791%29/Chapter_3). Dimensions of the *Brookes* and the space for each person.
+- [Act of 1788 regulating the carrying of slaves in British ships](https://worldhistorycommons.org/dolbens-act-1788). World History Commons.
 - Apoh, W., Anquandah, J. and Amenyo-Xa, S. (2018). [Shit, blood, artifacts, and tears: interrogating visitor perceptions and archaeological residues at Ghana’s Cape Coast Castle slave dungeon](https://ugspace.ug.edu.gh/bitstreams/c992b564-9c5e-485b-9186-44b749ede1b8/download). *Journal of African Diaspora Archaeology and Heritage* 7(2), 105–130.
 - Balai, L. W. (2011). *Het slavenschip Leusden*, [part 5](https://pure.uva.nl/ws/files/1369555/97466_11.pdf). PhD thesis, University of Amsterdam. Also the chapter on the ship’s earlier voyages.
 - BINUH (2021). [*« N ap mouri » : rapport sur les conditions de détention en Haïti*](https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf). Human rights service of the United Nations Integrated Office in Haiti, June 2021, p. 9.

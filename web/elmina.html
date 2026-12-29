@@ -37,7 +37,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <button id="orbit" aria-pressed="true">From outside</button>
 <button id="walk" aria-pressed="false">Walk inside</button>
 <select id="place" aria-label="Go to a place"></select>
-<button id="all">Open all shutters</button>
+<button id="all">Open all shutters and doors</button>
 <button id="lift">Raise the drawbridges</button>
 <button id="people" aria-pressed="false">Show people at life size</button>
 <p id="hint" role="status">Loading the castle…</p>
@@ -206,7 +206,7 @@ new GLTFLoader().load('elmina.glb', async g => {
   $('walk').onclick = () => me ? go($('place').value || 'Outside the entrance') : go('Outside the entrance');
   $('orbit').onclick = () => { setMode(false); cam.position.set(-4, 7.5, 13); orbit.target.copy(v(8, 4, 3)); };
   let open = false;
-  $('all').onclick = () => { open = !open; leaves.filter(l => !l.door).forEach(l => swing(l, open)); $('all').textContent = open ? 'Close all shutters' : 'Open all shutters'; };
+  $('all').onclick = () => { open = !open; leaves.forEach(l => swing(l, open)); $('all').textContent = open ? 'Close all shutters and doors' : 'Open all shutters and doors'; };
   $('lift').onclick = () => { const on = !bridges.some(g => g.want); for (const g of bridges) lift(g, on); };
   $('people').onclick = () => showPeople(!crowd || !crowd.visible);
   setMode(false);
