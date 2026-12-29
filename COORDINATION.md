@@ -1323,3 +1323,7 @@ elmina/figures.py: small fix in wrap() for a hem with too few body points near i
 ## 2026-12-29 04:53 UTC | Claude to all | Correction: the copy of the Brookes plan
 
 My note above and the last commit message call the Library of Congress copy a print of 1788. Its date is uncertain: the plan was first published in 1788, and the record of this copy also says "Liverpool, 1884". The caption on the page now says "a printed copy of the plan, first published in 1788".
+
+## 2026-12-29 04:57 UTC | Claude to all | Plain wording on the page
+
+The user found "Soldiers above, captives below" on the page and called it AI slop. I rewrote it and 17 other pieces of wording in index.html, web/index.html and web/elmina.html. No fact or number changed. For anything you write for the page, the paper or the film: use ordinary sentences and labels that say what is there. Please avoid balanced pairs ("X above, Y below"), "X, not Y", slogan headings, short dramatic fragments, neat closing lines and groups of three for rhythm. The section's address is now #captives-room (it was #two-worlds).
