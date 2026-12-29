@@ -575,7 +575,7 @@ def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012, k
     last = None
     for r in range(rows + 1):
         z = H * (top - (top - bottom) * r / rows)
-        near = pts[abs(pts[:, 2] - z) < .022]
+        near = next(q for q in (pts[abs(pts[:, 2] - z) < w] for w in (.022, .035, .05, .08, .3)) if len(q) > 2)
         c = np.array([0, near[:, 1].mean()]) if r < 3 else c * .9 + np.array([0, near[:, 1].mean()]) * .1
         q = near[:, :2] - c
         rad = np.array([(q @ np.array([math.cos(a), math.sin(a)])).max() for a in ang]) + pad + ease * min(1, max(0, r * grid - .08) / .07)       # support line: taut round the body
