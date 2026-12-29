@@ -22,7 +22,8 @@ button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff
 button:hover,select:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--ox);outline-offset:2px}
 #hint{flex:1 1 14rem;margin:0;color:#5b5b63}
-@media(max-width:40rem){#top p{display:none}h1{font-size:1rem;margin:0}.panel{padding:.5rem .7rem}#top{max-width:none;right:0}#bar{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}#bar button,#bar select{padding:.3rem .5rem;font-size:.86rem;min-width:0}#hint{grid-column:1/-1;font-size:.86rem}}
+#fold{display:none}#bar.few>:not(#fold):not(#hint):not(#place){display:none}
+@media(max-width:40rem){#fold{display:block}#top p{display:none}h1{font-size:1rem;margin:0}.panel{padding:.5rem .7rem}#top{max-width:none;right:0}#bar{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}#bar button,#bar select{padding:.3rem .5rem;font-size:.86rem;min-width:0}#hint{grid-column:1/-1;font-size:.86rem}}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 </head>
@@ -42,6 +43,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <button id="lift">Raise the drawbridges</button>
 <button id="past" disabled>Show the 1770s</button>
 <button id="people" aria-pressed="false">Show people at life size</button>
+<button id="fold" aria-expanded="true">Fewer buttons</button>
 <p id="hint" role="status">Loading the castle…</p>
 </div>
 <script type="module">
@@ -52,7 +54,7 @@ import { addStone, addGround, addLand, CASTLE, GROUND } from './relief.js';
 const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = .25, EYE = 1.6;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
-  'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 6, -1, 0], 'Small court': [-12, 8, 0, -1, 0],
+  'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 4.75, -1, 0], 'Small court': [-12, 8, 0, -1, 0],
   'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Sea battery': [60, 27, 5.6, .35, 1], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [32.75, 24.35, 0, -1, .12], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
 const v = (x, y, z) => new T.Vector3(x * K, z * K, -y * K);
 const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
@@ -131,6 +133,7 @@ function lift(g, on) {
 }
 function label() { $('lift').textContent = bridges.some(g => g.want) ? 'Lower the drawbridges' : 'Raise the drawbridges'; }
 function pair(o) { return leaves.filter(l => l.at.distanceTo(o.at) < .001); }
+$('fold').onclick = () => { const few = $('bar').classList.toggle('few'); $('fold').textContent = few ? 'More buttons' : 'Fewer buttons'; $('fold').setAttribute('aria-expanded', !few); };
 function hint(t) { $('hint').textContent = t; }
 function setMode(w) {
   walking = w;
@@ -145,7 +148,9 @@ function setMode(w) {
 }
 function go(name) {
   const [x, y, z, dx, dy] = PLACES[name];
-  me = nearest(x, y, z, 12);
+  const to = nearest(x, y, z, 12);
+  if (!to) return;
+  me = to;
   setMode(true);
   yaw = Math.atan2(-dx, dy);
   pitch = 0;
@@ -379,7 +384,11 @@ renderer.setAnimationLoop(() => {
     cam.position.z = here.z;
     cam.position.y += (here.y + EYE * K - cam.position.y) * Math.min(1, dt * 12);
     cam.rotation.set(pitch, yaw, 0);
-    for (const l of leaves) if (l.door && Math.abs(l.want) < .1 && Math.abs(l.at.y - here.y) < 1.2 * K && Math.hypot(l.at.x - here.x, l.at.z - here.z) < 2 * K) swing(l, true);
+    for (const l of leaves) if (l.door) {                          // a door opens when somebody comes near, and stays shut if they close it
+      const close = Math.abs(l.at.y - here.y) < 1.2 * K && Math.hypot(l.at.x - here.x, l.at.z - here.z) < 2 * K;
+      if (close && !l.close && Math.abs(l.want) < .1) swing(l, true);
+      l.close = close;
+    }
   } else orbit.update();
   for (const l of leaves) if (l.now !== l.want) {
     const s = calm ? 9 : dt * 2.2, d = l.want - l.now;
