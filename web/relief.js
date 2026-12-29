@@ -121,3 +121,32 @@ float lump(vec3 w, float px){ return sF(w * 14.) * .0075 + sN(w * 60.) * .0016 *
   material.customProgramCacheKey = () => 'clay';
   return material;
 }
+
+// Sand, grass and water round the castle, after land() and water() in elmina/render.py. Seen from afar, so colour only.
+const noise = `
+varying vec3 vPlace; varying float vDepth;
+float lH(vec3 q){ return fract(sin(dot(q, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float lN(vec3 q){ vec3 i = floor(q), t = fract(q); t = t * t * (3. - 2. * t);
+  return mix(mix(mix(lH(i), lH(i + vec3(1,0,0)), t.x), mix(lH(i + vec3(0,1,0)), lH(i + vec3(1,1,0)), t.x), t.y),
+             mix(mix(lH(i + vec3(0,0,1)), lH(i + vec3(1,0,1)), t.x), mix(lH(i + vec3(0,1,1)), lH(i + vec3(1,1,1)), t.x), t.y), t.z); }
+float lF(vec3 q){ return lN(q) * .52 + lN(q * 2.03 + 3.7) * .27 + lN(q * 4.1 + 9.1) * .14 + lN(q * 8.3 + 1.3) * .07; }`;
+export function addLand(material, sea, water) {                     // sea: level in model units
+  material.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPlace; varying float vDepth;' + (water ? '\nattribute float depth;' : ''))
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvPlace = (modelMatrix * vec4(transformed, 1.)).xyz; vDepth = ${water ? 'depth' : '0.'};`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + noise).replace('#include <color_fragment>', water ? `
+{ float d = clamp(vDepth / 5., 0., 1.), fine = 1. - smoothstep(30., 90., length(vPlace - cameraPosition));
+  vec3 c = d < .35 ? mix(vec3(.20, .24, .16), vec3(.045, .15, .145), d / .35) : mix(vec3(.045, .15, .145), vec3(.012, .060, .085), (d - .35) / .65);
+  float open = clamp(smoothstep(7.9, 11.1, vPlace.x) + smoothstep(8.9, 12.6, -vPlace.z), 0., 1.);
+  float foam = clamp(1.25 * (1. - d / .6), 0., 1.25) * open * lF(vPlace * vec3(5., 1., 5.));
+  float slant = 1. - abs(normalize(cameraPosition - vPlace).y);
+  c = mix(c, vec3(.42, .52, .60), pow(slant, 5.) * .75) * (1. + (lF(vPlace * vec3(2.2, 1., 3.4) + 5.) - .5) * .5 * fine);
+  diffuseColor.rgb = mix(c, vec3(.82, .85, .83), smoothstep(.40, .60, foam)); }` : `
+{ float up = smoothstep(1., 3.2, (vPlace.y - ${f(sea)}) * 7.), near = 1. - smoothstep(25., 80., length(vPlace - cameraPosition));
+  vec3 c = mix(vec3(.44, .32, .19), vec3(.115, .135, .045), smoothstep(.46, .58, up * lF(vPlace * .9)));
+  c *= .82 + .36 * mix(.5, lF(vPlace * 9.), near) ;
+  diffuseColor.rgb = c * mix(.62, 1., smoothstep(.0, .5, (vPlace.y - ${f(sea)}) * 7.)); }`);
+  };
+  material.customProgramCacheKey = () => water ? 'water' : 'land';
+  return material;
+}

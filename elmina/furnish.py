@@ -20,6 +20,7 @@ from plan import ROUND, ROUND_TOP
 
 K = 1 / 7
 LAYER = 'Furnishings 1770s'
+LIGHT = 1                                                           # above 1 for the browser: fewer sides on round things
 
 # Guns at the openings of the model, from the three gun sheets of 1774 (VEL0779C, E and G): sheet and number, metal (M bronze, I iron),
 # weight of the shot in pounds, opening x, y, floor, sill, direction out. Matched in order along each wall, one gun to one opening.
@@ -50,10 +51,11 @@ class Shape:
 
     def turned(self, rows, mat, at=Matrix(), n=28, ends=True):
         """Lathe about x; rows of (x, radius)."""
+        n = max(min(n, 8), n // LIGHT)
         self.rings([[(x, r * cos(2 * pi * i / n), r * sin(2 * pi * i / n)) for i in range(n)] for x, r in rows], mat, at, True, ends)
 
     def tube(self, pts, r, mat, at=Matrix(), n=8):
-        pts, rows = [Vector(p) for p in pts], []
+        pts, rows, n = [Vector(p) for p in pts], [], max(min(n, 4), n // LIGHT)
         for i, p in enumerate(pts):
             d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
             a = d.cross(Vector((0, 0, 1)) if abs(d.z) < .9 else Vector((1, 0, 0))).normalized()

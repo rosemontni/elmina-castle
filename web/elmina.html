@@ -31,7 +31,8 @@ button:hover,select:hover{border-color:var(--ink)}
 <div class="panel" id="top">
 <h1>Inside Elmina Castle</h1>
 <p>A 3D model of the castle, where captives were held before they were forced onto ships.</p>
-<p class="more">The rooms follow a plan of 1774 and a scan of the building today. The upper rooms around the Great Court are imagined.</p>
+<p class="more">The rooms follow a plan of 1774 and a scan of the building today. The upper rooms around the Great Court are imagined. The shore follows a map of 1799.</p>
+<p>Flag, cannon, boats and town show how it may have looked in the 1770s. Click one to read what is known about it.</p>
 </div>
 <div class="panel" id="bar">
 <button id="orbit" aria-pressed="true">From outside</button>
@@ -39,6 +40,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <select id="place" aria-label="Go to a place"></select>
 <button id="all">Open all shutters and doors</button>
 <button id="lift">Raise the drawbridges</button>
+<button id="past" disabled>Show the 1770s</button>
 <button id="people" aria-pressed="false">Show people at life size</button>
 <p id="hint" role="status">Loading the castle…</p>
 </div>
@@ -46,12 +48,12 @@ button:hover,select:hover{border-color:var(--ink)}
 import * as T from 'three';
 import { OrbitControls } from './OrbitControls.js';
 import { GLTFLoader } from './GLTFLoader.js';
-import { addStone, addGround, CASTLE, GROUND } from './relief.js';
+import { addStone, addGround, addLand, CASTLE, GROUND } from './relief.js';
 const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = .25, EYE = 1.6;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
   'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 6, -1, 0], 'Small court': [-12, 8, 0, -1, 0],
-  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [32.75, 24.35, 0, -1, .12], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
+  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Sea battery': [60, 27, 5.6, .35, 1], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [32.75, 24.35, 0, -1, .12], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
 const v = (x, y, z) => new T.Vector3(x * K, z * K, -y * K);
 const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -61,8 +63,8 @@ renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 const scene = new T.Scene();
 scene.background = new T.Color(0xc3d0d8);
-scene.fog = new T.Fog(0xc3d0d8, 24, 70);
-const cam = new T.PerspectiveCamera(50, 1, .008, 90);
+scene.fog = new T.Fog(0xc3d0d8, 50, 230);
+const cam = new T.PerspectiveCamera(50, 1, .008, 260);
 cam.rotation.order = 'YXZ';
 scene.add(new T.HemisphereLight(0xe6edf5, 0x8d7f70, 1.7));
 const sun = new T.DirectionalLight(0xfff0d8, 3.2);
@@ -72,15 +74,11 @@ sun.shadow.mapSize.set(4096, 4096);
 Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 11, bottom: -11, near: 1, far: 45 });
 sun.shadow.normalBias = .012;
 scene.add(sun);
-const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.MeshStandardMaterial({ color: 0xa08a68, roughness: 1 }));
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -5.3 * K;
-scene.add(ground);
 const orbit = new OrbitControls(cam, renderer.domElement);
 orbit.enableDamping = !calm;
 orbit.maxPolarAngle = 1.5;
 orbit.minDistance = 1;
-orbit.maxDistance = 30;
+orbit.maxDistance = 60;
 cam.position.set(-4, 7.5, 13);
 orbit.target.copy(v(8, 4, 3));
 
@@ -91,7 +89,7 @@ const spot = c => v(X0 + (c.i + .5) * C, Y0 + (c.j + .5) * C, c.z);
 function step(c, k) {
   if (!(c.m >> k & 1)) return null;
   let best = null;
-  for (const q of cells.get(key(c.i + DIR[k][0], c.j + DIR[k][1])) || []) if (Math.abs(q.z - c.z) <= .61 && (!best || Math.abs(q.z - c.z) < Math.abs(best.z - c.z))) best = q;
+  for (const q of cells.get(key(c.i + DIR[k][0], c.j + DIR[k][1])) || []) if (!taken(q) && Math.abs(q.z - c.z) <= .61 && (!best || Math.abs(q.z - c.z) < Math.abs(best.z - c.z))) best = q;
   return best;
 }
 function nearest(x, y, z, r = 5) {
@@ -99,7 +97,7 @@ function nearest(x, y, z, r = 5) {
   let best = null, d = 1e9;
   for (let a = i - r; a <= i + r; a++) for (let b = j - r; b <= j + r; b++) for (const q of cells.get(key(a, b)) || []) {
     const e = (a - i) ** 2 + (b - j) ** 2 + ((q.z - z) / C) ** 2;
-    if (Math.abs(q.z - z) < .8 && e < d) { d = e; best = q; }
+    if (!taken(q) && Math.abs(q.z - z) < .8 && e < d) { d = e; best = q; }
   }
   return best;
 }
@@ -140,6 +138,7 @@ function setMode(w) {
   $('walk').setAttribute('aria-pressed', w);
   $('orbit').setAttribute('aria-pressed', !w);
   cam.fov = w ? 65 : 50;
+  cam.near = w ? .008 : .05;
   cam.updateProjectionMatrix();
   path = [];
   hint(w ? 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door or shutter to open it.' : 'Drag to turn, scroll to come closer. Click a door, shutter or drawbridge to move it.');
@@ -164,7 +163,7 @@ new GLTFLoader().load('elmina.glb', async g => {
   g.scene.traverse(o => {
     if (!o.isMesh) return;
     const kind = o.material.name.slice(2);
-    if (kind === 'WALL') addStone(o.material, CASTLE); else if (kind in GROUND) addGround(o.material, GROUND[kind]);
+    if (o.name === 'ground_BASE') o.material = bank; else if (kind.startsWith('LETTER')) sign(o); else if (kind === 'WALL') addStone(o.material, CASTLE); else if (kind in GROUND) addGround(o.material, GROUND[kind]);
     o.castShadow = o.receiveShadow = true;
     solid.push(o);
     let b = o;
@@ -212,9 +211,87 @@ new GLTFLoader().load('elmina.glb', async g => {
   setMode(false);
   const ask = /^#people(?:=(300|400|500))?/.exec(location.hash);
   if (ask) { wanted = ask[1] || wanted; showPeople(true); }
-  window.castle = { leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
+  load1770s();
+  window.castle = { taken, furnish, leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
   if (location.hash === '#walk') go('Outside the entrance');
 }, e => hint(`Loading the castle… ${(e.loaded / 1e6).toFixed(1)} MB`), () => hint('The castle could not be loaded. Reload the page to try again.'));
+
+// the land of web/land.bin, and the furnishings of the 1770s as a layer that can be turned off
+const soil = addLand(new T.MeshStandardMaterial({ roughness: 1 }), -7.4 * K, false), bank = addLand(new T.MeshStandardMaterial({ roughness: 1, flatShading: true }), -7.4 * K, false);
+fetch('land.bin').then(r => r.arrayBuffer()).then(b => {
+  const a = new Int16Array(b), [w, h, sea] = a, xs = a.subarray(3, 3 + w), ys = a.subarray(3 + w, 3 + w + h), z = a.subarray(3 + w + h);
+  const land = [], water = [], depth = [], dry = [], wet = [];
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const n = j * w + i, x = xs[i] / 10 * K, y = -ys[j] / 10 * K;
+    land.push(x, z[n] / 100 * K, y); water.push(x, sea / 100 * K, y); depth.push((sea - z[n]) / 100);
+    if (i === w - 1 || j === h - 1) continue;
+    const q = [n, n + 1, n + w + 1, n, n + w + 1, n + w], up = [n, n + 1, n + w, n + w + 1].map(k => z[k] - sea);
+    if (Math.max(...up) > -150) dry.push(...q);
+    if (Math.min(...up) < 5) wet.push(...q);
+  }
+  const make = (p, index, m) => {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
+    g.setIndex(index);
+    g.computeVertexNormals();
+    const o = new T.Mesh(g, m);
+    o.receiveShadow = true;
+    scene.add(o);
+    return o;
+  };
+  make(land, dry, soil);
+  make(water, wet, addLand(new T.MeshStandardMaterial({ roughness: .35 }), 0, true)).geometry.setAttribute('depth', new T.Float32BufferAttribute(depth, 1));
+  dirty = true;
+});
+const signs = [];
+function sign(o) {                                                 // the letters over the entrance are of our time: they come last in the list and are left out for the 1770s
+  const g = o.geometry, p = g.attributes.position, old = g.index ? [...g.index.array] : [...Array(p.count).keys()], rest = [], front = [];
+  for (let k = 0; k < old.length; k += 3) (p.getZ(old[k]) > 0 ? front : rest).push(old[k], old[k + 1], old[k + 2]);
+  g.setIndex([...rest, ...front]);
+  signs.push([g, rest.length]);
+}
+const MARK = { E: 'Recorded at Elmina.', W: 'Recorded elsewhere on the coast or for the Dutch company.', I: 'Imagined.' };
+let past = null;
+const full = new Set(), things = [], taken = c => !!past?.visible && full.has(c);
+function furnish(on) {
+  if (!past) return;
+  past.visible = on;
+  for (const [g, n] of signs) g.setDrawRange(0, on ? n : Infinity);
+  $('past').textContent = on ? 'Show the bare castle' : 'Show the 1770s';
+  path = [];
+  dirty = true;
+}
+function load1770s() {
+  new GLTFLoader().load('1770s.glb', g => {
+    g.scene.updateMatrixWorld(true);
+    past = new T.Group();
+    const same = new Map();
+    g.scene.traverse(o => { if (o.isMesh) { const k = o.geometry.uuid + o.material.uuid; same.has(k) ? same.get(k).push(o) : same.set(k, [o]); } });
+    for (const all of same.values()) {
+      const o = all[0], m = new T.InstancedMesh(o.geometry, o.material, all.length), note = o.userData.about ? o.userData : o.parent.userData;
+      all.forEach((q, i) => m.setMatrixAt(i, q.matrixWorld));
+      m.userData = { mark: note.mark, about: note.about };
+      m.castShadow = m.receiveShadow = true;
+      m.computeBoundingSphere();
+      if (o.material.name === 'A_Rocks') { scene.add(m); continue; }
+      past.add(m);
+      things.push(m);
+    }
+    g.scene.traverse(o => {                                         // nobody walks through a gun
+      if (!o.name.startsWith('Gun') || o.parent.name.startsWith('Gun')) return;
+      const p = new T.Vector3().setFromMatrixPosition(o.matrixWorld), d = new T.Vector3(1, 0, 0).transformDirection(o.matrixWorld), x = p.x / K, y = -p.z / K;
+      for (let a = -9; a <= 9; a++) for (let b = -9; b <= 9; b++) for (const c of cells.get(key(Math.floor((x - X0) / C) + a, Math.floor((y - Y0) / C) + b)) || []) {
+        const u = X0 + (c.i + .5) * C - x, w = Y0 + (c.j + .5) * C - y, along = u * d.x - w * d.z, off = Math.abs(u * d.z + w * d.x);
+        if (Math.abs(c.z - p.y / K) < 1 && along > -1.7 && along < .8 && off < .75) full.add(c);
+      }
+    });
+    scene.add(past);
+    $('past').disabled = false;
+    $('past').onclick = () => { furnish(!past.visible); hint(past.visible ? 'Click a cannon, a boat, a house or the flag to read what is known about it.' : 'The building alone.'); };
+    furnish(location.hash !== '#bare');
+    if (!walking) hint('Drag to turn, scroll to come closer. Click a door to move it, or a cannon, boat or house to read about it.');
+  }, undefined, () => { $('past').textContent = 'The 1770s could not be loaded'; });
+}
 
 let crowd = null, wanted = '400';                                  // how many people in the two rooms together
 const figures = new Promise((ok, no) => new GLTFLoader().load('people.glb', g => ok(name => g.scene.getObjectByName(name).geometry), undefined, no));  // one unit wide, deep and high, facing -z
@@ -257,7 +334,8 @@ renderer.domElement.addEventListener('pointerup', e => {
   down = null;
   if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || !leaves.length) return;
   ray.setFromCamera(new T.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), cam);
-  const hit = ray.intersectObjects(solid, false)[0];
+  const hit = ray.intersectObjects(solid, false)[0], thing = past?.visible && ray.intersectObjects(things, false)[0];
+  if (thing && !(hit && hit.distance < thing.distance)) { const u = thing.object.userData; hint(`${MARK[u.mark]} ${u.about.replace(/ \([EWI]\)/g, '')}`); return; }
   if (!hit) return;
   const g = hit.object.userData.bridge;
   if (g && !walking) { lift(g, !g.want); return; }

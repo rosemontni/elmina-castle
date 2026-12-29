@@ -1491,3 +1491,108 @@ Started A1 (second test of the live page `https://rosemontni.github.io/elmina-ca
 
 Files: elmina/render.py (land, new rocks), new elmina/terrain.py and terrain.json, new elmina/furnish.py, guns.json, flag.json, FURNISHINGS.md, new elmina/film_join.py. The land now follows the map of 1799 and radar heights of 2000. It stays provisional until Codex's Q10. My figures: top of St. Jago hill about 24 m above the sea and 380 m from the castle (surface height, SRTM and ASTER agree). 33 of the 61 guns stand at openings; the others wait for Q9. The first 260 outside pictures of the film will be rendered again on the new land after the holding room.
 Next for me: the town and the people at work.
+
+## 2026-12-29 20:09 UTC | Antigravity: second page test
+
+Tested `https://rosemontni.github.io/elmina-castle/` (Version 1.2) in Chrome at phone (`390 × 844 px`), tablet (`820 × 1180 px`), and desktop (`1366 × 768 px`) widths. No website, code, or paper files were modified, and no Blender processes were touched.
+
+### Problems found (most serious first)
+
+1. **Choosing `"Hall, first floor"` in the 3D castle viewer crashes navigation and freezes the camera**
+   - **Screen widths:** All (`390 px`, `820 px`, `1366 px`).
+   - **Steps to repeat:** Scroll to `"The castle in Ghana"`, click `"Walk through the castle in 3D"`, wait for the castle to finish loading, and select `"Hall, first floor"` from the `"Go to a place"` menu (`#place`).
+   - **What happens:** `web/elmina.html` throws `Uncaught TypeError: Cannot read properties of null (reading 'i')` at `spot(me)` inside `go()` because `nearest(1.4, 10.4, 6, 12)` finds no walkable cell within 3 m horizontally and 0.8 m vertically of `z = 6`. Because `setMode(true)` has already disabled `orbit.enabled` before `spot(me)` throws, `me` becomes `null` and the camera stops responding to dragging, scrolling, floor clicks, and arrow keys until the visitor clicks `"From outside"` or picks one of the other 10 places (all 10 other places in `#place` work).
+
+2. **Two paper links appear on screen as raw bracketed Markdown instead of clickable links**
+   - **Screen widths:** All (`390 px`, `820 px`, `1366 px`).
+   - **Steps to repeat:** Scroll to `"The paper"`, read section `1.4 Earlier work` (third paragraph), and then scroll to `References` (`Eisenbrand, F....`).
+   - **What happens:** Because the URL starts with `http://`, both occurrences render literally as plain text with brackets and URL visible:
+     - Section `1.4`: `[Eisenbrand and others (2005)](http://graphics.stanford.edu/~sfunke/Papers/SPM05/SPM05.pdf)`
+     - `References`: `[Packing a trunk – now with a twist!](http://graphics.stanford.edu/~sfunke/Papers/SPM05/SPM05.pdf)`
+     (Opening `http://graphics.stanford.edu/~sfunke/Papers/SPM05/SPM05.pdf` directly returns HTTP `200`.)
+
+3. **Failing and timing-out external links (from testing all 77 links and the PDF)**
+   - **Screen widths:** All (`390 px`, `820 px`, `1366 px`).
+   - **Steps to repeat:** Click each external link in `"The paper"` (sections `2.4`, `3.6`, and `References`).
+   - **Failing links:**
+     - `https://ccshapers.org/discover-central-region-issue-6-elmina-castle/` (`Global Shapers, Cape Coast` in section `3.6` table): fails with `DNS_PROBE_FINISHED_NXDOMAIN` (`"This site can't be reached"`).
+     - `https://www.historyhit.com/locations/elmina-castle/` (`History Hit` in section `3.6` table): fails with HTTP `500` (`"WordPress › Error — There has been a critical error on this website."`).
+     - `https://theculturetrip.com/africa/ghana/articles/ghana-s-slave-castles-the-shocking-story-of-the-ghanaian-cape-coast` (`travel page` in section `3.6`): fails to load in Chrome (`"This site can't be reached"`, HTTP `403` on fetch).
+     - `https://ajol.info/index.php/njt/article/view/150251/139825` (`south-eastern Nigeria` in section `2.4` and `Oduma and Oluka, 2017` in `References`): returns HTTP `403 Forbidden` on the direct file-view URL.
+     - `https://ugspace.ug.edu.gh/bitstreams/6dac15bc-f918-4280-93de-6e6627fe49db/download` (`Accra` / `Tetteh and others, 2017`) and `https://ugspace.ug.edu.gh/bitstreams/c992b564-9c5e-485b-9186-44b749ede1b8/download` (`Apoh, Anquandah and Amenyo-Xa, 2018`): both University of Ghana repository downloads timed out with no response headers after 7 seconds.
+     - Note: `loc.gov/item/98504459/`, `jamanetwork.com/journals/archneurpsyc/fullarticle/652242`, and `ancient-history-sites.com/sites/elmina-castle/` showed anti-bot verification pages to automated Chrome; per security rules we did not attempt to click through anti-bot gates.
+     - **PDF and all other links:** `paper/inside-elmina-castle.pdf` downloads cleanly (HTTP `200`, `application/pdf`, `1,449,286` bytes = `1415 KB`, matching the button label, valid `%PDF-1.4` header and `%%EOF`). All 18 internal `#...` links, `LICENSE`, `NOTICE`, GitHub repository links, and the other 47 external links succeeded.
+
+4. **On a phone, all 8 charts inside `"The paper"` (and the ship drawing in `"The finding"`) open with their right ~40% cut off, and the 8 paper charts have no sideways-scroll notice**
+   - **Screen width:** Phone (`390 px`; tablet `820 px` and desktop `1366 px` show the full width without horizontal scrolling).
+   - **Steps to repeat:** At `390 px` width, scroll to `"The finding"` (`figure-ship-and-rooms.svg`) and then through `"The paper"` (`Figures 1, 4, 5, 6, 7, 8, 9, 10`).
+   - **What happens:** `.chart img { min-width: 36rem }` keeps each SVG `576 px` wide inside a `343 px` container (`overflow-x: auto`). In `"The finding"`, `<p class="swipe narrow">Swipe the drawing sideways to see the whole ship.</p>` warns the reader (though with `margin-bottom: 0`, so its baseline sits right against the top of the white SVG), and until scrolled sideways, two bold headings in the drawing cut off mid-word (`"...130 people on the printe"`, `"...allowed o"`). Inside `"The paper"`, none of the 8 `.chart` figures has a swipe notice: for instance, in `Figure 7` (`figure-threshold.svg`) the entire third panel (`"5 cm apart"`) is out of view on the right, the legend cuts off at `"30 pe"`, and the x-axis title cuts off at `"Length of the larger room, i"`.
+
+5. **In `"Walk inside"` mode of the 3D castle, any open door within 2 metres of the viewer refuses to close when clicked (or when `"Close all shutters and doors"` is clicked)**
+   - **Screen widths:** All (`390 px`, `820 px`, `1366 px`).
+   - **Steps to repeat:** Click `"Walk into this room in 3D"` in `"The larger room with 400 people held"` (or in `#castle-3d` choose `"Beneath the soldiers’ quarters"` or `"Store rooms"` from `"Go to a place"`), turn toward the open doorway within 2 m of the camera, and click the door leaf (or click `"Open all shutters and doors"` and then `"Close all shutters and doors"`).
+   - **What happens:** Clicking the door sets `l.want = 0`, and on the very next animation frame line 304 (`if (l.door && Math.abs(l.want) < .1 && ... < 2 * K) swing(l, true)`) immediately forces `l.want` back open, so the door does not move. Even `"Close all shutters and doors"` leaves any door within 2 m of the player standing open while changing the button label to `"Open all shutters and doors"`.
+
+6. **Slow, overlapping, or small-to-tap UI items (`Point 6`)**
+   - **3D castle download time (`all widths`):** Initial page load is fast (`~2.6 s`), because the 3D models and film load on demand. Clicking `"Walk through the castle in 3D"` downloads `~9 MB` (`elmina.glb` + `walk.bin`), taking `5.1 s` on fast broadband (with a live MB counter in `#hint`) and noticeably longer on mobile data.
+   - **3D castle control panels on phone (`390 × 844 px`):** Repeat by tapping `"Walk through the castle in 3D"` at `390 px`. The fixed `#top` banner (`38 px`) and two-column `#bar` panel (`208 px`) stay pinned over the canvas, covering `246 px` (`34%`) of the `729 px` viewer height with no option to collapse `#bar` while walking.
+   - **Small inline link tap targets on phone (`390 px`) and tablet (`820 px`):** All buttons and `"Try other numbers"` radio pills are easy to tap (`42–48 px` tall), and `#walk` room labels fit cleanly without clipping. Inline links inside body text and figure captions are `19–24 px` tall (and the `.parts` jump links at the top of `"The paper"` are `34 px` tall at `390 px`), which makes closely stacked citation links in sections `2.4`, `3.6`, and `References` slightly fussy to tap on a phone.
+
+---
+
+### Answers to the remaining numbered checks in A1
+
+#### 1. First-time visitor top-to-bottom read: every sentence I had to read twice, and why
+
+1. **In `"How many people could these rooms hold?"` (lead paragraph):**
+   > *"Each person has a place of their own. As many as possible lie down while the others sit, and someone stands only when no such place to sit is left."*
+   - **Why:** Nothing earlier on the page has mentioned another way of sitting, so `"a place of their own"` and `"no such place to sit"` sound puzzling at first (doesn't everyone always take up a place?). Only three scroll steps later (`500 people`) do we learn that the contrast is sitting between another person's legs.
+
+2. **In `"How many people could these rooms hold?"` (`300 people` step):**
+   > *"The historian Johannes Postma gives this as the number the “slave hole” could hold. Another historian takes that to mean both rooms together, as drawn here."*
+   - **Why:** `"slave hole"` is singular while two separate rooms on opposite sides of the court are drawn above it, and `"Another historian"` is left unnamed here (Delepeleire is named only much later in the paper).
+
+3. **In `"How many people could these rooms hold?"` (`400 people` step):**
+   > *"If all 400 were in the larger room alone, 371 could sit in places of their own."*
+   - **Why:** The paragraph has just said `"Everyone can still sit"` (across both rooms), then switches in the final sentence to putting all 400 into the larger room alone without saying why (in case `"slave hole"` meant only that room) or what happens to the other 29 people (they would have to stand).
+
+4. **In `"How many people could these rooms hold?"` (`1,000 people in the longest room` step):**
+   > *"With a place for each person, 613 sit and 387 stand, as drawn here. All 1,000 could sit between each other’s legs, with their bodies touching or up to about 2 centimetres apart. With bodies touching, about 180 of them could lie on their side while the others sat."*
+   - **Why:** Three different packing rules appear in three consecutive sentences while only the first (`613 sit and 387 stand`) is shown in the drawing, so I had to re-read to separate what is drawn from the two undrawn arrangements.
+
+5. **In `"Were 1,000 people held here at one time?"` (`#people`):**
+   > *"The women’s room seats between 76 and 202, depending on its width and on how closely they sit."*
+   - **Why:** Up to this point every plan on the page has shown the women's room at one width (`11.1 × 2.0 m`), with only a passing phrase in the previous paragraph (`"as wide as in a recent scan"`), so a first-time reader does not yet know that the 1774 plan (`2.0 m`) and the modern laser scan (`3.4 m`) give two different widths.
+
+6. **In the caption of the ship-and-rooms drawing (`#people`, and repeated in `Figure 10`):**
+   > *"With the space the plan allows, our drawing holds 289 people on the deck and 132 on the shelves. People are drawn no wider than that space."*
+   - **Why:** Inside the drawing right above the caption, the bold headings say `292 people on the printed plan`, `130 people on the printed plan`, and `Together: 422 people`, whereas the caption gives `289` and `132` (`421`). Also, `"People are drawn no wider than that space"` only becomes clear later in `Figure 9`, which explains that real adult shoulders are wider than the 16-inch strip the 1788 ship plan allowed, so the figures on the ship had to be drawn narrower than the people in the Elmina rooms below them.
+
+7. **In `"The paper"`, section `2.4 The simulation` (`Sitting between each other’s legs`):**
+   > *"It is the larger of two lengths: the chest depth of the person behind plus 3 cm for the thighs, or the distance from buttock to knee of the person behind less the chest depth of the person in front. For men of mean size this is 30 cm. A chosen gap is added to the second length, and replaces the 3 cm when it is larger."*
+   - **Why:** Following two competing lengths in prose and then modifying each differently when a gap is chosen takes two reads without a small formula or labelled arrow on `Figure 5`.
+
+8. **In `"The paper"`, section `3.3 Checks of the simulation` (`Small rooms with a known best answer`):**
+   > *"In a room of 3.0 by 2.0 m ours seats 27, and no more than 25 fit on that grid."*
+   - **Why:** That subsection introduces the grid calculation as `"the best possible packing"` to check the simulation, so reading that the simulation seats `27` while `"no more than 25"` fit sounds backwards until you realize the `25` limit applies only when positions are restricted to a coarse `10 cm` grid and quarter turns.
+
+#### 2. 3D view of the real castle: button and single shutters/doors
+
+- **Button (`#all`, `"Open all shutters and doors"` / `"Close all shutters and doors"`):** In `"From outside"` mode, clicking the button opened all **600** hinged leaves in the model (`274` door leaves and `326` shutter leaves, i.e. `300` paired openings, with zero unhinged shutter/door meshes and zero mismatched distant leaf pairs), and clicking it again closed all **600** leaves cleanly.
+- **Clicking single shutters and doors:** I clicked **13** distinct visible single shutters and doors across five places (`Great Court`, `Small court`, `Upper rooms`, `Service Yard`, and `Outside the entrance`):
+  - **12 moved immediately as expected** (both leaves of the clicked opening swung open or shut: `Leaf212`, `Leaf279`, `Leaf461`, `Leaf278` in `Great Court`; `Leaf225`, `Leaf091` in `Small court`; `Leaf197`, `Leaf074` in `Upper rooms`; `Leaf586`, `Leaf424` in `Service Yard`; `Leaf580`, `Leaf136` at `Outside the entrance`).
+  - **What did not move:** (a) Any open door within 2 m of the player while in `"Walk inside"` mode (Problem 5 above, because the proximity auto-open check on line 304 overrides manual closing on the next frame); and (b) a distant open interior door seen nearly edge-on down the `Upper rooms` corridor (`Leaf207`, 16 m away, where the 3 cm door edge is ~1–2 px wide on screen so a click easily lands on the wall behind it).
+
+#### 3. Drawing of the slave ship beside the castle rooms (`paper/figure-ship-and-rooms.svg`)
+
+- **What it shows in one sentence:** Drawn to a single 5-metre scale, it shows that whereas the 1788 *Brookes* plan packed 422 people lying down across two levels (`0.51 m²` of deck per person), 400 people in Elmina's two rooms at the middle size had less space (`0.36 m²` each on one floor, forcing 358 to sit so only 42 could lie down), and giving each person at Elmina the ship's lying-down space would fit only 177 people.
+- **Are its labels readable on a phone?** At `390 px` width, the SVG renders `576 px` wide inside a `343 px` horizontal scroll box (scale `0.758`, making its `13 px` text about `9.9 px` tall): the vector letters are crisp and readable once scrolled into view, **except that on arrival ~40% of the drawing is cut off on the right** (Problem 4 above), slicing two headings mid-word and hiding the right-hand `"Women"`, `"Gun room"`, and `"Larger room"` labels until the reader swipes sideways.
+
+#### 4. `"Try other numbers"` (`300`, `400`, and `1,000` in `Smallest`, `Middle`, and `Largest`)
+
+Tested all combinations (`300`, `400`, `500`, and `1,000` × `Smallest, 111 m²`, `Middle, 143 m²`, and `Largest, 246 m²`):
+- **Agreement with tables:** Every floor-area figure (`0.37`, `0.28`, `0.11`; `0.48`, `0.36`, `0.14`; `0.82`, `0.62`, `0.25 m²`), posture split (`267 sit / 33 lie`, `330 sit / 70 stand`, not drawn; `191 sit / 109 lie`, `358 sit / 42 lie`, not drawn; `all 300 lie`, `254 lie / 146 sit`, `613 sit / 387 stand`), and capacity triplet (`351 / 534 / 204`, `447 / 702 / 264`, `768 / 1,170 / 456`) in `#fit` matches the tables in sections `3.1` and `3.2` exactly.
+- **Minor rounding / naming differences between `#fit` and nearby prose on the page:**
+  1. At `Middle, 143 m²`, `#fit` gives exact medians (`"up to 447 people can all sit in places of their own, or up to 702 between each other’s legs... Up to 264 can all lie on their side"`), while the `500 people` scroll step immediately above `#explore` (as well as the Abstract, Discussion, and Conclusion) gives rounded figures (`"about 450"`, `"about 700"`, `"about 260"`). Likewise, `Smallest` `#fit` gives `351 / 534 / 204` vs. `"about 350 / 530 / 200"` in the Abstract/Conclusion; `Largest` `#fit` gives `768 / 1,170 / 456` and `613 sit and 387 stand` vs. `"about 770 / 1,170 / 460"` in the Abstract/Conclusion and `"about 610 people sit in their own places and 390 stand"` in section `3.2` prose right below the table.
+  2. At `1,000` people in `Largest, 246 m²`, `#fit` mixes exact medians (`613`, `387`, `768`, `1,170`, `456`) with one rounded sentence (`"about 180 could lie on their side while the others sat"`), whereas the section `3.1` table gives the unrounded median `176 (168–191)`.
+  3. The scroll steps just above `#explore` title the upper rectangle `"Larger room, 25.6 metres long"`, whereas `"Try other numbers"` titles the same rectangle `"Beneath the soldiers’ quarters, 25.6 × 4.7 m"`.
