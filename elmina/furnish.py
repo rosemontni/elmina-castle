@@ -623,6 +623,9 @@ VIEWS = {  # eye, target in metres, lens, sun height, sun turn, exposure
 if __name__ == '__main__':
     import render
     cam = render.setup()
+    for m in bpy.data.materials:
+        if m.node_tree and 'Wear' in m.node_tree.nodes:
+            m.node_tree.nodes['Wear'].inputs[1].default_value = .92
     sc = bpy.context.scene
     furnish()
     if '--web' in render.args:                                      # a size for looking at together

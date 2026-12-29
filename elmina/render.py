@@ -104,7 +104,7 @@ def land():
     L(edge.outputs[0], mix.inputs[0])
     trod.inputs[6].default_value, trod.inputs[7].default_value = (.330, .200, .112, 1), (.235, .135, .073, 1)
     L(mid.outputs[0], trod.inputs[0])
-    less.inputs[1].default_value = .92
+    less.name, less.inputs[1].default_value = 'Wear', 0              # furnish.py raises it: the paths belong to the furnishings
     L(pic.outputs[0], less.inputs[0]); L(less.outputs[0], worn.inputs[0]); L(mix.outputs[2], worn.inputs[6]); L(trod.outputs[2], worn.inputs[7])
     tone.blend_type, tone.inputs[0].default_value = 'OVERLAY', .55
     L(worn.outputs[2], tone.inputs[6]); L(fine.outputs[0], tone.inputs[7]); L(tone.outputs[2], b.inputs['Base Color'])

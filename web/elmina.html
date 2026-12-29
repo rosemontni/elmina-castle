@@ -50,7 +50,7 @@ button:hover,select:hover{border-color:var(--ink)}
 import * as T from 'three';
 import { OrbitControls } from './OrbitControls.js';
 import { GLTFLoader } from './GLTFLoader.js';
-import { addStone, addGround, addLand, CASTLE, GROUND } from './relief.js';
+import { addStone, addGround, addLand, wear, CASTLE, GROUND } from './relief.js';
 const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = .25, EYE = 1.6;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
@@ -260,6 +260,7 @@ const MARK = { E: 'Recorded at Elmina.', W: 'Recorded elsewhere on the coast or 
 let past = null;
 const full = new Set(), things = [], taken = c => !!past?.visible && full.has(c);
 function furnish(on) {
+  wear.value = on ? .92 : 0;
   if (!past) return;
   past.visible = on;
   for (const [g, n] of signs) g.setDrawRange(0, on ? n : Infinity);

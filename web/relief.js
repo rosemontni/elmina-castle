@@ -130,12 +130,13 @@ float lN(vec3 q){ vec3 i = floor(q), t = fract(q); t = t * t * (3. - 2. * t);
   return mix(mix(mix(lH(i), lH(i + vec3(1,0,0)), t.x), mix(lH(i + vec3(0,1,0)), lH(i + vec3(1,1,0)), t.x), t.y),
              mix(mix(lH(i + vec3(0,0,1)), lH(i + vec3(1,0,1)), t.x), mix(lH(i + vec3(0,1,1)), lH(i + vec3(1,1,1)), t.x), t.y), t.z); }
 float lF(vec3 q){ return lN(q) * .52 + lN(q * 2.03 + 3.7) * .27 + lN(q * 4.1 + 9.1) * .14 + lN(q * 8.3 + 1.3) * .07; }`;
+export const wear = { value: .92 };                                      // 0 for the bare castle: the paths belong to the furnishings
 export function addLand(material, sea, water, worn) {                     // sea: level in model units
   material.onBeforeCompile = s => {
-    if (!water) s.uniforms.worn = { value: worn };
+    if (!water) { s.uniforms.worn = { value: worn }; s.uniforms.wear = wear; }
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPlace; varying float vDepth;' + (water ? '\nattribute float depth;' : ''))
       .replace('#include <project_vertex>', `#include <project_vertex>\nvPlace = (modelMatrix * vec4(transformed, 1.)).xyz; vDepth = ${water ? 'depth' : '0.'};`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + noise + (water ? '' : 'uniform sampler2D worn;\n')).replace('#include <color_fragment>', water ? `
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + noise + (water ? '' : 'uniform sampler2D worn; uniform float wear;\n')).replace('#include <color_fragment>', water ? `
 { float d = clamp(vDepth / 5., 0., 1.), fine = 1. - smoothstep(30., 90., length(vPlace - cameraPosition));
   vec3 c = d < .35 ? mix(vec3(.20, .24, .16), vec3(.045, .15, .145), d / .35) : mix(vec3(.045, .15, .145), vec3(.012, .060, .085), (d - .35) / .65);
   float open = clamp(smoothstep(7.9, 11.1, vPlace.x) + smoothstep(8.9, 12.6, -vPlace.z), 0., 1.);
@@ -148,7 +149,7 @@ export function addLand(material, sea, water, worn) {                     // sea
   vec3 c = mix(mix(vec3(.44, .32, .19), vec3(.300, .225, .115), mid * up), vec3(.165, .160, .062), smoothstep(.46, .58, up * lF(vPlace * .9)));
   vec2 at = (vec2(vPlace.x, -vPlace.z) * 7. + 430.) / vec2(540., 560.);      // worn ground of web/paths.png; its place comes from elmina/life.py
   float in4 = step(0., at.x) * step(at.x, 1.) * step(0., at.y) * step(at.y, 1.);
-  c = mix(c, mix(vec3(.330, .200, .112), vec3(.235, .135, .073), mid), in4 * texture2D(worn, at).r * .92);
+  c = mix(c, mix(vec3(.330, .200, .112), vec3(.235, .135, .073), mid), in4 * texture2D(worn, at).r * wear);
   c *= .82 + .36 * mix(.5, lF(vPlace * 9.), near) ;
   diffuseColor.rgb = c * mix(.62, 1., smoothstep(.0, .5, (vPlace.y - ${f(sea)}) * 7.)); }`);
   };

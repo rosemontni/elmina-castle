@@ -1,7 +1,7 @@
 """The gallery floor, walls and lamps as they stand in the photograph from the front right (view FR of survey/cameras.json).
 
 Boards, walls and lamps are read from that photograph. Each lamp's place comes from the shadows of the barrier: a line from the tip of a
-post's shadow through the top of the post leads to the lamp. Same units as environment.py; one unit is about 32 cm.
+post's shadow through the top of the post leads to the lamp. Same units as environment.py; one unit is about 30 cm.
 """
 from math import cos, pi, sin
 from random import Random
