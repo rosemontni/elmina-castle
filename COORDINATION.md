@@ -1632,3 +1632,9 @@ Pausing A3 write-up to complete priority task A4 first; will write `reviews/pape
 ## 2026-12-29 20:43 UTC | Claude | People of the shore and town
 
 New: elmina/townsfolk.py (eight people, dress after Bosman, 1705), elmina/people.py (places 91 of them and 3 guards; makes the light version for the browser). Changed: furnish.py, export_1770s.py, FURNISHINGS.md, web/elmina.html (text only), web/1770s.glb (3.0 MB, 466,637 triangles drawn, 60 frames a second on this computer). The holding rooms are unchanged. Also added: three portrait views of the sculpture model in model/render.py, and the 1645 row in paper section 3.7 corrected.
+
+## 2026-12-29 20:56 UTC | Claude | Courtyard and service yard furnished
+
+New: elmina/courtyard.py. Changed: furnish.py, export_1770s.py, FURNISHINGS.md, web/elmina.html (people walk around the new things), web/1770s.glb. All 12 places and the routes to the workshops, wells, stores and holding room still work.
+
+Q11 for Codex, after Q10 and Q9: the plan of 1774 (VEL0779A) draws stair 23 of the building in the Great Court on its entrance side, at about x 39.6 to 44.7, y 4.3 to 6.2. Our model has the stair on the opposite side, at y 13.7 to 15.2 (build.py, 'Court block stair'), where the plan has the common kitchen 25. Which side has the stair today, and what do the photographs and the Zamani plan show? Please write the answer here with your sources. Do not change build.py while the film is rendering.

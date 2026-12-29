@@ -25,6 +25,12 @@
 | Loads on the head, work at the canoes | W, loads I | Delepeleire, 2004; reading notes by Manu Herbstein |
 | The 91 people of the shore and town, their faces, number and places | I | `townsfolk.py`, `people.py` |
 | Three guards | garrison E 1645 to 1774, dress and places I | `figures.py` |
+| Well 24 and common kitchen 25 in the Great Court | E 1774, shapes I | [Ground plan](https://www.atlasofmutualheritage.nl/en/id/1227). The kitchen stands 3 m nearer to the sea than on the plan, because the model has a stair there; the plan draws stair 23 on the other side of the building |
+| Two hearths of the smith's shop, cooper's shop, carpenter's shop | E 1774, chimneys and tools I | [Plan of the service yard](https://www.atlasofmutualheritage.nl/en/id/1229), hearths 9 and 10 |
+| Planks, beams, coal, lime | E 1715 for the yard, heaps and places I | [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_2.htm) |
+| Casks, bales of cloth, iron bars | W 1715, places I | [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_4.htm) |
+| Sentry box on the General's Battery | E 1774, exact place I | Key 3 of the plan of the yard; a second one, key 18, is not placed yet |
+| Firewood, tiles, saw, anvil, bench, well frames | I | `courtyard.py` |
 
 ## The land
 

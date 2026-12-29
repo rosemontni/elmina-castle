@@ -72,6 +72,7 @@ def simple(me):
             bpy.data.objects.remove(o)
         n.name = me.name + ' web'
         n['mark'], n['about'] = me['mark'], me['about']
+        if len(n.polygons) > 1200: print('shape', me.name, sum(len(p.vertices) - 2 for p in n.polygons))
         light[me.name] = n
     return light[me.name]
 

@@ -282,6 +282,17 @@ function load1770s() {
       past.add(m);
       things.push(m);
     }
+    g.scene.traverse(o => {                                         // nor through the things in the courts
+      if (!/^(Stock|Kitchen|Well|Sentry_box)/.test(o.name) || /^(Stock|Kitchen|Well|Sentry_box)/.test(o.parent.name)) return;
+      const box = new T.Box3(), back = o.matrixWorld.clone().invert(), p = new T.Vector3(), q = new T.Vector3().setFromMatrixPosition(o.matrixWorld);
+      o.traverse(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); } });
+      const r = box.getSize(new T.Vector3()).length(), n = Math.ceil(r / K / C) + 1, x = q.x / K, y = -q.z / K, open = o.name.startsWith('Kitchen');
+      for (let a = -n; a <= n; a++) for (let b = -n; b <= n; b++) for (const c of cells.get(key(Math.floor((x - X0) / C) + a, Math.floor((y - Y0) / C) + b)) || []) {
+        if (Math.abs(c.z - q.y / K) > 1) continue;
+        p.set((X0 + (c.i + .5) * C) * K, q.y, -(Y0 + (c.j + .5) * C) * K).applyMatrix4(back);
+        if (p.x > box.min.x - .2 * K && p.x < box.max.x + .2 * K && p.z > box.min.z - .2 * K && p.z < box.max.z + .2 * K && !open) full.add(c);
+      }
+    });
     g.scene.traverse(o => {                                         // nobody walks through a gun
       if (!o.name.startsWith('Gun') || o.parent.name.startsWith('Gun')) return;
       const p = new T.Vector3().setFromMatrixPosition(o.matrixWorld), d = new T.Vector3(1, 0, 0).transformDirection(o.matrixWorld), x = p.x / K, y = -p.z / K;
