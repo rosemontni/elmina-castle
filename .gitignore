@@ -28,3 +28,5 @@ videos/
 reviews/
 
 !site/*.mp4
+# books and theses of others, for reading only
+other-materials/

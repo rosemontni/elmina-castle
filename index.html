@@ -141,7 +141,7 @@ th{font-weight:500;color:var(--soft);font-size:.9em;border-bottom:2px solid var(
 td:first-child{min-width:8.4em}
 .num{white-space:nowrap;font-weight:650;font-size:1.1em}
 tr:hover td{background:#0000000a}
-@media(max-width:44rem){table,tbody,tr,td{display:block;width:auto}table tr:first-child{display:none}tr{border-bottom:1px solid var(--line);padding:1em 0}tr:nth-child(2){border-top:2px solid var(--ink)}td,td:first-child{min-width:0;border:0;padding:.15rem 0 .15rem 7.4rem;position:relative;white-space:normal}td::before{content:attr(data-l);position:absolute;left:0;top:.32rem;width:6.8rem;color:var(--soft);font-weight:400;font-size:.85rem;line-height:1.35}tr:hover td{background:none}}
+@media(max-width:44rem){table,tbody,tr,td{display:block;width:auto}table tr:first-child{display:none}tr{border-bottom:1px solid var(--line);padding:1em 0}tr:nth-child(2){border-top:2px solid var(--ink)}td,td:first-child{min-width:0;border:0;display:flow-root;padding:.15rem 0 .15rem 7.4rem;white-space:normal}td::before{content:attr(data-l);float:left;margin:.17rem 0 0 -7.4rem;width:6.8rem;color:var(--soft);font-weight:400;font-size:.85rem;line-height:1.35}tr:hover td{background:none}}
 
 .plan{display:grid;gap:2.4rem 4rem;align-items:center;margin-block:var(--room) 2.4rem}
 .plan>*{min-width:0}.plan h3{margin-top:0}
