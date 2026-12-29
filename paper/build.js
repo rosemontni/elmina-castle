@@ -1,7 +1,7 @@
 // Puts paper/paper.md into index.html between the two paper marks. Run from the repository root: node paper/build.js
 const fs = require('fs');
 const PICTURES = {  // current renders on the site stand in for the files named in the text
-  'sculpture-model.jpg': ['site/7-from-above.jpg', 1800, 1126], 'castle-model.jpg': ['site/castle-above.jpg', 1800, 1126],
+  'sculpture-model.jpg': ['site/sculpture-night.jpg', 2000, 1250], 'castle-model.jpg': ['site/castle-above.jpg?v=2', 1800, 1125],
   'figure-ship-and-rooms.svg': ['paper/figure-ship-and-rooms.svg', 760, 1004], 'figure-threshold.svg': ['paper/figure-threshold.svg', 750, 426], 'figure-3-rooms.svg': ['paper/figure-3-rooms.svg', 712, 374], 'figure-rooms-by-number.svg': ['paper/figure-rooms-by-number.svg', 760, 482],
   'figure-capacity.svg': ['paper/figure-capacity.svg', 760, 600], 'figure-brookes.svg': ['paper/figure-brookes.svg', 740, 673],
   'figure-postures.svg': ['paper/figure-postures.svg', 870, 312], 'figure-largest-room.svg': ['paper/figure-largest-room.svg', 760, 666] };
@@ -18,7 +18,7 @@ for (let i = 0; i < blocks.length; i++) {
     const level = head[1].length;
     if (level === 1) continue;                                      // the page already carries the title
     if (level === 2) parts.push([slug(head[2]), head[2]]);
-    out.push(level === 2 ? `<h3 id="${slug(head[2])}">${inline(head[2])}</h3>` : `<h4>${inline(head[2])}</h4>`);
+    out.push(level === 2 ? `<h3 id="${slug(head[2])}">${inline(head[2])}</h3>` : `<h4 id="${slug(head[2])}">${inline(head[2])}</h4>`);
   } else if (pic) {
     const [src, w, h] = PICTURES[pic[2]], cap = /^\*(Figure[\s\S]+)\*$/.exec(blocks[i + 1] || '');
     if (cap) i++;
@@ -30,12 +30,12 @@ for (let i = 0; i < blocks.length; i++) {
   else if (/^\d+\. /.test(b)) out.push('<ol>\n' + lines.map(l => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('\n') + '\n</ol>');
   else out.push(`<p>${inline(b.replace(/\n/g, ' '))}</p>`);
 }
-const size = Math.round(fs.statSync('paper/inside-elmina-castle.pdf').size / 1024);
+const size = f => Math.round(fs.statSync('paper/' + f).size / 1024);
 const html = `<!-- paper: start -->
 <section id="paper"><div class="wrap">
 <div class="sheet"><div><h2>The paper</h2>
-<p>Lagostim Gomes et al.<br>Version 1.2, 29 December 2026</p></div>
-<a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>${size} KB</span></a></div>
+<p>Lagostim Gomes et al.<br>Version 2.0, 29 December 2026</p></div>
+<div class="gets"><a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>${size('inside-elmina-castle.pdf')} KB</span></a><a class="get" href="paper/supplement.pdf" download>Supplement with method and tables <span>${size('supplement.pdf')} KB</span></a></div></div>
 <p class="parts">${parts.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join(' ')}</p>
 <div class="text">
 ${out.join('\n')}
