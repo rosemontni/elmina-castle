@@ -69,9 +69,9 @@ def skin(name, image, tone, wet, color=.80):
     hair = node(t, 'Mix', data_type='RGBA')
     t.links.new(edge.outputs['Result'], hair.inputs[0])
     t.links.new(mul.outputs[2], hair.inputs[6])
-    hair.inputs[7].default_value = (.010, .008, .007, 1)
+    hair.inputs[7].default_value = (.020, .016, .013, 1)
     t.links.new(hair.outputs[2], p.inputs['Base Color'])
-    gloss = node(t, 'MapRange', **{'From Min': .35, 'From Max': .65, 'To Min': .74 - .22 * wet, 'To Max': .58 - .20 * wet})
+    gloss = node(t, 'MapRange', **{'From Min': .35, 'From Max': .65, 'To Min': .82 - .16 * wet, 'To Max': .70 - .18 * wet})
     t.links.new(blot.outputs['Fac'], gloss.inputs['Value'])
     rough = node(t, 'Math', operation='MAXIMUM')
     t.links.new(gloss.outputs['Result'], rough.inputs[0])
@@ -80,9 +80,9 @@ def skin(name, image, tone, wet, color=.80):
     p.inputs['Subsurface Weight'].default_value = .10
     p.inputs['Subsurface Radius'].default_value = (.9, .32, .16)
     p.inputs['Subsurface Scale'].default_value = .006
-    p.inputs['Specular IOR Level'].default_value = .42
-    b1 = node(t, 'Bump', Strength=.22, Distance=.0006)
-    b2 = node(t, 'Bump', Strength=.30, Distance=.0008)
+    p.inputs['Specular IOR Level'].default_value = .30
+    b1 = node(t, 'Bump', Strength=.45, Distance=.0008)
+    b2 = node(t, 'Bump', Strength=.50, Distance=.0010)
     b3 = node(t, 'Bump', Strength=.8, Distance=.0016)
     t.links.new(pores.outputs['Distance'], b1.inputs['Height'])
     t.links.new(lines.outputs['Fac'], b2.inputs['Height'])
@@ -118,9 +118,19 @@ def cloth(name, color, thread=.0016, stripe=None, worn=.5):
     t.links.new(waves[0].outputs[0], weave.inputs[0])
     t.links.new(waves[1].outputs[0], weave.inputs[1])
     slub = node(t, 'TexNoise', Scale=1, Detail=3)
-    stretch = node(t, 'Mapping', Scale=(420, 30, 1))
+    stretch = node(t, 'Mapping', Scale=(300, 45, 1))
     t.links.new(uv.outputs['UV'], stretch.inputs['Vector'])
     t.links.new(stretch.outputs['Vector'], slub.inputs['Vector'])
+    weft, turned = node(t, 'TexNoise', Scale=1, Detail=3), node(t, 'Mapping', Scale=(45, 300, 1))
+    t.links.new(uv.outputs['UV'], turned.inputs['Vector'])
+    t.links.new(turned.outputs['Vector'], weft.inputs['Vector'])
+    both = node(t, 'Math', operation='MULTIPLY_ADD')
+    both.inputs[1].default_value = both.inputs[2].default_value = .5
+    t.links.new(slub.outputs['Fac'], both.inputs[0])
+    half = node(t, 'Math', operation='MULTIPLY')
+    half.inputs[1].default_value = .5
+    t.links.new(weft.outputs['Fac'], half.inputs[0])
+    t.links.new(half.outputs[0], both.inputs[2])
     soil = node(t, 'TexNoise', Scale=5.5, Detail=6, Roughness=.62)
     t.links.new(uv.outputs['UV'], soil.inputs['Vector'])
     dark = [c * (.42 + .3 * (1 - worn)) for c in color]
@@ -144,7 +154,7 @@ def cloth(name, color, thread=.0016, stripe=None, worn=.5):
     y = node(t, 'Mix', data_type='RGBA', blend_type='MULTIPLY')
     y.inputs[0].default_value = .55
     t.links.new(last, y.inputs[6])
-    t.links.new(slub.outputs['Fac'], y.inputs[7])
+    t.links.new(both.outputs[0], y.inputs[7])
     t.links.new(y.outputs[2], p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = .92
     p.inputs['Specular IOR Level'].default_value = .2
@@ -152,7 +162,7 @@ def cloth(name, color, thread=.0016, stripe=None, worn=.5):
     b1 = node(t, 'Bump', Strength=.35, Distance=.0004)
     b2 = node(t, 'Bump', Strength=.35, Distance=.0008)
     t.links.new(weave.outputs[0], b1.inputs['Height'])
-    t.links.new(slub.outputs['Fac'], b2.inputs['Height'])
+    t.links.new(both.outputs[0], b2.inputs['Height'])
     t.links.new(b1.outputs['Normal'], b2.inputs['Normal'])
     t.links.new(b2.outputs['Normal'], p.inputs['Normal'])
     return m
@@ -292,10 +302,10 @@ class Pose:
                 o = b[f'{side}Hand{f}{j}']
                 axis = o.matrix_local.to_3x3().inverted() @ (o.tail_local - o.head_local).cross(n)
                 self.spin(o.name.replace(P, ''), axis.normalized(), curl * (.8 if j == 1 else 1.1))
-        for j in (2, 3):
+        for j in (1, 2, 3):
             o = b[f'{side}HandThumb{j}']
             axis = o.matrix_local.to_3x3().inverted() @ (o.tail_local - o.head_local).cross(n)
-            self.spin(o.name.replace(P, ''), axis.normalized(), curl * .5)
+            self.spin(o.name.replace(P, ''), axis.normalized(), curl * .45)
         self.walk()
 
     def key(self, frame):
@@ -370,8 +380,8 @@ def lie(who, tuck=1):
     p.aim('RightFoot', (0, -.9, -.45))
     top = z + .52 * s
     p.limb('RightArm', 'RightForeArm', (-.10 * s, -.125 * s, top + .08 * s), (-.16 * s, .08 * s, top - 2))
-    p.limb('LeftArm', 'LeftForeArm', (.17 * s, -.035 * s, z - .06 * s), (.40 * s, .35 * s, top - .3))
-    p.hand('Right', (-.1, .1, 1), (.3, 1, 0), 26)
+    p.limb('LeftArm', 'LeftForeArm', (.205 * s, -.035 * s, z - .06 * s), (.40 * s, .35 * s, top - .3))
+    p.hand('Right', (-.1, .1, 1), (.3, 1, 0), 42)
     p.hand('Left', (-.12, -.30, -1), (-1, .1, .1), 30)
     return p
 
@@ -420,8 +430,8 @@ def pressed(p, s):
 
 def fit(who, arms, look, room):
     """Seated pose that stays closest to a rectangle of the simulation: width, depth. Changes the hold of the arms if it has to."""
-    found = [one_fit(who, a, look, room) for a in (arms, *(a for a in ('shins', 'knees', 'lap') if a != arms))]
-    pick = found[0] if found[0][0] < .12 else min(found, key=lambda f: f[0] + (.04 if f is not found[0] else 0))
+    found = [one_fit(who, a, look, room) for a in (arms, *(a for a in ('shins', 'knees') if a != arms))]
+    pick = found[0] if found[0][0] < .16 else min(found, key=lambda f: f[0] + (.15 if f is not found[0] else 0))
     print('> fit', pick[3], '%.2f x %.2f for %.2f x %.2f' % (pick[2][0], pick[2][1], *room), [round(f[0], 3) for f in found], flush=True)
     return pick[3], pick[1]
 
@@ -486,7 +496,7 @@ def lowest(who, *parts):
     return z
 
 
-def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012, knees=False, back=0):
+def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012, knees=False, back=0, ease=0):
     """Cloth wound round the standing body from one height to another (parts of body height), with room for folds."""
     b, rig, k, H = who['body'], who['rig'], who['k'], who['H']
     pts = np.array([v.co for v in b.data.vertices][:13380]) * k
@@ -505,13 +515,14 @@ def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012, k
         near = pts[abs(pts[:, 2] - z) < .022]
         c = np.array([0, near[:, 1].mean()]) if r < 3 else c * .9 + np.array([0, near[:, 1].mean()]) * .1
         q = near[:, :2] - c
-        rad = np.array([(q @ np.array([math.cos(a), math.sin(a)])).max() for a in ang]) + pad       # support line: taut round the body
+        rad = np.array([(q @ np.array([math.cos(a), math.sin(a)])).max() for a in ang]) + pad + ease * min(1, max(0, r * grid - .08) / .07)       # support line: taut round the body
         rad = np.maximum(rad, .05)
         if last is not None:
             rad = np.maximum(rad, last * .995)
         last = rad
         fold = (full - 1) * min(1, r / 14)
-        rad = rad + (hem - rad).clip(0) * (r / rows) ** .8 * min(1, r / 6)
+        out = np.where(np.sin(ang) < -.35, min(hem, .17), hem) if knees else hem       # close to the shins, so that the arms go round it
+        rad = rad + (out - rad).clip(0) * (r / rows) ** .8 * min(1, r / 6)
         wave = sum(np.sin(ang * m + f) * w for m, f, w in zip((13, 19, 29, 37, 8), phase, (.35, .3, .2, .1, .4)))
         rr = rad * (1 + .34 * fold * (wave * .5 + .5))
         for a, q in zip(ang, rr):
@@ -551,9 +562,15 @@ def wrap(who, top, bottom, mat, full=1.4, hem=.29, grid=.016, gap=0, pad=.012, k
     if knees:                                                        # drawn over the knees and kept there, as a seated person does
         at = [rig.data.bones[P + side + 'Leg'].head_local * k for side in ('Left', 'Right')]
         for i, (x, y, z) in enumerate(v):
-            far = math.hypot(max(0, abs(x) - abs(at[0].x)), max(0, z - at[0].z))
-            if i >= 3 * n and y < at[0].y and far < .10:             # at the knee firmly, down the shin loosely
-                pin.add([i], (.6 if z > at[0].z - .05 else .40) * (1 - far / .10) ** .5, 'REPLACE')
+            if i < 3 * n or y >= at[0].y:
+                continue
+            if z > at[0].z - .05:                                    # on each knee firmly; free between them
+                far = min(math.hypot(x - q.x, max(0, z - q.z)) for q in at) / .075
+                hold = .6
+            else:                                                    # down the shins loosely
+                far, hold = max(0, abs(x) - abs(at[0].x)) / .10, .32
+            if far < 1:
+                pin.add([i], hold * (1 - far) ** .5, 'REPLACE')
     o.modifiers.new('Armature', 'ARMATURE').object = rig
     return o
 
@@ -564,6 +581,9 @@ def drape(who, garments, frames, stiff=1):
     b = who['body']
     c = b.modifiers.new('Collision', 'COLLISION')
     b.collision.thickness_outer, b.collision.cloth_friction, b.collision.damping = .004, 12, .6
+    near = bpy.data.collections.new('Skin and floor')
+    for o in [b, *(o for o in sc.objects if o.name.startswith('Floor'))]:
+        near.objects.link(o)
     for o in garments:
         if o.get('still'):
             continue
@@ -577,6 +597,7 @@ def drape(who, garments, frames, stiff=1):
         s.shrink_min = -o.get('slack', 0)
         q = m.collision_settings
         q.collision_quality, q.distance_min, q.use_self_collision, q.self_distance_min, q.self_friction = 4, o.get('away', .004), True, .0035, 8
+        q.collection = None if o.get('over') else near               # only the coat skirt feels the waistcoat
         m.point_cache.frame_start, m.point_cache.frame_end = 1, frames
     for f in range(1, frames + 1):
         sc.frame_set(f)
@@ -654,7 +675,7 @@ def freeze(who, garments, name):
     for o in [who['body'], who['eyes'], *who['extra'], *garments]:
         if o in garments and not o.get('solid'):
             t = o.modifiers.new('Thick', 'SOLIDIFY')
-            t.thickness, t.offset = .0022 / who['k'], 1
+            t.thickness, t.offset = o.get('thick', .0028) / who['k'], 1
             u = o.modifiers.new('Round', 'SUBSURF')
             u.levels = u.render_levels = 1
         dg.update()
@@ -838,6 +859,7 @@ def hat(who, mat):
     g = b.vertex_groups['scalp'].index
     top = np.array([v.co for v in b.data.vertices[:13380] if any(x.group == g and x.weight > .5 for x in v.groups)]) * k
     lo, hi = top.min(0), top.max(0)
+    hi[2] -= .022                                                     # sits down on the brow
     cx, cy, rx, ry = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (hi[0] - lo[0]) / 2 + .012, (hi[1] - lo[1]) / 2 + .012
     z0, n, rows = hi[2] - .068, 96, []
     for u in (0, .25, .5, .72, .88, .97, 1):                          # crown, from the top down
@@ -864,7 +886,7 @@ def soldier(seed=43, height=1.70, name='Soldier'):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import musket as arms
     sc = bpy.context.scene
-    who = person(seed, 'm', height, age=.60, weight=.45, muscle=.52, tone=.60, wet=.45, race='caucasian', hair='short02')
+    who = person(seed, 'm', height, age=.60, weight=.45, muscle=.52, tone=.60, wet=.45, race='caucasian', hair='short02', eyes_shut=.12)
     H, k, s = height, who['k'], height / 1.65
     gun, lean = Vector((-.315 * s, -.13 * s, 0)), Vector((.035, .02, 1)).normalized()
     hold = gun + lean * (1.00 * s)
@@ -884,9 +906,9 @@ def soldier(seed=43, height=1.70, name='Soldier'):
             p.aim(side + 'ToeBase', (x * (.22 if x > 0 else .42), -1, -.03))
         if hands:
             p.limb('RightArm', 'RightForeArm', hold + Vector((-.040, .085, .028)) * s, (-1.2 * s, .9 * s, 1.0 * s))
-            p.hand('Right', (.06, -1, -.22), (1, 0, 0), 50)
-            p.limb('LeftArm', 'LeftForeArm', (.285 * s, -.075 * s, .80 * s), (.5 * s, 1.0 * s, 1.0 * s))
-            p.hand('Left', (.03, -.22, -1), (-1, .15, 0), 24)
+            p.hand('Right', (.06, -1, -.22), (1, 0, 0), 66)
+            p.limb('LeftArm', 'LeftForeArm', (.365 * s, -.075 * s, .80 * s), (.5 * s, 1.0 * s, 1.0 * s))
+            p.hand('Left', (.03, -.18, -1), (-1, .25, 0), 20)
         return p
 
     down = [0, 0, 0]
@@ -904,38 +926,38 @@ def soldier(seed=43, height=1.70, name='Soldier'):
     reach = lambda c: (Vector((abs(c[0]), c[1], c[2])) - Vector(wrist)).dot(along)       # how far up the arm from the wrist
     linen, wool = cloth('Shirt', (.52, .47, .37), .0011), cloth('Coat wool', (.060, .072, .088), .0014, worn=.35)
     buff, lining, knit = cloth('Breeches', (.27, .21, .135), .0014), cloth('Coat facing', (.10, .088, .072), .0014), cloth('Stockings', (.40, .37, .30), .0024)
-    leather, felt = worn('Leather', (.018, .010, .006), (.060, .032, .017), .48, 26), worn('Felt', (.010, .009, .008), (.028, .024, .021), .95, 40, bump=.8)
+    leather, felt = worn('Leather', (.018, .010, .006), (.060, .032, .017), .48, 26), worn('Felt', (.013, .012, .011), (.020, .018, .016), .95, 40, bump=.8)
     brass = worn('Brass', (.16, .09, .03), (.42, .27, .09), .38, 60, 1, .2)
     front = lambda c, w: c[1] < 0 and abs(c[0]) < w
     g = [
         shoe(who, 'Left', leather),
         shoe(who, 'Right', leather),
         shell(who, lambda c, a: .040 * H < c[2] < .31 * H and a < .1, .003, knit, 1, name='Stockings'),
-        shell(who, lambda c, a: .265 * H < c[2] < .62 * H and a < .3, .012, buff, 4, sim=.25, slack=.05, name='Breeches'),
-        shell(who, lambda c, a: .50 * H < c[2] < .838 * H and a < .4, .009, linen, 5, name='Waistcoat'),
+        shell(who, lambda c, a: .265 * H < c[2] < .585 * H and a < .3, .010, buff, 4, sim=.7, slack=.03, name='Breeches'),
+        shell(who, lambda c, a: .52 * H < c[2] < .838 * H and a < .4, .012, linen, 5, name='Waistcoat'),
         shell(who, lambda c, a: .808 * H < c[2] < .873 * H and a < .2 and abs(c[0]) < .10 and abs(c[1] - neck.y) < .10, .008, linen, 3, name='Neckcloth'),
-        shell(who, lambda c, a: (a < .5 and .575 * H < c[2] < .864 * H and not front(c, .030 + .10 * max(0, .80 - c[2] / H)) and (math.hypot(c[0], c[1] - neck.y - .01) > .058 or c[2] < .80 * H)) or (a >= .5 and reach(c) > .015), .017, wool, 5, sim=.12, slack=.07, name='Coat'),
-        shell(who, lambda c, a: a > .5 and .0 < reach(c) < .125, .030, lining, 6, name='Cuffs'),
-        wrap(who, .605, .325, wool, full=1.5, hem=.27, gap=16, pad=.026),
-        wrap(who, .612, .583, leather, full=1, hem=0, pad=.033),
+        shell(who, lambda c, a: (a < .5 and .555 * H < c[2] < .864 * H and not front(c, .030 + .10 * max(0, .80 - c[2] / H)) and (math.hypot(c[0], c[1] - neck.y - .01) > .058 or c[2] < .80 * H)) or (a >= .5 and reach(c) > .015), .021, wool, 5, sim=.12, slack=.07, name='Coat'),
+        shell(who, lambda c, a: a > .5 and .0 < reach(c) < .125, .036, lining, 6, name='Cuffs'),
+        wrap(who, .625, .325, wool, full=1.5, hem=.30, gap=16, pad=.0245, ease=.018),
+        wrap(who, .615, .455, linen, full=1.0, hem=.0, gap=2, pad=.013, ease=.014),
+        shell(who, lambda c, a: .268 * H < c[2] < .290 * H and a < .1, .016, buff, 2, name='Knee band'),
         hat(who, felt)]
     for o in g[3:7]:
         o['away'] = .010
-    g[8]['away'] = .014
-    g[9].name, g[9]['still'] = 'Belt', True
+    g[8]['away'], g[8]['over'] = .015, True
+    g[9].name, g[9]['still'] = 'Waistcoat skirt', True
+    g[11]['thick'] = .0045
+    g[9].modifiers.new('Collision', 'COLLISION')                      # the coat hangs over it
+    g[9].collision.thickness_outer, g[9].collision.thickness_inner = .004, .02
     ring = [(math.cos(a) * .008, math.sin(a) * .008) for a in np.linspace(0, math.tau, 12, endpoint=False)]
     b = who['body']
     skin_at = BVHTree.FromPolygons([v.co * k for v in b.data.vertices], [p.vertices for p in b.data.polygons if max(p.vertices) < 13380])
-    for z in np.linspace(.625, .80, 8):                               # buttons of the waistcoat
+    for z in np.linspace(.60, .80, 9):                               # buttons of the waistcoat
         x = .006
         hit = skin_at.ray_cast(Vector((x, -1, z * H)), Vector((0, 1, 0)))[0]
-        y = hit.y - .011
+        y = hit.y - (.0145 if z > .625 else .021)
         g.append(rigid(who, 'Button', [(x + u, y, z * H + w) for u, w in ring] + [(x + u * .7, y - .004, z * H + w * .7) for u, w in ring], [tuple(range(12, 24))[::-1]] + [(i, (i + 1) % 12, (i + 1) % 12 + 12, i + 12) for i in range(12)], brass, 'Spine2' if z > .70 else 'Spine1'))
-    hit = skin_at.ray_cast(Vector((0, -1, .598 * H)), Vector((0, 1, 0)))[0]
-    y = hit.y - .040
-    q = [(sx * a, y - d, .598 * H + sz * b_) for d in (0, .004) for a, b_ in ((.028, .024), (.020, .016)) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     f = [(8 + i, 8 + (i + 1) % 4, 12 + (i + 1) % 4, 12 + i) for i in range(4)] + [(i, (i + 1) % 4, 8 + (i + 1) % 4, 8 + i) for i in range(4)] + [(4 + i, 12 + i, 12 + (i + 1) % 4, 4 + (i + 1) % 4) for i in range(4)]
-    g.append(rigid(who, 'Buckle', q, f, brass, 'Hips', False))
     b = who['body']                                                  # the feet are inside the shoes
     feet = {q.index for q in b.vertex_groups if q.name.endswith(('Foot', 'ToeBase')) and q.name.startswith(P)}
     b.vertex_groups.new(name='shod').add([v.index for v in b.data.vertices if v.index < 13380 and v.co.z * k < .05 * H and any(q.group in feet for q in v.groups)], 1, 'REPLACE')
@@ -1006,7 +1028,7 @@ def captive(seed, sex, height, posture='sit', arms='shins', color=UNDYED, stripe
 ROOM = [
     dict(sex='m', arms='shins', bow=.45, tone=.80, color=UNDYED, look=.35),
     dict(sex='f', arms='knees', bow=.85, tone=.90, age=.60, color=(.085, .10, .125)),
-    dict(sex='m', arms='lap', bow=.80, tone=.70, age=.80, weight=.36, color=OCHRE, lean=-.10),
+    dict(sex='m', arms='knees', bow=.55, tone=.70, age=.80, weight=.36, color=OCHRE, lean=-.10),
     dict(sex='m', posture='lie', eyes_shut=1, tone=.76, color=BROWN)]
 
 
