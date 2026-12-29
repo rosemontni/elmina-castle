@@ -26,7 +26,7 @@ WALLS = [('Sea battlement', [(48.6, -8.4)] + SEA_WALL, BASTION, 1.6, 1.0, .55, 2
 # key: metal, weight of the ball; the place comes from the list of openings
 PIECES = {'Ca': 'M12', 'Cb': 'M12', 'Cn': 'I8', 'E2': 'M18', 'E3': 'M18', 'E4': 'M24', 'E5': 'M24', 'E6': 'M18', 'E7': 'M8', 'E10': 'M12', 'E11': 'M18', 'E12': 'M18',
           'G4': 'M12', 'G5': 'M8', 'G6': 'M2', 'G7': 'M2', 'G18': 'I3', 'G19': 'I3', 'G20': 'I4', 'G21': 'I3', 'G22': 'I4', 'G23': 'I3', 'G24': 'I3', 'G25': 'M12', 'G26': 'I3',
-          'D4': 'M6', 'D5': 'M12', 'D7': 'M12', 'D9': 'M18', 'D10': 'M12', 'D11': 'M12', 'D24': 'M6', 'D25': 'M12', 'D26': 'I6', 'D27': 'I6', 'D28': 'I6', 'D29': 'I6', 'F17': 'I12', 'F19': 'M18', 'F20': 'M18'}
+          'D4': 'M12', 'D5': 'M12', 'D7': 'M18', 'D9': 'M12', 'D10': 'M12', 'D11': 'M6', 'D24': 'M6', 'D25': 'M12', 'D26': 'I6', 'D27': 'I6', 'D28': 'I6', 'D29': 'I6', 'F17': 'I12', 'F19': 'M18', 'F20': 'M18'}
 PIECES.update({'C' + k: 'I6' for k in 'm o p q r s t u v w x y z aa bb'.split()})
 PIECES.update({'C' + k: 'I2' for k in 'd e f g h i k l'.split()})
 PIECES.update({'G%d' % k: 'I2' for k in (2, 3, 8, 9, 10, 11, 12, 13, 15, 16, 17)})

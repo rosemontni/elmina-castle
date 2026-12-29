@@ -571,10 +571,11 @@ def fort():
     for i in ends:                                                  # the four points of the bastions
         if all((Vector(ring[i]) - Vector(ring[j])).length > 25 for j in tips):
             tips.append(i)
-    tips.sort()
+    corner = {(1, -1): 0, (-1, -1): 1, (-1, 1): 2, (1, 1): 3}        # bastions 1 to 4 on VEL0780, the bridge being towards the castle (+x)
+    tips = sorted(tips[:4], key=lambda i: corner[(1 if ring[i][0] > cx else -1, 1 if ring[i][1] > cy else -1)])
     along = lambda i, j, u: (Vector(ring[i % len(ring)]).lerp(Vector(ring[j % len(ring)]), u), (Vector(ring[j % len(ring)]) - Vector(ring[i % len(ring)])).normalized())
     for t, bastion in zip(tips[:4], ((3, 12, 6, 3), (6, 6, 8, 4, 4, 3), (3, 6, 8, 6, 6, 6), (8, 8, 12, 3))):
-        for k, ball in enumerate(bastion):                          # half on each side of the point; which bastion is which is not known here
+        for k, ball in enumerate(bastion):                          # half on each side of the point
             far, n = k < len(bastion) // 2, len(bastion) // 2
             u = (k % n + 1) / (n + 1)
             p, d = along(t - 1, t, u) if far else along(t, t + 1, u)
