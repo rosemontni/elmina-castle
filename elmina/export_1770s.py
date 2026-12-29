@@ -32,7 +32,7 @@ render.rocks()
 rocks = bpy.data.objects['Rocks']
 rocks.data['mark'], rocks.data['about'] = 'I', 'Rocks where the map of 1799 marks them. Their number and shape are imagined.'
 MOST = {'House': 300, 'Palm': 700, 'Canoe': 420, 'Ship': 6000, 'Gun': 1500, 'Shot': 700, 'Rocks': 15000, 'Bridge': 7000}
-RGB = {'FOLK': (1, 1, 1), 'FLAG_RED': (.330, .028, .024), 'FLAG_WHITE': (.66, .63, .56), 'FLAG_BLUE': (.022, .060, .180), 'Rocks': (.15, .122, .094)}
+RGB = {'FOLK': (1, 1, 1), 'FLAG_RED': (.235, .030, .024), 'FLAG_WHITE': (.56, .51, .42), 'FLAG_BLUE': (.026, .050, .125), 'Rocks': (.15, .122, .094)}
 plain, light = {}, {}
 
 

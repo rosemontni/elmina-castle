@@ -33,7 +33,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <h1>Inside Elmina Castle</h1>
 <p>A 3D model of the castle, where captives were held before they were forced onto ships.</p>
 <p class="more">The rooms follow a plan of 1774 and a scan of the building today. The upper rooms around the Great Court are imagined. The shore follows a map of 1799.</p>
-<p>Flag, cannon, boats, town and its people show how it may have looked in the 1770s. Click one to read what is known about it.</p>
+<p>Flag, cannon, boats, furniture, the town and its people show how it may have looked in the 1770s. Click one to read what is known about it.</p>
 </div>
 <div class="panel" id="bar">
 <button id="orbit" aria-pressed="true">From outside</button>
@@ -222,7 +222,8 @@ new GLTFLoader().load('elmina.glb', async g => {
 }, e => hint(`Loading the castle… ${(e.loaded / 1e6).toFixed(1)} MB`), () => hint('The castle could not be loaded. Reload the page to try again.'));
 
 // the land of web/land.bin, and the furnishings of the 1770s as a layer that can be turned off
-const soil = addLand(new T.MeshStandardMaterial({ roughness: 1 }), -7.4 * K, false), bank = addLand(new T.MeshStandardMaterial({ roughness: 1, flatShading: true }), -7.4 * K, false);
+const worn = new T.TextureLoader().load('paths.png', () => { dirty = true; });
+const soil = addLand(new T.MeshStandardMaterial({ roughness: 1 }), -7.4 * K, false, worn), bank = addLand(new T.MeshStandardMaterial({ roughness: 1, flatShading: true }), -7.4 * K, false, worn);
 fetch('land.bin').then(r => r.arrayBuffer()).then(b => {
   const a = new Int16Array(b), [w, h, sea] = a, xs = a.subarray(3, 3 + w), ys = a.subarray(3 + w, 3 + w + h), z = a.subarray(3 + w + h);
   const land = [], water = [], depth = [], dry = [], wet = [];
@@ -283,7 +284,7 @@ function load1770s() {
       things.push(m);
     }
     g.scene.traverse(o => {                                         // nor through the things in the courts
-      if (!/^(Stock|Kitchen|Well|Sentry_box)/.test(o.name) || /^(Stock|Kitchen|Well|Sentry_box)/.test(o.parent.name)) return;
+      if (!/^(Stock|Kitchen|Well|Sentry_box|Room)/.test(o.name) || /^(Stock|Kitchen|Well|Sentry_box|Room)/.test(o.parent.name)) return;
       const box = new T.Box3(), back = o.matrixWorld.clone().invert(), p = new T.Vector3(), q = new T.Vector3().setFromMatrixPosition(o.matrixWorld);
       o.traverse(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); } });
       const r = box.getSize(new T.Vector3()).length(), n = Math.ceil(r / K / C) + 1, x = q.x / K, y = -q.z / K, open = o.name.startsWith('Kitchen');

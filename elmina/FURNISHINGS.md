@@ -16,14 +16,14 @@
 | Fishing canoes, 4.1 m | E, printed 1771 | 13 to 14 feet, [Benezet](https://www.gutenberg.org/files/11489/11489-h/11489-h.htm); width, ends and places I |
 | Large canoes, 9 m | W 1715, size I | Goods between the forts, [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_4.htm) |
 | Ships at anchor | E, views of about 1665 and 1745; type I | [Vingboons](https://www.atlasofmutualheritage.nl/page/1116/gezicht-op-het-fort-elmina), Parr |
-| Bridge to St. Jago with a lifting span | E 1786, timbers I | [VEL0776](https://www.atlasofmutualheritage.nl/en/id/1226), letter K; the far end after the map of 1799 |
+| Bridge to St. Jago with a lifting span | E 1786, timbers I | [VEL0776](https://www.atlasofmutualheritage.nl/en/id/1226), letter K; the far landing stands on the nearest firm bank, 11 m from the end read on the map of 1799. Earth ramps I |
 | Fort Coenraadsburg on the hill | E, outline 1799, tower 1774; other heights I | [Map of 1799](https://commons.wikimedia.org/wiki/File:Bergeman_-_Elmina_%281799%29.png), key of 1774 |
 | Town: extent and main lanes | E 1799, likely error 18 to 28 m | Map of 1799 (`town.py`) |
 | Low houses with ridged roofs | E, print of 1745 | Parr; thatch on older houses after Hyland, stone walls and narrow lanes after Hutton, 1821, both in [Manu Herbstein's reading notes](https://manuherbstein.com/menu5/elmina.htm) |
 | Each of the 407 houses, its place, doors and court, and the palms | I | |
 | Dress of the people | W 1705, colours I | Bosman, [*A New and Accurate Description of the Coast of Guinea*](https://archive.org/details/newaccuratedescr00bosm), letter IX: men wear a cloth from the waist halfway down the legs, fishers a short cloth and a cap; women a long cloth with a red band and a thin cloth over the upper body |
 | Loads on the head, work at the canoes | W, loads I | Delepeleire, 2004; reading notes by Manu Herbstein |
-| The 91 people of the shore and town, their faces, number and places | I | `townsfolk.py`, `people.py` |
+| The 119 people of the shore, town, bridge and paths, their faces, number and places | I | `townsfolk.py`, `people.py` |
 | Three guards | garrison E 1645 to 1774, dress and places I | `figures.py` |
 | Well 24 and common kitchen 25 in the Great Court | E 1774, shapes I | [Ground plan](https://www.atlasofmutualheritage.nl/en/id/1227). The kitchen stands 3 m nearer to the sea than on the plan, because the model has a stair there; the plan draws stair 23 on the other side of the building |
 | Two hearths of the smith's shop, cooper's shop, carpenter's shop | E 1774, chimneys and tools I | [Plan of the service yard](https://www.atlasofmutualheritage.nl/en/id/1229), hearths 9 and 10 |
@@ -31,6 +31,8 @@
 | Casks, bales of cloth, iron bars | W 1715, places I | [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_4.htm) |
 | Sentry box on the General's Battery | E 1774, exact place I | Key 3 of the plan of the yard; a second one, key 18, is not placed yet |
 | Firewood, tiles, saw, anvil, bench, well frames | I | `courtyard.py` |
+| Furniture of the rooms: bunks, cots, sick beds, desk and shelves, gun rack, long table, governor's bed and cabinet, goods in the stores | E or W for the kinds, I for each piece and its place | `chambers.py`. The rooms' uses follow the key of 1774; each piece says what is known. The rooms of confinement hold no furniture |
+| Paths, grass, bushes, stones, goats, hens, nets, drying fish, hearths, mortars, stalls | I | `life.py`. Paths join the gate, the bridge, the beach and the fort on the hill; `web/paths.png` holds the worn ground |
 
 ## The land
 

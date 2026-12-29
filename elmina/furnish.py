@@ -92,15 +92,17 @@ PAINTS = {  # two colours, metallic, roughness, size of the grain, stretch along
     'OAK': ((.060, .034, .018), (.165, .105, .060), 0, .78, 5, .12, .5),
     'STRAP': ((.012, .012, .013), (.060, .040, .030), .5, .6, 6, 1, .3),
     'MAST': ((.150, .088, .044), (.270, .175, .095), 0, .62, 4, .06, .3),
-    'ROPE': ((.150, .110, .065), (.260, .205, .130), 0, .95, 30, 1, .6),
-    'DUGOUT': ((.055, .036, .024), (.190, .130, .085), 0, .82, 3, .10, .6),
-    'DUGOUT_IN': ((.120, .078, .046), (.270, .190, .120), 0, .85, 4, .12, .6),
+    'ROPE': ((.150, .110, .065), (.260, .205, .130), 0, .95, 30, 1, .05),
+    'DUGOUT': ((.055, .036, .024), (.190, .130, .085), 0, .82, 3, .10, .05),
+    'DUGOUT_IN': ((.120, .078, .046), (.270, .190, .120), 0, .85, 4, .12, .05),
     'PADDLE': ((.180, .115, .062), (.300, .205, .120), 0, .7, 6, .1, .3),
     'TOWN_WALL': ((.235, .165, .105), (.400, .300, .205), 0, .95, .8, 1, .5),
     'TOWN_WASH': ((.430, .390, .320), (.600, .565, .490), 0, .95, .8, 1, .4),
     'THATCH': ((.120, .090, .058), (.270, .215, .145), 0, 1, 7, .5, 1),
-    'PALM_TRUNK': ((.120, .095, .070), (.240, .200, .155), 0, .95, 6, 1, .6),
+    'PALM_TRUNK': ((.120, .095, .070), (.240, .200, .155), 0, .95, 6, 1, .05),
     'PALM_LEAF': ((.030, .055, .012), (.085, .120, .028), 0, .55, 4, 1, .1),
+    'EARTH': ((.300, .205, .122), (.400, .285, .175), 0, 1, 1.2, 1, .5),
+    'RUBBLE': ((.150, .120, .090), (.330, .280, .215), 0, .95, 1.6, 1, .8),
     'LIME': ((.42, .40, .35), (.66, .64, .58), 0, .9, .35, 1, .3),
     'DARKNESS': ((.01, .01, .012), (.02, .02, .022), 0, .9, 1, 1, 0),
     'HULL': ((.022, .015, .011), (.060, .040, .026), 0, .6, 2, .05, .4),
@@ -244,51 +246,27 @@ def cannon():
 
 
 # ---------------------------------------------------------------- flag
+DECK = None
 FLAG = (9.0, 6.0)                                                   # "very large" in the prints; the size is I
 MAST = 17.5
 
 
-def flag_cloth():
-    """A flag of three stripes in a steady sea wind, worked out once by Blender's cloth and kept in flag.json."""
-    file = os.path.join(HERE, 'flag.json')
-    nx, nz = 72, 48
-    if not os.path.exists(file):
-        sc = bpy.data.scenes.new('Wind')
-        bpy.context.window.scene = sc if bpy.context.window else None
-        me = bpy.data.meshes.new('cloth')
-        w = nx + 1
-        me.from_pydata([(FLAG[0] * i / nx, .02 * sin(i * .5) * i / nx, FLAG[1] * j / nz) for j in range(nz + 1) for i in range(w)], [],
-                       [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(nz) for i in range(nx)])
-        o = bpy.data.objects.new('cloth', me)
-        sc.collection.objects.link(o)
-        g = o.vertex_groups.new(name='hoist')
-        g.add([0, 1 * w * nz // 3 // w * w, 2 * nz // 3 * w, nz * w], 1, 'REPLACE')
-        g.add([j * w for j in range(nz + 1)], 1, 'REPLACE')
-        md = o.modifiers.new('cloth', 'CLOTH')
-        q = md.settings
-        q.quality, q.mass, q.air_damping = 10, .05, 1.0
-        q.tension_stiffness = q.compression_stiffness = 12
-        q.shear_stiffness, q.bending_stiffness = 6, .06
-        q.vertex_group_mass = 'hoist'
-        md.collision_settings.use_self_collision = True
-        md.collision_settings.self_distance_min = .02
-        for kind, power, turn in (('WIND', 900, (0, radians(90), 0)), ('TURBULENCE', 45, (0, 0, 0))):
-            f = bpy.data.objects.new(kind, None)
-            sc.collection.objects.link(f)
-            with bpy.context.temp_override(scene=sc, object=f, active_object=f):
-                bpy.ops.object.forcefield_toggle()
-            f.field.type, f.field.strength, f.rotation_euler, f.location = kind, power, turn, (-3, .8, 3)
-            if kind == 'WIND':
-                f.field.noise = 2.5
-            else:
-                f.field.size = 2.2
-        sc.frame_end = md.point_cache.frame_end = 140
-        for k in range(1, 121):
-            sc.frame_set(k)
-        out = o.evaluated_get(sc.view_layers[0].depsgraph).to_mesh()
-        json.dump([[round(c, 3) for c in v.co] for v in out.vertices], open(file, 'w', newline='\n'), separators=(',', ':'))
-        bpy.data.scenes.remove(sc)
-    return nx, nz, json.load(open(file))
+def flag_cloth(phase=0.0, sag=1.0):
+    """A flag in a steady sea wind: waves run along the cloth towards the free end, which hangs a little. The cloth keeps its length along the wind."""
+    nx, nz = 96 // LIGHT, 48 // LIGHT
+    vs = []
+    for j in range(nz + 1):
+        v, x, y, z = j / nz, 0.0, 0.0, 0.0
+        for i in range(nx + 1):
+            u = i / nx
+            vs.append((x, y, FLAG[1] * v + z))
+            grow = min(1, u * 3.2) * (.62 + .38 * u)
+            t = 2 * pi * (2.05 * u ** 1.12 - .42 * v) - phase
+            side = grow * (.86 * sin(t) + .30 * sin(2.3 * t + 1.1 + 2.2 * v) + .10 * sin(5.1 * t + 3 * v)) + .10 * sin(2 * pi * v + phase)
+            drop = -sag * (.10 + .20 * u + .30 * u * u * (.35 + .65 * v)) + .10 * grow * sin(t + 1.3)
+            d = FLAG[0] / nx
+            x, y, z = x + d * cos(side) * cos(drop), y + d * sin(side) * cos(drop), z + d * sin(drop)
+    return nx, nz, vs
 
 
 def cloth_paint(name, rgb):
@@ -303,6 +281,19 @@ def cloth_paint(name, rgb):
     out = next(n for n in m.node_tree.nodes if n.type == 'OUTPUT_MATERIAL')
     L(p.outputs[0], mix.inputs[1]); L(thin.outputs[0], mix.inputs[2]); L(mix.outputs[0], out.inputs[0])
     return m
+
+
+def flag_mesh(name, phase, sag=1.0):
+    nx, nz, vs = flag_cloth(phase, sag)
+    w = nx + 1
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(a * K, b * K, c * K) for a, b, c in vs], [], [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(nz) for i in range(nx)])
+    for n, rgb in (('FLAG_BLUE', (.026, .050, .125)), ('FLAG_WHITE', (.56, .51, .42)), ('FLAG_RED', (.235, .030, .024))):
+        me.materials.append(cloth_paint(n, rgb))
+    me.polygons.foreach_set('material_index', [j * 3 // nz for j in range(nz) for i in range(nx)])
+    me.shade_smooth()
+    me['mark'], me['about'] = 'E', 'A very large flag of three stripes in prints of 1704 to 1747. Red, white and blue are the colours recorded for Dutch ships of 1715 (W).'
+    return me
 
 
 def flag():
@@ -322,15 +313,7 @@ def flag():
         a = wind + pi / 3 + k * 2 * pi / 3
         s.tube([(cos(a) * .1, sin(a) * .1, MAST * .62), (cos(a) * 3.25, sin(a) * 3.25, .75)], .012, 'ROPE')
     stand(s.done('Flagpole', 'E', 'The pole of the castle flag stood on this tower in 1774 (key to the plan). A mended topmast in 1715. Its height is imagined.'), x, y, z)
-    nx, nz, vs = flag_cloth()
-    w = nx + 1
-    me = bpy.data.meshes.new('Flag')
-    me.from_pydata([(a * K, b * K, c * K) for a, b, c in vs], [], [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(nz) for i in range(nx)])
-    for n, rgb in (('FLAG_BLUE', (.022, .060, .180)), ('FLAG_WHITE', (.66, .63, .56)), ('FLAG_RED', (.330, .028, .024))):
-        me.materials.append(cloth_paint(n, rgb))
-    me.polygons.foreach_set('material_index', [j * 3 // nz for j in range(nz) for i in range(nx)])
-    me.shade_smooth()
-    me['mark'], me['about'] = 'E', 'A very large flag of three stripes in prints of 1704 to 1747. Red, white and blue are the colours recorded for Dutch ships of 1715 (W).'
+    me = flag_mesh('Flag', 0.6)
     stand(me, x + dx * .16, y + dy * .16, z + MAST - .4 - FLAG[1], wind)
 
 
@@ -474,10 +457,14 @@ def bridge():
     from terrain import LINES
     pts = [Vector(p) for p in LINES['bridge_full_estimate']]
     draw = [Vector(p) for p in LINES['draw_span_candidate']]
-    a, b = pts[0] + (pts[0] - pts[1]).normalized() * 4, pts[-1] + (pts[-1] - pts[-2]).normalized() * 5      # onto the banks
+    from life import FAR
+    a, b = pts[0] + (pts[0] - pts[1]).normalized() * 4, Vector(FAR)      # onto the banks
     while render.ground(*a) < render.SEA + 2.2 and (a - pts[0]).length < 14:
         a += (pts[0] - pts[1]).normalized() * .5
+    while render.ground(*b) < render.SEA + 1.6 and (b - Vector(FAR)).length < 8:
+        b += (Vector(FAR) - pts[0]).normalized() * .5
     d, L = (b - a).normalized(), (b - a).length
+    global DECK
     turn, deck, wide = atan2(d.y, d.x), max(render.ground(*a), render.ground(*b), render.SEA + 2.6) + .15, 1.7
     s = Shape()
     span = sorted((p - a).dot(d) for p in draw)
@@ -513,7 +500,25 @@ def bridge():
         s.tube([(x + span[1] - span[0] - .5, e * 1.45, deck + 4.4), (x + span[1] - span[0] - .5, e * 1.45, deck + .05)], .018, 'STRAP', n=6)
     s.slab([(x - .16, deck + 4.2), (x + .16, deck + 4.2), (x + .16, deck + 4.5), (x - .16, deck + 4.5)], -2.1, 2.1, 'OAK')
     s.slab([(x - 3.5, deck + 3.95), (x - 3.1, deck + 3.95), (x - 3.1, deck + 4.35), (x - 3.5, deck + 4.35)], -1.7, 1.7, 'OAK')
-    stand(s.done('Bridge to St. Jago', 'E', 'Bridge to St. Jago, letter K on the plan of 1786, with a lifting span in the prints. Place within about 5 m on the castle side and 12 m on the far side. Its timbers are imagined.'), a.x, a.y, 0, turn)
+    DECK = a, d, L, deck + .07
+    for q0, way, sx in ((a, -1, 0), (b, 1, L)):                     # landing: a stone wall under the end of the deck, then earth sloping down to the path
+        rows, k = [], 0
+        while k < 60:
+            u = k * .5
+            p = q0 + d * way * u
+            top, low = deck + .06 - .15 * max(0, u - 1), render.ground(p.x, p.y)
+            x = sx + way * u
+            side = [render.ground(p.x - d.y * e * w, p.y + d.x * e * w) for e, w in ((-1, 3.4), (1, 3.4))]
+            lift = max(top, low + .03)
+            rows.append([(x, -max(3.4, 1.9 + (lift - side[0]) * 1.1), min(side[0], low) - .3), (x, -1.95, lift - .04), (x, -.9, lift + .02), (x, .9, lift + .02), (x, 1.95, lift - .04), (x, max(3.4, 1.9 + (lift - side[1]) * 1.1), min(side[1], low) - .3)])
+            if top < low - .05:
+                break
+            k += 1
+        s.rings(rows, 'EARTH', closed=False, ends=False)
+        foot = render.ground(q0.x, q0.y) - 1.5
+        s.slab([(sx - .35, foot), (sx + .35, foot), (sx + .30, deck - .28), (sx - .30, deck - .28)], -2.5, 2.5, 'RUBBLE')
+        print('landing', round(q0.x, 1), round(q0.y, 1), 'deck', round(deck, 2), 'ground', round(render.ground(q0.x, q0.y), 2), 'length', k * .5)
+    stand(s.done('Bridge to St. Jago', 'E', 'Bridge to St. Jago, letter K on the plan of 1786, with a lifting span in the prints. Place within about 5 m on the castle side and 12 m on the far side. Its timbers and landings are imagined.'), a.x, a.y, 0, turn)
 
 
 def fort():
@@ -538,7 +543,7 @@ def fort():
     s.tube([(12, 0, 13), (12, 0, 25)], [.11, .05], 'MAST')
     stand(s.done('Fort Coenraadsburg', 'E', 'The fort on St. Jago, with four bastions and a square tower of 45 Rhineland feet with a flagpole (key of 1774). Outline of 1799, likely error 22 m; its other heights and windows are imagined.', 30), cx, cy, z)
     x, y = cx + 12, cy
-    me = bpy.data.meshes['Flag']
+    me = flag_mesh('Flag 2', 3.4, 1.5)
     stand(me, x, y, z + 25 - FLAG[1] * .55, radians(78), s=.55, name='Flag of the fort')
 
 
@@ -561,6 +566,10 @@ def furnish():
     people.add(sys.modules[__name__], LIGHT > 1)
     import courtyard
     courtyard.add(sys.modules[__name__])
+    import chambers
+    chambers.add(sys.modules[__name__])
+    import life
+    life.add(sys.modules[__name__])
     modern()
     c = layer()
     dg = bpy.context.evaluated_depsgraph_get()
@@ -587,6 +596,18 @@ VIEWS = {  # eye, target in metres, lens, sun height, sun turn, exposure
     'well': ((40.6, 2.4, 2.0), (48.2, 5.4, .9), 28, 60, 128, -2.3),
     'work': ((-52.6, 3.4, -1.2), (-43.5, 12.5, -2.2), 24, 50, 60, -2.3),
     'smith': ((-54.6, 9.2, -1.2), (-62.0, 15.0, -2.2), 24, 50, 60, -2.3),
+    'soldiers': ((39.9, 24.9, 6.45), (28, 25.0, 5.55), 20, 50, 200, .05),
+    'small-quarters': ((44.2, -3.4, 6.4), (37, -2.0, 5.4), 20, 50, 20, .05),
+    'sick': ((54.1, 20.3, 6.4), (56.3, 13, 5.4), 20, 50, 90, .05),
+    'books': ((17.6, 24.2, 6.4), (11.8, 26.8, 5.6), 24, 50, 200, .05),
+    'hall': ((-3.9, 8.2, 6.4), (-2.6, 2, 5.5), 20, 50, 60, .05),
+    'governor': ((-5.0, -1.15, 11.0), (-2.2, -4.0, 10.1), 19, 40, 200, .05),
+    'stores': ((30.6, -2.4, 1.6), (22, -3.6, .7), 20, 50, 20, .3),
+    'landing': ((-62, -47, 6.5), (-92, -34.5, -4.5), 32, 40, 128, -2.3),
+    'flag-near': ((-62, -30, 33), (-20, 14, 34), 60, 36, 128, -2.3),
+    'far-landing': ((-108, -58, 1.0), (-130, -32, -4.4), 30, 40, 200, -2.3),
+    'hill-path': ((-121, -39, -1.2), (-200, -26, 1.5), 26, 38, 200, -2.3),
+    'before-gate': ((38, -56, 1.6), (0, -36, -.6), 28, 42, 100, -2.3),
     'court-top': ((25, 11, 70), (25, 11.1, 0), 40, 70, 128, -2.3),
     'yard-top': ((-52, 3, 75), (-52, 3.1, 0), 40, 70, 128, -2.3),
     'flag': ((-78, -58, 20), (-22, 14, 20.5), 34, 36, 128, -2.3),
@@ -614,5 +635,14 @@ if __name__ == '__main__':
         cam.location = Vector(eye) * K
         cam.rotation_euler = (Vector(at) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
         cam.data.lens, cam.data.clip_start = lens, .004
+        inside = exposure > 0                                       # shutters open, and a weak light from above
+        if inside:
+            render.set_open(1)
+            lamp = bpy.data.objects.get('Room light') or bpy.data.objects.new('Room light', bpy.data.lights.new('Room light', 'AREA'))
+            if not lamp.users_collection:
+                sc.collection.objects.link(lamp)
+            mid = Vector(eye).lerp(Vector(at), .55)
+            lamp.location = Vector((mid.x, mid.y, eye[2] + 1.0)) * K
+            lamp.data.size, lamp.data.energy, lamp.data.color = 3 * K, 1.8, (1, .90, .76)
         sc.render.filepath = os.path.join(os.path.abspath(render.args[0]), name + '.jpg')
         bpy.ops.render.render(write_still=True)

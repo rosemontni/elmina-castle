@@ -83,10 +83,31 @@ def land():
     edge.color_ramp.elements[0].position, edge.color_ramp.elements[1].position = .46, .58
     L(mul.outputs[0], edge.inputs[0])
     mix.data_type = tone.data_type = 'RGBA'
-    mix.inputs[6].default_value, mix.inputs[7].default_value = (.44, .32, .19, 1), (.115, .135, .045, 1)
+    mix.inputs[7].default_value = (.165, .160, .062, 1)
+    import life                                                     # worn ground: paths, lanes, the place before the entrance
+    spot, pic, some, mid, dry, soil, trod, worn, bare, less = (N(k) for k in ('ShaderNodeMapping', 'ShaderNodeTexImage', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB', 'ShaderNodeMix', 'ShaderNodeMix', 'ShaderNodeMix', 'ShaderNodeMix', 'ShaderNodeMath', 'ShaderNodeMath'))
+    x0, y0, x1, y1 = life.BOX
+    spot.inputs['Location'].default_value = (-x0 / (x1 - x0), -y0 / (y1 - y0), 0)
+    spot.inputs['Scale'].default_value = (7 / (x1 - x0), 7 / (y1 - y0), 0)
+    pic.image, pic.extension = bpy.data.images.load(os.path.abspath(life.FILE), check_existing=True), 'CLIP'
+    pic.image.colorspace_settings.name = 'Non-Color'
+    L(geo.outputs['Position'], spot.inputs[0]); L(spot.outputs[0], pic.inputs[0]); L(geo.outputs['Position'], some.inputs['Vector'])
+    some.inputs['Scale'].default_value, some.inputs['Detail'].default_value = 2.6, 9
+    mid.color_ramp.elements[0].position, mid.color_ramp.elements[1].position = .42, .64
+    L(some.outputs[0], mid.inputs[0])
+    for m in (dry, soil, trod, worn):
+        m.data_type = 'RGBA'
+    dry.inputs[6].default_value, dry.inputs[7].default_value = (.44, .32, .19, 1), (.300, .225, .115, 1)      # sand, then dry grass on it
+    bare.operation = less.operation = 'MULTIPLY'
+    L(mid.outputs[0], bare.inputs[0]); L(low.outputs[0], bare.inputs[1]); L(bare.outputs[0], dry.inputs[0])
+    L(dry.outputs[2], mix.inputs[6])
     L(edge.outputs[0], mix.inputs[0])
+    trod.inputs[6].default_value, trod.inputs[7].default_value = (.330, .200, .112, 1), (.235, .135, .073, 1)
+    L(mid.outputs[0], trod.inputs[0])
+    less.inputs[1].default_value = .92
+    L(pic.outputs[0], less.inputs[0]); L(less.outputs[0], worn.inputs[0]); L(mix.outputs[2], worn.inputs[6]); L(trod.outputs[2], worn.inputs[7])
     tone.blend_type, tone.inputs[0].default_value = 'OVERLAY', .55
-    L(mix.outputs[2], tone.inputs[6]); L(fine.outputs[0], tone.inputs[7]); L(tone.outputs[2], b.inputs['Base Color'])
+    L(worn.outputs[2], tone.inputs[6]); L(fine.outputs[0], tone.inputs[7]); L(tone.outputs[2], b.inputs['Base Color'])
     bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = .5, .05
     L(fine.outputs[0], bump.inputs['Height']); L(bump.outputs[0], b.inputs['Normal'])
     me.materials.append(bpy.data.materials['Land'])
@@ -167,7 +188,11 @@ def water():
     for t in (wave, swell):
         L(tex.outputs['Position'], t.inputs['Vector'])
     bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = .35, .04
-    bump2.inputs['Strength'].default_value, bump2.inputs['Distance'].default_value = .4, .06
+    calm = N('ShaderNodeMapRange')                                  # the swell stays out of the river
+    L(surf.outputs['Fac'], calm.inputs['Value'])
+    calm.inputs['To Min'].default_value, calm.inputs['To Max'].default_value = .03, .4
+    L(calm.outputs[0], bump2.inputs['Strength'])
+    bump2.inputs['Distance'].default_value = .06
     L(wave.outputs[0], bump.inputs['Height']); L(swell.outputs['Fac'], bump2.inputs['Height']); L(bump.outputs[0], bump2.inputs['Normal']); L(bump2.outputs[0], b.inputs['Normal'])
     near, band, broken, foam, mix = N('ShaderNodeMapRange'), N('ShaderNodeMath'), N('ShaderNodeMath'), N('ShaderNodeValToRGB'), N('ShaderNodeMix')
     near.inputs['From Min'].default_value, near.inputs['From Max'].default_value, near.inputs['To Min'].default_value, near.inputs['To Max'].default_value = .02, .6, 1.25, 0

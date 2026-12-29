@@ -121,6 +121,8 @@ def add(F):
     ring, lanes = LINES['town_extent_partial'], [(LINES[k], w) for k, w in (('main_lane_from_gate', 3.2), ('main_lane_west', 2.6), ('cross_lane_near_town_centre', 2.2), ('cross_lane_west', 2.0), ('lane_near_bridge', 2.2))]
     link = [LINES['main_lane_from_gate'][-1], LINES['main_lane_west'][0]]
     lanes.append((link, 2.4))
+    from life import PATHS
+    lanes += [(PATHS[0][0], 6), (PATHS[4][0], 5), (PATHS[5][0], 4)]      # the ways to the bridge and to the beach stay open
     sizes = [(4.2, 3.1), (5.2, 3.3), (6.4, 3.5), (7.6, 3.7), (9.0, 3.9)]
     kinds = [[house(F, *z, 2.35 + .12 * k, 10 * i + k, k == 2) for k in range(4)] for i, z in enumerate(sizes)]
     free = lambda x, y, r: inside(ring, x, y) and inland(x, y) > r + 5 and all(away(p, x, y) > w / 2 + r for p, w in lanes)

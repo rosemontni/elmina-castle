@@ -152,6 +152,18 @@ def add(F, web=False):
         for k in range(m):
             a = a0 + k * 2 * pi / m
             put(rng.choice((1, 5, 7, 5, 1)), x + .62 * cos(a), y + .62 * sin(a), a + pi, .5)
+    a, d, L, deck = F.DECK                                           # over the bridge and up to the fort
+    way = atan2(d.y, d.x)
+    for k, i in enumerate((2, 3, 1, 4, 6)):
+        q = a + d * (L * (.12 + .17 * k) + rng.uniform(-1, 1)) + Vector((-d.y, d.x)) * rng.choice((-.7, .7))
+        F.stand(folk[i], q.x, q.y, deck + .005, way + pi / 2 + (pi if k % 2 else 0), s=rng.uniform(.96, 1.04), name='Folk')
+    from life import PATHS
+    for pts, many in ((PATHS[1][0], 13), (PATHS[2][0], 4), (PATHS[0][0], 12)):
+        for k in range(many):
+            t = (k + rng.uniform(.1, .9)) / many * (len(pts) - 1.001)
+            p, q = pts[int(t)], pts[int(t) + 1]
+            turn, off = atan2(q[1] - p[1], q[0] - p[0]) + rng.choice((0, pi)), rng.uniform(.2, .8)
+            put(rng.choice((2, 4, 3, 1, 6, 3)), p[0] + (q[0] - p[0]) * (t % 1) + sin(turn) * off, p[1] + (q[1] - p[1]) * (t % 1) - cos(turn) * off, turn)
     guard = 'Soldier of the garrison. The dress is imagined after Dutch pictures of 1750 to 1790; none of Elmina was found.'
     for k, (name, x, y, z, turn) in enumerate((('Outer sentry', 8.6, -33.2, None, -pi / 2), ('Stair sentry', 63.2, 31.5, 5.72, pi / 2), ('Court sentry', 56.4, 33.4, 5.72, pi / 2 + .5))):
         me = one('Guard %d' % k, os.path.join(STAFF, name + '.blend'), guard, web)
@@ -159,4 +171,4 @@ def add(F, web=False):
         hit, p, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((x, y, z + 1)) / 7, Vector((0, 0, -1)), distance=2 / 7)
         F.stand(me, x, y, p.z * 7 if hit else z, turn + pi / 2, name='Guard')
     print('people:', len(stood), 'and 3 guards', flush=True)
-
+
