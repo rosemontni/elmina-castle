@@ -57,8 +57,8 @@ def share(o, name):
 
 class Mover:
     """One person whose head turns and whose chest rises. Everything else stands still."""
-    def __init__(self, e, rate, phase):
-        self.rate, self.phase = rate / 60, phase
+    def __init__(self, e, rate, phase, sway=1):
+        self.rate, self.phase, self.sway = rate / 60, phase, sway
         self.parts = [(o, points(o), share(o, 'turn'), share(o, 'breath')) for o in e.children if moves(o)]
         self.parts = [p for p in self.parts if p[2].any() or p[3].any()]
         neck = np.concatenate([c[(t > .25) & (t < .6)] for _, c, t, _ in self.parts])
@@ -66,7 +66,7 @@ class Mover:
         self.neck, self.chest = neck.mean(0), chest.mean(0)
 
     def pose(self, t, yaw=0):
-        yaw += .022 * sin(t * .7 + self.phase) + .012 * sin(t * 1.9 + 2 * self.phase)       # nobody holds the head quite still
+        yaw = self.sway * (yaw + .022 * sin(t * .7 + self.phase) + .012 * sin(t * 1.9 + 2 * self.phase))       # nobody holds the head quite still
         air = .5 - .5 * cos(2 * pi * (self.rate * t + self.phase / 6.283))
         for o, co, turn, breath in self.parts:
             out = co.copy()

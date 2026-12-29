@@ -1,8 +1,7 @@
 """One continuous shot: from above the river, over the bridges and the Great Court, into the room beneath the soldiers' quarters (owner: Claude).
   blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/film.py -- OUTDIR [--draft] [--check] [--from F] [--to F] [--step N] [--frames A,B,..] [--size W] [--outside]
-The people are the ones the simulation places, at the middle room size with 400 held: web/room.json for this room (made by holding_room.mjs), simulation/simulation-site.json for the women's room.
+The people are the ones the simulation places in this room, at the middle room size with 400 held: web/room.json (made by holding_room.mjs), film_people.py.
 """
-import json
 import os
 import sys
 from math import cos, hypot, pi, radians, sin
@@ -13,14 +12,13 @@ sys.dont_write_bytecode = True
 import bpy
 from mathutils import Matrix, Vector
 
+import film_people
 import film_staff
 import render as day
 from hinges import set_lift, set_open
-from plan import ROOMS
 
 K, sc = 1 / 7, bpy.context.scene
 FPS = 24
-HELD = '400'                                                       # people in the two rooms together
 GATE = (32.6, 22.4)                                                # under stair 32 of the 1774 key
 STOP = (32.75, 24.35)
 opt = lambda name, d: int(args[args.index(name) + 1]) if name in args else d
@@ -91,39 +89,6 @@ def exposure(t):
     return e + passage + 1.5 * day.ramp(SHUT[1] - .6, 70, t)      # the eye grows used to the dark
 
 
-def crowd(who='men', key='31'):
-    """Everyone the simulation puts in this room at this number, sitting or lying where it places them."""
-    data = json.load(open(os.path.join(HERE, '..', *(('web', 'room.json') if who == 'men' else ('simulation', 'simulation-site.json')))))
-    here = data['people'][HELD] if who == 'men' else data['spread']['middle'][HELD]['people'][who]
-    x0, x1, y0, y1 = ROOMS[key]
-    if x1 - x0 < y1 - y0:                                          # the simulation lays every room lengthwise
-        here = [(p[1], y1 - y0 - p[0], p[2] - 90, *p[3:]) for p in here]
-    fine = os.path.join(HERE, '..', 'renders', 'people-film.glb')  # smoother figures: people.py with 20000 triangles each
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=fine if os.path.exists(fine) else os.path.join(HERE, '..', 'web', 'people.glb'))
-    new = set(bpy.data.objects) - before
-    m = bpy.data.materials.get('People') or bpy.data.materials.new('People')
-    m.use_nodes = True
-    b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    b.inputs['Base Color'].default_value, b.inputs['Roughness'].default_value = (.17, .155, .14, 1), .95
-    shapes = {}
-    for o in new:
-        if o.type == 'MESH':
-            me = shapes[o.name.split('.')[0]] = o.data.copy()
-            me.transform(o.matrix_world)
-            me.materials.clear()
-            me.materials.append(m)
-            me.shade_smooth()
-    for o in new:
-        bpy.data.objects.remove(o)
-    for x, y, deg, w, d, h, pose in here:
-        o = bpy.data.objects.new('Person', shapes[pose])
-        o.matrix_world = Matrix.Translation(Vector((x0 + x, y0 + y, .02)) * K) @ Matrix.Rotation(radians(deg), 4, 'Z') @ Matrix.Diagonal((w * K, d * K, h * K, 1))
-        sc.collection.objects.link(o)
-    print(who, len(here), 'people', flush=True)
-    return len(here)
-
-
 def lens(stops, base={}):
     """Open the lens in the light itself, not in the picture: in a dark room the denoiser leaves specks when all values are tiny."""
     if not base:
@@ -141,13 +106,13 @@ def lens(stops, base={}):
 at_gate = lambda o: hypot(o.matrix_world.translation.x / K - GATE[0], o.matrix_world.translation.y / K - GATE[1]) < 1.6 and o.matrix_world.translation.z / K < 2.5
 
 if __name__ == '__main__':
-    out = args[0]
+    out = os.path.abspath(args[0])
     os.makedirs(out, exist_ok=True)
     day.DRAFT = True
     cam = day.setup()
     day.sky(41, 128)
     if '--outside' not in args:                                    # the people held are not to be seen before the gate
-        crowd()
+        held = film_people.add_people('--again' in args)
     set_lift(0)
     set_open(.95)
     staff = film_staff.add_staff()
@@ -197,6 +162,8 @@ if __name__ == '__main__':
         t = f / FPS
         p = eye(t) + Vector((0, 0, bob(t)))
         film_staff.pose_staff(staff, t)
+        if '--outside' not in args:
+            film_people.breathe(held, t)
         cam.location = p * K
         cam.rotation_euler = (look(t) - eye(t)).to_track_quat('-Z', 'Y').to_euler()
         cam.data.lens = 34 - 11 * day.ramp(8, 16, t)
