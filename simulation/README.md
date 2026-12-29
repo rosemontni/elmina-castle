@@ -14,6 +14,11 @@ Python 3 with `numpy`, `numba` and `shapely`. The seed is fixed at 1482. Run in 
 6. `python figures.py` draws the figures and writes `brookes.json`. `shapes.py` holds the drawn bodies.
 7. `python site_format.py` writes `simulation-site.json` for the website and the film. Its `note` explains the fields.
 
+8. `python threshold.py 20` counts how many of 1,000 people could lie on their side while the others sit between each other's legs, and how the count changes with the size of the rooms, the gap, the bodies and the share of women together. Writes `threshold.json`. About 20 minutes.
+9. `python figure_threshold.py` draws `figure-threshold.svg` and prints the length of room that seats 1,000.
+10. `python benchmark.py 400` compares the packing with the best answer on a 5 cm grid in very small rooms. Needs `scipy`. The saved results are in `benchmark.json`; a new run writes `benchmark-new.json`. About 10 minutes.
+11. `python ship.py` draws the plan of the *Brookes* beside the rooms. Writes `ship.json`.
+
 `python validate.py` packs the body sizes of a published crowd model (arXiv 2508.19865), which reaches 7.2 people per square metre. This program reaches 8.0.
 
 ## Which number is which

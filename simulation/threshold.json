@@ -1,0 +1,1729 @@
+{
+ "runs": 20,
+ "runs_threshold": 5,
+ "check": {
+  "mixed_largest_overlap": 0.0,
+  "files_largest_shared_area": 2.934562567422164e-28,
+  "wall": 0.0
+ },
+ "mixed": [
+  {
+   "women": "women_2.0",
+   "gap_m": 0.0,
+   "runs": 20,
+   "runs_that_hold_1000": 20,
+   "lie_median": 176,
+   "lie_min": 168,
+   "lie_max": 191
+  },
+  {
+   "women": "women_2.0",
+   "gap_m": 0.02,
+   "runs": 20,
+   "runs_that_hold_1000": 20,
+   "lie_median": 15,
+   "lie_min": 4,
+   "lie_max": 23
+  },
+  {
+   "women": "women_3.4",
+   "gap_m": 0.0,
+   "runs": 20,
+   "runs_that_hold_1000": 20,
+   "lie_median": 254,
+   "lie_min": 248,
+   "lie_max": 272
+  },
+  {
+   "women": "women_3.4",
+   "gap_m": 0.02,
+   "runs": 20,
+   "runs_that_hold_1000": 20,
+   "lie_median": 105,
+   "lie_min": 95,
+   "lie_max": 116
+  }
+ ],
+ "seats": [
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 514.0,
+   "min": 510,
+   "max": 521
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 655.0,
+   "min": 648,
+   "max": 657
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 537.0,
+   "min": 522,
+   "max": 540
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 514.0,
+   "min": 512,
+   "max": 521
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 470.0,
+   "min": 469,
+   "max": 472
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 556.0,
+   "min": 554,
+   "max": 557
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 479.0,
+   "min": 477,
+   "max": 483
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 454.0,
+   "min": 451,
+   "max": 457
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 367.0,
+   "min": 364,
+   "max": 376
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 451.0,
+   "min": 447,
+   "max": 451
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 380.0,
+   "min": 374,
+   "max": 381
+  },
+  {
+   "length": 25.6,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 373.0,
+   "min": 372,
+   "max": 375
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 583.0,
+   "min": 582,
+   "max": 585
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 740.0,
+   "min": 738,
+   "max": 741
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 599.0,
+   "min": 596,
+   "max": 604
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 595.0,
+   "min": 570,
+   "max": 598
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 507.0,
+   "min": 503,
+   "max": 510
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 622.0,
+   "min": 617,
+   "max": 625
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 518.0,
+   "min": 517,
+   "max": 526
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 505.0,
+   "min": 496,
+   "max": 513
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 430.0,
+   "min": 429,
+   "max": 433
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 494.0,
+   "min": 492,
+   "max": 497
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 438.0,
+   "min": 437,
+   "max": 440
+  },
+  {
+   "length": 25.6,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 415.0,
+   "min": 414,
+   "max": 420
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 611.0,
+   "min": 607,
+   "max": 614
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 763.0,
+   "min": 761,
+   "max": 771
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 625.0,
+   "min": 625,
+   "max": 635
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 602.0,
+   "min": 598,
+   "max": 604
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 551.0,
+   "min": 549,
+   "max": 552
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 652.0,
+   "min": 650,
+   "max": 657
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 563.0,
+   "min": 560,
+   "max": 563
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 532.0,
+   "min": 529,
+   "max": 536
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 436.0,
+   "min": 429,
+   "max": 438
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 527.0,
+   "min": 525,
+   "max": 529
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 448.0,
+   "min": 447,
+   "max": 449
+  },
+  {
+   "length": 30.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 439.0,
+   "min": 436,
+   "max": 440
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 689.0,
+   "min": 687,
+   "max": 690
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 869.0,
+   "min": 866,
+   "max": 872
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 707.0,
+   "min": 701,
+   "max": 710
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 701.0,
+   "min": 670,
+   "max": 703
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 597.0,
+   "min": 594,
+   "max": 599
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 726.0,
+   "min": 721,
+   "max": 733
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 613.0,
+   "min": 607,
+   "max": 616
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 595.0,
+   "min": 590,
+   "max": 601
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 507.0,
+   "min": 505,
+   "max": 507
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 579.0,
+   "min": 576,
+   "max": 580
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 514.0,
+   "min": 513,
+   "max": 517
+  },
+  {
+   "length": 30.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 489.0,
+   "min": 485,
+   "max": 490
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 686.0,
+   "min": 686,
+   "max": 692
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 866.0,
+   "min": 862,
+   "max": 867
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 713.0,
+   "min": 711,
+   "max": 715
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 682.0,
+   "min": 680,
+   "max": 686
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 626.0,
+   "min": 624,
+   "max": 626
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 741.0,
+   "min": 739,
+   "max": 742
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 639.0,
+   "min": 636,
+   "max": 640
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 606.0,
+   "min": 601,
+   "max": 608
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 490.0,
+   "min": 489,
+   "max": 497
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 601.0,
+   "min": 598,
+   "max": 604
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 506.0,
+   "min": 504,
+   "max": 510
+  },
+  {
+   "length": 34.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 499.0,
+   "min": 497,
+   "max": 499
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 781.0,
+   "min": 778,
+   "max": 782
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 985.0,
+   "min": 982,
+   "max": 987
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 795.0,
+   "min": 784,
+   "max": 802
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 794.0,
+   "min": 792,
+   "max": 795
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 673.0,
+   "min": 672,
+   "max": 679
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 829.0,
+   "min": 820,
+   "max": 836
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 693.0,
+   "min": 689,
+   "max": 696
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 676.0,
+   "min": 666,
+   "max": 681
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 573.0,
+   "min": 572,
+   "max": 576
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 659.0,
+   "min": 655,
+   "max": 661
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 585.0,
+   "min": 584,
+   "max": 587
+  },
+  {
+   "length": 34.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 551.0,
+   "min": 544,
+   "max": 560
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 769.0,
+   "min": 767,
+   "max": 772
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 970.0,
+   "min": 965,
+   "max": 974
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 796.0,
+   "min": 785,
+   "max": 798
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 765.0,
+   "min": 763,
+   "max": 771
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 700.0,
+   "min": 671,
+   "max": 707
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 825.0,
+   "min": 823,
+   "max": 831
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 713.0,
+   "min": 691,
+   "max": 716
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 678.0,
+   "min": 675,
+   "max": 681
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 550.0,
+   "min": 548,
+   "max": 557
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 667.0,
+   "min": 664,
+   "max": 673
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 566.0,
+   "min": 560,
+   "max": 568
+  },
+  {
+   "length": 38.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 556.0,
+   "min": 555,
+   "max": 559
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 870.0,
+   "min": 867,
+   "max": 879
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 1105.0,
+   "min": 1099,
+   "max": 1106
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 891.0,
+   "min": 889,
+   "max": 896
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 886.0,
+   "min": 845,
+   "max": 889
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 759.0,
+   "min": 751,
+   "max": 760
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 771.0,
+   "min": 771,
+   "max": 777
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 928.0,
+   "min": 925,
+   "max": 935
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 753.0,
+   "min": 744,
+   "max": 762
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 642.0,
+   "min": 641,
+   "max": 643
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 733.0,
+   "min": 729,
+   "max": 740
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 653.0,
+   "min": 649,
+   "max": 654
+  },
+  {
+   "length": 38.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 616.0,
+   "min": 614,
+   "max": 620
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 852.0,
+   "min": 850,
+   "max": 858
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 1072.0,
+   "min": 1068,
+   "max": 1075
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 883.0,
+   "min": 876,
+   "max": 888
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 842.0,
+   "min": 841,
+   "max": 852
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 775.0,
+   "min": 773,
+   "max": 781
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 909.0,
+   "min": 906,
+   "max": 918
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 788.0,
+   "min": 785,
+   "max": 790
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 745.0,
+   "min": 743,
+   "max": 747
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 605.0,
+   "min": 602,
+   "max": 608
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 737.0,
+   "min": 734,
+   "max": 741
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 626.0,
+   "min": 619,
+   "max": 630
+  },
+  {
+   "length": 42.0,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 616.0,
+   "min": 614,
+   "max": 616
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 966.0,
+   "min": 960,
+   "max": 979
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 1219.0,
+   "min": 1218,
+   "max": 1223
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 985.0,
+   "min": 984,
+   "max": 991
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 944.0,
+   "min": 935,
+   "max": 984
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 836.0,
+   "min": 834,
+   "max": 839
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 1021.0,
+   "min": 1016,
+   "max": 1026
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 858.0,
+   "min": 851,
+   "max": 863
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 834.0,
+   "min": 828,
+   "max": 840
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 710.0,
+   "min": 709,
+   "max": 712
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 807.0,
+   "min": 803,
+   "max": 814
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 722.0,
+   "min": 721,
+   "max": 724
+  },
+  {
+   "length": 42.0,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 680.0,
+   "min": 679,
+   "max": 694
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 924.0,
+   "min": 918,
+   "max": 931
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 1165.0,
+   "min": 1163,
+   "max": 1171
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 957.0,
+   "min": 949,
+   "max": 964
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 917.0,
+   "min": 916,
+   "max": 919
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 846.0,
+   "min": 844,
+   "max": 847
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 993.0,
+   "min": 985,
+   "max": 995
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 861.0,
+   "min": 856,
+   "max": 865
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 810.0,
+   "min": 806,
+   "max": 813
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 663.0,
+   "min": 657,
+   "max": 664
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 803.0,
+   "min": 796,
+   "max": 809
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 683.0,
+   "min": 679,
+   "max": 689
+  },
+  {
+   "length": 45.7,
+   "width": 4.4,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 671.0,
+   "min": 669,
+   "max": 671
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 1050.0,
+   "min": 1047,
+   "max": 1056
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 1327.0,
+   "min": 1325,
+   "max": 1331
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 1063.0,
+   "min": 1059,
+   "max": 1074
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 1022.0,
+   "min": 1015,
+   "max": 1073
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 908.0,
+   "min": 903,
+   "max": 913
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 1117.0,
+   "min": 1113,
+   "max": 1121
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 932.0,
+   "min": 927,
+   "max": 936
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 910.0,
+   "min": 908,
+   "max": 910
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 774.0,
+   "min": 744,
+   "max": 775
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 884.0,
+   "min": 881,
+   "max": 891
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 786.0,
+   "min": 781,
+   "max": 789
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 120.0,
+   "min": 118,
+   "max": 121
+  },
+  {
+   "length": 45.7,
+   "width": 4.9,
+   "sex": "M",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 744.0,
+   "min": 739,
+   "max": 749
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 141.0,
+   "min": 140,
+   "max": 148
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 121.0,
+   "min": 121,
+   "max": 122
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 120.0,
+   "min": 119,
+   "max": 121
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 104.0,
+   "min": 102,
+   "max": 113
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 125.0,
+   "min": 123,
+   "max": 128
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 114.0,
+   "min": 103,
+   "max": 116
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 104.0,
+   "min": 100,
+   "max": 107
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 76.0,
+   "min": 75,
+   "max": 78
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 99.0,
+   "min": 96,
+   "max": 102
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 82.0,
+   "min": 77,
+   "max": 84
+  },
+  {
+   "length": 11.1,
+   "width": 2.0,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 79.0,
+   "min": 77,
+   "max": 80
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "adults",
+   "median": 202.0,
+   "min": 202,
+   "max": 205
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "small",
+   "median": 265.0,
+   "min": 264,
+   "max": 266
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "children",
+   "median": 211.0,
+   "min": 205,
+   "max": 220
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.0,
+   "bodies": "broad",
+   "median": 203.0,
+   "min": 200,
+   "max": 206
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "adults",
+   "median": 187.0,
+   "min": 185,
+   "max": 190
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "small",
+   "median": 215.0,
+   "min": 215,
+   "max": 217
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "children",
+   "median": 190.0,
+   "min": 184,
+   "max": 191
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.02,
+   "bodies": "broad",
+   "median": 185.0,
+   "min": 181,
+   "max": 193
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "adults",
+   "median": 145.0,
+   "min": 143,
+   "max": 148
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "small",
+   "median": 174.0,
+   "min": 174,
+   "max": 178
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "children",
+   "median": 147.0,
+   "min": 147,
+   "max": 150
+  },
+  {
+   "length": 11.1,
+   "width": 3.4,
+   "sex": "F",
+   "gap_m": 0.05,
+   "bodies": "broad",
+   "median": 146.0,
+   "min": 142,
+   "max": 147
+  }
+ ]
+}

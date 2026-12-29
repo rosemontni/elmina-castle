@@ -1,0 +1,34 @@
+{
+ "source": "https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_(1791)/Chapter_3",
+ "printed": {
+  "deck": 292,
+  "shelves": 130
+ },
+ "drawn": {
+  "deck": 289,
+  "shelves": 132
+ },
+ "drawn_by_room": {
+  "Men, deck": 136,
+  "Boys, deck": 55,
+  "Women, deck": 84,
+  "Gun room, deck": 14,
+  "Men, shelves": 68,
+  "Boys, shelves": 22,
+  "Women, shelves": 42,
+  "Gun room, shelves": 0
+ },
+ "deck_m2": 214.1,
+ "deck_m2_each": 0.507,
+ "shelves_m2": 98.4,
+ "at_ship_space": {
+  "smallest": 141,
+  "middle": 177,
+  "largest": 323
+ },
+ "at_ship_crowding": {
+  "smallest": 218,
+  "middle": 281,
+  "largest": 485
+ }
+}

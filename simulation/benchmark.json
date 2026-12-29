@@ -1,0 +1,106 @@
+{
+ "cases_5cm": {
+  "grid_m": 0.05,
+  "sample_points_m": 0.025,
+  "results": [
+   {
+    "posture": "lie_side",
+    "room": [
+     2.0,
+     1.0
+    ],
+    "ours": 4,
+    "grid_found": 4,
+    "grid_bound": 4,
+    "places": 256,
+    "grid_largest_overlap_cm2": 11.6
+   },
+   {
+    "posture": "sit",
+    "room": [
+     1.5,
+     1.0
+    ],
+    "ours": 5,
+    "grid_found": 5,
+    "grid_bound": 5,
+    "places": 860,
+    "grid_largest_overlap_cm2": 4.5
+   },
+   {
+    "posture": "sit",
+    "room": [
+     1.5,
+     1.5
+    ],
+    "ours": 8,
+    "grid_found": 8,
+    "grid_bound": 8,
+    "places": 1680,
+    "grid_largest_overlap_cm2": 4.5
+   },
+   {
+    "posture": "sit",
+    "room": [
+     2.0,
+     1.5
+    ],
+    "ours": 11,
+    "grid_found": 11,
+    "grid_bound": 11,
+    "places": 2500,
+    "grid_largest_overlap_cm2": 3.8
+   },
+   {
+    "posture": "files",
+    "room": [
+     1.5,
+     1.0
+    ],
+    "ours": 4,
+    "grid_found": 6,
+    "grid_bound": 6,
+    "places": 1540,
+    "grid_largest_overlap_cm2": 3.4
+   },
+   {
+    "posture": "files",
+    "room": [
+     2.0,
+     1.0
+    ],
+    "ours": 6,
+    "grid_found": 8,
+    "grid_bound": 8,
+    "places": 2320,
+    "grid_largest_overlap_cm2": 3.4
+   }
+  ]
+ },
+ "cases_10cm": {
+  "note": "files only, grid_bound is an upper bound on the best grid answer, found before the time limit",
+  "grid_m": 0.1,
+  "results": [
+   {
+    "posture": "files",
+    "room": [
+     3.0,
+     2.0
+    ],
+    "sample_points_m": 0.025,
+    "ours": 27,
+    "grid_bound": 25
+   },
+   {
+    "posture": "files",
+    "room": [
+     4.0,
+     1.8
+    ],
+    "sample_points_m": 0.03,
+    "ours": 30,
+    "grid_bound": 34
+   }
+  ]
+ }
+}

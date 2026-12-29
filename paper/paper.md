@@ -4,9 +4,9 @@
 
 To our knowledge, this is the first simulation of how many captives the rooms of Elmina Castle, Ghana, could have held. Popular accounts say that 1,000 enslaved people were held there at one time. We took the two places of confinement named on a Dutch plan of 1774 and placed people of measured body size on their floors. The plan does not show where the larger room ended, so we tested three room sizes: 111, 143 and 246 m². The results apply to these two rooms.
 
-People held for days or weeks need to sit and to sleep, so we counted how many could all sit at the same time. If each person has a place of their own, with 5 cm to the next person, the number is about 350, 450 or 770. If people sit between each other’s legs with their bodies touching, it is about 530, 700 or 1,170. That is as crowded as a prison cell in Zambia where 140 to 150 people shared 32 m². About 200, 260 or 460 could all lie on their side. All of 1,000 people could therefore sit only in the largest room size, packed as in that cell, and no one could lie down. On Dutch slave ships about 30 percent of the captives were women and girls. In a group of 1,000 that is 300 people, and the women’s room on the plan could not hold them even if they all stood.
+People held for days or weeks need to sit and to sleep, so we counted how many could all sit at the same time. If each person has a place of their own, with 5 cm to the next person, the number is about 350, 450 or 770. If people sit between each other’s legs with their bodies touching, it is about 530, 700 or 1,170. That is as crowded as a prison cell in Zambia where 140 to 150 people shared 32 m². About 200, 260 or 460 could all lie on their side. Of the three room sizes, 1,000 adults could all sit only in the largest, with their bodies touching or no more than about 2 cm apart. The program could place at most about 180 of them lying on their side while the others sat, or about 250 with the women’s room as wide as in a recent scan. On Dutch slave ships about 30 percent of the captives were women and girls. If the same share of 1,000 people were held in the women’s room, those 300 could not all sit there.
 
-We found no historical record for the figure of 1,000 at Elmina. We searched online sources, mostly in English and Dutch, and not the company’s archives. The figure remains unproven. The best written evidence we found is in Postma’s history of the Dutch slave trade (1990), which gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. A definitive figure would require work in the archives and a survey on site.
+We found no historical record for the figure of 1,000 at Elmina. The figure remains unproven. Our search covered online sources, mostly in English and Dutch, and the company’s archives are still to be checked. The best written evidence we found is in Postma’s history of the Dutch slave trade (1990), which gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. A definitive figure would require work in the archives and a survey on site.
 
 The study began with a sculpture of the castle by the Ghanaian artist Paa Joe.
 
@@ -25,8 +25,6 @@ To answer the second question we built a simulation of the two rooms. A plan of 
 
 *Figure 1. Simulated floor plans of the two rooms at the middle size, seen from above. Each person has a place of their own. As many as possible lie down or sit, and people stand only where there is no such place to sit. One typical run is shown for each number.*
 
-An accurate number matters to the history of the people who were held there.
-
 ### 1.2 The sculpture
 
 Paa Joe (Joseph Tetteh-Ashong, born 1947) is a Ghanaian artist known for figurative coffins. His sculpture *Elmina Castle – Elmina (1482 Portugal – 1637 Netherlands – 1872 Britain)* belongs to the [North Carolina Museum of Art](https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/). It is made of wood, enamel and nails, and is about 3.1 m long. The words “The Gate of No Return” are painted in red above its back doors.
@@ -40,6 +38,16 @@ We began by making a 3D model of the sculpture. We then studied the building and
 ### 1.3 The castle
 
 The Portuguese built the castle in 1482, first to protect the trade in gold. It later [became an important centre of the slave trade](https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina) as well. Dutch forces captured it in August 1637, and it became the [African headquarters of the Dutch West India Company](https://www.historischnieuwsblad.nl/slavenhandel-een-marginale-business/). Britain took it over in 1872. It is now part of a [UNESCO World Heritage Site](https://www.zamaniproject.org/site-ghana-elmina-elmina-castle.html).
+
+### 1.4 Earlier work
+
+[Ye and others (2022)](https://par.nsf.gov/servlets/purl/10353774) turned laser scans of the castle into a model for virtual reality. Their paper does not discuss how the rooms were used or how many people they held.
+
+Studies of dense crowds measure how people stand and move when they are packed together. [Chatagnon, Tordeux and Chraibi (2025)](https://arxiv.org/abs/2505.05826) review this work. Dufour and others (2025) give each person an outline based on body measurements, as we do. These studies are about people on their feet.
+
+Fitting many shapes into a given space is a known problem in computing. [Eisenbrand and others (2005)](http://graphics.stanford.edu/~sfunke/Papers/SPM05/SPM05.pdf) pack boxes into the trunk of a car by allowing only places on a grid, and we use the same idea to check our program (section 3.3). [Gardeyn, Vanden Berghe and Wauters (2025)](https://arxiv.org/abs/2509.13329) describe an open program for packing irregular shapes.
+
+This study brings these subjects together. It takes rooms named on a historical plan, fills them with people of measured size who sit, lie or stand, and compares the result with written records of captives.
 
 ## 2. Sources and method
 
@@ -59,7 +67,7 @@ We laid the 1774 plan over the present outline, and the two scales agree to abou
 
 ### 2.2 The two digital models
 
-The first model is a study of the sculpture, made from photographs taken in the museum. The second is a model of the real castle in metres. Each part of the second model is marked as measured, read from an image, or imagined.
+The first model is a study of the sculpture, made from photographs taken in the museum. The second is a model of the real castle in metres. Each part of the second model is marked as measured, read from an image, or imagined. The appendix gives the checks of both.
 
 ![Digital model of the real castle seen from above the entrance, with towers, courts and drawbridge, and the sea behind it](castle-model.jpg)
 
@@ -92,7 +100,7 @@ With the women’s room, the floor is 111 m² at the smallest size, 143 m² at t
 
 ### 2.4 The simulation
 
-**Bodies.** Each simulated person has their own height, shoulder breadth and chest depth. The mean heights are 163.3 cm for men and 153.9 cm for women. They come from African-born adults recorded in Trinidad in 1813 ([Flores Guzmán, 2013](https://www.scielo.org.mx/pdf/alhe/v20n2/v20n2a1.pdf), table 3, from Higman). We found no body widths from the period, so we took proportions from two modern surveys: 307 bus passengers in [Accra](https://ugspace.ug.edu.gh/bitstreams/6dac15bc-f918-4280-93de-6e6627fe49db/download) (Tetteh and others, 2017) and 600 farm workers in [south-eastern Nigeria](https://ajol.info/index.php/njt/article/view/150251/139825) (Oduma and Oluka, 2017). The two surveys differ in shoulder breadth, and we used the middle value. This gives a mean of 46 cm for men and 43 cm for women. Chest depth is 0.51 of shoulder breadth, the ratio in a recent [crowd model](https://arxiv.org/abs/2508.19865) (Dufour and others, 2025). The distance from buttock to knee is 33 percent of height for men and 31 percent for women. Sizes vary from person to person by the amount found in Accra: the standard deviation is about 4 percent of height for men and 6 percent for women, and 9 percent of shoulder breadth for both. Height is drawn from a normal distribution cut off at two standard deviations. Shoulder breadth follows height, with a second random part of the same kind. Chest depth and the distance from buttock to knee are fixed shares of each person’s breadth and height. People held after a long journey may have been thinner than the people in the modern surveys, and more of them would then fit. People are placed in random order and are not sorted by size.
+**Bodies.** Each simulated person has their own height, shoulder breadth and chest depth. The mean heights are 163.3 cm for men and 153.9 cm for women. They come from African-born adults recorded in Trinidad in 1813 ([Flores Guzmán, 2013](https://www.scielo.org.mx/pdf/alhe/v20n2/v20n2a1.pdf), table 3, from Higman). We found no body widths from the period, so we took proportions from two modern surveys: 307 bus passengers in [Accra](https://ugspace.ug.edu.gh/bitstreams/6dac15bc-f918-4280-93de-6e6627fe49db/download) (Tetteh and others, 2017) and 600 farm workers in [south-eastern Nigeria](https://ajol.info/index.php/njt/article/view/150251/139825) (Oduma and Oluka, 2017). The two surveys differ in shoulder breadth, and we used the middle value. This gives a mean of 46 cm for men and 43 cm for women. Chest depth is 0.51 of shoulder breadth. We took this ratio from the mean sizes in a recent [crowd model](https://arxiv.org/abs/2508.19865), 25 and 49 cm (Dufour and others, 2025). The distance from buttock to knee is 33 percent of height for men and 31 percent for women. Sizes vary from person to person by the amount found in Accra: the standard deviation is about 4 percent of height for men and 6 percent for women, and 9 percent of shoulder breadth for both. Height is drawn from a normal distribution cut off at two standard deviations. Shoulder breadth follows height, with a second random part of the same kind. Chest depth and the distance from buttock to knee are fixed shares of each person’s breadth and height. People held after a long journey may have been thinner than the people in the modern surveys, and more of them would then fit. People are placed in random order and are not sorted by size.
 
 **Postures.** People stand, sit with the knees drawn up, lie on the side, or lie flat on the back. Each has a rigid outline, shown in Figure 5. A standing person takes the breadth of the shoulders and the depth of the chest. A sitting person takes the breadth of the shoulders and the distance from buttock to knee, and is narrower at the hips and knees. A lying person takes their full height, and on the side the depth of the chest. No body overlaps or squeezes another, and no one sits or lies on another person.
 
@@ -102,16 +110,20 @@ With the women’s room, the floor is 111 m² at the smallest size, 143 m² at t
 
 **A given number of people.** For 300, 400, 500 and 1,000 people, the program lets as many people as possible lie down, half of them on the side and half on the back to show both, while everyone else has room to sit. If all of them lay on the side, more could lie down. If they cannot all sit, as many as possible sit and the others stand. People close to a wall sit with their backs to it, and the others face different directions. The program then spreads everyone over the free floor, typically with about 5 cm between one person and the next. At single points people can be closer, down to 1.1 cm, so these floor plans can seat slightly more people than the count with a fixed gap below. This way of spreading people is our assumption. Men are in the larger room and women in the women’s room, in proportion to the space. Section 3.1 looks at other numbers of women. Each case was run five times with different people. We give the middle value.
 
-**The number who can all sit, each in their own place.** People held for days or weeks have to sit, and to lie down to sleep (section 2.5). Our main result is therefore the largest number of people who can all sit at the same time. Beside it we give the number who can all lie down. For these counts people are in rows, with at least 5 cm between any two of them. The gap is our assumption, and we also give the counts for 2 and 10 cm. Each count was run 20 times, and we give the middle value.
+**The number who can all sit, each in their own place.** People held for days or weeks have to sit, and to lie down to sleep (section 2.5). Our main result is therefore the most people the program can seat at the same time. Beside it we give the number who can all lie down. For these counts people are in rows, with at least 5 cm between any two of them. The gap is our assumption, and we also give the counts for 2 and 10 cm. Each count was run 20 times, and we give the middle value.
 
-**Sitting between each other’s legs.** People in crowded cells also sit in files, each person between the legs of the one behind. We simulated this as a second way of sitting. Everyone in a file faces the same way, with the knees drawn up and apart. Each person has two outlines, one low and one high.
+**Sitting between each other’s legs.** People in crowded cells also sit in files, each person between the legs of the one behind (section 2.5). A source of the time describes a similar arrangement on a ship. The note on the print of the *Brookes* says that she had once carried as many as 609 people, by [“stowing one within the distended legs of the other”](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm). The note does not say whether they sat or lay. We simulated sitting in this way as a second posture. Everyone in a file faces the same way, with the knees drawn up and apart. Each person has two outlines, one low and one high.
 
 - **Low:** the hips are a rectangle, 0.81 of the shoulder breadth wide and as deep as the chest. Each leg is a strip 7 percent of height in breadth. It bends out from the hip, passes just outside the hips of the person in front, and ends at the distance from buttock to knee, measured from the person’s own back.
 - **High:** the shoulders are an oval of shoulder breadth and chest depth.
 
 Outlines at the same height never overlap, but the legs pass under the shoulders of the person in front. The distance from one back to the next depends on the two people. It is the larger of two lengths: the chest depth of the person behind plus 3 cm for the thighs, or the distance from buttock to knee of the person behind less the chest depth of the person in front. For men of mean size this is 30 cm. A chosen gap is added to the second length, and replaces the 3 cm when it is larger. The first person has their back to the wall. The last has the legs straight ahead, no wider than the hips, and the feet must fit inside the room. No fixed width is set aside for a file. Each file is moved up to the one before it until outlines at the same height touch or reach the chosen gap. Files run along the room or across it, or across it with the last part of the room filled by files along it, and the arrangement that seats the most people is kept. We ran this 20 times with bodies touching, and with gaps of 1, 2 and 5 cm.
 
-To test this posture we ran it for the cell in Mukobeko prison described in section 2.5, which is 8 by 4 m and held 140 to 150 people.
+**Some lying, the others in files.** For 1,000 people in the largest size we also counted how many could lie on their side while everyone else sits between each other’s legs. One end of a room is given to people lying in rows, and the rest of the floor to files. The program tries every length of the lying part in steps of 25 cm and keeps the one where the most people lie while 1,000 still have a place. We ran this 20 times.
+
+**Several changes at once.** To see what decides whether 1,000 people fit, we changed five things together: the length of the larger room (six lengths from 25.6 to 45.7 m), its width (4.4 and 4.9 m), the width of the women’s room (2.0 and 3.4 m), the gap (none, 2 and 5 cm) and the bodies. The bodies are those of the main results, bodies 10 percent smaller, bodies with the broader shoulders measured in Nigeria, and a group with children. In that group 12 percent of the people in the larger room are boys and 10 percent of those in the women’s room are girls, the shares on Dutch ships (section 3.1). They have 0.81 of adult size, which gives the boys the greatest height at which the Act of 1788 counted a child, 4 feet 4 inches. We ran each combination five times and counted people who sit between each other’s legs.
+
+To test the files we ran them for the cell in Mukobeko prison described in section 2.5, which is 8 by 4 m and held 140 to 150 people.
 
 **The tightest packing.** As a check, we also counted how many people would fit in one posture if their bodies touched, in two ways. In the first, people are placed in rows. In the second, they start at random places and face random directions, and the program pushes them apart. In both, the person with the largest overlap is taken out, again and again, until no outlines overlap. We ran each case 20 times, and we report the arrangement that holds more people. This is the densest arrangement our program found, and a better one may exist. People do not settle like this, and we do not draw it.
 
@@ -126,7 +138,7 @@ The random seed is 1482. The code and all results are in the project repository.
 
 **Checks.** A separate program measured every saved floor plan for overlap. A second simulation was written by another AI tool from a description of the method alone, before it saw our program.
 
-**Assumptions.** The whole floor is free and flat. Doors, steps, buckets, water, irons and uneven walls are left out, and so are paths to move through the room. All of these would lower the numbers. Everyone is an adult. We also ran the simulation with bodies 10 percent smaller in every direction, as a test of body size.
+**Assumptions.** The whole floor is free and flat. Doors, steps, buckets, water, irons and uneven walls are left out, and so are paths to move through the room. All of these would lower the numbers. Everyone is an adult in the main results. We also ran the simulation with bodies 10 percent smaller in every direction and with a share of children.
 
 ### 2.5 Crowded cells and long standing
 
@@ -145,17 +157,23 @@ The floor area alone does not show where people slept. The Haiti report describe
 
 ### 2.6 The plan of the slave ship *Brookes*
 
-For comparison we use the plan of the British slave ship *Brookes*, which opponents of the slave trade [first published in 1788](https://understandingslavery.com/artefact/description-of-a-slave-ship-about-1788/) to show its cruelty. The plan follows the space allowed under the Act of 1788 that regulated the trade. Each man had [6 feet by 1 foot 4 inches](https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_%281791%29/Chapter_3), or 0.74 m². Each woman had 5 feet 10 inches by 1 foot 4 inches, or 0.72 m², each boy had 5 feet by 1 foot 2 inches, or 0.54 m², and each girl had 4 feet 6 inches by 1 foot, or 0.42 m². The print adds that so much space was [seldom allowed](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm). The space on the ship was for lying down during a voyage. The rooms at Elmina held people who were waiting on shore.
+For comparison we use the plan of the British slave ship *Brookes*, which opponents of the slave trade [first published in 1788](https://understandingslavery.com/artefact/description-of-a-slave-ship-about-1788/) to show its cruelty. The plan follows the space allowed under the Act of 1788 that regulated the trade. Each man had [6 feet by 1 foot 4 inches](https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_%281791%29/Chapter_3), or 0.74 m². Each woman had 5 feet 10 inches by 1 foot 4 inches, or 0.72 m², each boy had 5 feet by 1 foot 2 inches, or 0.54 m², and each girl had 4 feet 6 inches by 1 foot, or 0.42 m². The print adds that so much space was [seldom allowed](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm). The ship had been measured. Its lower deck was [100 feet long and 25 feet 4 inches wide inside](https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_%281791%29/Chapter_3), with rooms for men, boys and women and a gun room. Shelves 6 feet wide ran along both sides, so people lay on two levels, with 2 feet 7 inches of height. The [printed plan](https://www.loc.gov/item/98504459/) shows 292 people on the lower deck and 130 on the shelves. The plan gives the space for lying down during a voyage, so it is an indirect comparison for rooms on shore where people waited for a ship.
 
 ### 2.7 Written sources
 
-We searched online reference works, academic papers, news reports and travel pages for the number of people in the castle, mostly in English and Dutch, in December 2026.
+We searched for the number of people in the castle in December 2026, in three steps.
+
+- **Web searches in English and Dutch.** We combined the name of the castle with words such as “1,000 slaves”, “held at one time”, “dungeon capacity”, “duizend slaven”, “slavengat” and “capaciteit”. We opened the reference works, news reports, travel pages and theses among the results that promised a number, and noted the number, whether it meant space or people held, and the source given.
+- **Academic papers.** We ran 20 searches in English, Dutch, Portuguese and French in [OpenAlex](https://openalex.org), an index of academic work. We read the titles and abstracts of the first 100 results of each, 979 different works in all.
+- **Sources behind the numbers.** Where an account named a source, we followed it as far as we could read it online. For Postma (1990) we read page 238.
+
+Web results change from day to day, so another search may find other pages. We did not read the books by Lawrence and DeCorse listed under further reading, or search the archives.
 
 ## 3. Results
 
-### 3.1 How many people could be held for days
+### 3.1 How many people could sit or lie down at once
 
-The table gives the largest number of people who can all sit at the same time, and the numbers who can all lie down. The range over the 20 runs is in brackets.
+The table gives the most people the program could seat at the same time, and the most it could place lying down. Each number is the middle of 20 runs, with the range in brackets. The range shows only the effect of drawing different people. The size of the rooms matters much more. A better arrangement may exist (section 3.3). The table shows who fits on the floor at one moment. It does not show how long people could bear it.
 
 | Room size | All sit, each in their own place, 5 cm apart | All sit between each other’s legs, bodies touching | All lie on the side, 5 cm apart | All lie flat, 5 cm apart |
 | --- | --- | --- | --- | --- |
@@ -175,7 +193,16 @@ If the floor area is off by the amounts in section 2.3, the sitting number at 5 
 
 **A prison cell as a test.** For the cell in Mukobeko, with bodies touching, the simulation seats 150 people of the size used for Elmina (147 to 153 in 20 runs) and 134 people of the height measured in Accra in 2017 (130 to 141). The report gives 140 to 150. Sitting between each other’s legs with bodies touching is therefore close to the most crowded sitting we have a report of. With a gap of 5 cm the simulation seats 97 to 109.
 
-**1,000 people.** With 5 cm between people, 1,000 is above the sitting number in every room size. When people sit between each other’s legs, 1,000 can all sit in the largest size, with the women’s room at either width, and with bodies touching or up to about 2 cm apart. They cannot in the smallest and middle sizes, or in the rooms of 1987. No more than about 490 people could lie on their side in any size.
+**1,000 people.** With 5 cm between people, 1,000 is above the sitting number in every room size. When people sit between each other’s legs, 1,000 can all sit in the largest size, with the women’s room at either width, and with bodies touching or up to about 2 cm apart. In places of their own, 1,000 can all sit only at 262 m², the largest size with the scanned width of the women’s room, and only with bodies touching. They cannot all sit in the smallest and middle sizes, or in the rooms of 1987.
+
+Some of the 1,000 could lie down. The table gives the most who could lie on their side in the largest size while the others sit between each other’s legs. The range over the 20 runs is in brackets.
+
+| Room size | Bodies touching | 2 cm apart |
+| --- | --- | --- |
+| Largest, 246 m² | 176 (168–191) | 15 (4–23) |
+| Largest, with the scanned width of the women’s room, 262 m² | 254 (248–272) | 105 (95–116) |
+
+The other 750 to 985 people would have to sleep sitting up, or wait for a turn to lie down.
 
 **Each room on its own.** The table gives the numbers for the larger room and the women’s room separately.
 
@@ -189,7 +216,7 @@ If the floor area is off by the amounts in section 2.3, the sitting number at 5 
 | Women’s room, scanned width, 38 m² | 134 | 202 | 73 |
 | Women’s room, plan of 1987, 24 m² | 87 | 134 | 45 |
 
-**Women and men.** The numbers above fill both rooms, so women are only about 10 to 23 percent of the people. On 370 voyages of Dutch slave ships between 1680 and 1739, 61 percent of the captives were men, 27 percent women, 8 percent boys, 3 percent girls and 1 percent infants (Postma, 1990, table 10.2, in [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_4.htm)). If women and girls were 30 percent of the people in the castle and were all held in the women’s room, that room would fill up first.
+**Women and men.** The numbers above fill both rooms, so women are only about 10 to 23 percent of the people. On 370 voyages of Dutch slave ships between 1680 and 1739, 61 percent of the captives were men, 27 percent women, 8 percent boys, 3 percent girls and 1 percent infants (Postma, 1990, table 10.2, in [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_4.htm)). We do not know the share at the castle, and these voyages are earlier than the plan of 1774. As a scenario, suppose that women and girls were 30 percent of the people there and were all held in the women’s room. That room would then fill up first.
 
 | Women’s room | Women it can seat | People in the castle at that point, if 30 percent are women and girls |
 | --- | --- | --- |
@@ -200,7 +227,15 @@ If the floor area is off by the amounts in section 2.3, the sitting number at 5 
 | Plan of 1987, 24 m², 5 cm apart | 87 | about 290 |
 | Plan of 1987, 24 m², between each other’s legs, touching | 134 | about 450 |
 
-At 1,000 people there would be 300 women and girls. In the tightest packing, 232 women can stand in the women’s room at its size on the plan. With the scanned width 396 can stand and 202 can sit.
+In this scenario 1,000 people include 300 women and girls. They cannot all sit in the women’s room at any of these widths. In the tightest packing, 232 women can stand in the room at its size on the plan, and 396 at the scanned width.
+
+**What decides whether 1,000 fit.** Figure 7 shows the count when the size of the rooms, the gap and the bodies change together.
+
+![Three charts of the number of people who can sit between each other’s legs against the length of the larger room, for bodies touching, 2 cm apart and 5 cm apart. With both rooms filled, the count passes 1,000 at about 38 metres with bodies touching and 45 metres with 2 cm. With 30 percent women and girls in the women’s room, it stays below 1,000 everywhere.](figure-threshold.svg)
+
+*Figure 7. The number of people who can all sit between each other’s legs, by the length of the larger room. The lines are for the bodies of the main results, a larger room 4.9 m wide and the women’s room 2.0 m wide. The bands cover all the widths and bodies we tested.*
+
+If both rooms are filled as the space allows, the larger room has to be about 38 m long to seat 1,000 with bodies touching, and about 45 m long with a gap of 2 cm. With the scanned width of the women’s room it has to be about 35 and 41 m long. A group with children needs 1 to 2 m less, and bodies 10 percent smaller need about 9 m less. With 5 cm between people, 1,000 fit only with the smaller bodies, the scanned width and a room of 43 m or more. A shorter room also stands for floor that people could not use. If a fifth of the longest room was taken up by doors, steps and buckets, the floor left is that of a room about 37 m long. Smaller bodies alone do not bring the count to 1,000 at the middle size. If 30 percent are women and girls and all of them are in the women’s room, 1,000 people cannot all sit in any combination we tested. The highest count is about 880, with the smaller bodies touching and the scanned width.
 
 **Postma’s figures.** Postma (1990, p. 238) gives 300 as the number the “slave hole” could hold and 400 as the number often packed into it. Delepeleire takes this as the number for the men’s and women’s cells together. In that case everyone can sit 5 cm apart at 300 in every room size, and at 400 in all but the smallest. If “slave hole” means the larger room alone, 300 is slightly above the sitting number at the smallest size (275), and 400 is above it at the middle size (371). Sitting between each other’s legs, 400 people fit in the larger room at every size.
 
@@ -219,11 +254,11 @@ The next table gives the floor for each person and the postures people take in t
 
 At 300 people, no one has to stand in any room size, with men and women placed in proportion to the space. At 400, everyone can sit or lie in all but the smallest size. There, 70 people have to stand at any moment. At 500, about half have to stand in the smallest size and 66 in the middle size.
 
-At 1,000 people, the smallest and middle sizes give 0.11 and 0.14 m² for each person. This is less floor than in any of the prisons in section 2.5, and we do not draw it. The largest size gives 0.25 m², which is within the range reported from those prisons. In the simulation about 610 people sit in their own places and 390 stand (585 to 648 sit in five runs). Everyone could sit only by sitting between each other’s legs, as in section 3.1. No one could then lie down. Figure 7 shows people in their own places.
+At 1,000 people, the smallest and middle sizes give 0.11 and 0.14 m² for each person. This is less floor than in any of the prisons in section 2.5, and we do not draw it. The largest size gives 0.25 m², which is within the range reported from those prisons. In the simulation about 610 people sit in their own places and 390 stand (585 to 648 sit in five runs). If people sit between each other’s legs, all 1,000 can sit (section 3.1). Figure 8 shows people in their own places.
 
 ![Floor plans of the largest room size with 300, 400, 500 and 1,000 people. At 300 all lie down. At 400 and 500 people sit and lie. At 1,000 they fill the floor, sitting and standing.](figure-largest-room.svg)
 
-*Figure 7. Simulated floor plans at the largest room size. The rule for placing people is the same as in Figure 1.*
+*Figure 8. Simulated floor plans at the largest room size. The rule for placing people is the same as in Figure 1.*
 
 ### 3.3 Checks of the simulation
 
@@ -263,7 +298,7 @@ Codex also repeated the count for people who sit between each other’s legs, fr
 | Plan of 1987, 153 m² | 734 | 749.5 |
 | Cell in Mukobeko, 32 m² | 150 | 152 |
 
-The second program seats up to 4 percent more people than ours. In both programs, 1,000 people can all sit only in the largest size.
+The second program seats up to 4 percent more people than ours. In both programs, 1,000 people in files can all sit only in the largest size.
 
 **A second program.** The second simulation used its own values where our description was incomplete, for example for the spread of body sizes. The table gives the tightest packing from both programs, ours first. The standing numbers are for this comparison only.
 
@@ -277,7 +312,20 @@ The two programs differ by at most 4.1 percent for standing people and 2.6 perce
 
 **Overlap.** In the files of people who sit between each other’s legs, no outlines at the same height overlap in any run. For the other layouts, the separate check found no overlap in any of the floor plans with 300 to 1,000 people. In the tightest packings, five pairs of bodies overlap by up to about 0.5 mm in the saved files, because positions are saved to the nearest millimetre. We tested 76 packings of single rooms at full precision and found no overlap. In the floor plans, the typical distance to the nearest person is about 5 cm, and the smallest is 1.1 cm. The typical distance is 6 cm for 300 people at 246 m² and 9 cm at 262 m².
 
-**Room for improvement.** At the largest size, the outlines of the 968 people who sit in their own places with bodies touching cover 79 percent of the floor. No arrangement of these outlines could seat more than about 1,230.
+**Small rooms with a known best answer.** In a very small room a computer can find the best possible packing, if people may be placed only at the points of a grid and turn by quarter turns (method after Eisenbrand and others, 2005). We did this for men of mean size with bodies touching, on a grid of 5 cm, and ran our program in the same rooms.
+
+| Posture | Room | Ours | Best on the grid |
+| --- | --- | --- | --- |
+| Sitting in their own places | 1.5 by 1.0 m | 5 | 5 |
+| Sitting in their own places | 1.5 by 1.5 m | 8 | 8 |
+| Sitting in their own places | 2.0 by 1.5 m | 11 | 11 |
+| Lying on the side | 2.0 by 1.0 m | 4 | 4 |
+| Between each other’s legs | 1.5 by 1.0 m | 4 | 6 |
+| Between each other’s legs | 2.0 by 1.0 m | 6 | 8 |
+
+For people between each other’s legs, the best answer seats two more in these very small rooms, because our program keeps to straight files. We also tried two larger rooms on a coarser grid of 10 cm, where the computer could only give an upper limit in the time allowed. In a room of 3.0 by 2.0 m ours seats 27, and no more than 25 fit on that grid. In a room of 4.0 by 1.8 m ours seats 30, and the limit is 34. The counts for files in the real rooms could therefore be somewhat higher than ours. To seat 1,000 at the middle size, they would have to be over 40 percent higher.
+
+**Room for improvement.** At the largest size, the outlines of the 968 people who sit in their own places with bodies touching cover 79 percent of the floor. If the floor were covered completely by outlines of the same average size, it would hold about 1,230.
 
 **Body size.** The table gives the tightest packing at the middle room size.
 
@@ -294,9 +342,17 @@ The two programs differ by at most 4.1 percent for standing people and 2.6 perce
 
 ![Rectangles drawn to one scale. The top row shows the space for a man, a woman and a boy on the Brookes, with body outlines. The lower rows show the floor for each person at Elmina at 300, 400, 500 and 1,000 people.](figure-brookes.svg)
 
-*Figure 8. Space per person on the plan of the Brookes and in the rooms at Elmina, drawn to one scale. The man and the woman have the mean size used in the simulation. The boy is 4 feet 4 inches (1.32 m) tall, the greatest height at which the [Act of 1788](https://worldhistorycommons.org/dolbens-act-1788) counted a captive as a child, and we gave him the proportions of the man. The shoulders of the man and the boy are wider than the space the plan allowed.*
+*Figure 9. Space per person on the plan of the Brookes and in the rooms at Elmina, drawn to one scale. The man and the woman have the mean size used in the simulation. The boy is 4 feet 4 inches (1.32 m) tall, the greatest height at which the [Act of 1788](https://worldhistorycommons.org/dolbens-act-1788) counted a captive as a child, and we gave him the proportions of the man. The shoulders of all three are wider than the space the plan allowed.*
 
-If the floor is divided equally, 400 people have 0.36 m² each at the middle room size and 0.62 m² at the largest. Both are less than the 0.74 m² that the *Brookes* plan allowed for one man. Of the numbers we tested at the three main room sizes, only 300 people at the largest size, with 0.82 m² each, have more floor than a man on the ship.
+If the floor is divided equally, 400 people have 0.36 m² each at the middle room size and 0.62 m² at the largest. Both are less than the 0.74 m² that the *Brookes* plan allowed for one man. Of the numbers we tested at the three main room sizes, only 300 people at the largest size, with 0.82 m² each, have more floor than the plan allowed for a man.
+
+![Four plans at one scale, seen from above. The lower deck of the Brookes with people lying in rows in the rooms for men, boys and women and in the gun room. The shelves along both sides with one row each. The two rooms at Elmina with 400 people, most of them sitting. The same two rooms with 177 people lying in rows.](figure-ship-and-rooms.svg)
+
+*Figure 10. The lower deck of the Brookes and the two rooms at Elmina at the middle size, drawn to one scale. The sizes of the ship’s rooms are from the text of 1791. The numbers of people, the order of the rooms and the way people lie follow the printed plan. The drawing is simplified: the rooms are rectangles, the gun room has two rows where the print has three, and the few people who lie lengthwise on the print are left out. With the space the plan allows, it holds 289 people on the deck and 132 on the shelves. People are drawn no wider than that space.*
+
+Figure 10 compares the plan of the ship with the rooms. The plan shows 422 people on two levels, over 214 m² of deck, or 0.51 m² of deck for each person. In the simulation of Elmina, 400 people at the middle size have 0.36 m² each, all on one level, and most of them have to sit. If everyone lay on the floor with the space allowed on the plan, the two rooms would hold about 140 people at the smallest size, 180 at the middle and 320 at the largest. At the plan’s 0.51 m² of deck for each person, they would hold about 220, 280 and 490. We do not know of any shelves in the rooms at Elmina.
+
+The print shows the ship as the Act of 1788 regulated it, with 454 people allowed. Its note says that she had earlier carried as many as 609, by placing people between each other’s legs. Our second way of sitting (section 3.1) tests how many people the rooms at Elmina could seat in a similar arrangement. We found no record that people were placed like this in the castle.
 
 ### 3.5 Written evidence for the number of captives
 
@@ -316,7 +372,7 @@ In these records about as many people left as arrived. If everyone arrived as ea
 
 ### 3.6 Where the number 1,000 appears
 
-We found 1,000 in news reports, a travel blog and community websites. One report repeats a tour guide. None of them names a historical document. Some describe the space available and others the number of people held. Other accounts give very different numbers.
+We found 1,000 in news reports, travel pages and community websites. One report repeats a tour guide. None of them names a historical document. Some describe the space available and others the number of people held. Other accounts give very different numbers.
 
 | Account | Captives at one time | Source it gives |
 | --- | --- | --- |
@@ -327,9 +383,10 @@ We found 1,000 in news reports, a travel blog and community websites. One report
 | [Scripps News](https://www.scrippsnews.com/world/africa/ghana-s-elmina-castle-shows-horrors-of-slave-trade) | 1,000 | None |
 | [Planet Janet Travels](https://www.planetjanettravels.com/ghana-historic-slave-forts-visit-to-elmina-st-george-castle/) | Over 1,000 | A local guide |
 | [Global Shapers, Cape Coast](https://ccshapers.org/discover-central-region-issue-6-elmina-castle/) | More than 1,000, in a space for about 200 | None |
+| [Ancient History Sites](https://www.ancient-history-sites.com/sites/elmina-castle/) | Space for 1,500: 1,000 men and 500 women | None |
 | [History Hit](https://www.historyhit.com/locations/elmina-castle/) | Up to 1,500 | None |
 
-The number also appears in a historical text about another castle. Barbot (1732) wrote of the slave dungeon at Cape Coast Castle that “it will conveniently contain a thousand blacks” (quoted from Lawrence in [Apoh, Anquandah and Amenyo-Xa, 2018](https://ugspace.ug.edu.gh/bitstreams/c992b564-9c5e-485b-9186-44b749ede1b8/download), p. 120). We found no evidence that links this passage to the figure given for Elmina.
+The number also appears in a historical text about another castle. Barbot (1732) wrote of the slave dungeon at Cape Coast Castle that “it will conveniently contain a thousand blacks” (quoted from Lawrence in [Apoh, Anquandah and Amenyo-Xa, 2018](https://ugspace.ug.edu.gh/bitstreams/c992b564-9c5e-485b-9186-44b749ede1b8/download), p. 120). A [travel page](https://theculturetrip.com/africa/ghana/articles/ghana-s-slave-castles-the-shocking-story-of-the-ghanaian-cape-coast) gives 1,000 men and 500 women for Cape Coast Castle, the same numbers that another page in the table gives for Elmina. Numbers may have passed from one castle to the other, but we found no document that shows this.
 
 Two accounts also describe single rooms. A [Dutch travel guide](https://www.afrika.nl/ghana/reisgids/fort-van-elmina/) gives rooms of 10 by 5 m with 150 people in each, or 0.33 m² per person. A [report from a University of Potsdam field trip](https://www.uni-potsdam.de/en/headlines-and-featured-stories/detail/2023-12-18-auf-nach-ghana-tag-67-auf-elmina-castle-in-die-dunkle-vergangenheit) repeats a figure of 400 men in a room of about 30 m², or 0.08 m² per person. That is about 13 people to each square metre, more than the simulation could place.
 
@@ -348,27 +405,15 @@ In 1715 the staff was much smaller. The castle and the nearby fort together had 
 
 On the 1774 plan, the soldiers’ quarters are directly above the larger place of confinement.
 
-### 3.8 The model of the castle
-
-The laser scan agrees with our model of the Great Court, the ranges around it, the hall and the warehouse to about 1 m. It also led us to move the round tower by 1.6 m and the eight-sided tower by 1.8 m.
-
-We tested the model with a simulated walk from the entrance. The walk reaches 112 of 113 chosen places. Many of the doors and stairs on the way are imagined.
-
-### 3.9 The model of the sculpture
-
-We compared the model of the sculpture with the 11 photographs used to build it, divided into 932 regions, in images 1,200 pixels wide. Most regions line up within 6 pixels. In 156 regions the model was further off. In 245 regions there was too little detail to judge. The backs, undersides and dark interiors are estimates.
-
-The sculpture is a work of art and differs from the building in many places. We kept these differences in the model of the sculpture.
-
 ## 4. Discussion
 
 ### 4.1 What the simulation shows
 
 The results apply to the two rooms named on the plan of 1774. At 300 people, everyone can sit in every room size, and at 400 everyone can sit in the middle and largest sizes, each in their own place. In the middle size only about 260 people can lie down at once, so 400 people held for weeks would have had to take turns to lie down and sleep.
 
-At 1,000 people, everyone can sit only in the largest size, and only between each other’s legs, packed about as closely as in the cell in Zambia. No one could lie down. Whether the room was that long is not known, because the plan does not show where it ended. In the smallest and middle sizes, each person would have had less floor than in any of the prisons we found reports on, and some would have had to stand. At neither width can 300 women and girls all sit in the women’s room. That is the number in a group of 1,000 with the shares recorded on Dutch ships.
+Of the three sizes we tested, 1,000 people can all sit only in the largest, with bodies touching or up to about 2 cm apart. That is about as close as in the cell in Zambia. The program could place about 180 of them lying on their side while the others sat, or about 250 with the scanned width of the women’s room, so most people would have had to sleep sitting up or in turns. The larger room would need to be at least about 35 m long for adults of the size we used, and about 38 m with the women’s room as wide as on the plan. Whether it was that long is not known, because the plan does not show where it ended. In the smallest and middle sizes, each person would have had less floor than in any of the prisons we found reports on, and some would have had to stand. With the share of women and girls recorded on Dutch ships, a group of 1,000 would include 300 of them. They could not all sit in the women’s room at any width we tested.
 
-The simulation shows what the rooms would have been like at a given number. It does not show how many people were held there. The written evidence we found gives 300 as the number the “slave hole” could hold and 400 as the number often held.
+The number of people actually held in the rooms has to come from written records. The evidence we found gives 300 as the number the “slave hole” could hold and 400 as the number often held.
 
 The popular figure of 1,000 is about the whole castle, and it comes without a date. The footprint of the castle is [over 8,000 m²](https://par.nsf.gov/servlets/purl/10353774), and it had many stores. For 1,000 people to sit 5 cm apart, about 180 m² of other floor would be needed beside the two rooms at the middle size, and about 75 m² at the largest. With people between each other’s legs, about 60 m² would be enough at the middle size. We found no record that other rooms were used in this way.
 
@@ -392,17 +437,33 @@ The written evidence, the plan and the scan come from different years, and the r
 
 ### 4.5 Next steps
 
-Further work should include a check of the company records that Postma cites, a study of the castle’s journals for the busiest years, an expert reading of the 1774 key, earlier plans of the castle, and a direct measurement of the two rooms. Ghanaian historians and the guides at the castle could also help to trace where the number 1,000 came from.
+Further work should include a check of the company records that Postma cites, a study of the castle’s journals for the busiest years, an expert reading of the 1774 key, a published copy of the plan with our outlines drawn on it, earlier plans of the castle, and a direct measurement of the two rooms. Ghanaian historians and the guides at the castle could also help to trace where the number 1,000 came from.
 
 ## 5. Conclusion
 
-This study simulates the rooms of confinement at Elmina Castle with people of measured body size, to our knowledge for the first time. In the two rooms on the plan of 1774, about 350, 450 or 770 adults could all sit at the same time with 5 cm between them, depending on the size of the larger room. Sitting between each other’s legs with bodies touching, about 530, 700 or 1,170 could. All of 1,000 people could sit only in the largest of the three sizes, as crowded as in the prison cell in Zambia, and with no room to lie down. The 300 women and girls to be expected in such a group could not all sit in the women’s room, at its width on the plan or in the scan. The simulation covers these two rooms and does not test whether other parts of the castle were used.
+This study simulates the rooms of confinement at Elmina Castle with people of measured body size, to our knowledge for the first time. In the two rooms on the plan of 1774, about 350, 450 or 770 adults could all sit at the same time with 5 cm between them, depending on the size of the larger room. Sitting between each other’s legs with bodies touching, about 530, 700 or 1,170 could. All of 1,000 people could sit only in the largest of the three sizes, with their bodies touching or nearly touching, and most of them would have had no room to lie down. If 300 of the 1,000 were women and girls, as on Dutch ships, they could not all sit in the women’s room, at its width on the plan or in the scan. The simulation covers these two rooms and does not test whether other parts of the castle were used.
 
 In a search of online sources, mostly in English and Dutch, we found no historical record that 1,000 people were held at Elmina at one time. The claim remains unproven. Postma gives the capacity of the “slave hole” as 300 and says that up to 400 were often held there. The simulation can be run again if the archives or a survey on site give better measurements.
 
+## Appendix: checks of the two digital models
+
+The numbers of people do not depend on these models.
+
+### The castle
+
+The laser scan agrees with our model of the Great Court, the ranges around it, the hall and the warehouse to about 1 m. It also led us to move the round tower by 1.6 m and the eight-sided tower by 1.8 m.
+
+We tested the model with a simulated walk from the entrance. The walk reaches 112 of 113 chosen places. Many of the doors and stairs on the way are imagined.
+
+### The sculpture
+
+We compared the model of the sculpture with the 11 photographs used to build it, divided into 932 regions, in images 1,200 pixels wide. Most regions line up within 6 pixels. In 156 regions the model was further off. In 245 regions there was too little detail to judge. The backs, undersides and dark interiors are estimates.
+
+The sculpture is a work of art and differs from the building in many places. We kept these differences in the model of the sculpture.
+
 ## Data and credits
 
-**How to cite.** Lagostim Gomes et al. (2026). *Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held*. Version 1.1, 29 December 2026. https://rosemontni.github.io/elmina-castle/
+**How to cite.** Lagostim Gomes et al. (2026). *Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held*. Version 1.2, 29 December 2026. https://rosemontni.github.io/elmina-castle/
 
 The simulation, its results, the models and the measurements are in the [project repository](https://github.com/rosemontni/elmina-castle) and can be explored on the [project site](https://rosemontni.github.io/elmina-castle/). It is an independent study and is not endorsed by Paa Joe or the museum.
 
@@ -419,10 +480,13 @@ The simulation, its results, the models and the measurements are in the [project
 - BINUH (2021). [*« N ap mouri » : rapport sur les conditions de détention en Haïti*](https://binuh.unmissions.org/sites/default/files/2021.06.26_rapport_detention_final.pdf). Human rights service of the United Nations Integrated Office in Haiti, June 2021, p. 9.
 - Bosman, M. (2013). [Slavenhandel: een marginale business](https://www.historischnieuwsblad.nl/slavenhandel-een-marginale-business/). *Historisch Nieuwsblad*.
 - Delepeleire, Y. (2004). *Nederlands Elmina: een socio-economische analyse van de Tweede Westindische Compagnie in West-Afrika in 1715*. Thesis, Ghent University. Sections on [the castle](https://www.ethesis.net/wic/wic_deel_2.htm), [the staff](https://www.ethesis.net/wic/wic_deel_3.htm) and [the trade](https://www.ethesis.net/wic/wic_deel_4.htm).
-- [Description of the slave ship *Brookes*](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm), transcript of the print.
+- *Stowage of the British slave ship Brookes under the regulated slave trade act of 1788*. Print, [Library of Congress, LCCN 98504459](https://www.loc.gov/item/98504459/). Its text is also [transcribed online](https://www.emersonkent.com/source_documents/slave_ship_brookes.htm).
+- Chatagnon, T., Tordeux, A. and Chraibi, M. (2025). [Exploring dense crowd dynamics: state of the art and emerging paradigms](https://arxiv.org/abs/2505.05826). arXiv 2505.05826.
 - Dufour, O., Stapelle, M. and Nicolas, A. (2025). [LEMONS, an open-source platform for generating non-circular, anthropometry-based pedestrian shapes](https://arxiv.org/abs/2508.19865). arXiv 2508.19865.
+- Eisenbrand, F., Funke, S., Karrenbauer, A., Reichel, J. and Schömer, E. (2005). [Packing a trunk – now with a twist!](http://graphics.stanford.edu/~sfunke/Papers/SPM05/SPM05.pdf) *ACM Symposium on Solid and Physical Modeling*.
 - Ferreira, J. L. (2009). [São Jorge da Mina](https://eve.fcsh.unl.pt/en/places/sao-jorge-da-mina). *Encyclopaedia of Portuguese Expansion*.
 - Flores Guzmán, R. A. (2013). [The feeding of slave population in the United States, the Caribbean, and Brazil](https://www.scielo.org.mx/pdf/alhe/v20n2/v20n2a1.pdf). *América Latina en la Historia Económica* 20(2), 5–35. Table 3, from Higman (1979).
+- Gardeyn, J., Vanden Berghe, G. and Wauters, T. (2025). [An open-source heuristic to reboot 2D nesting research](https://arxiv.org/abs/2509.13329). arXiv 2509.13329.
 - Herbstein, M. [Reading notes on Elmina](https://manuherbstein.com/menu5/elmina.htm).
 - Hinkle, L. E. and Wolff, H. G. (1956). [Communist interrogation and indoctrination of “enemies of the states”](https://jamanetwork.com/journals/archneurpsyc/fullarticle/652242). *A.M.A. Archives of Neurology and Psychiatry* 76(2), 115–174.
 - Human Rights Watch (1995). [Rwanda: The Crisis Continues](https://www.hrw.org/report/1995/04/01/crisis-continues).
