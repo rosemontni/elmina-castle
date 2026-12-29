@@ -1,10 +1,11 @@
 """Pictures of model B in daylight, on its point of land between river and sea (owner: Claude).
   blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/render.py -- OUTDIR [name ...] [--draft]
-The land, river and sea are imagined after photographs; only the castle comes from the plans.
+The castle comes from the plans. Shore and river follow a map of 1799 and the hill radar heights of 2000 (terrain.py); beaches and plants are imagined.
 """
 import os
 import sys
-from math import radians
+from math import cos, pi, radians, sin
+from random import Random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, 'lib')]
@@ -14,9 +15,10 @@ from mathutils import Vector, noise
 
 from plan import OUTER_Y
 from hinges import set_lift, set_open
+from terrain import BARE, SEA, inland, radar
 
 K = 1 / 7
-FOOT, BANK, SEA = -5.2, -.6, -7.4
+FOOT, BANK = -5.2, -.6
 args = sys.argv[sys.argv.index('--') + 1:]
 DRAFT = '--draft' in args
 args = [a for a in args if a != '--draft']
@@ -33,16 +35,18 @@ def ground(x, y):
     n = noise.fractal(Vector((x / 38, y / 38, 3)), .9, 2.1, 5)
     edge = OUTER_Y if x < 45 else OUTER_Y - 2.6
     front = 1 - ramp(edge - .9, edge + .2, y) if -76.5 < x < 75.5 else 1 - ramp(-60, -30, y)
-    z = FOOT + .05 + (BANK + .04 - FOOT - .05) * front * (1 - ramp(-95, -190, y) * .55)
+    z = FOOT + .05 + (BANK + .04 - FOOT - .05) * front
     away = max(0, x - 78, -80 - x, y - 44, -39 - y)                 # flat beside the walls
     z += n * 1.1 * ramp(0, 30, away)
-    shore = 104 + 14 * noise.noise(Vector((y / 60, 7, 0))) + 9 * noise.noise(Vector((y / 17, 2, 0)))
-    bank = -92 + 5 * noise.noise(Vector((y / 50, 11, 0)))
-    z += (SEA - 5 - z) * ramp(shore - 16, shore + 34, x)
-    z += (SEA - 4 - z) * (1 - ramp(bank - 9, bank, x))
-    z += (SEA + 6 + 5 * n - z) * (1 - ramp(-175, -150, x))           # town bank beyond the river
-    far = 150 + 16 * noise.noise(Vector((x / 60, 5, 1)))
-    return z + (SEA - 5 - z) * ramp(far, far + 60, y)
+    wide = SEA + max(1.4, radar(x, y) * BARE) + n * .7
+    z += (wide - z) * ramp(18, 75, away)
+    d = inland(x, y) + 2.2 * noise.noise(Vector((x / 23, y / 23, 5))) + .8 * noise.noise(Vector((x / 6, y / 6, 2)))
+    if d <= 0:
+        return SEA + max(-5, d * (.17 if x > 40 or y > 60 else .3))
+    edge = SEA + (.13 if x > 60 or y > 55 else .30) * d + .012 * d * d      # beach to the sea, a steeper bank to the river
+    if away <= 0:
+        return z
+    return z + (min(z, edge) - z) * ramp(0, 4, away)
 
 
 def material(name, rough):
@@ -55,8 +59,8 @@ def material(name, rough):
 
 
 def land():
-    xs = [-420 + 10 * i for i in range(28)] + [-140 + 1.6 * i for i in range(188)] + [161 + 14 * i for i in range(10)]
-    ys = [-420 + 12 * i for i in range(20)] + [-180 + 1.6 * i for i in range(70)] + [-68 + .8 * i for i in range(50)] + [-28 + 2.4 * i for i in range(90)] + [190 + 14 * i for i in range(14)]
+    xs = [-1500, -1200, -1000, -860] + [-760 + 7 * i for i in range(89)] + [-140 + 1.6 * i for i in range(188)] + [161 + 14 * i for i in range(10)]
+    ys = [-1500, -1200, -950, -780] + [-640 + 10 * i for i in range(46)] + [-180 + 1.6 * i for i in range(70)] + [-68 + .8 * i for i in range(50)] + [-28 + 2.4 * i for i in range(90)] + [190 + 10 * i for i in range(34)] + [560, 700, 900]
     vs = [(x * K, y * K, ground(x, y) * K) for y in ys for x in xs]
     w = len(xs)
     me = bpy.data.meshes.new('Land')
@@ -88,10 +92,52 @@ def land():
     me.materials.append(bpy.data.materials['Land'])
 
 
+def rocks():
+    """Boulders where the map of 1799 marks rocks off the seaward point, and a few along the sea wall. Their number and shape are imagined."""
+    rng, vs, fs = Random(1799), [], []
+    ball = [(sin(pi * (i + .5) / 9) * cos(2 * pi * j / 14), sin(pi * (i + .5) / 9) * sin(2 * pi * j / 14), cos(pi * (i + .5) / 9)) for i in range(9) for j in range(14)]
+    skin = [(i * 14 + j, i * 14 + (j + 1) % 14, (i + 1) * 14 + (j + 1) % 14, (i + 1) * 14 + j) for i in range(8) for j in range(14)]
+    n = 0
+    while n < 330:
+        x, y = (rng.gauss(82, 9), rng.gauss(88, 13)) if n < 250 else (rng.uniform(76, 92), rng.uniform(-30, 66))
+        d = inland(x, y)
+        if not -9 < d < 3.5 or n >= 250 and rng.random() < .6:
+            continue
+        n += 1
+        r = min(2.1 if n <= 250 else .9, (.45 if n <= 250 else .28) * rng.paretovariate(1.6))
+        size, seed, turn = Vector((r * rng.uniform(.8, 1.5), r * rng.uniform(.8, 1.3), r * rng.uniform(.45, .8))), rng.uniform(0, 99), rng.uniform(0, 6.3)
+        z, k = ground(x, y) + r * .1, len(vs)
+        for p in ball:
+            q = Vector(p)
+            q = Vector((round(q.x * 1.6) / 1.6 * .35 + q.x * .65, round(q.y * 1.6) / 1.6 * .35 + q.y * .65, q.z)) * (1 + .45 * noise.noise(q * 1.3 + Vector((seed, 0, 0))) + .14 * noise.noise(q * 4 + Vector((seed, 3, 0))))
+            a, b = q.x * size.x, q.y * size.y
+            vs.append(((x + a * cos(turn) - b * sin(turn)) * K, (y + a * sin(turn) + b * cos(turn)) * K, (z + q.z * size.z) * K))
+        fs += [tuple(k + i for i in f) for f in skin] + [tuple(k + j for j in range(14))[::-1], tuple(k + 8 * 14 + j for j in range(14))]
+    me = bpy.data.meshes.new('Rocks')
+    me.from_pydata(vs, [], fs)
+    me.shade_smooth()
+    o = bpy.data.objects.new('Rocks', me)
+    sc.collection.objects.link(o)
+    nt, b, N, L = material('Rocks', .8)
+    geo, sep, wet, t, col, mix, bump = (N(k) for k in ('ShaderNodeNewGeometry', 'ShaderNodeSeparateXYZ', 'ShaderNodeMapRange', 'ShaderNodeTexNoise', 'ShaderNodeValToRGB', 'ShaderNodeMix', 'ShaderNodeBump'))
+    L(geo.outputs['Position'], sep.inputs[0]); L(geo.outputs['Position'], t.inputs['Vector']); L(sep.outputs['Z'], wet.inputs['Value'])
+    t.inputs['Scale'].default_value, t.inputs['Detail'].default_value = 7, 9
+    wet.inputs['From Min'].default_value, wet.inputs['From Max'].default_value = (SEA + .3) * K, (SEA + 1.1) * K
+    col.color_ramp.elements[0].color, col.color_ramp.elements[1].color = (.075, .060, .048, 1), (.235, .190, .145, 1)
+    col.color_ramp.elements[0].position, col.color_ramp.elements[1].position = .35, .68
+    L(t.outputs[0], col.inputs[0])
+    mix.data_type = 'RGBA'
+    mix.inputs[6].default_value = (.022, .020, .017, 1)
+    L(wet.outputs[0], mix.inputs[0]); L(col.outputs[0], mix.inputs[7]); L(mix.outputs[2], b.inputs['Base Color'])
+    bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = .7, .03
+    L(t.outputs[0], bump.inputs['Height']); L(bump.outputs[0], b.inputs['Normal'])
+    me.materials.append(bpy.data.materials['Rocks'])
+
+
 def water():
     """Sea and river: colour goes from sand green to blue with depth; surf where the land rises."""
-    xs = [-60000, -9000, -1500, -900, -500, -300] + [-200 + 2.5 * i for i in range(181)] + [320, 500, 900, 2500, 9000, 60000]
-    ys = [-60000, -9000, -2500, -900, -500] + [-400 + 4 * i for i in range(191)] + [420, 600, 900, 2500, 9000, 60000]
+    xs = [-60000, -9000, -1500, -900] + [-700 + 10 * i for i in range(50)] + [-200 + 2.5 * i for i in range(181)] + [320, 500, 900, 2500, 9000, 60000]
+    ys = [-60000, -9000, -2500, -900] + [-640 + 10 * i for i in range(24)] + [-400 + 4 * i for i in range(191)] + [420, 600, 900, 2500, 9000, 60000]
     w = len(xs)
     me = bpy.data.meshes.new('Water')
     me.from_pydata([(x * K, y * K, SEA * K) for y in ys for x in xs], [], [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(len(ys) - 1) for i in range(w - 1)])
@@ -99,13 +145,13 @@ def water():
     k = 0
     for y in ys:
         for x in xs:
-            a.data[k].value = min(1, max(0, (SEA - ground(x, y)) / 5)) if abs(x) < 400 and -420 < y < 380 else 1
+            a.data[k].value = min(1, max(0, (SEA - ground(x, y)) / 5)) if -900 < x < 300 and -900 < y < 460 else 1
             k += 1
     b_ = me.attributes.new('surf', 'FLOAT', 'POINT')
     k = 0
     for y in ys:
         for x in xs:
-            b_.data[k].value = ramp(60, 95, x) + ramp(90, 130, y)
+            b_.data[k].value = ramp(55, 78, x) + ramp(62, 88, y)
             k += 1
     o = bpy.data.objects.new('Water', me)
     sc.collection.objects.link(o)
@@ -175,7 +221,7 @@ SHOTS = {  # eye, target in metres, lens, sun height, sun turn, exposure, doors 
 
 
 def setup():
-    land(); water(); earth()
+    land(); rocks(); water(); earth()
     sc.render.engine = 'CYCLES'
     p = bpy.context.preferences.addons['cycles'].preferences
     p.compute_device_type = 'OPTIX'

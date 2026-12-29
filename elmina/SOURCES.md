@@ -25,6 +25,7 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Part | Built as | Evidence | Source |
 |---|---|---|---|
 | Outline, main levels | present building | M, levels to about .5 m | O, Z |
+| Land round the castle: shore, river, St. Jago hill | shore and river 1799, heights 2000 | R and M, 5 to 60 m; see [FURNISHINGS.md](FURNISHINGS.md) | map 4.VEL 781, SRTM |
 | Ground-floor rooms of the main castle | 1774 | M | T |
 | Service Yard: stores on the river and west sides, passage and stair to the river | 1774 | M in plan, about 1 to 2 m; heights I | T-C |
 | Yard house: a living room, the cooper's shop, a kitchen | 1774 | M in plan; heights I, roof R | T-C, Z |

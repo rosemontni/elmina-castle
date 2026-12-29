@@ -1,0 +1,33 @@
+# The castle as it may have looked in the 1770s
+
+`furnish.py` adds these things to the model of the castle as a layer of their own, so the bare building can always be seen. Every object in the layer carries its mark and a sentence about it.
+
+**E** recorded at Elmina, with the date. **W** recorded elsewhere on the coast or for the Dutch company. **I** imagined.
+
+| Thing | Mark | What it follows |
+| --- | --- | --- |
+| Pole of the flag, on the round tower | E 1774, height I | Key of the ground plan of 1774, number 63, in [Delepeleire's appendix](https://www.ethesis.net/wic/wic_bijlagen.htm) |
+| Very large flag of three stripes | E, prints of 1704 to 1747 | [View engraved by N. Parr, 1745](https://www.atlasofmutualheritage.nl/en/id/1129) |
+| Red, white and blue | W 1715 | Flag of the Dutch ships, [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_2.htm) |
+| 33 guns: place, metal, weight of shot | E 1774 | Sheets VEL0779 [C](https://www.atlasofmutualheritage.nl/en/id/1229), [E](https://www.atlasofmutualheritage.nl/en/id/1231) and [G](https://www.atlasofmutualheritage.nl/en/id/1233). Each stands at the nearest opening of the model, up to 3.4 m from its place on the sheet (`guns.json`) |
+| 28 more guns of the same sheets | not placed yet | The model has no opening for them |
+| Low carriages with small wheels | E 1715, shape I | Delepeleire, 2004; size after a [model of a 12-pounder](https://www.rijksmuseum.nl/en/collection/NG-MC-776), about 1800 |
+| Piles of shot | I | 3,000 iron balls lay in the castle in 1645; where is not recorded |
+| Fishing canoes, 4.1 m | E, printed 1771 | 13 to 14 feet, [Benezet](https://www.gutenberg.org/files/11489/11489-h/11489-h.htm); width, ends and places I |
+| Large canoes, 9 m | W 1715, size I | Goods between the forts, [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_4.htm) |
+| Ships at anchor | E, views of about 1665 and 1745; type I | [Vingboons](https://www.atlasofmutualheritage.nl/page/1116/gezicht-op-het-fort-elmina), Parr |
+| Bridge to St. Jago with a lifting span | E 1786, timbers I | [VEL0776](https://www.atlasofmutualheritage.nl/en/id/1226), letter K; the far end after the map of 1799 |
+| Fort Coenraadsburg on the hill | E, outline 1799, tower 1774; other heights I | [Map of 1799](https://commons.wikimedia.org/wiki/File:Bergeman_-_Elmina_%281799%29.png), key of 1774 |
+
+## The land
+
+`terrain.py` and `terrain.json` hold the land, each line and height with its source and likely error.
+
+| Part | Mark | Likely error |
+| --- | --- | --- |
+| Shore, river, mouth and lagoon | read from the map of 1799 | 17 to 25 m by the castle, up to 60 m at the lagoon |
+| St. Jago hill and the ground of the town | measured by radar in February 2000 (SRTM), with roofs and trees in it; lowered by 15 percent, which is a guess | about 5 m |
+| Ground at the walls, height of the court above the sea (7.4 m) | read from views and sections | about 1.5 m |
+| Beaches, rocks, depth of the water, plants | imagined, rocks where the map of 1799 marks them | |
+
+The shore has changed since: a breakwater of our time holds a wider beach on the sea side.

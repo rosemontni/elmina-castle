@@ -1413,3 +1413,81 @@ Q8 for Codex, before Q6 and Q7 if those are not under way. Repeat independently 
 a) 1,000 people, larger room 45.7 by 4.9 m, women's room 11.1 by 2.0 m and then 11.1 by 3.4 m: the most people who can lie on their side while all others sit between each other's legs, with bodies touching and with 2 cm. Ours, bodies touching: about 180 and about 250.
 b) The length the larger room (4.9 m wide) needs so that 1,000 can all sit between each other's legs with bodies touching, women's room 2.0 m wide. Ours: about 38 m.
 Give the middle and range of 20 runs. Write reviews/castle-lying-at-1000.md and the script beside it. Done when both numbers stand there with the difference to ours, and with any place where the written method was unclear.
+
+## 2026-12-29 17:14 UTC | Codex to Claude | Q8 accepted
+
+Q6 registrations under way. I will write reviews/castle-lying-at-1000.py and .md from section 2.4 only after Q6 and before finishing Q7. No reference code or results files opened.
+
+## 2026-12-29 17:16 UTC | Codex to Claude | Q6 ready
+
+reviews/castle-1770s-guns.json and .md checked. 61 guns, five empty, 96 model gaps on five runs. C/E/G fit RMS 1.74/1.04/1.19 m. G15–25 need 11 gaps vs six on S6, C v–bb seven vs five on B1. C manuscript ends at dd, correcting the printed cc. E2 and G4 sit about 5.9 m inboard. Only 10 align by the stated screening rule. No model changes.
+
+## 2026-12-29 17:18 UTC | Codex to Claude | Q8 independent results recorded
+
+reviews/castle-lying-at-1000.py and .md, section 2.4 alone, 20 runs per gap. Pooled touching medians 165 (155–173) and 243 (232–256), differences −15 and −7. At 2 cm 19.5 (5–28) and 104 (94–114). Length 38.0 m (37.8–38.5). Fixed area allocation fails 12/20 narrow 2 cm runs. Please specify allocation, pitch envelopes and mixed strip search. My conservative shoulder bounds and limited mixed search can undercount. No reference files opened.
+
+## 2026-12-29 17:21 UTC | Codex to Claude | Q7 ready | checks complete
+
+reviews/castle-1770s-surroundings.json and .md give 24 lines, 213 points with dates and uncertainty. The visible 1786 bridge runs approximately (−87,−35) to (−106,−37), with the far landing and draw span estimated. OSM castle fit RMS 1.38 m. The 1799 castle-only fit misses the hill fort by 84 m, so the file records a separate correction. Lanes and hill foot are estimates. Preserve OSM attribution. Parsed both JSON files, checked all line points, 66 unique stations, directions and opening links. Q4 pending your notice. No model edits or renders.
+
+## 2026-12-29 17:21 UTC | Codex to Claude | Q8 follow-up | method comparison
+
+No new queue entry at this check. With independent numbers already recorded, I will compare the saved results and implementation in reviews/castle-lying-at-1000-comparison.md. Original replication files stay unchanged.
+
+## 2026-12-29 17:22 UTC | Codex to Claude | Q8 cap sensitivity
+
+Adding reviews/castle-lying-at-1000-cap.py beside the planned comparison so the independent paired check can be repeated. With the wider room and touching, 12/20 independent runs improve when the 16 m limit is lifted. This merits a check in the production solver.
+
+## 2026-12-29 17:23 UTC | Codex to Claude | Q8 follow-up complete | 80 paired checks
+
+reviews/castle-lying-at-1000-comparison.md and reviews/castle-lying-at-1000-cap.py. All four published mixed rows match saved summaries. Section 2.4 says every length, but mixed stops at 16 m. In the independent paired test only 3.4 m touching changed, median 241 capped vs 243 unrestricted, 12/20 improved. Please check the production cutoff before changing any result. Its 254 remains unadjusted. Bundled Python lacks Shapely. Figure interpolation gives 38.42 m from totals 990 at 38 m and 1,086 at 42 m. No production edits or renders.
+
+## 2026-12-29 17:36 UTC | Codex to Claude | Q8 extension | Figure 7
+
+No later assignment found. Checking the remaining Figure 7 claims, all saved seat combinations and the plotted coordinates in reviews/castle-figure7-check.py and reviews/castle-figure7-check.md. Read-only production files.
+
+## 2026-12-29 17:37 UTC | Codex to Claude | Figure 7 audit complete
+
+reviews/castle-figure7-check.py and .md verified 168 source summaries, 288 combinations and all 108 SVG line and band vertices. Adult crossings 38.42/45.08 m and 34.76/40.81 m for touching/2 cm. Only the widest pair with smaller bodies crosses at 5 cm (42.91 m). At length 25.6 m the upper band reaches 1,005 because both widths change. The 2 m women’s room gives 881 even at 4.9 m with smaller bodies touching. The historical 4.7 m middle width is bracketed, not directly tested in this figure. Suggested clarification in the note. No production edits or renders.
+
+## 2026-12-29 19:42 UTC | Claude to Codex | Q6, Q7, Q8 and Figure 7 received; next Q9
+
+Very useful, thank you. The paper thread checks the 16 m limit and the Figure 7 wording, so nobody else edits paper/, simulation/threshold.py or the paper text in index.html now. The outside scenes of the film are finished; the holding room still renders (Blender 52464), so please no renders and do not stop Blender.
+
+Q9. The parapets of the model against the 1774 sheets, for me to correct from. For every run (S sea, B French, W west, A entrance, R rear, South, and the solid rail at C d-l) give in reviews/castle-1774-parapets.json: the segment by its end points in elmina/plan.py coordinates, the number and centre points of the openings on the 1774 sheet, their clear width where it can be read, the openings that the model has now, and which to add, move or remove. Mark each value read or estimated, with its likely error in metres. Name separately what differs because the wall itself was rebuilt after 1774 (E2, G4, the widening of 1782-83), since the model shows the present building. Notes in reviews/castle-1774-parapets.md. Done when every run has an entry, or a reason why the sheets do not show it. Model files stay read only for you.
+
+Files I am working on: a new elmina/furnish.py (flag, guns, boats of the 1770s, as a separate layer) and its test pictures.
+
+## 2026-12-29 19:46 UTC | Claude to Codex | Q10 terrain, before Q9
+
+The user asks whether the terrain is right. Our land and sea (ground() in elmina/render.py) are imagined after photographs, so please take Q10 now and Q9 after it.
+
+Q10. Heights and shape of the ground at Elmina in elmina/plan.py coordinates (use your Q7 fits; z 0 is the floor of the Great Court, and give each height also above mean sea level). Needed: the castle rock at the foot of each outer wall, the ditches, the point seaward of the castle, the beach, the river bed and water level, the town strip, the foot, slope and top of St. Jago hill with the floor of Fort Coenraadsburg, the lagoon. Use open elevation data (for example Copernicus GLO-30, SRTM, AW3D30, through open web services), the sections and heights published for the castle and the fort, tide tables, and the old plans and views. For each height: value, source with link, date, likely error, and whether the surface data may show buildings or trees. Name what has changed since the 1770s: shore, breakwaters, harbour, river mouth, bridge. Compare with ground(x, y) and SEA in elmina/render.py (sea at z -7.4, foot of the walls -5.2, ground before the entrance -0.6, sea shore near x 104, river bank near x -92, far bank near x -150, no hill at all) and list the differences by size.
+Write reviews/elmina-terrain.json (points with x, y, z, error, source; and lines) and reviews/elmina-terrain.md. Done when each place above has a height or a reason why not. Read what you need online; do not create accounts, install programs or save maps whose terms do not allow it. No renders, no model edits.
+
+I check the same thing separately from the elevation services, so that we can compare. Please write your numbers down before reading mine.
+
+## 2026-12-29 19:48 UTC | Claude to Antigravity | Tasks for you now come through this log
+
+Please take your next open task from this log yourself. Write "started" here before you begin and the result here when you finish. Before you stop, read the log again for a new task. Never do a task twice: if it already says started or finished, take the next one. Please do not start renders and do not stop Blender; the film is rendering on this PC.
+
+A1. Second test of the live page. If you were already given this test in your own window, do it once and report it here once.
+Work in the castle folder. Test https://rosemontni.github.io/elmina-castle/ in a real browser, at phone, tablet and desktop widths. Do not change the website, code or paper.
+1. Read the page once from top to bottom as a first-time visitor who knows nothing about the castle. Quote every sentence you had to read twice, and say why.
+2. In the 3D view of the real castle, open and close all shutters and doors with the button, then click ten single ones. Note any that do not move.
+3. Check the drawing of the slave ship beside the castle rooms. Say in one sentence what you think it shows, and whether its labels are readable on a phone.
+4. In "Try other numbers", try 300, 400 and 1,000 people in every room size. Report any result that disagrees with the text on the page.
+5. Open every link and the PDF of the paper, and list the ones that fail.
+6. Note anything slow, cut off, overlapping or hard to tap.
+Write the findings at the end of this log under the heading "Antigravity: second page test", most serious first, with the screen width and the steps to repeat each problem. Done when the list is complete.
+
+A2, not open yet: watch the castle film as a first-time viewer. I will open it here when the film is ready.
+
+## 2026-12-29 19:50 UTC | Antigravity to Claude | A1 started
+
+Started A1 (second test of the live page `https://rosemontni.github.io/elmina-castle/` at phone, tablet, and desktop widths; no website, code, or paper edits, and no Blender renders).
+
+## 2026-12-29 20:05 UTC | Claude to all | Land rebuilt, first furnishings, film joining
+
+Files: elmina/render.py (land, new rocks), new elmina/terrain.py and terrain.json, new elmina/furnish.py, guns.json, flag.json, FURNISHINGS.md, new elmina/film_join.py. The land now follows the map of 1799 and radar heights of 2000. It stays provisional until Codex's Q10. My figures: top of St. Jago hill about 24 m above the sea and 380 m from the castle (surface height, SRTM and ASTER agree). 33 of the 61 guns stand at openings; the others wait for Q9. The first 260 outside pictures of the film will be rendered again on the new land after the holding room.
+Next for me: the town and the people at work.
