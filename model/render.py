@@ -25,6 +25,7 @@ with bpy.data.libraries.load(os.path.join(HERE, 'castle.blend')) as (src, dst):
     dst.collections = ['Castle']
 sc.collection.children.link(dst.collections[0])
 ROOM = environment.build_gallery()
+bpy.data.objects['Moat floor'].data.materials[0] = environment.material('pits', (.004, .004, .004), .45)[0]  # painted black in the photos
 
 sc.render.engine = 'CYCLES'
 pr = bpy.context.preferences.addons['cycles'].preferences
@@ -258,21 +259,31 @@ def photo_light():
 
 
 def match(view, out):
-    """The model through the camera of one photograph: its place, direction, focal length and lens curve."""
+    """The model through the camera of one photograph: its place, direction, focal length and lens curve, under the gallery's lamps."""
     import json
     import numpy as np
     from mathutils import Matrix
     c = json.load(open(os.path.join(HERE, 'survey', 'cameras.json')))[view]
-    photo_light()
-    for e in ramp:  # the photographed boards are darker under this light
-        e.color = (*(x * .72 for x in e.color[:3]), 1)
-    sc.view_settings.look, sc.view_settings.exposure = 'AgX - High Contrast', -.62
+    import museum
+    museum.build()
+    museum.lights()
+    for n in ('Gallery walls', 'Oak joints', 'Oak strips', 'Pleated curtain'):
+        ROOM[n].hide_render = True
+    curtain = light('AREA', (13.5, 4, 6), (0, 4, 1), 120, 11, (.72, .88, 1.15))
+    curtain.visible_camera = False
+    BG[0].default_value, BG[1].default_value = (.93, 1, 1.07, 1), .165
+    sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = 'Standard', 'None', .13
+    sc.view_settings.use_curve_mapping = True  # the phone's contrast
+    curve = sc.view_settings.curve_mapping.curves[3].points
+    for x, y in ((.015, .004), (.08, .078), (.20, .205), (.45, .485), (.75, .81)):
+        curve.new(x, y)
+    sc.view_settings.curve_mapping.update()
     W, H = (1200, 904) if DRAFT else (2800, 2108)
     sc.render.resolution_x, sc.render.resolution_y = W, H
     sc.cycles.samples, sc.cycles.adaptive_threshold = (64, .05) if DRAFT else (512, .012)
     sc.render.image_settings.file_format = 'PNG'
     d = bpy.data.cameras.new(view)
-    d.sensor_width, d.lens, d.clip_start = 36, c['f'] / 1200 * 36, .05
+    d.sensor_width, d.lens, d.clip_start, d.clip_end = 36, c['f'] / 1200 * 36, .05, 500
     cam = sc.camera = bpy.data.objects.new(view, d)
     R = Matrix(c['R'])
     M = Matrix((R[0], -R[1], -R[2])).transposed().to_4x4()
