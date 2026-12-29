@@ -170,5 +170,28 @@ def add(F, web=False):
         z = render.ground(x, y) if z is None else z
         hit, p, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((x, y, z + 1)) / 7, Vector((0, 0, -1)), distance=2 / 7)
         F.stand(me, x, y, p.z * 7 if hit else z, turn + pi / 2, name='Guard')
-    print('people:', len(stood), 'and 3 guards', flush=True)
+    about = {'Patrol 1': 'Soldier on patrol, with the musket on the shoulder. ', 'Patrol 2': 'Soldier on patrol, with the musket on the shoulder. ', 'Post': 'Sentry at a post. ',
+             'Rammer': 'Man at a gun with a rammer and sponge. ', 'Bucket': 'Man at a gun with a bucket of water for the sponge. ', 'Gunner': 'Gunner with a linstock, a staff that holds the burning match. '}
+    count = 'In 1736 the castle had 43 soldiers (WIC 488, in Postma 1970, p. 39). For the 1770s no number was found. Posts, tasks and faces are imagined, and the dress follows Dutch pictures of 1750 to 1790.'
+    made = {k: one(k, os.path.join(STAFF, k + '.blend'), v + count, web) for k, v in about.items()}
+    for me in made.values():
+        me['mark'] = 'I'
+    duty = [('Post', 66.2, -26.0, .2, 0), ('Post', -65.6, 30.2, .9, 2.6), ('Post', -66.0, -14.6, 2.0, -1.9), ('Post', -22.0, 29.2, 4.6, pi / 2), ('Post', -25.9, 16.6, 17.3, -.5), ('Post', .4, -8.6, 16.8, -pi / 2), ('Post', 67.0, 9.0, 5.3, 0),
+            ('Post', 31.0, -6.7, 4.4, -pi / 2)]
+    duty += [('Patrol %d' % (1 + k % 2), 63.0 + .8 * (k % 2), 8.0 + 1.5 * (k // 2), 5.3, pi / 2) for k in range(4)]
+    for key, crew in (('E 11', 'Rammer Bucket Gunner'), ('C q', 'Rammer Gunner')):
+        g = next(g for g in F.GUNS if g['no'] == key)
+        n = Vector(g['out']).normalized()
+        q, look = Vector((-n.y, n.x)), atan2(n.y, n.x)
+        for who, back, off, turn in (('Rammer', 1.15, 1.0, look - pi / 2), ('Bucket', 1.5, -1.15, look + pi / 2 - .3), ('Gunner', 3.3, .95, look)):
+            if who in crew:
+                duty.append((who, g['x'] - n.x * (g['thick'] + back) + q.x * off, g['y'] - n.y * (g['thick'] + back) + q.y * off, g['z'], turn))
+    a, d, L, deck = F.DECK
+    duty += [('Post', a.x + d.x * 1.5 + d.y * 1.1, a.y + d.y * 1.5 - d.x * 1.1, deck, atan2(d.y, d.x))]
+    dg = bpy.context.evaluated_depsgraph_get()
+    for who, x, y, z, turn in duty:
+        hit, p, *_ = bpy.context.scene.ray_cast(dg, Vector((x, y, z + 1.2)) / 7, Vector((0, 0, -1)), distance=2.4 / 7)
+        print('duty %-9s %6.1f %6.1f floor %.2f of %.2f %s' % (who, x, y, p.z * 7, z, '' if hit else 'NO FLOOR'))
+        F.stand(made[who], x, y, p.z * 7 if hit else z, turn + pi / 2, s=rng.uniform(.97, 1.03), name='Guard')
+    print('people:', len(stood), 'and', 3 + len(duty), 'soldiers', flush=True)
 

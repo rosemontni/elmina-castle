@@ -998,6 +998,38 @@ def book(leather, paper):
     return [slab('Ledger cover', .152, .118, -.004, 0, leather, 0), slab('Ledger pages', .146, .112, .0004, .010, paper, .007)]
 
 
+def gun_tool(kind):
+    """What a gunner holds: a pole with a sponge and a rammer, a linstock with its slow match, a leather bucket. Shapes after common gunner's tools (I)."""
+    ash, hide, rope = worn('Stick', (.09, .055, .030), (.17, .115, .065), .7, 14), worn('Leather', (.030, .017, .010), (.075, .042, .022), .55, 20), worn('Rope', (.22, .165, .09), (.38, .29, .17), .95, 60)
+    iron, wool_ = worn('Musket steel', (.05, .048, .045), (.14, .13, .12), .5, 40, 1), worn('Shirt', (.30, .27, .21), (.48, .43, .34), .98, 90, bump=.9)
+    if kind == 'pole':                                                # 2.3 m long, sponge at one end
+        rows = [('Pole', ash, [(0, .019), (2.3, .019)]), ('Sponge', wool_, [(2.02, .020), (2.03, .046), (2.28, .048), (2.31, .040), (2.32, .004)]), ('Rammer', ash, [(-.02, .004), (-.02, .046), (.10, .046), (.115, .021)])]
+    elif kind == 'linstock':
+        rows = [('Staff', ash, [(0, .008), (.05, .014), (1.05, .016), (1.10, .017)]), ('Ferrule', iron, [(1.08, .019), (1.16, .019), (1.18, .009), (1.27, .008), (1.28, .002)]), ('Match', rope, [(.86, .018), (.87, .028), (1.02, .028), (1.03, .018)])]
+    else:                                                             # hangs down from the hand
+        rows = [('Bucket', hide, [(-.36, .004), (-.36, .105), (-.355, .110), (-.10, .135), (-.095, .138), (-.085, .135), (-.085, .126), (-.34, .100), (-.345, .004)])]
+    out = []
+    for name, mat, row in rows:
+        v = [(x, r * math.cos(a), r * math.sin(a)) for x, r in row for a in np.linspace(0, math.tau, 24, endpoint=False)]
+        f = [(24 * i + j, 24 * i + (j + 1) % 24, 24 * (i + 1) + (j + 1) % 24, 24 * (i + 1) + j) for i in range(len(row) - 1) for j in range(24)]
+        out.append((name, mat, v, f))
+    if kind == 'bucket':
+        out = [(n, m, [(y, z, x) for x, y, z in v], f) for n, m, v, f in out]
+        arc = [(.128 * math.cos(a), 0, -.10 + .115 * math.sin(a)) for a in np.linspace(0, math.pi, 17)]
+        v = [(x + .006 * math.cos(b) * x / .128, .006 * math.sin(b), z + .006 * math.cos(b)) for x, _, z in arc for b in np.linspace(0, math.tau, 8, endpoint=False)]
+        out.append(('Bucket handle', hide, v, [(8 * i + j, 8 * i + (j + 1) % 8, 8 * (i + 1) + (j + 1) % 8, 8 * (i + 1) + j) for i in range(16) for j in range(8)]))
+    parts = []
+    for name, mat, v, f in out:
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(v, [], f)
+        me.materials.append(mat)
+        me.shade_smooth()
+        o = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(o)
+        parts.append(o)
+    return parts
+
+
 def cane(wood, brass, tall):
     """A walking cane along x with a brass knob."""
     parts = []
@@ -1021,10 +1053,17 @@ STAFF = {
     'Court sentry': dict(seed=52, height=1.66, wool=(.050, .058, .066), hair='short04', body=dict(age=.72, weight=.60, muscle=.45, tone=.56), look=-.35, stance=(.095, .02, -.12, -.06), hat=dict(brim=.110, turn=.12)),
     'Stair sentry': dict(seed=61, height=1.76, wool=(.072, .080, .090), hair='short02', body=dict(age=.42, weight=.34, muscle=.50, tone=.64), look=.15, stance=(.10, -.06, -.14, .01), hat=dict(brim=.098, turn=-.10)),
     'Clerk': dict(seed=71, height=1.68, wool=(.115, .098, .070), hair='short01', tool='book', body=dict(age=.45, weight=.32, muscle=.38, tone=.64), look=.1, nod=.5, stance=(.075, .02, -.095, -.05), hat=None),
-    'Company agent': dict(seed=82, height=1.73, wool=(.085, .045, .030), hair='short02', tool='cane', body=dict(age=.75, weight=.52, muscle=.45, tone=.60), look=-.3, stance=(.085, .015, -.13, -.09), hat=dict(brim=.100))}
+    'Company agent': dict(seed=82, height=1.73, wool=(.085, .045, .030), hair='short02', tool='cane', body=dict(age=.75, weight=.52, muscle=.45, tone=.60), look=-.3, stance=(.085, .015, -.13, -.09), hat=dict(brim=.100)),
+    # for the scene of the 1770s (people.py); work at a gun and marching are imagined
+    'Patrol 1': dict(seed=91, height=1.71, tool='shoulder', body=dict(age=.55, weight=.42, tone=.60), look=0, hat=dict(brim=.104)),
+    'Patrol 2': dict(seed=92, height=1.68, wool=(.050, .058, .066), tool='shoulder', body=dict(age=.45, weight=.36, tone=.74, race='african', wet=.6), look=.1, hat=dict(brim=.100, turn=.08)),
+    'Post': dict(seed=93, height=1.70, wool=(.056, .066, .080), body=dict(age=.50, weight=.40, tone=.78, race='african', wet=.6), look=-.3, hat=dict(brim=.102, turn=-.06)),
+    'Rammer': dict(seed=94, height=1.67, tool='pole', coat=False, body=dict(age=.50, weight=.42, muscle=.60, tone=.76, race='african', wet=.6), look=.35, nod=.3, stance=(.14, -.05, -.15, .06), hat=None),
+    'Bucket': dict(seed=95, height=1.65, tool='bucket', coat=False, body=dict(age=.62, weight=.44, muscle=.55, tone=.60), look=.5, stance=(.095, -.03, -.11, .03), hat=dict(brim=.098)),
+    'Gunner': dict(seed=96, height=1.72, wool=(.072, .080, .090), tool='linstock', hair='short04', body=dict(age=.72, weight=.52, tone=.58), look=-.2, stance=(.10, .0, -.13, -.07), hat=dict(brim=.106, turn=.1))}
 
 
-def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair='short02', tool='musket', body={}, look=.45, nod=0, stance=(.085, .015, -.15, -.105), hat=dict()):
+def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair='short02', tool='musket', body={}, look=.45, nod=0, stance=(.085, .015, -.15, -.105), hat=dict(), coat=True):
     """A guard at rest: coat over waistcoat, breeches, stockings, hat, his musket standing on the ground. Dress estimated from
     Dutch pictures of about 1750-1790 (reviews and elmina/SOURCES.md); no record of Elmina's own issue was found."""
     import os
@@ -1034,12 +1073,18 @@ def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair=
     who = person(seed, 'm', height, **{**dict(age=.60, weight=.45, muscle=.52, tone=.60, wet=.45, race='caucasian', hair=hair, eyes_shut=.12), **body})
     H, k, s = height, who['k'], height / 1.65
     gun, lean = Vector((-.315 * s, -.13 * s, 0)), Vector((.035, .02, 1)).normalized()
-    hold = gun + lean * ((1.00 if tool == 'musket' else .90) * s)
+    hold = gun + lean * ((.90 if tool == 'cane' else 1.00) * s)
+    march = tool == 'shoulder'
+    if march:                                                        # a step, the musket on the left shoulder
+        stance = (.075, -.27, -.075, .30)
+        gun = Vector((.235, -.250, .86)) * s
+        lean = (Vector((.175, .035, 1.475)) * s - gun).normalized()
+    bore = Vector((0, -.36, .99)) * s                                 # the pole of the gunner, level across the body
     page = Vector((.0, -.335, 1.085)) * s                             # middle of an open ledger
 
     def pose(down, hands=True):
         p = Pose(who)
-        p.root = Vector((.035 * s, 0, -.022 * s - down[0])) / k
+        p.root = Vector((0 if march else .035 * s, 0, -(.055 if march else .022) * s - down[0])) / k
         p.aim('Hips', (-.06, .03, 1))
         p.aim('Spine', (.0, .02, 1))
         p.aim('Spine1', (.05, .10, 1))
@@ -1048,8 +1093,9 @@ def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair=
         p.aim('Head', (.02, -.16 - 1.0 * nod, 1), look)
         for side, x, foot, z in (('Left', 1, stance[:2], down[1]), ('Right', -1, stance[2:], down[2])):
             p.limb(side + 'UpLeg', side + 'Leg', (foot[0] * s, foot[1] * s, .085 * s - z), (x * .25, -3, .6))
-            p.aim(side + 'Foot', (x * (.22 if x > 0 else .42), -1, -.36))
-            p.aim(side + 'ToeBase', (x * (.22 if x > 0 else .42), -1, -.03))
+            out = .12 if march else .22 if x > 0 else .42
+            p.aim(side + 'Foot', (x * out, -1, -1.15 if march and x < 0 else -.36))
+            p.aim(side + 'ToeBase', (x * out, -1, -.03))
         if hands and tool == 'book':
             p.limb('LeftArm', 'LeftForeArm', page + Vector((.105, .085, -.045)) * s, (.55 * s, .5 * s, .6 * s))
             p.hand('Left', (-.55, -.85, .10), (.1, .2, 1), 16)
@@ -1060,6 +1106,19 @@ def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair=
             p.hand('Right', (.05, -1, -.42), (.15, .1, -1), 34)
             p.limb('LeftArm', 'LeftForeArm', (.335 * s, -.055 * s, .80 * s), (.5 * s, 1.0 * s, 1.0 * s))
             p.hand('Left', (.03, -.14, -1), (-1, .25, 0), 24)
+        elif hands and march:
+            p.limb('LeftArm', 'LeftForeArm', gun + Vector((.035, .045, -.045)) * s, (.9 * s, .8 * s, .9 * s))
+            p.hand('Left', (-.10, -1, .12), (-.35, 0, 1), 52)
+            p.limb('RightArm', 'RightForeArm', (-.31 * s, -.17 * s, .82 * s), (-.5 * s, 1.0 * s, 1.0 * s))
+            p.hand('Right', (-.03, -.42, -1), (1, .2, 0), 34)
+        elif hands and tool == 'pole':
+            for side, x in (('Left', 1), ('Right', -1)):
+                p.limb(side + 'Arm', side + 'ForeArm', bore + Vector((x * .25, .085, .012 if x > 0 else -.040)) * s, (x * .8 * s, .8 * s, .8 * s))
+                p.hand(side, (-x * .15, -1, -.05 * x), (0, 0, -1 if x > 0 else 1), 66)
+        elif hands and tool == 'bucket':
+            for side, x in (('Left', 1), ('Right', -1)):
+                p.limb(side + 'Arm', side + 'ForeArm', (x * (.33 if x > 0 else .30) * s, -.05 * s, (.80 if x > 0 else .775) * s), (x * .5 * s, 1.0 * s, 1.0 * s))
+                p.hand(side, (x * .03, -.12, -1), (-x, .25, 0), 22 if x > 0 else 70)
         elif hands:
             p.limb('RightArm', 'RightForeArm', hold + Vector((-.040, .085, .028)) * s, (-1.2 * s, .9 * s, 1.0 * s))
             p.hand('Right', (.06, -1, -.22), (1, 0, 0), 66)
@@ -1097,15 +1156,22 @@ def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair=
         wrap(who, .625, .325, wool, full=1.5, hem=.30, gap=16, pad=.0245, ease=.018),
         wrap(who, .615, .455, linen, full=1.0, hem=.0, gap=2, pad=.013, ease=.014),
         shell(who, lambda c, a: .268 * H < c[2] < .290 * H and a < .1, .016, buff, 2, name='Knee band')]
+    if not coat:                                                     # at work in shirtsleeves
+        for i in (8, 7, 6):
+            old = g.pop(i)
+            bpy.data.objects.remove(old if isinstance(old, bpy.types.Object) else old['o'])
+        g.insert(6, shell(who, lambda c, a: (a < .5 and .60 * H < c[2] < .864 * H and math.hypot(c[0], c[1] - neck.y - .01) > .058) or (a >= .5 and reach(c) > .015), .017, linen, 5, sim=.12, slack=.07, name='Shirt sleeves'))
     if hat is not None:
         g.append(globals()['hat'](who, felt, **hat))
         g[-1]['thick'] = .0045
     for o in g[3:7]:
         o['away'] = .010
-    g[8]['away'], g[8]['over'] = .015, True
-    g[9].name, g[9]['still'] = 'Waistcoat skirt', True
-    g[9].modifiers.new('Collision', 'COLLISION')                      # the coat hangs over it
-    g[9].collision.thickness_outer, g[9].collision.thickness_inner = .004, .02
+    if coat:
+        g[8]['away'], g[8]['over'] = .015, True
+    under = g[9] if coat else g[7]
+    under.name, under['still'] = 'Waistcoat skirt', True
+    under.modifiers.new('Collision', 'COLLISION')                     # the coat hangs over it
+    under.collision.thickness_outer, under.collision.thickness_inner = .004, .02
     ring = [(math.cos(a) * .008, math.sin(a) * .008) for a in np.linspace(0, math.tau, 12, endpoint=False)]
     b = who['body']
     skin_at = BVHTree.FromPolygons([v.co * k for v in b.data.vertices], [p.vertices for p in b.data.polygons if max(p.vertices) < 13380])
@@ -1137,7 +1203,11 @@ def soldier(seed=43, height=1.70, name='Soldier', wool=(.060, .072, .088), hair=
     m.translation = gun
     if tool == 'book':
         m = Matrix.Translation(page) @ Matrix.Rotation(math.radians(24), 4, 'X')
-    for o in arms.musket() if tool == 'musket' else cane(worn('Cane wood', (.05, .022, .010), (.11, .05, .022), .42, 20), brass, .93 * s) if tool == 'cane' else book(leather, cloth('Paper', (.60, .54, .42), .0009, worn=.2)):
+    if tool == 'pole':
+        m = Matrix.Translation(bore + Vector((-.62, 0, -.02)) * s) @ Matrix.Rotation(math.radians(-1.5), 4, 'Y')
+    if tool == 'bucket':
+        m = Matrix.Translation(Vector((-.268, -.078, .765)) * s)
+    for o in arms.musket() if tool in ('musket', 'shoulder') else gun_tool(tool) if tool in ('pole', 'linstock', 'bucket') else cane(worn('Cane wood', (.05, .022, .010), (.11, .05, .022), .42, 20), brass, .93 * s) if tool == 'cane' else book(leather, cloth('Paper', (.60, .54, .42), .0009, worn=.2)):
         o.matrix_world = m @ o.matrix_world
         out.append(o)
     return out

@@ -33,7 +33,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <h1>Inside Elmina Castle</h1>
 <p>A 3D model of the castle, where captives were held before they were forced onto ships.</p>
 <p class="more">The rooms follow a plan of 1774 and a scan of the building today. The upper rooms around the Great Court are imagined. The shore follows a map of 1799.</p>
-<p>Flag, cannon, boats, furniture, the town and its people show how it may have looked in the 1770s. Click one to read what is known about it.</p>
+<p>Flag, cannon, soldiers, boats, furniture, the town and its people show how it may have looked in the 1770s. Click one to read what is known about it.</p>
 </div>
 <div class="panel" id="bar">
 <button id="orbit" aria-pressed="true">From outside</button>
@@ -170,6 +170,7 @@ new GLTFLoader().load('elmina.glb', async g => {
     const kind = o.material.name.slice(2);
     if (o.name === 'ground_BASE') o.material = bank; else if (kind.startsWith('LETTER')) sign(o); else if (kind === 'WALL') addStone(o.material, CASTLE); else if (kind in GROUND) addGround(o.material, GROUND[kind]);
     o.castShadow = o.receiveShadow = true;
+    if (/^(now|then)_/.test(o.name)) { tops.push([o, o.name.startsWith('then')]); o.visible = tops.at(-1)[1] === !!past?.visible; }
     solid.push(o);
     let b = o;
     while (b && b.userData.lift === undefined) b = b.parent;
@@ -258,12 +259,14 @@ function sign(o) {                                                 // the letter
 }
 const MARK = { E: 'Recorded at Elmina.', W: 'Recorded elsewhere on the coast or for the Dutch company.', I: 'Imagined.' };
 let past = null;
+const tops = [];                                                  // wall tops of today, and those of 1774 with openings at the recorded guns
 const full = new Set(), things = [], taken = c => !!past?.visible && full.has(c);
 function furnish(on) {
   wear.value = on ? .92 : 0;
   if (!past) return;
   past.visible = on;
-  for (const [g, n] of signs) g.setDrawRange(0, on ? n : Infinity);
+  for (const [o, old] of tops) o.visible = old === on;
+  for (const [g, n] of signs) g.setDrawRange(0, on ? 0 : Infinity);
   $('past').textContent = on ? 'Show the bare castle' : 'Show the 1770s';
   path = [];
   dirty = true;
@@ -352,7 +355,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   down = null;
   if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || !leaves.length) return;
   ray.setFromCamera(new T.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), cam);
-  const hit = ray.intersectObjects(solid, false)[0], thing = past?.visible && ray.intersectObjects(things, false)[0];
+  const hit = ray.intersectObjects(solid.filter(o => o.visible), false)[0], thing = past?.visible && ray.intersectObjects(things, false)[0];
   if (thing && !(hit && hit.distance < thing.distance)) { const u = thing.object.userData; hint(`${MARK[u.mark]} ${u.about.replace(/ \([EWI]\)/g, '')}`); return; }
   if (!hit) return;
   const g = hit.object.userData.bridge;

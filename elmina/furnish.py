@@ -208,7 +208,7 @@ def gun(pounds, metal, sill):
     s.slab([(rear + d * .2, foot + H * .26), (-d * 1.7, foot + H * .26), (-d * 1.7, foot + H * .26 + .05), (rear + d * .2, foot + H * .26 + .05)], -w, w, 'OAK')      # bed
     low = z - r * 2.7 * q
     s.slab([(a - d * .3, foot + H * .26 + .05), (a + d * 3.2, foot + H * .26 + .05), (a + d * 3.2, foot + H * .26 + .08), (a - d * .1, low + .005), (a - d * .3, low + .005)], -w * .5, w * .5, 'OAK')      # wedge under the breech
-    return s.done(name, 'E', '%d-pounder, %s, at this wall in 1774 (gun sheets VEL0779). Low carriages with small wheels were ordered in 1715. Shape after guns of about 1800 (I).' % (pounds, 'bronze' if metal == 'M' else 'iron'))
+    return s.done(name, 'E', '%d-pounder, %s, recorded in 1774 (gun sheets VEL0779). The sea walls were rebuilt up to 6 m further out in 1782 and 1783, so the guns there stand at the later wall. Low carriages with small wheels were ordered in 1715. Shape after guns of about 1800 (I).' % (pounds, 'bronze' if metal == 'M' else 'iron'))
 
 
 def shot(pounds):
@@ -243,6 +243,29 @@ def cannon():
             side = Vector((-n.y, n.x)) * rng.choice((-1, 1)) * (.95 + d)
             p = Vector((x, y)) - n * (g['thick'] + .45) + side
             stand(shot(g['shot']), p.x, p.y, floor(p.x, p.y, g['z']), turn, name='Shot ' + g['no'])
+
+
+def powder():
+    """A chest for cartridges, a leather bucket and a rammer on two rests, at each battery."""
+    s = Shape()
+    s.slab([(-.55, .08), (.55, .08), (.55, .55), (-.55, .55)], -.28, .28, 'OAK')
+    s.slab([(-.59, .55), (.59, .55), (.5, .66), (-.5, .66)], -.32, .32, 'OAK')
+    for x in (-.4, .4):
+        s.slab([(x - .05, 0), (x + .05, 0), (x + .05, .08), (x - .05, .08)], -.27, .27, 'OAK')
+        s.slab([(x - .02, .1), (x + .02, .1), (x + .02, .6), (x - .02, .6)], -.29, .29, 'STRAP')
+    me = s.done('Cartridge chest', 'I', 'Chest for the cartridges and tools of the battery. In 1774 the powder itself lay in a store inside the castle. The chest and its place are imagined.')
+    t = Shape()
+    for x in (-1.0, 1.0):
+        for e in (-1, 1):
+            t.tube([(x, e * .22, 0), (x, -e * .08, .72)], .028, 'OAK')
+    for y, z in ((-.03, .59), (.05, .60)):
+        t.tube([(-1.5, y, z), (1.45, y, z)], .024, 'MAST')
+        t.turned([(-1.62, .055), (-1.4, .055)], 'MAST', Matrix.Translation((0, y, z)), 12)
+        t.turned([(1.35, .06), (1.7, .06)], 'SAIL', Matrix.Translation((0, y, z)), 12)
+    rest = t.done('Gun tools', 'I', 'Sponges and rammers for the guns, imagined. Tools of this kind are in Dutch gunnery books.')
+    for x, y, z, a in ((54.6, -9.4, 5.3, 0), (64.0, -4.2, 5.3, pi / 2), (57.2, 31.4, 5.3, 0), (-61.5, 32.0, .9, .13), (-38.6, 28.9, .9, 0), (-34.6, -13.4, 7.6, .16), (-20.4, 27.8, 4.6, 0)):
+        stand(me, x, y, z + .02, a)
+        stand(rest, x + 2.4 * cos(a), y + 2.4 * sin(a), z + .02, a)
 
 
 # ---------------------------------------------------------------- flag
@@ -532,7 +555,7 @@ def fort():
     z = render.ground(cx, cy)
     scaled = lambda k, h: [(cx + (x - cx) * k - cx, cy + (y - cy) * k - cy, h) for x, y in ring]
     s = Shape()
-    s.rings([scaled(1.05, -7), scaled(1, 4.2), scaled(.955, 4.2), scaled(.955, 3.1), scaled(.01, 3.1)], 'LIME', ends=False)
+    s.rings([scaled(1.05, -7), scaled(1, 4.2), scaled(.965, 4.2), scaled(.965, 3.55), scaled(.01, 3.55)], 'LIME', ends=False)
     block = lambda x0, x1, y0, y1, h0, h1, c: s.slab([(x0, h0), (x1, h0), (x1, h1), (x0, h1)], y0, y1, c)
     block(-14, 14, -13, -6.5, 0, 9.5, 'LIME'); block(-14, 14, 6, 12.5, 0, 9.5, 'LIME'); block(-14, -8, -7, 7, 0, 9.5, 'LIME'); block(8, 14, -7, 7, 0, 9.5, 'LIME')
     block(9, 15, -3, 3, 0, 14.1, 'LIME')                            # square tower, 45 Rhineland feet in the key of 1774
@@ -542,20 +565,45 @@ def fort():
         block(14.98, 15.03, -11.5 + 4.2 * i, -10.6 + 4.2 * i, 6, 7.5, 'DARKNESS')
     s.tube([(12, 0, 13), (12, 0, 25)], [.11, .05], 'MAST')
     stand(s.done('Fort Coenraadsburg', 'E', 'The fort on St. Jago, with four bastions and a square tower of 45 Rhineland feet with a flagpole (key of 1774). Outline of 1799, likely error 22 m; its other heights and windows are imagined.', 30), cx, cy, z)
+    mid = Vector((cx, cy))
+    ends = sorted(range(len(ring)), key=lambda i: -(Vector(ring[i]) - mid).length)
+    tips = []
+    for i in ends:                                                  # the four points of the bastions
+        if all((Vector(ring[i]) - Vector(ring[j])).length > 25 for j in tips):
+            tips.append(i)
+    tips.sort()
+    along = lambda i, j, u: (Vector(ring[i % len(ring)]).lerp(Vector(ring[j % len(ring)]), u), (Vector(ring[j % len(ring)]) - Vector(ring[i % len(ring)])).normalized())
+    for t, bastion in zip(tips[:4], ((3, 12, 6, 3), (6, 6, 8, 4, 4, 3), (3, 6, 8, 6, 6, 6), (8, 8, 12, 3))):
+        for k, ball in enumerate(bastion):                          # half on each side of the point; which bastion is which is not known here
+            far, n = k < len(bastion) // 2, len(bastion) // 2
+            u = (k % n + 1) / (n + 1)
+            p, d = along(t - 1, t, u) if far else along(t, t + 1, u)
+            o = Vector((d.y, -d.x))
+            stand(gun(ball, 'I', .5), p.x - o.x * 2.6, p.y - o.y * 2.6, z + 3.55, atan2(o.y, o.x), name='Gun of the fort')
+    sides = [i for i in range(len(ring)) if i not in tips[:4] and (i + 1) % len(ring) not in tips[:4]] or list(range(len(ring)))
+    for k in range(7):                                              # two iron 4-pounders and five bronze 2-pounders on the outer wall
+        p, d = along(sides[k % len(sides)], sides[k % len(sides)] + 1, (k // len(sides) + 1) / (7 // len(sides) + 2))
+        o = Vector((d.y, -d.x))
+        stand(gun(4 if k < 2 else 2, 'I' if k < 2 else 'M', .5), p.x - o.x * 2.4, p.y - o.y * 2.4, z + 3.55, atan2(o.y, o.x), name='Gun of the fort')
     x, y = cx + 12, cy
     me = flag_mesh('Flag 2', 3.4, 1.5)
     stand(me, x, y, z + 25 - FLAG[1] * .55, radians(78), s=.55, name='Flag of the fort')
 
 
 def modern(hide=True):
-    """The painted sign on the entrance wall is of our time."""
+    """The painted signs and the skull over a door are of our time."""
     for o in bpy.data.objects:
-        if o.name.startswith(('Lettering title', 'Lettering dates')):
+        if o.name.startswith('Lettering'):
             o.hide_render = hide
 
 
 def furnish():
+    import defences
+    for o in defences.tops()[0]:
+        o.hide_render = o.hide_viewport = True
+    bpy.context.view_layer.update()
     cannon()
+    powder()
     flag()
     bridge()
     fort()
@@ -578,6 +626,16 @@ def furnish():
 
 
 VIEWS = {  # eye, target in metres, lens, sun height, sun turn, exposure
+    'def-sea': ((100, 6, 13), (62, 10, 5), 30, 36, 118, -2.3),
+    'def-church': ((76, 52, 15), (60, 28, 5), 30, 36, 60, -2.3),
+    'def-west': ((-56, -42, 17), (-46, -10, 4), 28, 40, 150, -2.3),
+    'def-river': ((-92, 8, 13), (-58, 6, 1), 26, 38, 60, -2.3),
+    'def-french': ((-44, 62, 14), (-44, 28, 1), 30, 38, 60, -2.3),
+    'def-crew': ((63.5, -7.2, 7.4), (58.6, -12.6, 6.0), 26, 40, 120, -2.3),
+    'def-patrol': ((60.6, 2.0, 7.0), (64, 12, 6.0), 26, 40, 60, -2.3),
+    'def-gate': ((22, -60, 9), (10, -14, 6), 30, 38, 120, -2.3),
+    'def-ship': ((190, -26, 9), (40, 6, 4), 60, 36, 118, -2.3),
+    'def-fort': ((-300, -30, 40), (-378, -20, 26), 45, 38, 100, -2.3),
     'guns-sea': ((61.5, 24.5, 7.2), (68.0, 37.6, 5.9), 27, 36, 118, -2.3),
     'gun-near': ((63.0, 33.2, 6.7), (62.5, 36.4, 5.9), 40, 36, 60, -2.3),
     'french': ((-61.5, 24.0, 3.2), (-66, 37, 1.4), 25, 38, 60, -2.3),

@@ -9,8 +9,10 @@
 | Pole of the flag, on the round tower | E 1774, height I | Key of the ground plan of 1774, number 63, in [Delepeleire's appendix](https://www.ethesis.net/wic/wic_bijlagen.htm) |
 | Very large flag of three stripes | E, prints of 1704 to 1747 | [View engraved by N. Parr, 1745](https://www.atlasofmutualheritage.nl/en/id/1129) |
 | Red, white and blue | W 1715 | Flag of the Dutch ships, [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_2.htm) |
-| 33 guns: place, metal, weight of shot | E 1774 | Sheets VEL0779 [C](https://www.atlasofmutualheritage.nl/en/id/1229), [E](https://www.atlasofmutualheritage.nl/en/id/1231) and [G](https://www.atlasofmutualheritage.nl/en/id/1233). Each stands at the nearest opening of the model, up to 3.4 m from its place on the sheet (`guns.json`) |
-| 28 more guns of the same sheets | not placed yet | The model has no opening for them |
+| 74 guns: place, metal, weight of shot | E 1774 | Sheets VEL0779 [C](https://www.atlasofmutualheritage.nl/en/id/1229), D, [E](https://www.atlasofmutualheritage.nl/en/id/1231), F and [G](https://www.atlasofmutualheritage.nl/en/id/1233), read in `openings-1774.json`. The sea walls were rebuilt up to 6 m further out in 1782 and 1783, and the guns there stand at the later wall. Two guns, C cc and dd, are left out: the model has a solid terrace at their place |
+| Wall tops with an opening for each gun | places E 1774, shapes I | `defences.py`. Shown with the furnishings only. Without them the page shows the wall tops of today. Where the sheets record no opening, the blocks are as today |
+| 27 guns of the fort on St. Jago | number, metal and weight E 1774, places I | Key J of 1774. Which bastion of the key is which on the ground is not settled |
+| Chests, sponges and rammers at the batteries | I | `furnish.py`, `powder()` |
 | Low carriages with small wheels | E 1715, shape I | Delepeleire, 2004; size after a [model of a 12-pounder](https://www.rijksmuseum.nl/en/collection/NG-MC-776), about 1800 |
 | Piles of shot | I | 3,000 iron balls lay in the castle in 1645; where is not recorded |
 | Fishing canoes, 4.1 m | E, printed 1771 | 13 to 14 feet, [Benezet](https://www.gutenberg.org/files/11489/11489-h/11489-h.htm); width, ends and places I |
@@ -24,7 +26,7 @@
 | Dress of the people | W 1705, colours I | Bosman, [*A New and Accurate Description of the Coast of Guinea*](https://archive.org/details/newaccuratedescr00bosm), letter IX: men wear a cloth from the waist halfway down the legs, fishers a short cloth and a cap; women a long cloth with a red band and a thin cloth over the upper body |
 | Loads on the head, work at the canoes | W, loads I | Delepeleire, 2004; reading notes by Manu Herbstein |
 | The 119 people of the shore, town, bridge and paths, their faces, number and places | I | `townsfolk.py`, `people.py` |
-| Three guards | garrison E 1645 to 1774, dress and places I | `figures.py` |
+| 21 soldiers: sentries, a patrol, men at two guns | garrison E 1645 to 1774; posts, tasks and dress I | `figures.py`, `people.py`. In 1736, 43 soldiers were stationed at Elmina (WIC 488, in Postma 1970, p. 39). No number for the 1770s was found |
 | Well 24 and common kitchen 25 in the Great Court | E 1774, shapes I | [Ground plan](https://www.atlasofmutualheritage.nl/en/id/1227). The kitchen stands 3 m nearer to the sea than on the plan, because the model has a stair there; the plan draws stair 23 on the other side of the building |
 | Two hearths of the smith's shop, cooper's shop, carpenter's shop | E 1774, chimneys and tools I | [Plan of the service yard](https://www.atlasofmutualheritage.nl/en/id/1229), hearths 9 and 10 |
 | Planks, beams, coal, lime | E 1715 for the yard, heaps and places I | [Delepeleire, 2004](https://www.ethesis.net/wic/wic_deel_2.htm) |

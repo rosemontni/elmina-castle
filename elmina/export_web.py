@@ -1,6 +1,7 @@
 """Lighter copy of model B for the browser (owner: Claude): joined by material, leaves separate, no paint streaks.
   blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/export_web.py -- web/elmina.glb
 """
+import os
 import sys
 
 import bmesh
@@ -20,6 +21,11 @@ for k, (r, g, b, q) in RGB.items():
 out = bpy.data.collections.new('Web')
 bpy.context.scene.collection.children.link(out)
 groups = {}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import defences                                                     # the page swaps the wall tops of today and those of 1774
+for o in defences.tops()[0]:
+    o['level'] = 'now'
+bpy.context.view_layer.update()
 for o in list(bpy.data.objects):
     if o.type != 'MESH':
         continue
