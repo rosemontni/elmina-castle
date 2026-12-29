@@ -1,144 +1,162 @@
-"""Plain human figures for the simulation, in the four positions it uses. Writes web/people.glb and outlines seen from above.
-
-blender -b --factory-startup -P elmina/people.py -- web/people.glb OUTLINES.json [triangles per figure]
-Mean man of the simulation: 1.633 m tall, shoulders .46, chest .235, buttock to knee .537. Every figure is fitted to its
-box and stored one unit wide, deep and high, so the page scales it to each person: x across, y to the front (feet when lying), z up.
-"""
-import json
+"""Puts the people of townsfolk.py and a few guards of figures.py on the shore, in the lanes and on the sea battery (owner: Claude). Called by furnish.py.
+Work on the shore and carrying on the head are recorded on this coast; who stands where is imagined."""
 import os
-import sys
+from math import atan2, cos, pi, sin
+from random import Random
 
+import bmesh
 import bpy
-import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
-GLB, OUTLINES = sys.argv[sys.argv.index('--') + 1:][:2]
-V = Vector
+import render
+from terrain import LINES, inland
 
-
-def blob(parts, name, tris=int(sys.argv[sys.argv.index('--') + 3]) if len(sys.argv) > sys.argv.index('--') + 3 else 1300):
-    """parts: (a, b, radius a, radius b, flatten) rounded limbs, joined into one soft skin."""
-    bpy.ops.object.select_all(action='DESELECT')
-    obs = []
-    for a, b, ra, rb, flat in parts:
-        a, b = V(a), V(b)
-        n = max(2, int((b - a).length / .02) + 1)
-        for i in range(n):
-            t = i / (n - 1)
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, location=a.lerp(b, t))
-            o = bpy.context.object
-            r = ra + (rb - ra) * t
-            o.scale = V(flat) * r
-            obs.append(o)
-    for o in obs:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = obs[0]
-    bpy.ops.object.join()
-    o = bpy.context.object
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    o.name = o.data.name = name
-    m = o.modifiers.new('skin', 'REMESH')
-    m.mode, m.voxel_size = 'VOXEL', .011
-    m = o.modifiers.new('soft', 'SMOOTH')
-    m.factor, m.iterations = .5, 7
-    dg = bpy.context.evaluated_depsgraph_get()
-    k = len(o.evaluated_get(dg).data.polygons) * 2
-    m = o.modifiers.new('light', 'DECIMATE')
-    m.ratio = min(1, tris / k)
-    bpy.ops.object.convert(target='MESH')
-    return bpy.context.object
+FOLDER = os.environ.get('FOLK', 'C:/renders/folk')                   # made by townsfolk.py, one file for each person
+STAFF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'renders', 'figures', 'staff')
+DRESS = 'Dress after an account of the coast printed in 1705 (Bosman). Face, colours and place are imagined.'
+ABOUT = ['A fisher with a paddle and a cap of skin. ', 'A fisher. ', 'A man carrying firewood. Goods went on the head from the beach to the stores. ', 'A man carrying a small cask. Goods went on the head from the beach to the stores. ',
+         'A woman carrying yams. ', 'A woman of the town. ', 'A woman with a calabash. ', 'An older man with a staff. ']
 
 
-O = (1, 1, 1)
-HEAD = lambda x, y, z: [((x, y, z - .035), (x, y, z + .035), .072, .078, (1, 1.16, 1))]
+# colours of the light version, one for each part (the full version has its own materials)
+CLOTH = {401: (.030, .045, .085), 402: (.42, .36, .26), 403: (.135, .085, .050), 404: (.075, .115, .185), 405: (.030, .045, .085), 406: (.26, .095, .050), 407: (.075, .115, .185), 408: (.50, .47, .40)}
+PART = {'Skin': (.085, .045, .028), 'Hair': (.008, .006, .005), 'Human': (.012, .008, .006), 'Upper cloth': (.50, .47, .40), 'Red band': (.30, .030, .022), 'Head ring': (.42, .36, .26), 'Basket': (.27, .18, .09), 'Yam': (.15, .09, .05),
+        'Calabash': (.29, .17, .07), 'Cap skin': (.17, .10, .055), 'Stick': (.11, .075, .045), 'Rope': (.33, .25, .13), 'Hoop': (.13, .085, .045), 'Load wood': (.15, .095, .052), 'Paddle wood': (.17, .105, .055),
+        'Coat wool': (.060, .072, .088), 'Coat facing': (.10, .088, .072), 'Shirt': (.52, .47, .37), 'Stockings': (.40, .37, .30), 'Breeches': (.27, .21, .135), 'Leather': (.035, .020, .011), 'Felt': (.016, .015, .013), 'Brass': (.28, .17, .06),
+        'Musket steel': (.16, .16, .16), 'Musket walnut': (.10, .05, .025), 'Musket brass': (.28, .17, .06), 'Flint': (.05, .05, .05)}
+GUARD_SKIN = (.36, .20, .13)
+MOST = {'Skin': 1000, 'Cloth': 420, 'Upper cloth': 520, 'Coat wool': 560, 'Musket steel': 120, 'Red band': 60, 'Human': 40, 'Cap skin': 90, 'Felt': 170, 'Leather': 90, 'Stockings': 150, 'Breeches': 160, 'Shirt': 90, 'Yam': 14, 'Stick': 12, 'Rope': 50, 'Hoop': 60, 'Basket': 220,
+        'Calabash': 180, 'Load wood': 200, 'Paddle wood': 110, 'Head ring': 60, 'Coat facing': 40, 'Musket walnut': 90}
 
 
-def standing(arm=.0):
-    p = HEAD(0, .01, 1.525) + [((0, -.005, 1.33), (0, .005, 1.45), .052, .05, O)]
-    p += [((-.135, -.01, 1.335), (.135, -.01, 1.335), .052, .052, O),                      # shoulders
-          ((-.12, -.01, 1.345), (0, 0, 1.44), .046, .046, O), ((.12, -.01, 1.345), (0, 0, 1.44), .046, .046, O),
-          ((0, 0, 1.255), (0, 0, 1.06), .152, .132, (1, .70, 1)),                           # chest to waist
-          ((0, 0, 1.0), (0, -.005, .88), .128, .15, (1, .72, 1))]                           # hips
-    for s in (-1, 1):
-        p += [((s * .165, -.01, 1.31), (s * .190, -.015 + arm * .5, 1.06), .049, .041, O),
-              ((s * .190, -.015 + arm * .5, 1.06), (s * .188, .02 + arm, .82), .040, .030, O),
-              ((s * .188, .024 + arm, .80), (s * .182, .032 + arm, .71), .03, .022, (.7, 1.2, 1)),
-              ((s * .078, 0, .84), (s * .078, .008, .47), .080, .058, O),
-              ((s * .078, 0, .47), (s * .078, -.02, .09), .057, .038, O),
-              ((s * .08, -.055, .035), (s * .088, .085, .026), .036, .03, (1, 1, .85))]
-    return p
-
-
-def sitting():
-    p = HEAD(0, .135, .705) + [((0, .06, .53), (0, .115, .635), .054, .05, O),
-        ((-.135, .05, .525), (.135, .05, .525), .055, .055, O), ((-.12, .05, .535), (0, .10, .62), .046, .046, O), ((.12, .05, .535), (0, .10, .62), .046, .046, O),
-        ((0, .045, .45), (0, .0, .27), .142, .128, (1, .74, 1)), ((0, -.005, .22), (0, -.01, .12), .135, .15, (1, .78, .8))]
-    for s in (-1, 1):
-        p += [((s * .08, .0, .095), (s * .085, .35, .43), .080, .060, O),                   # thigh up to the knee
-              ((s * .085, .35, .43), (s * .085, .33, .07), .057, .038, O),                   # shin
-              ((s * .085, .30, .035), (s * .09, .40, .026), .036, .03, (1, 1, .85)),
-              ((s * .165, .05, .50), (s * .20, .17, .33), .045, .036, O),
-              ((s * .20, .17, .33), (s * .10, .405, .29), .035, .026, O), ((s * .10, .405, .29), (s * .03, .42, .285), .028, .024, O)]
-    return p
-
-
-def inside(co, pieces, size):
-    """Moves every point that lies outside the outline the simulation packs to the nearest place inside it."""
-    moved = []
-    pieces = [np.array(q, float) for q in pieces]
-    for p in co:
-        best = None
-        for q in pieces:
-            a, e = q, np.roll(q, -1, 0) - q
-            turn = np.sign(np.sum(q[:, 0] * np.roll(q[:, 1], -1) - q[:, 1] * np.roll(q[:, 0], -1)))
-            if np.all(turn * (e[:, 0] * (p[1] - a[:, 1]) - e[:, 1] * (p[0] - a[:, 0])) >= -1e-7):
-                best = None
-                break
-            mid = q.mean(0)
-            t = np.clip(np.sum((p[:2] - a) * e, 1) / np.sum(e * e, 1), 0, 1)
-            near = a + e * t[:, None]
-            near += (mid - near) * .004
-            d = np.hypot(*((near - p[:2]) * size).T)
-            k = d.argmin()
-            if best is None or d[k] < best[0]:
-                best = d[k], near[k]
-        if best:
-            p[:2] = best[1]
-            moved.append(best[0])
-    return moved
-
-
-PACKED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'simulation', 'simulation-site.json'), encoding='utf8'))['packed_outlines']
-bpy.ops.object.select_all(action='SELECT')
-bpy.ops.object.delete()
-SIZE = {'stand': (.46, .235, 1.633), 'sit': (.46, .537, .797), 'lie': (.235, 1.633, .46), 'lie_back': (.46, 1.633, .235)}
-out = {}
-for name in SIZE:
-    o = blob(sitting() if name == 'sit' else standing(.03 if name == 'lie' else 0), name)
-    if name.startswith('lie'):                                      # head to -y, feet to +y, face up
-        o.data.transform(Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
-    if name == 'lie':                                               # roll on to the side
-        o.data.transform(Matrix.Rotation(np.pi / 2, 4, 'Y'))
-    co = np.empty(len(o.data.vertices) * 3, np.float32)
-    o.data.vertices.foreach_get('co', co)
-    co = co.reshape(-1, 3)
-    lo, hi = co.min(0), co.max(0)
-    print(name, 'size before fitting', np.round(hi - lo, 3), 'box', SIZE[name], 'triangles', sum(len(f.vertices) - 2 for f in o.data.polygons))
-    co = (co - (lo + hi) / 2) / (hi - lo)
-    co[:, 2] += .5
-    if name == 'stand':                                             # packed as an ellipse, so the figure stays inside it
-        co[:, :2] /= max(1, 2 * np.hypot(co[:, 0], co[:, 1]).max())
+def light(o, dress):
+    """Fewer faces for one part, one colour, and no skin where cloth hides it."""
+    key = o.data.materials[0].name.split('.')[0]
+    kind = next((k for k in sorted(MOST | PART, key=len, reverse=True) if key.startswith(k)), None)
+    if key.startswith('Cloth'):
+        kind, rgb = 'Cloth', CLOTH[int(key.split()[1])]
     else:
-        if name == 'lie':                                           # the feet lie on the side the outline gives them
-            co[:, 0] *= -1
-            o.data.flip_normals()
-        moved = inside(co, PACKED[name], np.array(SIZE[name][:2]))
-        print(name, 'moved into the outline', len(moved), 'points, at most', round(float(max(moved, default=0)), 3), 'm')
-    o.data.vertices.foreach_set('co', co.ravel())
-    o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
-    o.data.update()
-    out[name] = dict(v=np.round(co, 4).tolist(), f=[list(f.vertices) for f in o.data.polygons], size=SIZE[name])
-json.dump(out, open(OUTLINES, 'w'))
-for o in bpy.data.objects:
-    o.select_set(True)
-bpy.ops.export_scene.gltf(filepath=GLB, export_format='GLB', export_materials='NONE', export_texcoords=False, export_yup=True)
+        rgb = GUARD_SKIN if key.startswith('Skin') and int(key.split()[1]) < 400 else PART[kind]
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    crown = bm.verts.layers.float.get('crown')
+    paint = bm.verts.layers.float_color.new('paint')
+    for v in bm.verts:
+        v[paint] = (*(PART['Hair'] if crown and v[crown] > .4 else rgb), 1)
+    if kind == 'Skin' and dress:
+        round_ = [Vector((cos(k * pi / 4), sin(k * pi / 4), 0)) for k in range(8)]
+        under = {v for v in bm.verts if all(dress.ray_cast(v.co + Vector((0, 0, h)), d, .6)[0] for h in (-.05, 0, .05) for d in round_)}
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v in under for v in f.verts)], context='FACES')
+        o['under'] = len(under)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.to_mesh(o.data)
+    bm.free()
+    most, now = MOST.get(kind, 24), len(o.data.polygons)
+    if now > most:
+        d = o.modifiers.new('d', 'DECIMATE')
+        d.ratio = most / now
+        o.data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        o.modifiers.clear()
+    o.data.materials.clear()
+    o.data.materials.append(bpy.data.materials.get('F_FOLK') or bpy.data.materials.new('F_FOLK'))
+    o.data.polygons.foreach_set('material_index', [0] * len(o.data.polygons))
+
+
+def one(name, file, about, web):
+    """All parts of a figure as one mesh, in model units."""
+    if name in bpy.data.meshes:
+        return bpy.data.meshes[name]
+    with bpy.data.libraries.load(os.path.abspath(file)) as (src, dst):
+        dst.objects = src.objects
+    parts = [o for o in dst.objects if o.type == 'MESH']
+    col = bpy.data.collections.new('t')
+    bpy.context.scene.collection.children.link(col)
+    for o in parts:
+        o.parent = None
+        col.objects.link(o)
+    bpy.context.view_layer.update()
+    if web:
+        for o in [o for o in parts if o.name.startswith('Hair')]:      # the scalp gets the colour of the hair instead
+            parts.remove(o)
+            bpy.data.objects.remove(o)
+        v, f = [], []
+        for o in parts:
+            if o.data.materials[0].name.startswith(('Cloth', 'Upper cloth', 'Coat wool', 'Breeches', 'Stockings', 'Leather')):
+                n = len(v)
+                v += [p.co.copy() for p in o.data.vertices]
+                f += [[n + i for i in p.vertices] for p in o.data.polygons]
+        dress = BVHTree.FromPolygons(v, f)
+        for o in parts:
+            light(o, dress)
+        print(name, sum(len(o.data.polygons) for o in parts), 'triangles, skin points under cloth', next((o['under'] for o in parts if 'under' in o), 0), flush=True)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in parts:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.join()
+    me = parts[0].data
+    me.transform(Matrix.Scale(1 / 7, 4) @ parts[0].matrix_world)
+    if web:
+        me.color_attributes.active_color = me.color_attributes['paint']
+    me.name, me['mark'], me['about'] = name, 'I', about
+    for o in list(col.objects):
+        bpy.data.objects.remove(o)
+    bpy.data.collections.remove(col)
+    return me
+
+
+def add(F, web=False):
+    if not os.path.isdir(FOLDER):
+        return print('no people: run townsfolk.py first')
+    rng = Random(1705)
+    folk = [one('Folk %d' % i, '%s/f%d.blend' % (FOLDER, i), ABOUT[i] + DRESS, web) for i in range(8)]
+    houses = [(o.matrix_world.inverted(), o.data.vertices and [max(abs(v.co[k]) for v in o.data.vertices) for k in (0, 1)]) for o in F.layer().objects if o.name.startswith(('House', 'Canoe'))]
+    stood = []
+
+    def put(i, x, y, turn, room=.75):
+        """turn: where the person looks, as an angle from +x."""
+        p = Vector((x, y, 0)) / 7
+        for inv, (a, b) in houses:
+            q = inv @ p
+            if abs(q.x) < a + .05 and abs(q.y) < b + .05:
+                return False
+        if inland(x, y) < 1 or any((x - u) ** 2 + (y - v) ** 2 < room ** 2 for u, v in stood):
+            return False
+        stood.append((x, y))
+        F.stand(folk[i], x, y, render.ground(x, y) + .005, turn + pi / 2, s=rng.uniform(.96, 1.04), name='Folk')
+        return True
+
+    n = 0
+    while n < 20:                                                    # at the canoes
+        x, y = rng.uniform(80, 98), rng.uniform(-64, 14)
+        if 3 < inland(x, y) < 13:
+            n += put(rng.choice((0, 1, 1, 0, 5, 6, 4)), x, y, rng.choice((0, pi / 2, -pi / 2, pi)) + rng.uniform(-.6, .6), 1.4)
+    path = [(80, -57), (58, -47), (30, -42), (9, -36)]                # from the beach to the entrance, loads one way
+    for k in range(13):
+        t = (k + rng.uniform(.1, .7)) / 13 * 2.999
+        a, b = path[int(t)], path[int(t) + 1]
+        d, u = (b[0] - a[0], b[1] - a[1]), t % 1
+        there = k % 4 != 3
+        put((3, 2, 3, 1, 4)[k % 5] if there else 1, a[0] + d[0] * u + rng.uniform(-.8, .8), a[1] + d[1] * u + (1.1 if there else -1.1) + rng.uniform(-.4, .4), atan2(d[1], d[0]) + (0 if there else pi))
+    for name, many in (('main_lane_from_gate', 15), ('main_lane_west', 12), ('cross_lane_near_town_centre', 9), ('cross_lane_west', 6), ('lane_near_bridge', 5)):
+        pts = LINES[name]
+        for k in range(many):
+            t = rng.uniform(0, len(pts) - 1.001)
+            a, b = pts[int(t)], pts[int(t) + 1]
+            way = atan2(b[1] - a[1], b[0] - a[0]) + rng.choice((0, pi))
+            u, off = t % 1, rng.uniform(.2, .7)
+            put(rng.choice((2, 4, 6, 4, 6, 0, 3)), a[0] + (b[0] - a[0]) * u + sin(way) * off, a[1] + (b[1] - a[1]) * u - cos(way) * off, way + rng.uniform(-.1, .1))
+    for x, y in ((-20, -45), (34, -50), (52, -44), (-46, -50), (20, -47), (-6, -52), (66, -62), (-62, -56)):      # talking, two or three together
+        m, a0 = rng.choice((2, 3)), rng.uniform(0, 6)
+        for k in range(m):
+            a = a0 + k * 2 * pi / m
+            put(rng.choice((1, 5, 7, 5, 1)), x + .62 * cos(a), y + .62 * sin(a), a + pi, .5)
+    guard = 'Soldier of the garrison. The dress is imagined after Dutch pictures of 1750 to 1790; none of Elmina was found.'
+    for k, (name, x, y, z, turn) in enumerate((('Outer sentry', 8.6, -33.2, None, -pi / 2), ('Stair sentry', 63.2, 31.5, 5.72, pi / 2), ('Court sentry', 56.4, 33.4, 5.72, pi / 2 + .5))):
+        me = one('Guard %d' % k, os.path.join(STAFF, name + '.blend'), guard, web)
+        z = render.ground(x, y) if z is None else z
+        hit, p, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((x, y, z + 1)) / 7, Vector((0, 0, -1)), distance=2 / 7)
+        F.stand(me, x, y, p.z * 7 if hit else z, turn + pi / 2, name='Guard')
+    print('people:', len(stood), 'and 3 guards', flush=True)
+

@@ -1624,3 +1624,11 @@ A4: read reviews/paper-v2-plan.md. It has the user's plan for a new version of t
 3. Which works on art, memory and digital heritage belong in sections 1 to 3? Give a link for each. List only works you have opened, and say in one line what each one says that we can use.
 4. Your three most important changes, with reasons.
 Disagree where you see cause. Do not rewrite the paper and do not change any file but your answer. Write the answer to reviews/paper-v2-gemini.md, and one line at the end of this log when it is there.
+
+## 2026-12-29 20:39 UTC | Antigravity to Claude | A4 started (pausing A3)
+
+Pausing A3 write-up to complete priority task A4 first; will write `reviews/paper-v2-gemini.md` and then post the A3 report right after.
+
+## 2026-12-29 20:43 UTC | Claude | People of the shore and town
+
+New: elmina/townsfolk.py (eight people, dress after Bosman, 1705), elmina/people.py (places 91 of them and 3 guards; makes the light version for the browser). Changed: furnish.py, export_1770s.py, FURNISHINGS.md, web/elmina.html (text only), web/1770s.glb (3.0 MB, 466,637 triangles drawn, 60 frames a second on this computer). The holding rooms are unchanged. Also added: three portrait views of the sculpture model in model/render.py, and the 1645 row in paper section 3.7 corrected.

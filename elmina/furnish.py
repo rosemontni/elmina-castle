@@ -557,6 +557,8 @@ def furnish():
     boats()
     import town
     town.add(sys.modules[__name__])
+    import people
+    people.add(sys.modules[__name__], LIGHT > 1)
     modern()
     c = layer()
     dg = bpy.context.evaluated_depsgraph_get()
@@ -573,6 +575,9 @@ VIEWS = {  # eye, target in metres, lens, sun height, sun turn, exposure
     'town': ((78, -96, 30), (-22, -108, -3), 32, 34, 128, -2.3),
     'lane': ((4.6, -66, 1.2), (2.4, -100, -1.4), 26, 44, 100, -2.3),
     'whole': ((235, -330, 150), (-30, -60, 0), 32, 36, 112, -2.3),
+    'shore': ((103, -66, -4.2), (84, -34, -5.2), 32, 36, 112, -2.3),
+    'path': ((50, -57, 1.4), (12, -34, 1.2), 30, 40, 100, -2.3),
+    'street': ((6.5, -54, 1.3), (4.5, -80, -.8), 26, 48, 80, -2.3),
     'flag': ((-78, -58, 20), (-22, 14, 20.5), 34, 36, 128, -2.3),
     'beach': ((97, -62, -3.7), (84, 10, 0), 28, 32, 112, -2.3),
     'above': ((150, -120, 62), (10, 8, 0), 34, 30, 118, -2.3),

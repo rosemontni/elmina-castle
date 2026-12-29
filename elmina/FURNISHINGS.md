@@ -21,6 +21,10 @@
 | Town: extent and main lanes | E 1799, likely error 18 to 28 m | Map of 1799 (`town.py`) |
 | Low houses with ridged roofs | E, print of 1745 | Parr; thatch on older houses after Hyland, stone walls and narrow lanes after Hutton, 1821, both in [Manu Herbstein's reading notes](https://manuherbstein.com/menu5/elmina.htm) |
 | Each of the 407 houses, its place, doors and court, and the palms | I | |
+| Dress of the people | W 1705, colours I | Bosman, [*A New and Accurate Description of the Coast of Guinea*](https://archive.org/details/newaccuratedescr00bosm), letter IX: men wear a cloth from the waist halfway down the legs, fishers a short cloth and a cap; women a long cloth with a red band and a thin cloth over the upper body |
+| Loads on the head, work at the canoes | W, loads I | Delepeleire, 2004; reading notes by Manu Herbstein |
+| The 91 people of the shore and town, their faces, number and places | I | `townsfolk.py`, `people.py` |
+| Three guards | garrison E 1645 to 1774, dress and places I | `figures.py` |
 
 ## The land
 

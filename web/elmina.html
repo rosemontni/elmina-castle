@@ -33,7 +33,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <h1>Inside Elmina Castle</h1>
 <p>A 3D model of the castle, where captives were held before they were forced onto ships.</p>
 <p class="more">The rooms follow a plan of 1774 and a scan of the building today. The upper rooms around the Great Court are imagined. The shore follows a map of 1799.</p>
-<p>Flag, cannon, boats and town show how it may have looked in the 1770s. Click one to read what is known about it.</p>
+<p>Flag, cannon, boats, town and its people show how it may have looked in the 1770s. Click one to read what is known about it.</p>
 </div>
 <div class="panel" id="bar">
 <button id="orbit" aria-pressed="true">From outside</button>
@@ -292,9 +292,9 @@ function load1770s() {
     });
     scene.add(past);
     $('past').disabled = false;
-    $('past').onclick = () => { furnish(!past.visible); hint(past.visible ? 'Click a cannon, a boat, a house or the flag to read what is known about it.' : 'The building alone.'); };
+    $('past').onclick = () => { furnish(!past.visible); hint(past.visible ? 'Click a cannon, a boat, a house, a person or the flag to read what is known about it.' : 'The building alone.'); };
     furnish(location.hash !== '#bare');
-    if (!walking) hint('Drag to turn, scroll to come closer. Click a door to move it, or a cannon, boat or house to read about it.');
+    if (!walking) hint('Drag to turn, scroll to come closer. Click a door to move it, or a cannon, boat, house or person to read about it.');
   }, undefined, () => { $('past').textContent = 'The 1770s could not be loaded'; });
 }
 

@@ -32,7 +32,7 @@ render.rocks()
 rocks = bpy.data.objects['Rocks']
 rocks.data['mark'], rocks.data['about'] = 'I', 'Rocks where the map of 1799 marks them. Their number and shape are imagined.'
 MOST = {'House': 300, 'Palm': 700, 'Canoe': 420, 'Ship': 6000, 'Gun': 1500, 'Shot': 700, 'Rocks': 15000, 'Bridge': 7000}
-RGB = {'FLAG_RED': (.330, .028, .024), 'FLAG_WHITE': (.66, .63, .56), 'FLAG_BLUE': (.022, .060, .180), 'Rocks': (.15, .122, .094)}
+RGB = {'FOLK': (1, 1, 1), 'FLAG_RED': (.330, .028, .024), 'FLAG_WHITE': (.66, .63, .56), 'FLAG_BLUE': (.022, .060, .180), 'Rocks': (.15, .122, .094)}
 plain, light = {}, {}
 
 
@@ -87,5 +87,5 @@ for o in todo:
     q.select_set(True)
     total += sum(len(p.vertices) - 2 for p in me.polygons)
 file = os.path.join(OUT, '1770s.glb')
-bpy.ops.export_scene.gltf(filepath=file, use_selection=True, export_normals=True, export_texcoords=False, export_extras=True, export_yup=True, export_animations=False)
+bpy.ops.export_scene.gltf(filepath=file, use_selection=True, export_normals=True, export_texcoords=False, export_vertex_color='NAME', export_vertex_color_name='paint', export_extras=True, export_yup=True, export_animations=False)
 print('layer:', len(todo), 'objects', len(light), 'shapes', total, 'triangles drawn', os.path.getsize(file), 'bytes; land', z.shape, os.path.getsize(os.path.join(OUT, 'land.bin')))
