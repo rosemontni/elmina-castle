@@ -18,6 +18,9 @@
 | Ships at anchor | E, views of about 1665 and 1745; type I | [Vingboons](https://www.atlasofmutualheritage.nl/page/1116/gezicht-op-het-fort-elmina), Parr |
 | Bridge to St. Jago with a lifting span | E 1786, timbers I | [VEL0776](https://www.atlasofmutualheritage.nl/en/id/1226), letter K; the far end after the map of 1799 |
 | Fort Coenraadsburg on the hill | E, outline 1799, tower 1774; other heights I | [Map of 1799](https://commons.wikimedia.org/wiki/File:Bergeman_-_Elmina_%281799%29.png), key of 1774 |
+| Town: extent and main lanes | E 1799, likely error 18 to 28 m | Map of 1799 (`town.py`) |
+| Low houses with ridged roofs | E, print of 1745 | Parr; thatch on older houses after Hyland, stone walls and narrow lanes after Hutton, 1821, both in [Manu Herbstein's reading notes](https://manuherbstein.com/menu5/elmina.htm) |
+| Each of the 407 houses, its place, doors and court, and the palms | I | |
 
 ## The land
 
