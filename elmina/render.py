@@ -21,7 +21,8 @@ K = 1 / 7
 FOOT, BANK = -5.2, -.6
 args = sys.argv[sys.argv.index('--') + 1:]
 DRAFT = '--draft' in args
-args = [a for a in args if a != '--draft']
+PLAIN = '--plain' in args                                           # without the sculpture's title and dates, which run to 1872
+args = [a for a in args if a not in ('--draft', '--plain')]
 sc = bpy.context.scene
 
 
@@ -270,6 +271,8 @@ def setup():
 
 if __name__ == '__main__':
     cam = setup()
+    for name in ('Lettering title', 'Lettering dates') if PLAIN else ():
+        bpy.data.objects[name].hide_render = True
     for name in args[1:] or SHOTS:
         eye, at, lens, high, turn, exposure, doors, up = SHOTS[name]
         sky(high, turn)
