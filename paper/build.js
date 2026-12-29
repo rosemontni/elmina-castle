@@ -6,7 +6,7 @@ const PICTURES = {  // current renders on the site stand in for the files named 
   'figure-capacity.svg': ['paper/figure-capacity.svg', 760, 600], 'figure-brookes.svg': ['paper/figure-brookes.svg', 740, 673],
   'figure-postures.svg': ['paper/figure-postures.svg', 870, 312], 'figure-largest-room.svg': ['paper/figure-largest-room.svg', 760, 666] };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const inline = s => esc(s).replace(/\[((?:[^\[\]])+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>')
+const inline = s => esc(s).replace(/\[((?:[^\[\]])+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/(^|\s)(https:\/\/[^\s<]+)/g, '$1<a href="$2">$2</a>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
 const slug = s => 'paper-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
