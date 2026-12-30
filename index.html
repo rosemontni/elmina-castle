@@ -191,9 +191,9 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 .tell{padding-bottom:clamp(2.2rem,4vw,4.5rem)}.tell p:last-child{margin-bottom:0}
 .do{position:absolute;left:clamp(1rem,1.6vw,2rem);bottom:clamp(1rem,1.6vw,2rem);display:flex;flex-wrap:wrap;gap:.6rem}
 .stage .do button{position:static}
-.stage>video{width:100%;height:100%;display:block;background:var(--dark)}.stage:has(video){aspect-ratio:16/9;height:auto;max-height:84vh}
+.stage>video{width:100%;height:100%;display:block;background:var(--dark)}.stage:has(video){aspect-ratio:auto;height:min(56.25vw,84vh);background:var(--dark)}
 @media(max-width:44rem){.do{position:static;padding:.8rem var(--side)}.stage:has(.do){background:none}.dark .stage .do{background:var(--dark)}}
-.film-line{padding:0 var(--side) 1.2em}.film-line p{margin:0;color:#fff;font-size:1.15em}
+.film-line{padding:0 var(--side) 1.2em}.film-line p{margin:0;color:#fff;font-size:1.15em}.film-line.on-light{padding-top:1.2em}.film-line.on-light p{color:var(--ink)}
 .screen{background:var(--dark);margin-bottom:clamp(2.4rem,4vw,4.5rem)}.screen img{width:100%;height:auto;display:block}
 .screen .play{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:#fff}
 .screen .play::before{content:"";border:0;width:clamp(4.5rem,9vw,9rem);aspect-ratio:1;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.6v10.8l9-5.4z' fill='%237d1a16'/%3E%3C/svg%3E") center/62% no-repeat;transition:transform .2s}
@@ -272,6 +272,8 @@ summary::marker{color:var(--ox)}
 <p class="lead">The Portuguese built Elmina Castle in 1482 to protect their trade in gold. It later became a centre of the slave trade. The Dutch captured it in 1637 and ran their West African trade from it. Britain took it over in 1872.</p>
 <p>Our second model shows the building itself. Its layout follows <a href="https://www.atlasofmutualheritage.nl/en/id/1227">a plan drawn in 1774</a> and a laser scan of the castle today, and its details follow photographs. We kept the white walls, red roofs and painted lettering of the sculpture. You can walk through the rooms, open the doors and shutters, and raise the drawbridges.</p></div>
 <div class="stage" id="castle-3d" data-src="web/elmina.html" data-title="Walk through the castle"><img loading="lazy" width="1800" height="1125" src="site/castle-above.jpg?v=2" alt="Model of the real castle in sunlight, seen from above the entrance, with the sea behind it"><div class="do"><button type="button">Walk through the castle in 3D</button></div></div>
+<div class="film-line on-light"><p>This film lasts 84 seconds and has sound. It passes over the castle, crosses the drawbridge and the courtyard, and ends in the room where captives were locked up. The soldiers, the clerks and the townspeople are imagined.</p></div>
+<div class="stage screen" id="castle-film"><img loading="lazy" width="1920" height="1080" src="site/elmina-film.jpg" alt="A frame of the film: Elmina Castle from above, with white walls, red roofs, cannon on the walls and the sea behind it"><button type="button" class="play" data-film="site/elmina-film.mp4" data-sound data-title="Film of our 3D model of Elmina Castle"><span>Play the film</span></button></div>
 </section>
 <section id="captives-room" class="lime" style="padding-bottom:0"><div class="wrap tell"><h2>Where the captives were held</h2>
 <p class="lead">This drawing shows the long building beside the courtyard, cut open lengthwise. The soldiers slept on the upper floor, and captives were locked up in the room directly beneath it.</p></div>
@@ -470,17 +472,18 @@ summary::marker{color:var(--ox)}
 <p>The written evidence, the plan and the scan come from different years. The larger room is measured from the quarters above it, and the body proportions are modern. The study covers the two rooms that the plan of 1774 names, and a record of captives held elsewhere in the castle would call for a new test.</p>
 <p>The next steps can make the result more exact. They are a check of the company records that Postma cites, a study of the castle’s journals for the busiest years, an expert reading of the 1774 key, and a direct measurement of the two rooms. Ghanaian historians and the guides at the castle could help to trace where the number 1,000 came from. The program can be run again for any room whose length and width are known, and Cape Coast Castle, for which Barbot gave a thousand, would be a good next case.</p>
 <h3 id="paper-7-a-film-for-the-reader">7. A film for the reader</h3>
-<p>We end with an invitation. We are making a short film, 84 seconds long, that takes the viewer from above the castle to the inside of the larger room.</p>
+<p>We end with an invitation. We made a short film, 84 seconds long, that takes the viewer from above the castle to the inside of the larger room.</p>
 <p>The film is one continuous shot. It starts between the sea and the river, comes down to the entrance and crosses the drawbridge. It goes through the gate passage and the Great Court, passes under the soldiers’ quarters and enters the room, where 338 people are held. Then the gate is shut and locked.</p>
 <p>The places and body sizes of the people come from the simulation with 400 people in both rooms at the middle size, and each one was moved by at most 8.5 cm. The outline of the castle and its main levels come from modern surveys, and the ground floor from the plan of 1774. The shore and the river follow a map of 1799, and the hill follows heights measured by radar in 2000.</p>
-<p>The figures have historical roles, in dress based on written accounts and European examples of the period.</p>
+<p>The opening shows the castle as it may have looked in the 1770s. The guns on its walls follow gun lists drawn up in 1774. The flag, the soldiers on the walls, the houses and the people outside are reconstructions. Their numbers and most of their places are imagined.</p>
+<p>The figures inside the castle have historical roles, in dress based on written accounts and European examples of the period.</p>
 <ul>
 <li><strong>The captives</strong> are men, because the men’s cells were under the soldiers’ quarters and the women’s cells were elsewhere (Delepeleire, 2004). Each wears a plain cotton wrap. The physician Paul Isert, who lived near Accra in the 1780s, described such a cloth as the dress of men on the coast (in <a href="https://doi.org/10.1017/S0021853723000294">von Hesse, 2023</a>). The film shows no wounds and no irons. This is our choice, out of respect for the people it represents.</li>
 <li><strong>The guards</strong> have a hat, a coat and a musket. The outline follows a Dutch print of 1787, and the musket follows a <a href="https://emuseum.colonialwilliamsburg.org/objects/21559/dutch-musket">type made in the Low Countries</a> in about 1730 to 1740.</li>
 <li><strong>A clerk and an agent of the company</strong> wear coats cut after a <a href="https://www.rijksmuseum.nl/en/collection/BK-BR-331">suit of 1775 to 1785</a> in the Rijksmuseum. The plan of 1774 places the rooms of the chief bookkeeper above the larger room, and the company’s bookkeepers recorded the captives who were bought.</li>
 </ul>
 <p>Forty modelled men fill the 338 places, and none of them is the likeness of a real person. We found no record of what people at Elmina wore in the 1770s, so the colours and details of the dress are imagined, as are the number of guards, the order of events, most upper rooms, and the beaches and plants. The supplement lists the source for each part. The sea, the footsteps and the lock are recordings made elsewhere, and the sound of the gate is made by computer.</p>
-<p>A table can say that 400 people had 0.36 m² each. In the film a viewer spends some seconds among them. We hope it helps readers to think about the people who were held there. The film will be in the castle section of the <a href="https://rosemontni.github.io/elmina-castle/">project site</a>.</p>
+<p>A table can say that 400 people had 0.36 m² each. In the film a viewer spends some seconds among them. We hope it helps readers to think about the people who were held there. The film is in the castle section of the <a href="https://rosemontni.github.io/elmina-castle/#castle-film">project site</a>.</p>
 <h3 id="paper-8-conclusion">8. Conclusion</h3>
 <p>Artists, writers, pilgrims and guides have made Elmina Castle a place to think about slavery. This study adds a measurement to that discussion. To our knowledge, this is the first comprehensive study of how many people could have been held in the two rooms of confinement at one time. It is the first to trace the claim of 1,000 through the literature and the first to show under what conditions that many people could have fit.</p>
 <p>In these rooms, on the plan of 1774, about 350, 450 or 770 adults could all sit at the same time with 5 cm between them, depending on the size of the larger room. All of 1,000 people could sit only in the largest of the three sizes, with their bodies touching or nearly touching, and in the best layouts we found most of them had no room to lie down. If 300 of them were women and girls, we found no way to seat them all in the women’s room.</p>
@@ -581,6 +584,7 @@ summary::marker{color:var(--ox)}
 <h2>About this project</h2>
 <p>Lagostim Gomes conceived this study, posed its central question, photographed the sculpture, and decided what to investigate, what to include and how to present it, guiding each revision of the models, the paper and the site. The work was carried out with AI tools: Claude for literature search, interpreting Dutch sources, measurement, 3D modelling and drafting, and for coordinating the other tools and bringing their findings together; Codex and Antigravity for building and checking the models; Gemini for finding sources; and the Stanford Agentic Reviewer and SAI for comments on drafts.</p>
 <p>The sculpture is by Paa Joe (Joseph Tetteh-Ashong). This is an independent study, not endorsed by the artist or the museum, and it has not been peer reviewed.</p>
+<p>The recordings in the castle film are by <a href="https://freesound.org/s/866070/">apintofmild</a>, <a href="https://freesound.org/s/253090/">OBXJohn</a>, <a href="https://freesound.org/s/409610/">Pipe98x</a>, <a href="https://freesound.org/s/235438/">TrygveN</a> and <a href="https://freesound.org/s/661641/">bruno.auzet</a> on Freesound. The bodies of the people were made with MakeHuman.</p>
 <p style="margin:0">Our own work is free to use under the <a href="LICENSE">Apache License 2.0</a>. Paa Joe’s design and the plans, surveys and photographs of others <a href="NOTICE">belong to their owners</a>.</p>
 </div></footer>
 <script>
@@ -592,21 +596,21 @@ function close(s) {
   s.nextElementSibling.remove();
   for (const e of s.children) e.hidden = false;
 }
-function open(s, src = s.dataset.src, title = s.dataset.title) {                                               // one 3D view at a time, loaded only when asked for
+function open(s, src = s.dataset.src, title = s.dataset.title, sound = false) {                                               // one 3D view at a time, loaded only when asked for
   stages.forEach(close);
   for (const e of s.children) e.hidden = true;
   const film = src.endsWith('.mp4'), f = document.createElement(film ? 'video' : 'iframe'), b = document.createElement('button');
   f.src = src; f.title = title; f.allow = 'fullscreen';
   b.className = 'away'; b.type = 'button'; b.textContent = film ? 'Close the film' : 'Close the 3D view';
-  if (film) { f.controls = true; f.playsInline = true; f.muted = true; }
+  if (film) { f.controls = true; f.playsInline = true; f.muted = !sound; }
   b.onclick = () => { close(s); s.querySelector('button').focus(); };
   s.append(f); s.after(b);
   if (!film) { s.scrollIntoView({ block: 'start' }); if (src.startsWith('web/elmina')) f.onload = () => f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') b.click(); }); }
   f.focus({ preventScroll: true }); if (film) f.play();
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && !document.fullscreenElement) document.querySelector('.away')?.click(); });
-stages.forEach(s => s.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.film ? open(s, b.dataset.film, b.dataset.title) : open(s)));
-function arrive() { if (location.hash === '#research') { const d = document.getElementById('research'); d.open = true; d.scrollIntoView(); } const s = stages.find(q => '#' + q.id === location.hash); if (s) { open(s); s.scrollIntoView(); } }
+stages.forEach(s => s.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.film ? open(s, b.dataset.film, b.dataset.title, 'sound' in b.dataset) : open(s)));
+function arrive() { if (location.hash === '#research') { const d = document.getElementById('research'); d.open = true; d.scrollIntoView(); } const s = stages.find(q => '#' + q.id === location.hash); if (s) { if (s.dataset.src) open(s); s.scrollIntoView(); } }
 addEventListener('hashchange', arrive);
 arrive();
 const near = (el, act) => { const w = new IntersectionObserver(e => { if (e.some(q => q.isIntersecting)) { w.disconnect(); act(); } }, { rootMargin: '1200px' }); w.observe(el); };

@@ -247,13 +247,15 @@ The next steps can make the result more exact. They are a check of the company r
 
 ## 7. A film for the reader
 
-We end with an invitation. We are making a short film, 84 seconds long, that takes the viewer from above the castle to the inside of the larger room.
+We end with an invitation. We made a short film, 84 seconds long, that takes the viewer from above the castle to the inside of the larger room.
 
 The film is one continuous shot. It starts between the sea and the river, comes down to the entrance and crosses the drawbridge. It goes through the gate passage and the Great Court, passes under the soldiers’ quarters and enters the room, where 338 people are held. Then the gate is shut and locked.
 
 The places and body sizes of the people come from the simulation with 400 people in both rooms at the middle size, and each one was moved by at most 8.5 cm. The outline of the castle and its main levels come from modern surveys, and the ground floor from the plan of 1774. The shore and the river follow a map of 1799, and the hill follows heights measured by radar in 2000.
 
-The figures have historical roles, in dress based on written accounts and European examples of the period.
+The opening shows the castle as it may have looked in the 1770s. The guns on its walls follow gun lists drawn up in 1774. The flag, the soldiers on the walls, the houses and the people outside are reconstructions. Their numbers and most of their places are imagined.
+
+The figures inside the castle have historical roles, in dress based on written accounts and European examples of the period.
 
 - **The captives** are men, because the men’s cells were under the soldiers’ quarters and the women’s cells were elsewhere (Delepeleire, 2004). Each wears a plain cotton wrap. The physician Paul Isert, who lived near Accra in the 1780s, described such a cloth as the dress of men on the coast (in [von Hesse, 2023](https://doi.org/10.1017/S0021853723000294)). The film shows no wounds and no irons. This is our choice, out of respect for the people it represents.
 - **The guards** have a hat, a coat and a musket. The outline follows a Dutch print of 1787, and the musket follows a [type made in the Low Countries](https://emuseum.colonialwilliamsburg.org/objects/21559/dutch-musket) in about 1730 to 1740.
@@ -261,7 +263,7 @@ The figures have historical roles, in dress based on written accounts and Europe
 
 Forty modelled men fill the 338 places, and none of them is the likeness of a real person. We found no record of what people at Elmina wore in the 1770s, so the colours and details of the dress are imagined, as are the number of guards, the order of events, most upper rooms, and the beaches and plants. The supplement lists the source for each part. The sea, the footsteps and the lock are recordings made elsewhere, and the sound of the gate is made by computer.
 
-A table can say that 400 people had 0.36 m² each. In the film a viewer spends some seconds among them. We hope it helps readers to think about the people who were held there. The film will be in the castle section of the [project site](https://rosemontni.github.io/elmina-castle/).
+A table can say that 400 people had 0.36 m² each. In the film a viewer spends some seconds among them. We hope it helps readers to think about the people who were held there. The film is in the castle section of the [project site](https://rosemontni.github.io/elmina-castle/#castle-film).
 
 ## 8. Conclusion
 
