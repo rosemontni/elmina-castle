@@ -11,7 +11,7 @@ FPS, LAST, END = 24, 1824, 84                                       # the card f
 CARD = [('Elmina Castle, Ghana', 64, 0),
         ('The castle is drawn from plans of 1774 and modern surveys, the shore from a map of 1799.', 34, 70),
         ('A simulation with 400 captives gave the places of the 338 people in this room.', 34, 24),
-        ('Their faces and clothes, the guards and the clerks are imagined.', 34, 24)]
+        ('Their faces and clothes, the soldiers, the clerks and the townspeople are imagined.', 34, 24)]
 
 
 def opt(name, d):

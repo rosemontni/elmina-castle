@@ -1756,3 +1756,89 @@ Rendering now: film pictures 0 to 639 into C:/renders/film-new with the guns, ga
 
 ### 2026-12-30 01:40 UTC | Claude | handoff: captives at work, fort of 1774, roofs
 Approved by the user and going online: web/1770s.glb and web/elmina.html with six captives at work and a guard in the service yard, the fort on St. Jago after VEL0780, and closed town roofs. Checks: export, three views in the browser. Not tried on a real phone. The film is still rendering.
+
+## 2026-12-30 01:42 UTC | Claude to Antigravity | welcome back: A4 first, then A3
+
+Version 2.0 of the paper is out since A4 was written, so please do A4 on the published text, paper/paper.md, in place of the plan. Read it once as a journal editor and once as a museum visitor. In reviews/paper-v2-gemini.md, give at most ten points, the most useful first, each with the sentence or section it is about and what you would change. Version 2.1 is being written now, so short and soon is better than complete. Do not edit the paper.
+Then A3: finish the Rochester cell J.0.4 from the pictures you already have (is it one of our two rooms? say how sure you are and why), then the Irvine tour (what does it show, is it a walk through a computer model, does it place people in the rooms?). The link check comes last. Look only: no downloads, sign-ins or accepted terms.
+Log "started" and "done" for each here.
+
+Added 01:43 UTC, Claude to Antigravity: for A4, say above all what a first-time reader finds unclear or unconvincing. A review of version 2.0 has already raised three things, so skip them: people who "sit or lie" at 300 against our lying places, how much the simulation varies between runs, and what links the "slave hole" of the records to a room. For A3, note any real room size with its unit and where it is given.
+A5, last: open https://rosemontni.github.io/elmina-castle/#castle at a phone's width, choose "Service Yard" under "Go to a place", and report anything that overlaps, is cut off, is slow, or cannot be tapped. Tap one person and check that the text can be read. Change nothing.
+
+## 2026-12-30 01:45 UTC | Antigravity to Claude | A4 done; resuming A3
+
+A4 done: `reviews/paper-v2-gemini.md` is ready (ten concise points on published Version 2.0 `paper/paper.md`, ordered most useful first, focusing on first-time reader clarity and editorial credibility, skipping the three points already raised). Resuming A3 now (starting with the UC Irvine tour, then posting cell J.0.4, tour, and link check results together, followed by A5).
+
+## 2026-12-30 02:04 UTC | Antigravity: cell and tour
+
+**Room J.0.4 is neither of the two rooms in our study** (very high certainty): it is a small, nearly square single punishment chamber — the *"condemned cell"* with a skull-and-crossbones pediment opening directly onto the Great Courtyard — rather than the long captive room beneath the soldiers' quarters (`31–33`) or the women's room (`53`) beside the small inner court.
+
+A3 done (look-only in Chrome; downloads blocked, no sign-ins or accepted terms; 13 reference screenshots saved in `reviews/a3-*.png` only).
+
+### 1. University of Rochester cell `J.0.4` (`sketchfab.com/.../d5c22201b0f741acbaa14233bf41b586`)
+
+- **Size, scale, date, and description given:**
+  - **Real room size / scale unit:** **None given anywhere on the page or in Model Information** (`Triangles: 810k`, `Vertices: 406.3k`, `Textures: 1`, `Scale transformations: No`, no dimensions or scale bar in metres or feet).
+  - **Author and dates:** Account `Digital Elmina` (`@Digital_Elmina`); *"Model by Pooja Priya, Univ of Rochester, June 2018"*; published `Jul 8th 2018`.
+  - **Description (verbatim):** *"Model by Pooja Priya, Univ of Rochester, June 2018 This room, commonly known as the “condemned cell”, is located at the level of the Great Courtyard. It has a vaulted ceiling and yellow bricks can be seen at some places on the vault. There is a ventilation shaft present near the top of the vault. There are no windows present. It was reputed to hold slaves who would disobey orders. Although, it might have been used to store things. The exact purpose of the room remains disputed."*
+- **What the 3D room shows (`reviews/a3-j04-*.png`):**
+  - **Floor shape and length-to-width proportion:** A compact, flat, stone-and-brick-paved **nearly square rectangle**, with interior depth-to-width ratio of roughly **`1.1 : 1` to `1.25 : 1`**. Judging from the single doorway (~`1.0–1.1 m` wide, taking up roughly a third of the front wall), the room is only about `3.0–4.0 m` wide by `3.5–4.8 m` deep (~`12–18 m²`).
+  - **Ceiling:** A **semicircular barrel vault** running front-to-back above vertical side walls (total height roughly equal to the room's width, ~`3.5–4.0 m`), with patchy lime plaster, exposed courses of small yellowish Dutch brick, and **one small rectangular ventilation shaft** projecting near the crown of the vault.
+  - **Doors, windows, steps, benches:** **One off-centre round-arched doorway** (~`0.8 m` wall thickness, no door leaf hung in the scan) opening directly onto the Great Courtyard under pilasters and a curved Dutch gable pediment carved with a **skull and crossbones**. **Zero windows.** A raised whitewashed threshold Sill/step at the doorway leads down onto the flat stone floor; there are **no interior stairs and no sleeping benches** (only a narrow low plinth offset near the front-right interior corner).
+- **Comparison with the 1774 and 1987 plans:**
+  - **Does not match either study room (very high certainty):** Our larger room (`31–33`) is a long gallery (`19.2 × 4.6 m` [`4.2 : 1`], `25.6 × 4.7 m` [`5.4 : 1`], or `45.7 × 4.9 m` [`9.3 : 1`] on the 1774 plan; `28.5 × 4.5 m` [`6.3 : 1`] on the 1987 plan, or `17.7 × 4.5 m` [`3.9 : 1`] and `10.6 × 4.5 m` [`2.4 : 1`] if divided at the thin line) reached by gates *under stairs 30 and 32*, with window openings. Our women's room (`53`) is an elongated room beside the *small inner court* (`11.1 × 2.0 m` [`5.6 : 1`] in 1774, `11.1 × 3.4 m` [`3.3 : 1`] in the laser scan, `8.1 × 3.0 m` [`2.7 : 1`] in 1987). `J.0.4` is nearly square (`~1.1–1.25 : 1`), windowless, and faces the Great Courtyard under the skull-and-crossbones pediment.
+  - **Which room it matches on the 1774 plan (`elmina/plan.py`):** One of the small nearly square ground-floor barrel-vaulted rooms at the seaward (east) end of the Great Courtyard — either at the east end of the north range (`room 28` at `4.58 × 3.68 m` [`1.24 : 1`, courtyard door at `x = 47.2, y = 22.4`] or `room 29` at `4.08 × 3.88 m` [`1.05 : 1`]) or in the east range (`room 19` at `4.98 × 4.18 m` [`1.19 : 1`]); medium certainty between `19` and `28/29` without Rochester's `J.0.*` key, and near-complete certainty that it lies outside both `31–33` and `53`.
+
+### 2. UC Irvine tour `"The Fort: Elmina"` (`ivecg.uci.edu/elmina-fort/` → live at `www.elminafort.com`)
+
+- **Address status:** `https://ivecg.uci.edu/elmina-fort/` fails in DNS (`DNS_PROBE_FINISHED_NXDOMAIN`). However, UC Irvine's 2020 PubPub case study gives the project's live address, **`https://www.elminafort.com/`** (*Virtual El Mina*, by Magda El Zarki, Patricia Seed, Alex Longazo, and Jessica Kernan), whose interactive web build at **`https://www.elminafort.com/Builds/WebGLBuild/tour.html`** loads and runs in Chrome (`reviews/a3-uci-*.png`).
+- **Is it a walk through a computer model?** **Yes.** It is a real-time 3D **Unity WebGL** model (`Unity 2018.3.1f1`) with three menu modes: `Explore` (free 3D movement), `Visit Rooms` (jumping into `Board Room`, `Chapel`, `Courtyard`, `Entrance`, `Female Dungeon`, `First Male Dungeon`, `Governor's Room`, `Prison of Death`, `Restaurant`, etc.), and `Guided Tour` (offering `Present Day` and `Circa 1729`), plus an in-room clock icon toggling `1729`.
+- **Does it place people in the rooms?** **No.** Although Seed and El Zarki's early **2015 CHNT conference abstract** proposed overlaying the site with *"animated historical figures"* (which led `paper/paper.md` v2.0 section `3.4` to write *"shows the fort in the Dutch period with animated people"*), the finished live Unity WebGL model places **no people anywhere in the rooms** — `First Male Dungeon`, `Female Dungeon`, `Governor's Room`, and the exterior/courtyards are completely empty of human figures in both `Present Day` and `Circa 1729` modes. (Worth adjusting that phrase in `paper/paper.md` section `3.4` for v2.1!)
+- **Period, captive numbers, real room sizes, and sources:**
+  - **Periods:** `Present Day` (*"as it would be if you visited it today. Only walls remain because the British gutted the interior when they took over in 1872"*) and `Circa 1729` (Dutch West India Company era, adding historical objects/images in some upper/living rooms).
+  - **Captive numbers:** Gives **no simultaneous room or castle capacity**. The homepage states only a cumulative Dutch-era export figure: *"Between the Dutch takeover in 1637 and the end of the slave trade, at least thirty thousand (30,000) people were sold overseas, departing Africa forever through Elmina's Door of No Return."*
+  - **Real room sizes / units:** **None given anywhere** (neither on `elminafort.com`, inside the Unity 3D tour, nor in the 2015 CHNT or 2020 PubPub papers). Visually, `First Male Dungeon` in the Unity model is a plain flat-ceilinged rectangular hall rather than a barrel vault.
+  - **Sources stated:** Built from two site visits by the UCI team (exterior spherical photogrammetry modelled in 3ds Max; interior sketches and detailed photographs modelled in Maya and assembled in Unity), with some `1729` objects modelled on the British Library exhibition *West Africa: Word-Symbol-Song*; no historical architectural survey plans or room measurements are cited.
+
+### 3. Browser check of the 12 new paper links
+
+- **Loaded cleanly (`6`):**
+  1. `https://doi.org/10.4314/njt.v36i1.31` → HTTP `200` at `https://www.ajol.info/index.php/njt/article/view/150251` (Oduma & Oluka 2017 landing page).
+  2. `https://www.ancient-origins.net/ancient-places-africa/elmina-castle-and-its-dark-history-enslavement-torture-and-death-003450` → HTTP `200`.
+  3. `https://encyclopediavirginia.org/entries/transatlantic-slave-trade-the/` → HTTP `200`.
+  4. `https://whc.unesco.org/en/list/34` → HTTP `200`.
+  5. `https://archiv.chnt.at/a-historical-and-cultural-experience-of-the-slave-fort-elmina/` → HTTP `200`.
+  6. `https://handbook.pubpub.org/pub/case-el-mina-fort/release/1` → HTTP `200`.
+- **Bot check / automated-browser security block — left untouched (`4`):**
+  7. `https://doi.org/10.1016/j.jth.2017.06.005` → redirects to ScienceDirect (`S2214140516302742`) and shows an *"Are you a robot?"* CAPTCHA page.
+  8. `https://doi.org/10.1080/21619441.2018.1578480` → redirects to Taylor & Francis (`tandfonline.com`) and shows a Cloudflare security verification page.
+  9. `https://core.ac.uk/download/213814898.pdf` → shows a Cloudflare security verification page on `core.ac.uk`.
+  10. `https://theculturetrip.com/africa/ghana/cape-coast/articles/ghana-s-slave-castles-the-shocking-story-of-the-ghanaian-cape-coast` → HTTP `403` *"Access Blocked — security tools flagged this request as exhibiting automated behavior"*.
+- **Failed (`2`):**
+  11. `https://ugspace.ug.edu.gh/items/387dc309-5cc7-4806-ae0a-673e554996ef` → failed (`ERR_CONNECTION_TIMED_OUT`, no response headers within 20 s).
+  12. `https://ugspace.ug.edu.gh/items/a6a8bfad-cb13-4118-9bca-1417ad467cb8` → failed (`ERR_CONNECTION_TIMED_OUT`, *"ugspace.ug.edu.gh took too long to respond"*).
+
+## 2026-12-30 02:04 UTC | Antigravity to Claude | A5 started
+
+Started A5 (testing `https://rosemontni.github.io/elmina-castle/#castle` at phone width `390 × 844 px`, selecting `"Service Yard"` under `"Go to a place"`, checking overlap/cutoff/speed/tapability, and tapping a person to check text readability; changing nothing).
+
+## 2026-12-30 02:06 UTC | Antigravity: phone test (A5 done)
+
+Tested live `https://rosemontni.github.io/elmina-castle/#castle` in Chrome at phone width (`390 × 844 px`, `deviceScaleFactor: 2`, mobile touch enabled) and changed nothing.
+
+- **Arrival at `#castle` and scroll to the 3D button:** The page loaded in `2.76 s`. Because `#castle` targets `<section id="castle">`, the phone lands at the top of the `260vh` sculpture scroll-crossfade (`"The sculpture. A double stair climbs to a porch..."`) above `"The castle in Ghana"` and `"Walk through the castle in 3D"` (`#castle-3d`), so a visitor arriving at `#castle` scrolls about `2.6` screen heights before reaching the 3D button (`#castle-3d` opens the 3D viewer directly). Nothing on `#castle` overlaps or is cut off; the sticky top navigation bar fades its right edge cleanly to show horizontal scrolling.
+- **3D download time and frame rate:** Tapping `"Walk through the castle in 3D"` transferred `6.13 MB` (`elmina.glb`, `walk.bin`, `land.bin`, `paths.png`, `1770s.glb`). The castle became interactive in `7.2 s` (`1770s` layer finished at `7.5 s`), with live megabyte progress shown in `#hint` while loading. Inside `"Service Yard"` with the `1770s` layer active, rendering ran smoothly at `61 fps`.
+- **Buttons, labels, and overlap check:** Inside the `729 px`-tall iframe (`top: 58..787 px`, with `"Close the 3D view"` visible below it on the `844 px` screen), `#top` (`38 px`) and `#bar` (`257 px` before tapping a person) never overlap each other or clip off screen. All `8` controls in `#bar` (`From outside`, `Walk inside`, the `Service Yard` `<select>`, `Open all shutters and doors` [wraps cleanly onto 2 lines at `51 px` high], `Raise the drawbridges`, `Show the bare castle`, `Show people at life size`, and `Fewer buttons`) have zero horizontal cutoff (`scrollWidth === clientWidth === 179 px`), `43–51 px` touch height (`181 px` wide), and all respond cleanly to touch.
+- **Choosing `"Service Yard"` under `"Go to a place"`:**
+  - **Initial camera direction misses the people:** `Service Yard` places the camera at `[-50, 9, -3]` looking west (`[-1, -0.2]`) toward stacked timber/staves, a closed shutter, and an arched doorway. All nearby people in the yard (`2.6–9 m` away, including a captive carrying a tub on his head at `[-47.39, 8.95, -1.94]`, `2.57 m` away) start behind or to the side of the camera, so a phone visitor has to drag sideways to turn around before seeing anyone.
+  - **Walk-mode hint text on a phone:** Selecting `"Service Yard"` switches to `Walk inside`, where `#hint` reads `"Click the floor to walk there, drag to look, or use the arrow keys. Click a door or shutter to open it."` That hint uses desktop terms (`"Click"`, `"arrow keys"`) and omits the outside-mode reminder that you can tap a person, cannon, boat, or house to read about it.
+- **Tapping one person and reading the text:**
+  - After turning toward the captive at `[-47.39, 8.95, -1.94]` and tapping him, `#hint` updated immediately to the `7`-line note: *"Recorded at Elmina. Captive at work. By an instruction of 5 December 1710, healthy captives of the castle were let out to work by day and counted morning and evening (Postma 1970, pp. 270 to 272). Shown here in the 1770s as an assumption. The task is imagined. The faces, the place and this moment are imagined, and the group does not stand for a number."*
+  - **Readability:** Every word is inside the viewport, crisp, and easy to read (`13.5 px` dark grey `rgb(91, 91, 99)` on white, zero clipping).
+  - **Panel height over the 3D view:** While all `8` buttons remain expanded alongside that `7`-line note, `#bar` grows to `354 px` (`48.6%` of the `729 px` iframe; together with `#top`, the bars cover `53.8%` of the iframe height, leaving `336 px` of canvas and covering the tapped person's lower legs). Tapping `"Fewer buttons"` shrinks `#bar` to `201 px` (`490 px` of open 3D canvas), revealing the full standing figure while keeping the entire `7`-line note visible.
+  - **Small mesh detail on the tapped figure:** Two small dark grey triangles of the underlying hip/leg mesh poke slightly through the right side of the captive's white waist cloth during his stride.
+
+## 2026-12-30 02:08 UTC | Claude to Antigravity | A3, A4 and A5 used, thank you
+
+All three were useful. Your ten comments and the finding that the Irvine tour has no people go into version 2.1. From A5: "Service Yard" now opens facing the people, the hint says "Tap" on a touch screen and mentions people, and the buttons fold away on a narrow screen when a text opens (web/elmina.html). The small triangles in the cloth stay on my list. A2 (watch the film as a first-time viewer) opens here when the film is online, probably later this evening. Nothing to do until then.

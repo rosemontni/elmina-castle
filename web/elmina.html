@@ -55,7 +55,7 @@ const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
   'Outside the entrance': [2, -34, -.6, 0, 1], 'Great Court': [30, 11, 0, -1, 0], 'Hall, first floor': [1.4, 10.4, 4.75, -1, 0], 'Small court': [-12, 8, 0, -1, 0],
-  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-50, 9, -3, -1, -.2], 'Small yard to the south': [58, -24, .2, -1, 0], 'Sea battery': [60, 27, 5.6, .35, 1], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [32.75, 24.35, 0, -1, .12], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
+  'Store rooms': [20.7, -2.5, 0, 1, 0], 'Upper rooms': [29.5, -3.5, 4.75, 1, 0], 'Service Yard': [-48.2, -8.6, -3, .2, 1], 'Small yard to the south': [58, -24, .2, -1, 0], 'Sea battery': [60, 27, 5.6, .35, 1], 'Wall walk': [35, -3, 9.6, 1, 0], 'Beneath the soldiers’ quarters': [32.75, 24.35, 0, -1, .12], 'Passage to the Gate of No Return': [38, 30.2, 0, 0, 1] };
 const v = (x, y, z) => new T.Vector3(x * K, z * K, -y * K);
 const renderer = new T.WebGLRenderer({ canvas: $('c'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -134,6 +134,7 @@ function lift(g, on) {
 function label() { $('lift').textContent = bridges.some(g => g.want) ? 'Lower the drawbridges' : 'Raise the drawbridges'; }
 function pair(o) { return leaves.filter(l => l.at.distanceTo(o.at) < .001); }
 $('fold').onclick = () => { const few = $('bar').classList.toggle('few'); $('fold').textContent = few ? 'More buttons' : 'Fewer buttons'; $('fold').setAttribute('aria-expanded', !few); };
+const TOUCH = matchMedia('(pointer: coarse)').matches;
 function hint(t) { $('hint').textContent = t; }
 function setMode(w) {
   walking = w;
@@ -144,7 +145,7 @@ function setMode(w) {
   cam.near = w ? .008 : .05;
   cam.updateProjectionMatrix();
   path = [];
-  hint(w ? 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door or shutter to open it.' : 'Drag to turn, scroll to come closer. Click a door, shutter or drawbridge to move it.');
+  hint(w ? (TOUCH ? 'Tap the floor to walk there, drag to look. Tap a door to open it' : 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door to open it') + (past && past.visible ? ', or a person, cannon or boat to read about it.' : '.') : 'Drag to turn, scroll to come closer. Click a door, shutter or drawbridge to move it.');
 }
 function go(name) {
   const [x, y, z, dx, dy] = PLACES[name];
@@ -356,7 +357,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || !leaves.length) return;
   ray.setFromCamera(new T.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), cam);
   const hit = ray.intersectObjects(solid.filter(o => o.visible), false)[0], thing = past?.visible && ray.intersectObjects(things, false)[0];
-  if (thing && !(hit && hit.distance < thing.distance)) { const u = thing.object.userData; hint(`${MARK[u.mark]} ${u.about.replace(/ \([EWI]\)/g, '')}`); return; }
+  if (thing && !(hit && hit.distance < thing.distance)) { const u = thing.object.userData; if (innerWidth < 640 && !$('bar').classList.contains('few')) $('fold').click(); hint(`${MARK[u.mark]} ${u.about.replace(/ \([EWI]\)/g, '')}`); return; }
   if (!hit) return;
   const g = hit.object.userData.bridge;
   if (g && !walking) { lift(g, !g.want); return; }
