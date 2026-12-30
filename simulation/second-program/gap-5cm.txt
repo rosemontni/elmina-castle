@@ -1,0 +1,16 @@
+5 cm between rectangles, no wall clearance. Unsorted Gaussian draws, 20 trials.
+room posture independent_median [range] paper delta_percent
+small sit 349.0 [346, 354] 351 -0.6
+small side 215.0 [210, 219] 204 5.4
+small back 119.0 [115, 121] 115 3.5
+middle sit 451.0 [446, 455] 447 0.9
+middle side 276.5 [272, 280] 264 4.7
+middle back 153.5 [151, 157] 153 0.3
+large sit 759.5 [755, 766] 768 -1.1
+large side 478.0 [473, 487] 456 4.8
+large back 262.5 [259, 265] 267 -1.7
+large_scan sit 815.5 [809, 821] 827 -1.4
+large_scan side 511.5 [506, 521] 488 4.8
+large_scan back 282.0 [277, 285] 285 -1.1
+All 12 published medians match both exports. Reported minimum: 0.0521
+Small 500: {'sit': 244, 'stand': 256} scene limits: {'small': 650, 'middle': 838, 'large': 1447, 'large_scan': 1539}
