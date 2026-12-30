@@ -43,7 +43,7 @@ def ground(x, y):
     z += (wide - z) * ramp(18, 75, away)
     d = inland(x, y) + 2.2 * noise.noise(Vector((x / 23, y / 23, 5))) + .8 * noise.noise(Vector((x / 6, y / 6, 2)))
     if d <= 0:
-        return SEA + max(-5, d * (.17 if x > 40 or y > 60 else .3))
+        return SEA + max(-5, d * (.3 - .13 * max(ramp(10, 40, x), ramp(-20, 60, y))))     # the bed: steep in the river, flatter in the sea
     edge = SEA + (.13 if x > 60 or y > 55 else .30) * d + .012 * d * d      # beach to the sea, a steeper bank to the river
     if away <= 0:
         return z
@@ -175,6 +175,12 @@ def water():
         for x in xs:
             b_.data[k].value = ramp(55, 78, x) + ramp(62, 88, y)
             k += 1
+    c = me.attributes.new('swell', 'FLOAT', 'POINT')
+    k = 0
+    for y in ys:
+        for x in xs:
+            c.data[k].value = min(1, ramp(20, 130, x) + ramp(20, 190, y))
+            k += 1
     o = bpy.data.objects.new('Water', me)
     sc.collection.objects.link(o)
     nt, b, N, L = material('Water', .07)
@@ -190,7 +196,9 @@ def water():
         L(tex.outputs['Position'], t.inputs['Vector'])
     bump.inputs['Strength'].default_value, bump.inputs['Distance'].default_value = .35, .04
     calm = N('ShaderNodeMapRange')                                  # the swell stays out of the river
-    L(surf.outputs['Fac'], calm.inputs['Value'])
+    open_sea = N('ShaderNodeAttribute')
+    open_sea.attribute_name = 'swell'
+    L(open_sea.outputs['Fac'], calm.inputs['Value'])
     calm.inputs['To Min'].default_value, calm.inputs['To Max'].default_value = .03, .4
     L(calm.outputs[0], bump2.inputs['Strength'])
     bump2.inputs['Distance'].default_value = .06

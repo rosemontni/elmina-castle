@@ -684,6 +684,7 @@ VIEWS = {  # eye, target in metres, lens, sun height, sun turn, exposure
     'map': ((-120, 0, 1100), (-120, .1, 0), 30, 50, 128, -2.3),
     'far': ((210, 190, 95), (-120, -20, 0), 30, 36, 60, -2.3),
     'bridge': ((-70, -64, 6), (-118, -30, -4), 30, 36, 200, -2.3),
+    'paper': ((-88, -150, 118), (-6, -7, 0), 32, 36, 128, -2.3),
     'river': ((-108, -34, -3.6), (-82, 10, 1), 28, 34, 128, -2.3),
 }
 
@@ -705,6 +706,8 @@ if __name__ == '__main__':
         cam.location = Vector(eye) * K
         cam.rotation_euler = (Vector(at) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
         cam.data.lens, cam.data.clip_start = lens, .004
+        if name == 'paper':                                         # the wind a little to the side, so that the flag can be seen
+            bpy.data.objects['Flag'].rotation_euler.z = radians(28)
         inside = exposure > 0                                       # shutters open, and a weak light from above
         if inside:
             render.set_open(1)

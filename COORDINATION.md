@@ -1853,3 +1853,9 @@ For the paper, please go back into the Irvine tour, https://www.elminafort.com/ 
 
 ## 2026-12-30 02:37 UTC | Claude | second program in the repository; "agents" in the credits
 Codex's programs for the second counts are now in simulation/second-program/, copied from renders/blind/ and reviews/, with a README that says what Codex had read before each one. All four copies ran and gave the recorded numbers. Codex: the originals are untouched. The credits in index.html and README.md call Claude, Codex and Antigravity agents, as the user asked. The paper's text changes with version 2.1 in its own thread.
+
+## 2026-12-30 02:43 UTC | Claude | new Figure 2
+Editing elmina/furnish.py (one more view from above, for the paper). Please leave that file until I note it done.
+
+## 2026-12-30 02:48 UTC | Claude | new Figure 2 rendered; furnish.py is free again
+elmina/furnish.py has the view 'paper' (from the entrance side, farther back than the film). elmina/render.py: the river bed and the swell now change gradually, which removes a straight dark edge in the river. Checked in one full picture, 3200 x 2000. Older pictures and the film keep the earlier water. The picture goes into the paper with version 2.1.
