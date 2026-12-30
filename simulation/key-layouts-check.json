@@ -1,0 +1,134 @@
+{
+ "sit, 5 cm, under_31": {
+  "people": 351,
+  "by_posture": {
+   "sit": 351
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 58.7
+ },
+ "lie_side, 5 cm, under_31": {
+  "people": 205,
+  "by_posture": {
+   "lie_side": 205
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 59.8
+ },
+ "files, touching, under_31": {
+  "people": 534,
+  "by_posture": {
+   "file": 534
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 0.0
+ },
+ "sit, 5 cm, to_stair_32": {
+  "people": 447,
+  "by_posture": {
+   "sit": 447
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 58.7
+ },
+ "lie_side, 5 cm, to_stair_32": {
+  "people": 264,
+  "by_posture": {
+   "lie_side": 264
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 59.4
+ },
+ "files, touching, to_stair_32": {
+  "people": 702,
+  "by_posture": {
+   "file": 702
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 0.0
+ },
+ "sit, 5 cm, under_31_33": {
+  "people": 768,
+  "by_posture": {
+   "sit": 768
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 58.7
+ },
+ "lie_side, 5 cm, under_31_33": {
+  "people": 457,
+  "by_posture": {
+   "lie_side": 457
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 59.6
+ },
+ "files, touching, under_31_33": {
+  "people": 1171,
+  "by_posture": {
+   "file": 1171
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 0.0
+ },
+ "files, 2 cm, under_31_33": {
+  "people": 1015,
+  "by_posture": {
+   "file": 1015
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 3.4
+ },
+ "x files, touching, 25.6 x 4.9 m and 11.1 x 3.4 m, bodies 10 percent smaller": {
+  "people": 1005,
+  "by_posture": {
+   "file": 1005
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 0.0
+ },
+ "some lie, the others in files, touching, larger_45.7 and women_2.0": {
+  "people": 1000,
+  "by_posture": {
+   "lie_side": 176,
+   "file": 824
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 0.0
+ },
+ "some lie, the others in files, touching, larger_45.7 and women_3.4": {
+  "people": 1004,
+  "by_posture": {
+   "lie_side": 267,
+   "file": 737
+  },
+  "outside_walls_mm": 0.0,
+  "overlapping_pairs": 0,
+  "deepest_overlap_mm": 0.0,
+  "least_distance_mm": 0.0
+ }
+}

@@ -1,6 +1,6 @@
 # Simulation of the rooms of confinement at Elmina Castle
 
-Places people of measured body size in the two rooms, standing, sitting, lying on the side and lying flat. The method and its assumptions are in section 2.4 of the paper. Bodies are rigid outlines that never overlap.
+Places people of measured body size in the two rooms, standing, sitting, lying on the side and lying flat. The method and its assumptions are in section 4 of the paper and section S3 of the supplement. Bodies are rigid outlines that never overlap.
 
 ## Run
 
@@ -18,6 +18,12 @@ Python 3 with `numpy`, `numba` and `shapely`. The seed is fixed at 1482. Run in 
 9. `python figure_threshold.py` draws `figure-threshold.svg` and prints the length of room that seats 1,000.
 10. `python benchmark.py 400` compares the packing with the best answer on a 5 cm grid in very small rooms. Needs `scipy`. The saved results are in `benchmark.json`; a new run writes `benchmark-new.json`. About 10 minutes.
 11. `python ship.py` draws the plan of the *Brookes* beside the rooms. Writes `ship.json`.
+12. `python bounds.py` works out the upper limits from the floor area. Writes `bounds.json`.
+13. `python spread_test.py` separates the effect of the people drawn from the effect of their order, near 1,000. Writes `spread.json`. About 5 minutes.
+14. `python key_layouts.py` saves the 13 layouts behind the main numbers as outlines in metres. Writes `key-layouts.json`.
+15. `python check_key_layouts.py` reads only that file, and tests overlap, walls and distances. Writes `key-layouts-check.json`.
+
+`locator.py` draws the ground plan at the top of Figure 4 of the paper. `map.py` draws the map in Figure 3 and needs the npm package world-atlas 2.0.2 (Natural Earth, public domain).
 
 `python validate.py` packs the body sizes of a published crowd model (arXiv 2508.19865), which reaches 7.2 people per square metre. This program reaches 8.0.
 

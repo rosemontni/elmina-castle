@@ -1,8 +1,9 @@
 // Puts paper/paper.md into index.html between the two paper marks. Run from the repository root: node paper/build.js
 const fs = require('fs');
 const PICTURES = {  // current renders on the site stand in for the files named in the text
-  'sculpture-model.jpg': ['site/sculpture-night.jpg', 2000, 1250], 'castle-model.jpg': ['site/castle-above.jpg?v=2', 1800, 1125],
-  'figure-ship-and-rooms.svg': ['paper/figure-ship-and-rooms.svg', 760, 1004], 'figure-threshold.svg': ['paper/figure-threshold.svg', 750, 426], 'figure-3-rooms.svg': ['paper/figure-3-rooms.svg', 712, 374], 'figure-rooms-by-number.svg': ['paper/figure-rooms-by-number.svg', 760, 482],
+  'sculpture-model.jpg': ['site/sculpture-night.jpg', 2000, 1250], 'castle-model.jpg': ['site/castle-above.jpg?v=3', 2400, 1500],
+  'figure-map.svg': ['paper/figure-map.svg', 780, 949],
+  'figure-ship-and-rooms.svg': ['paper/figure-ship-and-rooms.svg?v=2', 760, 1004], 'figure-threshold.svg': ['paper/figure-threshold.svg', 750, 426], 'figure-3-rooms.svg': ['paper/figure-3-rooms.svg?v=2', 780, 730], 'figure-rooms-by-number.svg': ['paper/figure-rooms-by-number.svg', 760, 482],
   'figure-capacity.svg': ['paper/figure-capacity.svg', 760, 600], 'figure-brookes.svg': ['paper/figure-brookes.svg', 740, 673],
   'figure-postures.svg': ['paper/figure-postures.svg', 870, 312], 'figure-largest-room.svg': ['paper/figure-largest-room.svg', 760, 666] };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -22,24 +23,26 @@ for (let i = 0; i < blocks.length; i++) {
   } else if (pic) {
     const [src, w, h] = PICTURES[pic[2]], cap = /^\*(Figure[\s\S]+)\*$/.exec(blocks[i + 1] || '');
     if (cap) i++;
-    out.push(`<figure${src.endsWith('.svg') ? ' class="chart"' : ''}><img loading="lazy" width="${w}" height="${h}" src="${src}" alt="${esc(pic[1])}">${cap ? `<figcaption>${inline(cap[1])}</figcaption>` : ''}</figure>`);
+    out.push(`<figure${src.includes('.svg') ? ' class="chart"' : ''}><img loading="lazy" width="${w}" height="${h}" src="${src}" alt="${esc(pic[1])}">${cap ? `<figcaption>${inline(cap[1])}</figcaption>` : ''}</figure>`);
   } else if (lines[0].startsWith('|')) {
     const rows = lines.filter((_, k) => k !== 1).map(l => l.slice(1, -1).split('|').map(c => inline(c.trim())));
     out.push('<div class="scroll"><table>\n' + rows.map((r, k) => '<tr>' + r.map((c, n) => k ? `<td data-l="${rows[0][n]}">${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('\n') + '\n</table></div>');
   } else if (/^- /.test(b)) out.push('<ul>\n' + lines.map(l => `<li>${inline(l.slice(2))}</li>`).join('\n') + '\n</ul>');
   else if (/^\d+\. /.test(b)) out.push('<ol>\n' + lines.map(l => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('\n') + '\n</ol>');
+  else if (/^\*Table \d+\. [\s\S]+\*$/.test(b)) out.push(`<p class="caption">${inline(b.slice(1, -1).replace(/\n/g, ' '))}</p>`);
   else out.push(`<p>${inline(b.replace(/\n/g, ' '))}</p>`);
 }
 const size = f => Math.round(fs.statSync('paper/' + f).size / 1024);
 const html = `<!-- paper: start -->
 <section id="paper"><div class="wrap">
 <div class="sheet"><div><h2>The paper</h2>
-<p>Lagostim Gomes et al.<br>Version 2.0, 29 December 2026</p></div>
+<p>Lagostim Gomes et al.<br>30 December 2026</p></div>
 <div class="gets"><a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>${size('inside-elmina-castle.pdf')} KB</span></a><a class="get" href="paper/supplement.pdf" download>Supplement with method and tables <span>${size('supplement.pdf')} KB</span></a></div></div>
 <p class="parts">${parts.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join(' ')}</p>
 <div class="text">
 ${out.join('\n')}
 </div>
+<p><strong>To cite this paper:</strong> Lagostim Gomes et al. (2026). <em>Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held</em>. 30 December 2026.</p>
 </div></section>
 <!-- paper: end -->`;
 let page = fs.readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n');
