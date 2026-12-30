@@ -36,13 +36,13 @@ const size = f => Math.round(fs.statSync('paper/' + f).size / 1024);
 const html = `<!-- paper: start -->
 <section id="paper"><div class="wrap">
 <div class="sheet"><div><h2>The paper</h2>
-<p>Lagostim Gomes et al.<br>30 December 2026</p></div>
+<p>Lagostim Gomes et al.<br>30 December 2026<br><a href="https://doi.org/10.5281/zenodo.25777907">https://doi.org/10.5281/zenodo.25777907</a></p></div>
 <div class="gets"><a class="get" href="paper/inside-elmina-castle.pdf" download>Download the PDF <span>${size('inside-elmina-castle.pdf')} KB</span></a><a class="get" href="paper/supplement.pdf" download>Supplement with method and tables <span>${size('supplement.pdf')} KB</span></a></div></div>
 <p class="parts">${parts.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join(' ')}</p>
 <div class="text">
 ${out.join('\n')}
 </div>
-<p><strong>To cite this paper:</strong> Lagostim Gomes et al. (2026). <em>Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held</em>. 30 December 2026.</p>
+<p><strong>To cite this paper:</strong> Lagostim Gomes et al. (2026). <em>Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held</em>. <a href="https://doi.org/10.5281/zenodo.25777907">https://doi.org/10.5281/zenodo.25777907</a></p>
 </div></section>
 <!-- paper: end -->`;
 let page = fs.readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n');

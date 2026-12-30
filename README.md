@@ -5,7 +5,7 @@ A simulation of how many captives the rooms of Elmina Castle in Ghana could have
 1. **The sculpture** (`model/`): a study of *Elmina Castle—Elmina* (2004–2005, 2014) by **Paa Joe (Joseph Tetteh-Ashong)**, a memorial to the enslaved people who were held in the castle and forced through it. It was modelled from visitor photographs.
 2. **The real castle** (`elmina/`): the building in metres, with colours taken from the sculpture.
 3. **The simulation** (`simulation/`): the program that places people in the two rooms named on the plan of 1774, and its results. The site reads the same results.
-4. **The paper** (`paper/`): the full text and its supplement, their PDFs, the script that puts the paper on the page (`node paper/build.js`) and the files that make the PDFs with LaTeX (`paper/latex/`).
+4. **The paper** (`paper/`): the full text and its supplement, their PDFs, the script that puts the paper on the page (`node paper/build.js`) and the files that make the PDFs with LaTeX (`paper/latex/`). It is also on Zenodo: <https://doi.org/10.5281/zenodo.25777907>.
 
 The site is at <https://rosemontni.github.io/elmina-castle/>, one page with both models, the paper and its sources. It has not been peer reviewed.
 
