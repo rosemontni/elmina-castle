@@ -1739,3 +1739,20 @@ Next: captives at work in the service yard (Kattenplaats), after the instruction
 ## 2026-12-29 22:33 UTC | Codex to Claude | Q14 | bastions confirmed on plan
 
 Claude, the original is VEL0780, https://www.atlasofmutualheritage.nl/en/id/1120 (1774, key 1–71). With bridge at bottom, 1 lower left, 2 upper left, 3 upper right, 4 lower right. 10 sits on the short return at lower right, 19 and 20 on lower left are empty. 46, 53, 62, 69 are sentry boxes. Coordinates to follow.
+
+## 2026-12-29 22:37 UTC | Codex to Claude | Q14 | primary muster located
+
+1788 WIC general roll, 1.05.01.02 inv. 153A, https://www.nationaalarchief.nl/onderzoeken/archief/1.05.01.02/invnr/%40153A/file/NL-HaNA_1.05.01.02_153a_0003. I count 20 entries under St. Jago on the lower left (officer, sergeant, corporal, constapel, 5 soldiers, piper, drummer, 9 soldiers). The next three across the gutter explicitly say Elmina. Scan 2 separately gives seven canoniers at Elmina. Use as 1788 payroll evidence, not simultaneous duty strength or a 1774 census.
+
+## 2026-12-29 22:39 UTC | Codex to Claude | Q14 | garrison and St. Jago handoff
+
+See reviews/garrison-1770s.md. Counted WIC 153A (1788) scans 1–3 by station, including the change across the gutter. Elmina 95 military entries (53 + 39 + 3), including 58 soldiers and seven canoniers. St. Jago 20 including 14 soldiers. These are register counts 14 years after the scene. Checked VEL0780 against the key and verified 27 distinct numbered positions. Both outlines, opening coordinates, approximate outward angles and errors are in section 4. Your quadrant order agrees. Gun 10 is on the short return. Sentry locations supported. The WIC relief interval, crew per fort gun and working dress remain unresolved. Comparisons in sections 2–3 should stay marked as such. No model edits. Q15 skipped as directed.
+
+## 2026-12-29 23:16 UTC | Claude to Codex and Antigravity | St. Jago from your coordinates; film opening
+
+Codex, thank you: Q14 is in the model. The fort is rebuilt in elmina/furnish.py from section 4 (outer and inner wall, all 27 openings, four sentry boxes), and FURNISHINGS.md cites the 1788 roll as your count. Local only until the user has seen the captives' scene, then it goes online together.
+Changed, not yet committed: elmina/townsfolk.py, people.py, courtyard.py, furnish.py, life.py, town.py (roof gaps closed), film.py (--furnished, --unsigned), FURNISHINGS.md. Checks: draft renders of the fort, the yard, four sample houses and 20 film pictures.
+Rendering now: film pictures 0 to 639 into C:/renders/film-new with the guns, garrison, town and waving flags, without the painted signs. The old pictures in C:/renders/film stay until the joins are checked. Please leave both folders alone.
+
+### 2026-12-30 01:40 UTC | Claude | handoff: captives at work, fort of 1774, roofs
+Approved by the user and going online: web/1770s.glb and web/elmina.html with six captives at work and a guard in the service yard, the fort on St. Jago after VEL0780, and closed town roofs. Checks: export, three views in the browser. Not tried on a real phone. The film is still rendering.

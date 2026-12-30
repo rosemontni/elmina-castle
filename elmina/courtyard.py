@@ -208,6 +208,15 @@ def shapes(F):
     s.rings([[(-.6, -.6, 2.13), (.6, -.6, 2.13), (.6, .6, 2.13), (-.6, .6, 2.13)], [(-.02, -.02, 2.62), (.02, -.02, 2.62), (.02, .02, 2.62), (-.02, .02, 2.62)]], 'PLANK')
     out['box'] = s, 'Sentry box', 'E', 'Sentry box. The plan of 1774 names one on the General’s Battery and one on the Church Battery. The exact place and the shape are imagined.'
     s = S()
+    for a in (.4, 2.5, 4.6):                                         # pot on three stones over a small fire
+        s.turned([(0, .001), (.0, .10), (.12, .11), (.20, .07), (.21, .001)], 'GREY', T((.23 * cos(a), .23 * sin(a), 0)) @ up, 9)
+    s.turned([(.18, .001), (.18, .10), (.24, .20), (.36, .255), (.47, .225), (.52, .20), (.545, .225), (.535, .205), (.50, .19), (.44, .001)], 'CLAY', up, 24, False)
+    for k in range(5):
+        a = k * 1.25
+        s.tube([(.06 * cos(a), .06 * sin(a), .07), (.52 * cos(a), .52 * sin(a), .035)], .026, 'SOOT')
+    s.turned([(0, .30), (.02, .22), (.05, .001)], 'COAL', up, 12, False)
+    out['pot'] = s, 'Stock pot', 'E', 'Pot for the captives’ millet. By an instruction of 5 December 1710, women ground and boiled it on the Kattenplaats (Postma 1970, p. 271), a name that a plan of 1774 gives to this yard. The pot and its place are imagined.'
+    s = S()
     box(s, -.95, .95, -.17, .17, .42, .47, 'PLANK')
     for x in (-.75, .75):
         box(s, x - .035, x + .035, -.14, .14, 0, .42, 'OAK')
@@ -217,6 +226,7 @@ def shapes(F):
 
 # what, x, y, height to look for the floor from, turn in degrees
 PLACES = [
+    ('pot', -46.62, -1.36, YARD + 1, 0),
     ('well', 48.0, 5.2, 1, 0), ('frame', 48.0, 5.2, 1, 0), ('kitchen', 43.9, KEEP[3] + .02, 1, 0), ('wood', 51.2, 14.9, 1, 90),
     ('casks', 31.0, 12.7, 1, 0), ('bales', 31.7, 7.3, 1, 90), ('iron', 30.7, 4.7, 1, 90), ('row', 24.2, 20.9, 1, 90), ('casks', 23.2, .8, 1, 0), ('planks', 41.5, 21.0, 1, 0), ('bench', 13.2, .45, 1, 0),
     ('frame', YARD_WELL[0], YARD_WELL[1], YARD + 1, 0), ('anvil', -61.5, 15.6, YARD + 1, 20), ('coal', -61.4, 10.4, YARD + 1, 80), ('chimney', -67.8, 11.2, 3, 0), ('chimney', -67.8, 18.4, 3, 0),
@@ -237,7 +247,8 @@ def add(F):
             raise SystemExit('no floor at %s' % ((x, y, z),))
         return p.z * 7
 
-    spots = [(k, x, y, floor(x, y, z), a) for k, x, y, z, a in PLACES]
+    import people
+    spots = [(k, x, y, floor(x, y, z), a) for k, x, y, z, a in PLACES if k != 'pot' or people.WORK]
     folk = [(k, x, y, floor(x, y, z), a) for k, x, y, z, a in FOLK + GUARDS]
     what = shapes(F)
     for k, x, y, z, a in spots:

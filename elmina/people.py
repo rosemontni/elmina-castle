@@ -1,6 +1,7 @@
 """Puts the people of townsfolk.py and a few guards of figures.py on the shore, in the lanes and on the sea battery (owner: Claude). Called by furnish.py.
 Work on the shore and carrying on the head are recorded on this coast; who stands where is imagined."""
 import os
+import sys
 from math import atan2, cos, pi, sin
 from random import Random
 
@@ -12,6 +13,8 @@ from mathutils.bvhtree import BVHTree
 import render
 from terrain import LINES, inland
 
+WORK = '--without-work' not in sys.argv                              # the captives at work in the service yard
+STILL = False                                                       # for the film: nobody caught in mid-step
 FOLDER = os.environ.get('FOLK', 'C:/renders/folk')                   # made by townsfolk.py, one file for each person
 STAFF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'renders', 'figures', 'staff')
 DRESS = 'Dress after an account of the coast printed in 1705 (Bosman). Face, colours and place are imagined.'
@@ -20,14 +23,24 @@ ABOUT = ['A fisher with a paddle and a cap of skin. ', 'A fisher. ', 'A man carr
 
 
 # colours of the light version, one for each part (the full version has its own materials)
-CLOTH = {401: (.030, .045, .085), 402: (.42, .36, .26), 403: (.135, .085, .050), 404: (.075, .115, .185), 405: (.030, .045, .085), 406: (.26, .095, .050), 407: (.075, .115, .185), 408: (.50, .47, .40)}
-PART = {'Skin': (.085, .045, .028), 'Hair': (.008, .006, .005), 'Human': (.012, .008, .006), 'Upper cloth': (.50, .47, .40), 'Red band': (.30, .030, .022), 'Head ring': (.42, .36, .26), 'Basket': (.27, .18, .09), 'Yam': (.15, .09, .05),
+CLOTH = {401: (.030, .045, .085), 402: (.42, .36, .26), 403: (.135, .085, .050), 404: (.075, .115, .185), 405: (.030, .045, .085), 406: (.26, .095, .050), 407: (.075, .115, .185), 408: (.50, .47, .40),
+         411: (.40, .35, .26), 412: (.33, .275, .19), 413: (.40, .35, .26), 414: (.33, .275, .19), 415: (.40, .35, .26), 416: (.40, .35, .26)}
+PART = {'Millet': (.40, .31, .15), 'Stone grey': (.16, .148, .13), 'Skin': (.085, .045, .028), 'Hair': (.008, .006, .005), 'Human': (.012, .008, .006), 'Upper cloth': (.50, .47, .40), 'Red band': (.30, .030, .022), 'Head ring': (.42, .36, .26), 'Basket': (.27, .18, .09), 'Yam': (.15, .09, .05),
         'Calabash': (.29, .17, .07), 'Cap skin': (.17, .10, .055), 'Stick': (.11, .075, .045), 'Rope': (.33, .25, .13), 'Hoop': (.13, .085, .045), 'Load wood': (.15, .095, .052), 'Paddle wood': (.17, .105, .055),
         'Coat wool': (.060, .072, .088), 'Coat facing': (.10, .088, .072), 'Shirt': (.52, .47, .37), 'Stockings': (.40, .37, .30), 'Breeches': (.27, .21, .135), 'Leather': (.035, .020, .011), 'Felt': (.016, .015, .013), 'Brass': (.28, .17, .06),
         'Musket steel': (.16, .16, .16), 'Musket walnut': (.10, .05, .025), 'Musket brass': (.28, .17, .06), 'Flint': (.05, .05, .05)}
 GUARD_SKIN = (.36, .20, .13)
 MOST = {'Skin': 1000, 'Cloth': 420, 'Upper cloth': 520, 'Coat wool': 560, 'Musket steel': 120, 'Red band': 60, 'Human': 40, 'Cap skin': 90, 'Felt': 170, 'Leather': 90, 'Stockings': 150, 'Breeches': 160, 'Shirt': 90, 'Yam': 14, 'Stick': 12, 'Rope': 50, 'Hoop': 60, 'Basket': 220,
         'Calabash': 180, 'Load wood': 200, 'Paddle wood': 110, 'Head ring': 60, 'Coat facing': 40, 'Musket walnut': 90}
+
+
+def way_clear(x, y, room):
+    """In the film the camera comes down along this line to the bridge."""
+    for (ax, ay), (bx, by) in (((-14, -68), (.6, -46)), ((.6, -46), (3.0, -30))):
+        u = min(1, max(0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
+        if (x - ax - u * (bx - ax)) ** 2 + (y - ay - u * (by - ay)) ** 2 < room ** 2:
+            return False
+    return True
 
 
 def light(o, dress):
@@ -37,7 +50,7 @@ def light(o, dress):
     if key.startswith('Cloth'):
         kind, rgb = 'Cloth', CLOTH[int(key.split()[1])]
     else:
-        rgb = GUARD_SKIN if key.startswith('Skin') and int(key.split()[1]) < 400 else PART[kind]
+        rgb = CLOTH[411] if key.startswith('Upper cloth') and int(key.split()[-1]) > 410 else GUARD_SKIN if key.startswith('Skin') and int(key.split()[1]) < 400 else PART[kind]
     bm = bmesh.new()
     bm.from_mesh(o.data)
     crown = bm.verts.layers.float.get('crown')
@@ -116,11 +129,15 @@ def add(F, web=False):
 
     def put(i, x, y, turn, room=.75):
         """turn: where the person looks, as an angle from +x."""
+        if STILL and i not in (1, 5, 7):
+            i, turn = (1, 5, 7)[len(stood) % 3], turn + 2.4 * len(stood)
         p = Vector((x, y, 0)) / 7
         for inv, (a, b) in houses:
             q = inv @ p
             if abs(q.x) < a + .05 and abs(q.y) < b + .05:
                 return False
+        if STILL and not way_clear(x, y, 4.5):
+            return False
         if inland(x, y) < 1 or any((x - u) ** 2 + (y - v) ** 2 < room ** 2 for u, v in stood):
             return False
         stood.append((x, y))
@@ -133,7 +150,7 @@ def add(F, web=False):
         if 3 < inland(x, y) < 13:
             n += put(rng.choice((0, 1, 1, 0, 5, 6, 4)), x, y, rng.choice((0, pi / 2, -pi / 2, pi)) + rng.uniform(-.6, .6), 1.4)
     path = [(80, -57), (58, -47), (30, -42), (9, -36)]                # from the beach to the entrance, loads one way
-    for k in range(13):
+    for k in range(0, 13, 3 if STILL else 1):
         t = (k + rng.uniform(.1, .7)) / 13 * 2.999
         a, b = path[int(t)], path[int(t) + 1]
         d, u = (b[0] - a[0], b[1] - a[1]), t % 1
@@ -172,12 +189,20 @@ def add(F, web=False):
         F.stand(me, x, y, p.z * 7 if hit else z, turn + pi / 2, name='Guard')
     about = {'Patrol 1': 'Soldier on patrol, with the musket on the shoulder. ', 'Patrol 2': 'Soldier on patrol, with the musket on the shoulder. ', 'Post': 'Sentry at a post. ',
              'Rammer': 'Man at a gun with a rammer and sponge. ', 'Bucket': 'Man at a gun with a bucket of water for the sponge. ', 'Gunner': 'Gunner with a linstock, a staff that holds the burning match. '}
-    count = 'In 1736 the castle had 43 soldiers (WIC 488, in Postma 1970, p. 39). For the 1770s no number was found. Posts, tasks and faces are imagined, and the dress follows Dutch pictures of 1750 to 1790.'
+    work_note = 'The faces, the place and this moment are imagined, and the group does not stand for a number.'
+    let_out = 'Captive at work. By an instruction of 5 December 1710, healthy captives of the castle were let out to work by day and counted morning and evening (Postma 1970, pp. 270 to 272). Shown here in the 1770s as an assumption. '
+    millet = 'Captive grinding millet. By an instruction of 5 December 1710, women ground and boiled millet for the captives on the Kattenplaats (Postma 1970, p. 271). A plan of 1774 gives this name to the service yard. Shown here in the 1770s as an assumption. '
+    for i, x, y, turn in () if not WORK else ((8, -46.6, -5.6, 1.9), (9, -44.5, -4.4, 2.7), (10, -47.0, -.9, -.9), (11, -49.6, 2.0, -.75), (12, -44.4, 2.4, -2.0), (13, -47.4, 9.0, -1.4)):
+        me = one('Captive %d' % i, '%s/f%d.blend' % (FOLDER, i), (millet if i in (8, 9) else millet.replace('grinding millet', 'cooking') if i == 10 else let_out + 'The task is imagined. ') + work_note, web)
+        me['mark'] = 'E'
+        hit, p, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((x, y, -1.2)) / 7, Vector((0, 0, -1)), distance=3 / 7)
+        F.stand(me, x, y, p.z * 7 if hit else -3, turn + pi / 2, name='Folk')
+    count = 'The castle had 43 soldiers in 1736 (WIC 488, in Postma 1970, p. 39) and 58 on the staff roll of 1788 (Nationaal Archief, 1.05.01.02, 153A). For the 1770s no number was found. Posts, tasks and faces are imagined, and the dress follows Dutch pictures of 1750 to 1790.'
     made = {k: one(k, os.path.join(STAFF, k + '.blend'), v + count, web) for k, v in about.items()}
     for me in made.values():
         me['mark'] = 'I'
     duty = [('Post', 66.2, -26.0, .2, 0), ('Post', -65.6, 30.2, .9, 2.6), ('Post', -66.0, -14.6, 2.0, -1.9), ('Post', -22.0, 29.2, 4.6, pi / 2), ('Post', -25.9, 16.6, 17.3, -.5), ('Post', .4, -8.6, 16.8, -pi / 2), ('Post', 67.0, 9.0, 5.3, 0),
-            ('Post', 31.0, -6.7, 4.4, -pi / 2)]
+            ('Post', 31.0, -6.7, 4.4, -pi / 2), *([('Post', -42.6, -1.2, -3.0, 2.8)] if WORK else [])]
     duty += [('Patrol %d' % (1 + k % 2), 63.0 + .8 * (k % 2), 8.0 + 1.5 * (k // 2), 5.3, pi / 2) for k in range(4)]
     for key, crew in (('E 11', 'Rammer Bucket Gunner'), ('C q', 'Rammer Gunner')):
         g = next(g for g in F.GUNS if g['no'] == key)

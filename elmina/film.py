@@ -1,5 +1,6 @@
 """One continuous shot: from above the river, over the bridges and the Great Court, into the room beneath the soldiers' quarters (owner: Claude).
-  blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/film.py -- OUTDIR [--draft] [--check] [--from F] [--to F] [--step N] [--frames A,B,..] [--size W] [--outside]
+  blender -b elmina/elmina.blend --python-exit-code 1 -P elmina/film.py -- OUTDIR [--draft] [--check] [--from F] [--to F] [--step N] [--frames A,B,..] [--size W] [--outside] [--furnished] [--unsigned]
+--furnished: with the guns, the garrison, the town and the shore of the 1770s. --unsigned: without the painted letters and the skull of our time.
 The people are the ones the simulation places in this room, at the middle room size with 400 held: web/room.json (made by holding_room.mjs), film_people.py.
 """
 import os
@@ -124,6 +125,22 @@ if __name__ == '__main__':
     day.DRAFT = True
     cam = day.setup()
     day.sky(41, 128)
+    if '--furnished' in args:
+        import furnish
+        import people
+        people.WORK, people.STILL = False, True                                         # the film shows no captives outside
+        for m in bpy.data.materials:
+            if m.node_tree and 'Wear' in m.node_tree.nodes:
+                m.node_tree.nodes['Wear'].inputs[1].default_value = .92
+        furnish.furnish()
+        for o in list(bpy.data.objects):
+            if o.data and o.data.name.startswith('Patrol'):
+                o.hide_render = True
+        flags = [(bpy.data.meshes[n], a, w) for n, a, w in (('Flag', .6, 4.2), ('Flag 2', 3.4, 5.4))]
+    if '--unsigned' in args:
+        for o in bpy.data.objects:
+            if o.name.startswith('Lettering'):
+                o.hide_render = True
     if '--outside' not in args:                                    # the people held are not to be seen before the gate
         held = film_people.add_people('--again' in args)
         soften(.22)
@@ -177,6 +194,10 @@ if __name__ == '__main__':
         t = f / FPS
         p = eye(t) + Vector((0, 0, bob(t)))
         film_staff.pose_staff(staff, t)
+        if '--furnished' in args:                                   # the wind in the flags
+            for me, start, pace in flags:
+                me.vertices.foreach_set('co', [c * K for v in furnish.flag_cloth(start + pace * t)[2] for c in v])
+                me.update()
         if '--outside' not in args:
             film_people.breathe(held, t)
         cam.location = p * K

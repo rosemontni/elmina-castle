@@ -544,49 +544,55 @@ def bridge():
     stand(s.done('Bridge to St. Jago', 'E', 'Bridge to St. Jago, letter K on the plan of 1786, with a lifting span in the prints. Place within about 5 m on the castle side and 12 m on the far side. Its timbers and landings are imagined.'), a.x, a.y, 0, turn)
 
 
+# Fort Coenraadsburg from VEL0780, 1774, metres from its middle, +x towards the bridge and the castle (read by Codex, likely error .6 m on the sheet)
+OUTER = [(-28.4, -28.9), (-27.4, -23.5), (-24.9, -23.3), (-19.7, -1.6), (-24.4, 23.0), (-26.9, 23.3), (-28.6, 28.5), (-3.9, 23.9), (-3.6, 21.4), (21.0, 21.9),
+        (21.5, 24.5), (27.3, 24.4), (18.3, 2.6), (18.3, -0.9), (27.4, -22.8), (21.6, -22.9), (21.6, -20.6), (-3.5, -20.6), (-3.7, -24.2)]
+INNER = [(-21.4, -23.8), (-17.7, -10.2), (-13.8, -9.8), (-13.8, 9.2), (-17.9, 9.7), (-20.9, 23.5), (-6.9, 21.0), (-6.9, 17.4), (13.7, 17.8), (21.5, 18.3),
+        (17.8, 10.2), (14.0, 9.8), (13.9, -8.5), (17.9, -8.8), (21.3, -16.9), (-7.0, -17.7), (-7.4, -21.4)]
+FORT_GUNS = [  # key, weight, opening in the parapet, direction in degrees
+        (7, 4, 20.1, 7.5, -22), (8, 2, 22.1, 12.8, -22), (9, 2, 23.9, 17.8, -21), (10, 2, 21.8, 22.5, 169), (21, 2, 24.8, -17.8, 21),
+        (22, 2, 22.5, -12.1, 21), (23, 4, 20.1, -6.3, 21), (44, 3, 14.9, -9.1, 84), (45, 12, 18.9, -12.6, 22), (47, 6, 15.7, -16.4, -90),
+        (48, 3, 11.9, -16.5, -90), (49, 6, -7.6, -18.2, -7), (50, 6, -11.5, -21.5, -82), (51, 8, -14.7, -22.0, -82), (54, 4, -19.3, -18.1, 166),
+        (55, 4, -18.4, -14.6, 166), (56, 3, -15.4, -10.5, 110), (59, 3, -14.9, 10.1, -112), (60, 6, -18.4, 14.8, -168), (61, 8, -19.2, 18.2, -168),
+        (64, 6, -15.1, 21.8, 101), (65, 6, -11.4, 21.1, 101), (66, 6, -7.5, 17.9, 2), (67, 8, 11.5, 17.3, 90), (68, 8, 14.8, 17.4, 90),
+        (70, 12, 18.8, 13.6, -24), (71, 3, 14.9, 10.4, -84)]
+
+
 def fort():
-    """Fort Coenraadsburg on St. Jago as a plain mass: outline of 1799, heights imagined but for the tower."""
+    """Fort Coenraadsburg on St. Jago: two walls and 27 guns after the plan of 1774, place on the hill after the maps, heights imagined but for the tower."""
     import render
+    from forms import offset
     from terrain import LINES
-    ring = LINES['fort_1770s_proxy'][:-1]
-    cx, cy = sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
-    if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(ring, ring[1:] + ring[:1])) < 0:
-        ring = ring[::-1]
+    proxy = LINES['fort_1770s_proxy']
+    cx, cy = ((min(p[k] for p in proxy) + max(p[k] for p in proxy)) / 2 for k in (0, 1))
     z = render.ground(cx, cy)
-    scaled = lambda k, h: [(cx + (x - cx) * k - cx, cy + (y - cy) * k - cy, h) for x, y in ring]
+    turn = lambda r: r if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(r, r[1:] + r[:1])) > 0 else r[::-1]
     s = Shape()
-    s.rings([scaled(1.05, -7), scaled(1, 4.2), scaled(.965, 4.2), scaled(.965, 3.55), scaled(.01, 3.55)], 'LIME', ends=False)
+    low, high = 1.6, 5.2                                            # floors of the outer wall and of the bastions
+    for r, foot, deck in ((turn(OUTER), -8, low), (turn(INNER), low - .5, high)):
+        at = lambda d, h: [(p[0], p[1], h) for p in offset(r, d)]
+        lean = min(1.0, .13 * (deck - foot))
+        s.rings([at(-lean, foot), at(0, deck + .65), at(.55, deck + .65), at(.55, deck)], 'LIME', ends=False)
+        s.add(at(.5, deck), [tuple(range(len(r)))], 'LIME')
     block = lambda x0, x1, y0, y1, h0, h1, c: s.slab([(x0, h0), (x1, h0), (x1, h1), (x0, h1)], y0, y1, c)
-    block(-14, 14, -13, -6.5, 0, 9.5, 'LIME'); block(-14, 14, 6, 12.5, 0, 9.5, 'LIME'); block(-14, -8, -7, 7, 0, 9.5, 'LIME'); block(8, 14, -7, 7, 0, 9.5, 'LIME')
-    block(9, 15, -3, 3, 0, 14.1, 'LIME')                            # square tower, 45 Rhineland feet in the key of 1774
+    block(-13, 13, -16.5, -10, 0, 9.5, 'LIME'); block(-13, 13, 10, 16.4, 0, 9.5, 'LIME'); block(-13, -7.5, -10.5, 10.5, 0, 9.5, 'LIME'); block(7.5, 13, -10.5, 10.5, 0, 9.5, 'LIME')
+    block(8, 14, -3, 3, 0, 14.1, 'LIME')                            # square tower, 45 Rhineland feet in the key of 1774
     for i in range(6):
-        for y in (-13.03, 12.53):
-            block(-11.9 + 4.4 * i, -10.9 + 4.4 * i, y - .02, y + .02, 6, 7.5, 'DARKNESS')
-        block(14.98, 15.03, -11.5 + 4.2 * i, -10.6 + 4.2 * i, 6, 7.5, 'DARKNESS')
-    s.tube([(12, 0, 13), (12, 0, 25)], [.11, .05], 'MAST')
-    stand(s.done('Fort Coenraadsburg', 'E', 'The fort on St. Jago, with four bastions and a square tower of 45 Rhineland feet with a flagpole (key of 1774). Outline of 1799, likely error 22 m; its other heights and windows are imagined.', 30), cx, cy, z)
-    mid = Vector((cx, cy))
-    ends = sorted(range(len(ring)), key=lambda i: -(Vector(ring[i]) - mid).length)
-    tips = []
-    for i in ends:                                                  # the four points of the bastions
-        if all((Vector(ring[i]) - Vector(ring[j])).length > 25 for j in tips):
-            tips.append(i)
-    corner = {(1, -1): 0, (-1, -1): 1, (-1, 1): 2, (1, 1): 3}        # bastions 1 to 4 on VEL0780, the bridge being towards the castle (+x)
-    tips = sorted(tips[:4], key=lambda i: corner[(1 if ring[i][0] > cx else -1, 1 if ring[i][1] > cy else -1)])
-    along = lambda i, j, u: (Vector(ring[i % len(ring)]).lerp(Vector(ring[j % len(ring)]), u), (Vector(ring[j % len(ring)]) - Vector(ring[i % len(ring)])).normalized())
-    for t, bastion in zip(tips[:4], ((3, 12, 6, 3), (6, 6, 8, 4, 4, 3), (3, 6, 8, 6, 6, 6), (8, 8, 12, 3))):
-        for k, ball in enumerate(bastion):                          # half on each side of the point
-            far, n = k < len(bastion) // 2, len(bastion) // 2
-            u = (k % n + 1) / (n + 1)
-            p, d = along(t - 1, t, u) if far else along(t, t + 1, u)
-            o = Vector((d.y, -d.x))
-            stand(gun(ball, 'I', .5), p.x - o.x * 2.6, p.y - o.y * 2.6, z + 3.55, atan2(o.y, o.x), name='Gun of the fort')
-    sides = [i for i in range(len(ring)) if i not in tips[:4] and (i + 1) % len(ring) not in tips[:4]] or list(range(len(ring)))
-    for k in range(7):                                              # two iron 4-pounders and five bronze 2-pounders on the outer wall
-        p, d = along(sides[k % len(sides)], sides[k % len(sides)] + 1, (k // len(sides) + 1) / (7 // len(sides) + 2))
-        o = Vector((d.y, -d.x))
-        stand(gun(4 if k < 2 else 2, 'I' if k < 2 else 'M', .5), p.x - o.x * 2.4, p.y - o.y * 2.4, z + 3.55, atan2(o.y, o.x), name='Gun of the fort')
-    x, y = cx + 12, cy
+        for y in (-16.53, 16.43):
+            block(-11.4 + 4.2 * i, -10.4 + 4.2 * i, y - .02, y + .02, 6.6, 8.1, 'DARKNESS')
+        block(12.98, 13.03, -14.3 + 5.4 * i, -13.4 + 5.4 * i, 6.6, 8.1, 'DARKNESS')
+    for x, y in ((21.5, 18.3), (21.3, -16.9), (-21.4, -23.8), (-20.9, 23.5)):      # a sentry box at the point of each bastion: 46, 53, 62 and 69
+        d = hypot(x, y)
+        x, y = x * (1 - 1.7 / d), y * (1 - 1.7 / d)
+        block(x - .5, x + .5, y - .5, y + .5, high - .1, high + 2.2, 'LIME')
+        s.rings([[(x - .65, y - .65, high + 2.2), (x + .65, y - .65, high + 2.2), (x + .65, y + .65, high + 2.2), (x - .65, y + .65, high + 2.2)], [(x - .02, y - .02, high + 2.8), (x + .02, y - .02, high + 2.8), (x + .02, y + .02, high + 2.8), (x - .02, y + .02, high + 2.8)]], 'LIME')
+    s.tube([(11, 0, 13), (11, 0, 25)], [.11, .05], 'MAST')
+    stand(s.done('Fort Coenraadsburg', 'E', 'The fort on St. Jago, after its plan of 1774: two walls, four bastions with a sentry box each, 27 guns, and a square tower of 45 Rhineland feet with a flagpole. In 1788 the staff roll lists 14 soldiers here. Its place on the hill may be off by 22 m. The other heights, the building inside and its windows are imagined.', 30), cx, cy, z)
+    for key, ball, x, y, a in FORT_GUNS:
+        o = Vector((cos(radians(a)), sin(radians(a))))
+        back = 1.35 + .02 * ball
+        stand(gun(ball, 'M' if key in (8, 9, 10, 21, 22) else 'I', .5), cx + x - o.x * back, cy + y - o.y * back, z + (low if key < 40 else high), radians(a), name='Gun of the fort')
+    x, y = cx + 11, cy
     me = flag_mesh('Flag 2', 3.4, 1.5)
     stand(me, x, y, z + 25 - FLAG[1] * .55, radians(78), s=.55, name='Flag of the fort')
 
@@ -636,7 +642,7 @@ VIEWS = {  # eye, target in metres, lens, sun height, sun turn, exposure
     'def-patrol': ((60.6, 2.0, 7.0), (64, 12, 6.0), 26, 40, 60, -2.3),
     'def-gate': ((22, -60, 9), (10, -14, 6), 30, 38, 120, -2.3),
     'def-ship': ((190, -26, 9), (40, 6, 4), 60, 36, 118, -2.3),
-    'def-fort': ((-300, -30, 40), (-378, -20, 26), 45, 38, 100, -2.3),
+    'def-fort': ((-305, -52, 62), (-374, -16, 27), 36, 38, 100, -2.3),
     'guns-sea': ((61.5, 24.5, 7.2), (68.0, 37.6, 5.9), 27, 36, 118, -2.3),
     'gun-near': ((63.0, 33.2, 6.7), (62.5, 36.4, 5.9), 40, 36, 60, -2.3),
     'french': ((-61.5, 24.0, 3.2), (-66, 37, 1.4), 25, 38, 60, -2.3),
@@ -649,6 +655,8 @@ VIEWS = {  # eye, target in metres, lens, sun height, sun turn, exposure
     'path': ((50, -57, 1.4), (12, -34, 1.2), 30, 40, 100, -2.3),
     'street': ((6.5, -54, 1.3), (4.5, -80, -.8), 26, 48, 80, -2.3),
     'court': ((2.5, 2.0, 8.6), (24, 13, 0), 20, 58, 128, -2.3),
+    'millet': ((-48.7, -9.6, -1.05), (-45.9, 0, -2.35), 24, 58, 210, -2.0),
+    'yard-plan': ((-54, 4, 44), (-54, 4.4, 0), 24, 60, 60, -2.3),
     'yard': ((-30.5, 26, 7.5), (-56, 2, -3), 22, 50, 60, -2.3),
     'yard-low': ((-46, -3, -1.3), (-60, 14, -2.2), 24, 50, 60, -2.3),
     'kitchen': ((41.0, 20.6, 2.3), (47.2, 14.2, 1.2), 24, 60, 215, -2.3),

@@ -41,7 +41,7 @@ def house(F, long, deep, high, seed, wash):
     for (x0, y0), (x1, y1) in (((-a, -b), (a, -b)), ((a, -b), (a, b)), ((a, b), (-a, b)), ((-a, b), (-a, -b))):
         ring += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
     wob = lambda x, y, z: Vector((x, y, z)) + noise.noise_vector(Vector((x * .8 + seed, y * .8, z * .8))) * .05
-    s.rings([[tuple(wob(x * k, y * k, z)) for x, y in ring] for z, k in ((-1.6, 1.02), (0, 1.015), (high * .5, 1.0), (high + .25, .99))], wall, ends=False)
+    s.rings([[tuple(wob(x * k, y * k, z)) for x, y in ring] for z, k in ((-1.6, 1.02), (0, 1.015), (high * .5, 1.0), (high + .03, .99))], wall, ends=False)
     s.slab([(door - dw / 2, -.1), (door + dw / 2, -.1), (door + dw / 2, dh), (door - dw / 2, dh)], -b - .055, -b + .1, 'DARKNESS')
     for e in (-1, 1):
         s.slab([(door + e * (dw / 2 + .05) - .05, -.1), (door + e * (dw / 2 + .05) + .05, -.1), (door + e * (dw / 2 + .05) + .05, dh + .1), (door + e * (dw / 2 + .05) - .05, dh + .1)], -b - .09, -b + .05, 'OAK')
@@ -55,6 +55,7 @@ def house(F, long, deep, high, seed, wash):
     A, B, top = a + out, b + out, high + rise + .15
     cut = 0 if gable else B * rng.uniform(.55, .8)
     nu, nv = 26, 9
+    edge = {}
     for e in (-1, 1):                                               # two long slopes
         rows, under = [], []
         for j in range(nv + 1):
@@ -67,6 +68,7 @@ def house(F, long, deep, high, seed, wash):
                 w = noise.noise(Vector((x * 1.7 + seed, y * 1.7, 3))) * .07 + noise.noise(Vector((x * 6, y * 3, seed))) * .035
                 r.append((x, y + e * w * .5, z + w)); q.append((x * .985, y * .97, z - .2 * (1 - v * .5)))
             rows.append(r); under.append(q)
+        edge[e] = [(r[0], r[-1]) for r in rows]
         s.rings(rows, 'THATCH', closed=False, ends=False)
         s.rings(under, 'THATCH', closed=False, ends=False)
         s.add(rows[0] + under[0], [(i, i + 1, nu + 2 + i, nu + 1 + i) for i in range(nu)], 'THATCH')
@@ -81,6 +83,14 @@ def house(F, long, deep, high, seed, wash):
         for j in range(nv + 1):
             v = j / nv
             rows.append([(e * (A - cut * v) + noise.noise(Vector((t * 5, v * 5, seed + e))) * .05, B * (1 - v) * t, high - .22 + (top - high + .22) * v - .06 * sin(pi * v) * (1 - t * t) + noise.noise(Vector((t * 7, v * 7, seed))) * .05) for t in (2 * i / 10 - 1 for i in range(11))])
+        for j, r in enumerate(rows):                                # the hip meets the ends of the long slopes
+            for q in (-1, 1):
+                last = r[0] if q < 0 else r[-1]
+                gap = Vector(edge[q][j][0 if e < 0 else 1]) - Vector(last)
+                n = len(r) // 2
+                for i in range(n + 1):
+                    c = n + q * i
+                    r[c] = tuple(Vector(r[c]) + gap * (i / n) ** 3)
         s.rings(rows, 'THATCH', closed=False, ends=False)
         s.add(rows[0] + [(x * .985, y * .97, z - .2) for x, y, z in rows[0]], [(i, i + 1, 12 + i, 11 + i) for i in range(10)], 'THATCH')
     L = A - cut

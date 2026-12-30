@@ -17,6 +17,7 @@ from figures import P, Pose, cloth, drape, floor, freeze, grouped, lowest, perso
 
 WHITE, CREAM, BLUE, DEEP, BROWN, RUST, STRAW = (.50, .47, .40), (.42, .36, .26), (.075, .115, .185), (.030, .045, .085), (.135, .085, .050), (.26, .095, .050), (.33, .25, .13)
 RED = (.30, .030, .022)
+PLAIN, PLAIN2 = (.40, .35, .26), (.33, .275, .19)                  # undyed
 # kind, body height, what is worn and carried, how the person stands
 FOLK = [
     dict(seed=401, sex='m', height=1.70, walk=.20, cloth=DEEP, low=.315, cap=True, load='paddle', body=dict(age=.52, muscle=.62, tone=.80)),
@@ -27,6 +28,13 @@ FOLK = [
     dict(seed=406, sex='f', height=1.60, walk=0, cloth=RUST, low=.10, load=None, look=-.45, body=dict(age=.62, weight=.44, tone=.70)),
     dict(seed=407, sex='f', height=1.54, walk=-.14, cloth=BLUE, low=.13, load='bowl', body=dict(age=.42, tone=.86)),
     dict(seed=408, sex='m', height=1.71, walk=0, cloth=WHITE, low=.20, cap=True, load='staff', look=-.35, body=dict(age=.78, weight=.44, tone=.66)),
+    # captives at work in the service yard, in plain cloth: 8 to 13
+    dict(seed=411, sex='f', height=1.58, work='grind', cloth=PLAIN, low=.10, body=dict(age=.48, tone=.80)),
+    dict(seed=412, sex='f', height=1.62, work='grind', cloth=PLAIN2, low=.10, look=.25, body=dict(age=.60, tone=.72)),
+    dict(seed=413, sex='f', height=1.56, work='stir', cloth=PLAIN, low=.10, body=dict(age=.55, tone=.86)),
+    dict(seed=414, sex='m', height=1.69, walk=.20, cloth=PLAIN2, low=.28, load='bundle', body=dict(age=.48, muscle=.56, tone=.84)),
+    dict(seed=415, sex='m', height=1.73, work='sweep', cloth=PLAIN, low=.27, look=-.1, body=dict(age=.58, muscle=.55, tone=.74)),
+    dict(seed=416, sex='m', height=1.66, walk=-.18, cloth=PLAIN, low=.28, load='cask', body=dict(age=.44, muscle=.55, tone=.92)),
 ]
 
 
@@ -86,27 +94,93 @@ def cap(who):
     return rigid(who, 'Cap', [(c[0] + x * rx, c[1] + y * ry, z0 + z) for x, y, z in v], f, worn('Cap skin', (.10, .055, .028), (.24, .15, .085), .9, 50, bump=.8), 'Head')
 
 
-def made(seed, sex, height, walk=0, cloth_=None, low=.3, load=None, look=0, cap_=False, body={}):
+STICK = {'stir': ((-.05, -.30, 1.12), (.03, -.62, .34)), 'sweep': ((-.10, -.24, 1.18), (.12, -.80, .02))}
+
+
+def solid(name, v, f, mat):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(p) for p in v], [], f)
+    me.materials.append(mat)
+    me.shade_smooth()
+    o = bpy.data.objects.new('Folk ' + name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def tool(work, s):
+    """Grinding stone with a rubbing stone, a stirring stick over a pot, or a broom. All imagined."""
+    wood = worn('Stick wood', (.10, .06, .03), (.24, .155, .085), .7, 12)
+    if work == 'grind':
+        rock = worn('Stone grey', (.10, .095, .085), (.22, .205, .18), .9, 14, bump=.7)
+        rows = []
+        for y, z in ((-.36, .195), (-.46, .18), (-.58, .16), (-.72, .14), (-.86, .13)):
+            for x, h in ((-.17, -.02), (-.15, .03), (-.10, .012), (0, .0), (.10, .012), (.15, .03), (.17, -.02), (.13, None), (-.13, None)):
+                rows.append((x, y, 0 if h is None else z + h))
+        n = 9
+        f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(4) for i in range(n)] + [tuple(range(n))[::-1], tuple(36 + i for i in range(n))]
+        a = solid('stone', rows, f, rock)
+        v, f = lathe([(-.12, .001), (-.115, .022), (-.05, .032), (.05, .032), (.115, .022), (.12, .001)], 14)
+        b = solid('rubber', [(z, -.585 * s + y, .205 + x) for x, y, z in v], f, rock)
+        v, f = lathe([(.0, .001), (.002, .09), (.05, .15), (.085, .165), (.085, .155), (.05, .135), (.045, .001)], 24)
+        c = solid('bowl', [(x, y - 1.03, z) for x, y, z in v], f, worn('Calabash', (.17, .09, .035), (.34, .20, .085), .6, 9))
+        v, f = lathe([(.05, .001), (.052, .130), (.066, .10), (.082, .045), (.085, .001)], 24)
+        d = solid('grain', [(x, y - 1.03, z) for x, y, z in v], f, worn('Millet', (.26, .19, .08), (.50, .40, .20), .95, 160, bump=.6))
+        return [a, b, c, d]
+    a, b = (Vector(q) * s for q in STICK[work])
+    d = (b - a).normalized()
+    u = d.cross(Vector((1, 0, 0))).normalized()
+    w = d.cross(u)
+    ring = lambda c, r, n=10: [c + u * r * math.cos(t) + w * r * math.sin(t) for t in np.linspace(0, math.tau, n, endpoint=False)]
+    skin = lambda rows, n=10: ([p for r in rows for p in r], [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(rows) - 1) for i in range(n)] + [tuple(range(n))[::-1], tuple((len(rows) - 1) * n + i for i in range(n))])
+    out = [solid('stick', *skin([ring(a - d * .06, .014), ring(b, .014)]), wood)]
+    if work == 'sweep':
+        out.append(solid('broom', *skin([ring(b - d * .42, .018), ring(b - d * .36, .030), ring(b - d * .15, .055), ring(b, .085)]), worn('Rope straw', (.20, .14, .06), (.40, .30, .15), .95, 40)))
+    return out
+
+
+def made(seed, sex, height, walk=0, cloth_=None, low=.3, load=None, look=0, cap_=False, body={}, work=None):
     sc = bpy.context.scene
     who = person(seed, sex, height, eyes_shut=.15, **{**dict(weight=.34, muscle=.5), **body})
     s, k, H = height / 1.65, who['k'], height
+    plain = seed > 410
     onhead = load in ('basket', 'bowl', 'cask', 'bundle')
     wide = {'basket': .235, 'bowl': .18, 'cask': .135, 'bundle': .145}.get(load, 0)
 
     def pose(down):
         p = Pose(who)
         p.root = Vector((0, 0, -.018 * s - .035 * abs(walk) / .2 * s - down[0])) / k
-        p.aim('Hips', (0, .02, 1))
-        p.aim('Spine', (0, .02, 1))
-        p.aim('Spine1', (0, .10, 1))
-        p.aim('Spine2', (0, -.22 if not onhead else -.14, 1))
-        p.aim('Neck', (0, -.34 if not onhead else -.20, 1), look * .5)
-        p.aim('Head', (0, -.10 if not onhead else .0, 1), look)
+        bow = .30 if work else 0
+        p.aim('Hips', (0, .02 - bow * .3, 1))
+        p.aim('Spine', (0, .02 - bow * .7, 1))
+        p.aim('Spine1', (0, .10 - bow, 1))
+        p.aim('Spine2', (0, (-.22 if not onhead else -.14) - bow, 1))
+        p.aim('Neck', (0, (-.34 if not onhead else -.20) - bow, 1), look * .5)
+        p.aim('Head', (0, (-.10 if not onhead else .0) - bow * 1.4, 1), look)
+        if work == 'grind':                                         # kneeling, sitting on the heels, both hands on the rubbing stone
+            hip = p.bones['Hips'].head_local
+            p.root = Vector((0, .10 * s / k, .30 * s / k - down[0] / k - hip.z))
+            for bone, d in (('Hips', (0, -.35, 1)), ('Spine', (0, -.72, 1)), ('Spine1', (0, -1.0, 1)), ('Spine2', (0, -1.2, 1)), ('Neck', (0, -1.2, 1))):
+                p.aim(bone, d)
+            p.aim('Head', (look * .2, -.95, 1), look)
+            for side, x, d in (('Left', 1, down[1]), ('Right', -1, down[2])):
+                p.limb(side + 'UpLeg', side + 'Leg', (x * .09 * s, .20 * s, .075 * s - d), (x * .5, -3, .2))
+                p.aim(side + 'Foot', (x * .05, .55, -1))
+                p.aim(side + 'ToeBase', (0, -.9, -.25))
+            for side, x in (('Left', 1), ('Right', -1)):
+                p.limb(side + 'Arm', side + 'ForeArm', (x * .080 * s, -.50 * s, .275 * s), (x * .9 * s, .1 * s, .55 * s))
+                p.hand(side, (-x * .10, -1, -.42), (-x * .1, -.3, -1), 34)
+            return p
         for side, x, step, d in (('Left', 1, walk, down[1]), ('Right', -1, -walk, down[2])):
             back = step < 0
             p.limb(side + 'UpLeg', side + 'Leg', (x * (.085 if walk else .10) * s, -step * s + (0 if walk else x * .03), (.085 + (.075 if back else 0)) * s - d), (x * .2, -3, .6))
             p.aim(side + 'Foot', (x * .16, -1, -.36 - (.75 if back else 0)))
             p.aim(side + 'ToeBase', (x * .16, -1, -.03 - (.12 if back else 0)))
+            if work:                                                 # both hands on one stick, the right one higher
+                a, b = STICK[work]
+                t = Vector(a).lerp(Vector(b), .10 if x < 0 else .38) * s
+                p.limb(side + 'Arm', side + 'ForeArm', t, (x * 1.0 * s, .3 * s, .7 * s))
+                p.hand(side, (-x * .8, -.6, -.15), (0, -.1, -1), 66)
+                continue
             up = onhead and (x == (1 if walk >= 0 else -1) or load in ('bundle', 'cask'))
             if up:                                                    # steadies the load
                 p.limb(side + 'Arm', side + 'ForeArm', (x * (wide + .015), -.02, H + (.075 if load in ('cask', 'bundle') else .10)), (x * 1.6 * s, -.35, 1.45 * s))
@@ -125,7 +199,9 @@ def made(seed, sex, height, walk=0, cloth_=None, low=.3, load=None, look=0, cap_
         pose(down).key(40)
         sc.frame_set(40)
         for i, side in enumerate(('Left', 'Right')):
-            down[i + 1] += lowest(who, side + 'Foot', side + 'Toe')
+            down[i + 1] += lowest(who, *((side + 'Leg', side + 'Foot', side + 'Toe') if work == 'grind' else (side + 'Foot', side + 'Toe')))
+        if work == 'grind':
+            down[0] += max(down[1:]) * .3
     sc.frame_set(1)
     Pose(who).key(1)
     sc.frame_set(1)
@@ -134,8 +210,10 @@ def made(seed, sex, height, walk=0, cloth_=None, low=.3, load=None, look=0, cap_
         g.append(wrap(who, .600, low, cloth('Cloth %d' % seed, cloth_), full=1.35, hem=.20, pad=.010))
     else:
         g.append(wrap(who, .600, low, cloth('Cloth %d' % seed, cloth_), full=1.30, hem=.18, pad=.024))
-        g.append(wrap(who, .790, .560, cloth('Upper cloth %d' % seed, WHITE, .0011), full=1.10, hem=.0, pad=.008))
-        g.append(shell(who, lambda c, a: .580 * H < c[2] < .622 * H and a < .3, .032, cloth('Red band', RED, .0014), 6, name='Band'))
+        g.append(wrap(who, .790, .560, cloth('Upper cloth %d' % seed, PLAIN if plain else WHITE, .0011), full=1.10, hem=.0, pad=.008))
+        if not plain:
+            g.append(shell(who, lambda c, a: .580 * H < c[2] < .622 * H and a < .3, .032, cloth('Red band', RED, .0014), 6, name='Band'))
+    drape_first = 2 if sex == 'f' else 1
     b = who['body']
     group = b.vertex_groups['scalp'].index
     top = max((v.co * k for v in b.data.vertices[:13380] if any(x.group == group and x.weight > .5 for x in v.groups)), key=lambda c: c.z)
@@ -143,8 +221,10 @@ def made(seed, sex, height, walk=0, cloth_=None, low=.3, load=None, look=0, cap_
         g += loads(who, load, Vector((0, top.y + .01, top.z)))
     if cap_:
         g.append(cap(who))
-    drape(who, g[:1 if sex == 'm' else 2], 80, 1.2)
+    drape(who, g[:drape_first], 110 if work == 'grind' else 80, 1.2)
     out = freeze(who, g, 'Folk')
+    if work:
+        out += tool(work, s)
     if load in ('paddle', 'staff'):
         wood = worn('Paddle wood', (.10, .06, .03), (.24, .155, .085), .65, 12)
         v, f = lathe([(0, .001), (0, .016), (1.30, .014), (1.55, .013), (1.55, .001)], 12) if load == 'staff' else lathe([(0, .001), (0, .017), (1.05, .015), (1.05, .001)], 12)

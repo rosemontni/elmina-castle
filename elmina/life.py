@@ -9,6 +9,7 @@ from random import Random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import people
 from terrain import LINES, inland
 
 GATE = (8.2, -32.5)
@@ -243,6 +244,8 @@ def add(F, folk=None):
                 grid.setdefault((i, j), []).append((inv, a, b))
 
     def free(x, y, room=.3):
+        if people.STILL and not people.way_clear(x, y, 2.6):
+            return False
         if -77.5 < x < 77 and render.OUTER_Y - 1.2 < y < 47 or y > render.OUTER_Y - 4 and 40 < x < 77 and y < 0:      # the castle
             return False
         p = Vector((x, y, 0)) / 7
